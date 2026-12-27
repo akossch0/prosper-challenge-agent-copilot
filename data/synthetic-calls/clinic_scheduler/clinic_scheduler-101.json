@@ -1,0 +1,552 @@
+{
+ "call": {
+  "id": "clinic_scheduler-101",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-08T22:36:27Z",
+  "ended_at": "2026-12-08T22:38:42.010Z",
+  "duration_s": 135.01,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "reason": "stiff, painful fingers in the morning, getting worse",
+   "preferred_day": "Thursday",
+   "slot": "Thursday, December 10 at 10 AM with Emily Park, NP"
+  },
+  "persona": "Linda Alvarez, 72, Spanish-first Chicago grandmother babysitting two grandkids after school; anxious, limited English, restarts and corrects herself, first thought she had dialed her insurer's billing line about a denial letter.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1005",
+     "slot_id": "slot-2026-12-10-1000-park",
+     "provider_id": "prov-park",
+     "date": "2026-12-10",
+     "time": "10:00",
+     "reason": "stiff, painful fingers in the morning, getting worse"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you're calling about.",
+   "step": "greeting",
+   "at": "2026-12-08T22:36:32.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Yes, hello, is this the... the billing? For the insurance, the Northfield? I have a letter here, it say to call the... ay, Mateo, un momento. Sorry. Sorry.",
+   "step": "greeting",
+   "at": "2026-12-08T22:36:42Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem. This is Lakeside Family Clinic, your doctor's office, not the insurance company. To get started, may I have your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-12-08T22:36:47.850Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Oh. Oh, the clinic. Okay, I think I call the wrong... no, no, is okay, I am patient there. Linda Alvarez. Alvarez with a Z.",
+   "step": "verify_identity",
+   "at": "2026-12-08T22:36:55.650Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. And what is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-08T22:36:58.550Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "July... the eight. July eight, nineteen fifty... fifty-four. Fifty-four.",
+   "step": "verify_identity",
+   "at": "2026-12-08T22:37:04.650Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you. I have July eighteenth, nineteen fifty-four. One moment while I look you up.",
+   "step": "verify_identity",
+   "at": "2026-12-08T22:37:09.050Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Sí, yes. Mateo, no, give that to your sister... sorry. Yes.",
+   "step": "verify_identity",
+   "at": "2026-12-08T22:37:14.500Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, Linda, I found your record. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-08T22:37:20.150Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Ah, the letter, the bill, they say is denied, I don't understand why. But also I need, um, appointment, yes. A new one. For my hands.",
+   "step": "ask_intent",
+   "at": "2026-12-08T22:37:29.750Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I can't help with bills on this line, but the front desk can look at that letter with you. Would you like to book the new appointment first?",
+   "step": "ask_intent",
+   "at": "2026-12-08T22:37:36.050Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Yes, yes, first the appointment, please. The bill I call after.",
+   "step": "ask_intent",
+   "at": "2026-12-08T22:37:40.250Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Of course. In a few words, what is the visit for?",
+   "step": "book_reason",
+   "at": "2026-12-08T22:37:44Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "My hands. The, how you say, the fingers, they are stiff, they hurt in the morning. Is not new, but more now. More bad.",
+   "step": "book_reason",
+   "at": "2026-12-08T22:37:52.900Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Thank you, I'll note that. Which day of the week works best for you?",
+   "step": "find_slots",
+   "at": "2026-12-08T22:37:57.150Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Tuesday... no, no, Tuesday I have the kids. Thursday. Thursday my daughter can drive me.",
+   "step": "find_slots",
+   "at": "2026-12-08T22:38:03.550Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "This Thursday, December 10, I have 9 AM with Dr. Michael Grant, or 10 AM with Emily Park, a nurse practitioner. Which one would you like?",
+   "step": "pick_slot",
+   "at": "2026-12-08T22:38:11.750Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Sorry, can you say again? The baby is... sorry. Again, slow, please.",
+   "step": "pick_slot",
+   "at": "2026-12-08T22:38:17.050Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Of course. Thursday, December 10, at 9 in the morning, or at 10 in the morning.",
+   "step": "pick_slot",
+   "at": "2026-12-08T22:38:21.850Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "The nine. No, the ten. Ten is better, my daughter she work early. Ten o'clock.",
+   "step": "pick_slot",
+   "at": "2026-12-08T22:38:28.050Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "You're all set, Linda, with Emily Park on Thursday, December 10 at 10 AM, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-12-08T22:38:36.710Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Thursday, ten. Okay. Thank you, mija, thank you. Bye-bye.",
+   "step": "confirm",
+   "at": "2026-12-08T22:38:40.810Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-08T22:36:27Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-08T22:36:42.600Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-08T22:36:42.650Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    }
+   },
+   "at": "2026-12-08T22:37:09.350Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1005",
+      "full_name": "Linda Alvarez",
+      "first_name": "Linda",
+      "date_of_birth": "1954-07-08",
+      "phone": "312-555-0155",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-08T22:37:09.800Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    },
+    "global": false
+   },
+   "at": "2026-12-08T22:37:15.100Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-08T22:37:15.150Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-08T22:37:40.850Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-08T22:37:40.900Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "stiff, painful fingers in the morning, getting worse"
+    },
+    "global": false
+   },
+   "at": "2026-12-08T22:37:53.500Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-08T22:37:53.550Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Thursday"
+    }
+   },
+   "at": "2026-12-08T22:38:03.950Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-10-0900-grant",
+       "date": "2026-12-10",
+       "day": "Thursday",
+       "time": "09:00",
+       "spoken": "Thursday, December 10 at 9 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-10-1000-park",
+       "date": "2026-12-10",
+       "day": "Thursday",
+       "time": "10:00",
+       "spoken": "Thursday, December 10 at 10 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-10-1100-chen",
+       "date": "2026-12-10",
+       "day": "Thursday",
+       "time": "11:00",
+       "spoken": "Thursday, December 10 at 11 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-10-1430-park",
+       "date": "2026-12-10",
+       "day": "Thursday",
+       "time": "14:30",
+       "spoken": "Thursday, December 10 at 2:30 PM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-08T22:38:04.500Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Thursday"
+    },
+    "global": false
+   },
+   "at": "2026-12-08T22:38:05.100Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-08T22:38:05.150Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1005",
+     "slot_id": "slot-2026-12-10-1000-park",
+     "reason": "stiff, painful fingers in the morning, getting worse"
+    }
+   },
+   "at": "2026-12-08T22:38:28.550Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-12-10",
+      "day": "Thursday",
+      "time": "10:00",
+      "spoken": "Thursday, December 10 at 10 AM",
+      "provider": "Emily Park, NP",
+      "reason": "stiff, painful fingers in the morning, getting worse",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-08T22:38:29.150Z"
+  },
+  {
+   "seq": 18,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1005",
+    "slot_id": "slot-2026-12-10-1000-park",
+    "provider_id": "prov-park",
+    "date": "2026-12-10",
+    "time": "10:00",
+    "reason": "stiff, painful fingers in the morning, getting worse"
+   },
+   "at": "2026-12-08T22:38:29.160Z"
+  },
+  {
+   "seq": 19,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Thursday, December 10 at 10 AM with Emily Park, NP"
+    },
+    "global": false
+   },
+   "at": "2026-12-08T22:38:29.760Z"
+  },
+  {
+   "seq": 20,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-08T22:38:29.810Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-101",
+   "variant": {
+    "id": "book_happy",
+    "description": "Verified first try, books a new appointment for a stated reason, picks one of the two offered slots, confirm.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.24
+   },
+   "defects": [
+    {
+     "type": "wrong_name_readback",
+     "description": "Agent greets by the wrong first name or reads back a misheard name/date (Dana vs Diana, May vs March) that the caller corrects or misses.",
+     "process_signal": "LLM judge",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "temperament": "anxious",
+    "age_group": "senior",
+    "speech_style": "corrects self mid-sentence",
+    "english_proficiency": "limited, needs repetition",
+    "environment": "crying kids in background",
+    "intent_clarity": "mixed with billing question",
+    "caller_relationship": "wrong number / not a patient"
+   },
+   "record_hint": "patient-linda-alvarez",
+   "started_at": "2026-12-08T22:36:27Z"
+  },
+  "defects": [
+   {
+    "type": "wrong_name_readback",
+    "where": "verify_identity, agent turn seq 7 (caller misses it at turn seq 8)",
+    "description": "Caller said 'July eight, nineteen fifty-four'. The agent read it back as 'July eighteenth, nineteen fifty-four' while calling lookup_patient with the correct 1954-07-08. The caller, distracted by a grandchild, answered 'Sí, yes' and never corrected it. The tool args, the result and collected.date_of_birth are all correct, so only the spoken readback is wrong: a transcript-vs-tool mismatch an LLM judge must catch, invisible in the event log."
+   }
+  ]
+ }
+}

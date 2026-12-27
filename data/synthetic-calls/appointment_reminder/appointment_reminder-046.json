@@ -1,0 +1,127 @@
+{
+ "call": {
+  "id": "appointment_reminder-046",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "appointment_date": "Wednesday, November 18",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Thursday, November 19 at 9 AM",
+   "alt_slot_2": "Friday, November 20 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-15T14:24:10Z",
+  "ended_at": "2026-11-15T14:24:53Z",
+  "duration_s": 43.0,
+  "outcome": "completed",
+  "end_step": "voicemail",
+  "collected": {},
+  "persona": "Answering machine on the household line Dana Reyes shares with her partner Ernesto Villalobos (late 50s, friendly and chatty, Spanish-dominant with limited English); his homemade greeting starts over the agent's opener, rambles in Spanish and English, asks callers about his landscaping estimates first and to speak slowly, in a quiet house",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5001"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Dana Reyes. Am I speaking with",
+   "step": "right_party_check",
+   "at": "2026-11-15T14:24:11Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hola, hello! You call to Ernesto Villalobos and Dana, we are no here right now, sorry. Si es para el jardín, for the yard estimate, the grass, the leaves, you say your address, okay? I call you back for the price. And please, speak slow, slow, my English is not so good, I listen two times. Gracias, God bless. Deja tu mensaje... after the beep.",
+   "step": "right_party_check",
+   "at": "2026-11-15T14:24:14Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic with a message for Dana Villalobos. Please call us back at three... one... two... five... five... five... zero... one... four... eight. Again, that's three one two, five five five, zero one four eight. Thank you, goodbye.",
+   "step": "voicemail",
+   "at": "2026-11-15T14:24:38Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-15T14:24:10Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "voicemail",
+    "function": "voicemail_detected",
+    "transition_id": "tr_6080996b",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-15T14:24:36Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "voicemail",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-15T14:24:36Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-046",
+   "variant": {
+    "id": "voicemail_clean",
+    "description": "Answering machine or carrier voicemail picks up; agent leaves callback-only message with clinic number spoken slowly.",
+    "path_hint": [
+     "right_party_check",
+     "voicemail"
+    ],
+    "weight": 0.16
+   },
+   "defects": [
+    {
+     "type": "wrong_detail_read_back",
+     "description": "Agent reads back the wrong time, day or clinician (says 2:30 for a 10:00 visit, Dr. Grant instead of Dr. Sarah Chen) or mispronounces/swaps the patient name.",
+     "process_signal": "outcome check (spoken details vs inputs)",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "temperament": "friendly and chatty",
+    "age_group": "50s-60s",
+    "speech_style": "interrupts the agent",
+    "english_proficiency": "limited, asks for repeats",
+    "environment": "quiet home",
+    "who_answers": "spouse or partner",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-11-15T14:24:10Z"
+  },
+  "defects": [
+   {
+    "type": "wrong_detail_read_back",
+    "where": "turn 3 (step voicemail)",
+    "description": "The voicemail is addressed to 'Dana Villalobos' instead of inputs.patient_name 'Dana Reyes'. The greeting named the household as 'Ernesto Villalobos and Dana', and the agent blended that surname onto the patient's first name when filling the voicemail template. The number is read correctly and slowly, and no appointment, clinician or health detail is left, so the path itself is clean; only the spoken name disagrees with inputs. Practical effect: the household may not connect the message to Dana Reyes, and it signals a relationship inference the clinic has no basis for."
+   }
+  ]
+ }
+}

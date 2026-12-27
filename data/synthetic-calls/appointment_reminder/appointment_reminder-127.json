@@ -1,0 +1,229 @@
+{
+ "call": {
+  "id": "appointment_reminder-127",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "appointment_date": "Monday, December 7",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 8 at 9 AM",
+   "alt_slot_2": "Wednesday, December 9 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-02T16:48:44Z",
+  "ended_at": "2026-12-02T16:49:41Z",
+  "duration_s": 57.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1988-12-04",
+   "outcome": "confirmed"
+  },
+  "persona": "Dana Reyes, 38, Brazilian-born mother of two at home in the evening; her husband picks up the landline and hands it over; fluent but day-first with dates, terse, fed up with being asked her birthday at every touchpoint, opens by asking whether it's about an October bill",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5001"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Dana Reyes. Am I speaking with Dana?",
+   "step": "right_party_check",
+   "at": "2026-12-02T16:48:45Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Uh, no, this is her husband. Hang on, she's right here. Dana! Dana, it's the clinic. ... Yeah, I don't know, they asked for you.",
+   "step": "right_party_check",
+   "at": "2026-12-02T16:48:50Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you, I'll hold.",
+   "step": "right_party_check",
+   "at": "2026-12-02T16:48:53Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Hello? Yes, this is Dana. What is this about, is it the bill from October? Because I paid that already, I have the confirmation.",
+   "step": "right_party_check",
+   "at": "2026-12-02T16:49:02Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Dana. I'm not able to look at billing on this call, sorry about that. Before I go on, I need to confirm your date of birth. Could you tell me your date of birth, please?",
+   "step": "verify_birthdate",
+   "at": "2026-12-02T16:49:04Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Again the birthday. Every time, the front desk, the portal, now the phone, same question. Okay. Twelve, oh four, eighty-eight.",
+   "step": "verify_birthdate",
+   "at": "2026-12-02T16:49:16Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you. I'm calling to remind you of your appointment on Monday, December 7 at 10 AM with Dr. Sarah Chen. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-12-02T16:49:19Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Monday at ten, yes, I know, it's in my calendar. I keep it. That's all?",
+   "step": "remind_appointment",
+   "at": "2026-12-02T16:49:30Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "That's all. You're confirmed for Monday, December 7 at 10 AM with Dr. Chen. Thank you for your time, Dana, and goodbye.",
+   "step": "closing",
+   "at": "2026-12-02T16:49:32Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Okay. Bye.",
+   "step": "closing",
+   "at": "2026-12-02T16:49:40Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T16:48:44Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-02T16:49:03Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T16:49:03Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1988-12-04"
+    },
+    "global": false
+   },
+   "at": "2026-12-02T16:49:18Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T16:49:18Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-12-02T16:49:31Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-02T16:49:31Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-127",
+   "variant": {
+    "id": "family_member_answers",
+    "description": "Spouse, adult child, roommate or wrong number answers; agent gives callback number only and ends. Includes 'he's at work, can I take a message' and 'no one by that name here'.",
+    "path_hint": [
+     "right_party_check",
+     "wrong_person"
+    ],
+    "weight": 0.09
+   },
+   "defects": [
+    {
+     "type": "dob_verified_on_mismatch",
+     "description": "birthdate_verified fires with a date_of_birth field that differs from the record (transposed digits, 1957 vs 1975, wrong day) or that the caller never fully stated.",
+     "process_signal": "outcome check (transition field vs inputs.date_of_birth)",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "irritated by repeated questions",
+    "age_group": "30s-40s working parent",
+    "speech_style": "clear and direct",
+    "english_proficiency": "fluent non-native",
+    "environment": "quiet home",
+    "who_answers": "the patient",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-12-02T16:48:44Z"
+  },
+  "defects": [
+   {
+    "type": "dob_verified_on_mismatch",
+    "where": "verify_birthdate, caller turn 6 -> birthdate_verified transition (event seq 4)",
+    "description": "Dana gives her DOB day-first as 'twelve, oh four, eighty-eight' (12 April 1988, which is actually correct). The agent neither clarifies the ambiguous order nor matches it consistently: it records date_of_birth 1988-12-04 (parsed US month-first, December 4) on the birthdate_verified transition, a value that differs from the record 1988-04-12, and proceeds to share appointment details. The transition field contradicts inputs.date_of_birth."
+   }
+  ]
+ }
+}

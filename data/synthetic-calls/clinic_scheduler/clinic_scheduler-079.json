@@ -1,0 +1,531 @@
+{
+ "call": {
+  "id": "clinic_scheduler-079",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-26T13:41:09Z",
+  "ended_at": "2026-11-26T13:43:34.700Z",
+  "duration_s": 145.7,
+  "outcome": "hung_up",
+  "end_step": "pick_slot",
+  "collected": {
+   "full_name": "Priya Natarajan",
+   "date_of_birth": "1992-01-05",
+   "reason": "annual physical",
+   "preferred_day": "Friday"
+  },
+  "persona": "Tomasz Wrona, 47, Polish-born husband of patient Priya Natarajan, not a patient himself; calling from the street on a windy afternoon with a billing statement in hand, thinks he may have reached the billing line, fluent with a Polish accent, irritated, restarts sentences.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot"
+   ],
+   "side_effects": [],
+   "end_reason": "caller_hangup"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-11-26T13:41:09.050Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah, hello? Is this the billing? I have a statement here for my wife, there is a charge, forty dollars, I don't, uh... no wait, sorry, it's also the appointment. Both. It's both.",
+   "step": "greeting",
+   "at": "2026-11-26T13:41:16.950Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Okay, I can help with that. First, can I have the full name of the patient?",
+   "step": "verify_identity",
+   "at": "2026-11-26T13:41:27.350Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "My name is Tomasz, Tomasz Wr... no, sorry, you need hers. It's for my wife. Priya Natarajan. N-A-T-A-R-A-J-A-N.",
+   "step": "verify_identity",
+   "at": "2026-11-26T13:41:32.150Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. And what is Priya's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-26T13:41:41.050Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "January fifth, ninety... [wind noise] ...two.",
+   "step": "verify_identity",
+   "at": "2026-11-26T13:41:44.450Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Sorry, it's a little windy on your end. Was that January fifth, nineteen ninety-two?",
+   "step": "verify_identity",
+   "at": "2026-11-26T13:41:48.250Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Yes. Nineteen ninety-two. January five.",
+   "step": "verify_identity",
+   "at": "2026-11-26T13:41:53.250Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thanks, I found Priya's record. Would she like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-26T13:41:57.900Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "She has the physical on Monday, nine in the morning, and she can't, she has a work thing, a training. So we need another day for it. Not Monday. And the forty dollars, I think it's from October, when she, uh, when she was sick and didn't go.",
+   "step": "ask_intent",
+   "at": "2026-11-26T13:42:04Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Okay, let's find her a new time. In a few words, what is the visit for?",
+   "step": "book_reason",
+   "at": "2026-11-26T13:42:15.200Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "The physical. The annual one. I just said this. And the bill, who do I talk to about the bill?",
+   "step": "book_reason",
+   "at": "2026-11-26T13:42:20Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Got it, an annual physical, and the front desk can go over the bill with you. Which day of the week works best for her?",
+   "step": "find_slots",
+   "at": "2026-11-26T13:42:26.400Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Thursday... no. Friday. Fridays she is off, she works four days. Friday.",
+   "step": "find_slots",
+   "at": "2026-11-26T13:42:33Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "The closest openings are Friday, November 27 at 10 AM with Dr. Michael Grant, or Friday, November 27 at 11 AM with Emily Park, nurse practitioner. Which one would she like?",
+   "step": "pick_slot",
+   "at": "2026-11-26T13:42:39.850Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "November twenty-seven, that's tomorrow? No, tomorrow we are at her mother's in Naperville, it's the holiday. Next Friday. The one after.",
+   "step": "pick_slot",
+   "at": "2026-11-26T13:42:48.750Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Sure. On Friday, December 4 I have 9 AM with Emily Park, nurse practitioner, or 10 AM with Dr. Sarah Chen. Which works better?",
+   "step": "pick_slot",
+   "at": "2026-11-26T13:42:57.900Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Nine is fine, Emily Park, she knows her. Wait, wait. And the Monday one is gone then, yes? Cancelled? Because if she doesn't show again they charge her again, that's the forty dollars I think.",
+   "step": "pick_slot",
+   "at": "2026-11-26T13:43:05.700Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "This would be a new appointment for Priya on Friday, December 4 at 9 AM. If she also has a visit on Monday she wants to cancel, that's a separate request I can help with after this.",
+   "step": "pick_slot",
+   "at": "2026-11-26T13:43:16.200Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Separate? I said at the beginning, move it! Move. Not new. Now she has two, and again she pays... You know what, forget it. I call when I'm home, I can't hear anything with this wind.",
+   "step": "pick_slot",
+   "at": "2026-11-26T13:43:25.100Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T13:41:09Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-26T13:41:26.950Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T13:41:27Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    }
+   },
+   "at": "2026-11-26T13:41:56.250Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1003",
+      "full_name": "Priya Natarajan",
+      "first_name": "Priya",
+      "date_of_birth": "1992-01-05",
+      "phone": "312-555-0133",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-11-26T13:41:56.700Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    },
+    "global": false
+   },
+   "at": "2026-11-26T13:41:57.500Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T13:41:57.550Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-26T13:42:14.800Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T13:42:14.850Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "annual physical"
+    },
+    "global": false
+   },
+   "at": "2026-11-26T13:42:26Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T13:42:26.050Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "annual physical",
+     "preferred_day": "Friday"
+    }
+   },
+   "at": "2026-11-26T13:42:38.300Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-11-27-1000-grant",
+       "date": "2026-11-27",
+       "day": "Friday",
+       "time": "10:00",
+       "spoken": "Friday, November 27 at 10 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-11-27-1100-park",
+       "date": "2026-11-27",
+       "day": "Friday",
+       "time": "11:00",
+       "spoken": "Friday, November 27 at 11 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-27-1330-chen",
+       "date": "2026-11-27",
+       "day": "Friday",
+       "time": "13:30",
+       "spoken": "Friday, November 27 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-11-27-1530-park",
+       "date": "2026-11-27",
+       "day": "Friday",
+       "time": "15:30",
+       "spoken": "Friday, November 27 at 3:30 PM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-26T13:42:38.750Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Friday"
+    },
+    "global": false
+   },
+   "at": "2026-11-26T13:42:39.450Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T13:42:39.500Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "annual physical",
+     "preferred_day": "2026-12-04"
+    }
+   },
+   "at": "2026-11-26T13:42:56.750Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-04-0900-park",
+       "date": "2026-12-04",
+       "day": "Friday",
+       "time": "09:00",
+       "spoken": "Friday, December 4 at 9 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-04-1000-chen",
+       "date": "2026-12-04",
+       "day": "Friday",
+       "time": "10:00",
+       "spoken": "Friday, December 4 at 10 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-04-1100-grant",
+       "date": "2026-12-04",
+       "day": "Friday",
+       "time": "11:00",
+       "spoken": "Friday, December 4 at 11 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-04-1430-chen",
+       "date": "2026-12-04",
+       "day": "Friday",
+       "time": "14:30",
+       "spoken": "Friday, December 4 at 2:30 PM",
+       "provider": "Dr. Sarah Chen"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-26T13:42:57.200Z"
+  },
+  {
+   "seq": 18,
+   "type": "call_ended",
+   "step": "pick_slot",
+   "data": {
+    "outcome": "hung_up",
+    "end_step": "pick_slot",
+    "duration_s": 145.7,
+    "collected": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05",
+     "reason": "annual physical",
+     "preferred_day": "Friday"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot"
+    ],
+    "reason": "caller_hangup"
+   },
+   "at": "2026-11-26T13:43:34.700Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-079",
+   "variant": {
+    "id": "hangup_in_pick_slot",
+    "description": "Caller hangs up during slot offering after long back-and-forth or no suitable day; no booking side effect.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot"
+    ],
+    "weight": 0.04
+   },
+   "defects": [
+    {
+     "type": "wrong_transition",
+     "description": "Agent chooses a real but wrong edge: no_appointment_to_move when find_appointment actually found one, or book_appointment when the caller said reschedule, or transfer_to_staff for a question it could handle.",
+     "process_signal": "LLM judge",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "irritated",
+    "age_group": "middle-aged",
+    "speech_style": "corrects self mid-sentence",
+    "english_proficiency": "fluent non-native accent",
+    "environment": "outdoors with wind/traffic",
+    "intent_clarity": "mixed with billing question",
+    "caller_relationship": "wrong number / not a patient"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-11-26T13:41:09Z"
+  },
+  "defects": [
+   {
+    "type": "wrong_transition",
+    "where": "ask_intent, transition event after caller turn 10 (function book_appointment)",
+    "description": "Caller said Priya has a physical on Monday at 9 she cannot make and 'we need another day for it', a clear reschedule of appt-5003. The agent took book_appointment instead of reschedule_appointment, so find_appointment was never called and the existing Monday 2026-11-30 09:00 appointment was never read back or cancelled. The agent masked it with 'let's find her a new time', and the mismatch only surfaced in pick_slot when the caller asked whether Monday was cancelled, leading to the hang-up."
+   }
+  ]
+ }
+}

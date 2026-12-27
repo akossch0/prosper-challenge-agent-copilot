@@ -1,0 +1,257 @@
+{
+ "call": {
+  "id": "clinic_scheduler-015",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-14T20:24:14.000+00:00",
+  "ended_at": "2026-12-14T20:25:15.500+00:00",
+  "duration_s": 61.5,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "full_name": "Ernest Villanueva",
+   "date_of_birth": "1938-06-11",
+   "transfer_reason": "Caller requests confirmation of her father's existing appointment date and time."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "transfer"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first; how can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-14T20:24:14.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, I’m Marisol Villanueva, Ernest Villanueva’s daughter. He has two notes that don’t match, and I’d like to confirm when his memory follow-up is.",
+   "step": "greeting",
+   "at": "2026-12-14T20:24:25.072+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help check that. What is Ernest’s date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-14T20:24:35.521+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "June eleventh, nineteen thirty-eight.",
+   "step": "verify_identity",
+   "at": "2026-12-14T20:24:40.612+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Marisol. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-14T20:24:44.006+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "None of those, thank you. I just want to confirm the date and time of his existing memory follow-up.",
+   "step": "ask_intent",
+   "at": "2026-12-14T20:24:51.465+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I can connect you with the front desk to check his existing appointment. Would you like me to do that?",
+   "step": "ask_intent",
+   "at": "2026-12-14T20:25:01.282+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Yes, please.",
+   "step": "ask_intent",
+   "at": "2026-12-14T20:25:09.403+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I’m connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-14T20:25:11.609+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-14T20:24:14.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T20:24:14.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T20:24:34.481+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T20:24:34.501+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Ernest Villanueva",
+     "date_of_birth": "1938-06-11"
+    }
+   },
+   "at": "2026-12-14T20:24:42.274+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2038",
+      "full_name": "Ernest Villanueva",
+      "first_name": "Ernest",
+      "date_of_birth": "1938-06-11",
+      "phone": "224-555-0178",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-14T20:24:42.659+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Ernest Villanueva",
+     "date_of_birth": "1938-06-11"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T20:24:42.679+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T20:24:42.699+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Caller requests confirmation of her father's existing appointment date and time."
+    },
+    "global": true
+   },
+   "at": "2026-12-14T20:25:10.404+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-14T20:25:10.424+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "call_ended",
+   "step": "transfer",
+   "data": {
+    "outcome": "completed",
+    "end_step": "transfer",
+    "duration_s": 61.5,
+    "collected": {
+     "full_name": "Ernest Villanueva",
+     "date_of_birth": "1938-06-11",
+     "transfer_reason": "Caller requests confirmation of her father's existing appointment date and time."
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "transfer"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-14T20:25:14.993+00:00"
+  }
+ ]
+}

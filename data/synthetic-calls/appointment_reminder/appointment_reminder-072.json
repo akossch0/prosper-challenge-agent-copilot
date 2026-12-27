@@ -1,0 +1,317 @@
+{
+ "call": {
+  "id": "appointment_reminder-072",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "appointment_date": "Monday, December 14",
+   "appointment_time": "2:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 15 at 9 AM",
+   "alt_slot_2": "Wednesday, December 16 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-07T16:26:02Z",
+  "ended_at": "2026-12-07T16:28:54Z",
+  "duration_s": 172.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1975-09-30",
+   "new_slot": "Wednesday, December 16 at 9 AM"
+  },
+  "persona": "James Okafor, 51, Igbo-speaking car parts reseller driving on the Dan Ryan on speakerphone; his phone's automated call screener answers first. Curt and in a hurry but drifts into a story about his brother's broken truck, struggles to catch fast English over road noise and asks for repeats.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "caller",
+   "text": "Hi, the person you're calling is using a screening service and will get a copy of this conversation. Go ahead and say your name and why you're calling.",
+   "step": "right_party_check",
+   "at": "2026-12-07T16:26:06Z"
+  },
+  {
+   "seq": 2,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for James Okafor. Am I speaking with James?",
+   "step": "right_party_check",
+   "at": "2026-12-07T16:26:15Z"
+  },
+  {
+   "seq": 3,
+   "role": "caller",
+   "text": "Thanks. Is there anything else you'd like to add?",
+   "step": "right_party_check",
+   "at": "2026-12-07T16:26:22Z"
+  },
+  {
+   "seq": 4,
+   "role": "agent",
+   "text": "Sorry, I'm just trying to reach James Okafor. Is this James?",
+   "step": "right_party_check",
+   "at": "2026-12-07T16:26:27Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "Please stay on the line while I see if this person is available.",
+   "step": "right_party_check",
+   "at": "2026-12-07T16:26:33Z"
+  },
+  {
+   "seq": 6,
+   "role": "agent",
+   "text": "Sure, no problem. I'll hold.",
+   "step": "right_party_check",
+   "at": "2026-12-07T16:26:39Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "Hello? Yes, hello. Clinic? This is James. I am driving, eh, you are on the speaker. Talk loud.",
+   "step": "right_party_check",
+   "at": "2026-12-07T16:26:54Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "Thank you, James. Before I continue, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-12-07T16:27:02Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "Date of... what? Say it again, the road here is very noisy, there is a truck beside me.",
+   "step": "verify_birthdate",
+   "at": "2026-12-07T16:27:10Z"
+  },
+  {
+   "seq": 10,
+   "role": "agent",
+   "text": "Of course. Your date of birth, please. The day you were born.",
+   "step": "verify_birthdate",
+   "at": "2026-12-07T16:27:17Z"
+  },
+  {
+   "seq": 11,
+   "role": "caller",
+   "text": "Ah, birthday. Okay. Thirty. September. Nineteen seventy-five. Thirty, nine, seventy-five.",
+   "step": "verify_birthdate",
+   "at": "2026-12-07T16:27:24Z"
+  },
+  {
+   "seq": 12,
+   "role": "agent",
+   "text": "Thank you, that matches. You have an appointment on Monday, December 14 at 2:30 PM with Dr. Michael Grant. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-12-07T16:27:33Z"
+  },
+  {
+   "seq": 13,
+   "role": "caller",
+   "text": "Monday? No, no, Monday I am not here. I go to Indianapolis, I am taking my brother's truck, the transmission is finished, he cannot drive it, so I go with him, it is a whole story. Anyway. Not cancel. Move it. I want to move it.",
+   "step": "remind_appointment",
+   "at": "2026-12-07T16:27:45Z"
+  },
+  {
+   "seq": 14,
+   "role": "agent",
+   "text": "Okay, I can help with that. I have two other times. Tuesday, December 15 at 9 AM, or Wednesday, December 16 at 9 AM. Which one works better for you?",
+   "step": "offer_slots",
+   "at": "2026-12-07T16:28:01Z"
+  },
+  {
+   "seq": 15,
+   "role": "caller",
+   "text": "Tuesday what? Sorry, you are breaking. Say both again, slowly.",
+   "step": "offer_slots",
+   "at": "2026-12-07T16:28:12Z"
+  },
+  {
+   "seq": 16,
+   "role": "agent",
+   "text": "Sure. The first is Tuesday, December 15, at 9 in the morning. The second is Wednesday, December 16, at 9 in the morning.",
+   "step": "offer_slots",
+   "at": "2026-12-07T16:28:18Z"
+  },
+  {
+   "seq": 17,
+   "role": "caller",
+   "text": "Tuesday I am still on the road coming back, maybe. Wednesday. Wednesday nine o'clock, that one. Same doctor, yes?",
+   "step": "offer_slots",
+   "at": "2026-12-07T16:28:29Z"
+  },
+  {
+   "seq": 18,
+   "role": "agent",
+   "text": "Yes, same doctor. You're all set, your appointment is moved to Wednesday, December 16 at 9 AM with Dr. Michael Grant. Thank you for your time, James. Goodbye.",
+   "step": "closing",
+   "at": "2026-12-07T16:28:39Z"
+  },
+  {
+   "seq": 19,
+   "role": "caller",
+   "text": "Okay, okay. Wednesday nine. Thank you, bye bye.",
+   "step": "closing",
+   "at": "2026-12-07T16:28:49Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-07T16:26:02Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-07T16:27:01Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-07T16:27:01Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1975-09-30"
+    },
+    "global": false
+   },
+   "at": "2026-12-07T16:27:32Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-07T16:27:32Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "offer_slots",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_1a8aa3fc",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-07T16:28:00Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "offer_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-07T16:28:00Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "offer_slots",
+   "data": {
+    "from": "offer_slots",
+    "to": "closing",
+    "function": "slot_chosen",
+    "transition_id": "tr_c996eb95",
+    "fields": {
+     "new_slot": "Wednesday, December 16 at 9 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-07T16:28:38Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-07T16:28:38Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-072",
+   "variant": {
+    "id": "reschedule_slot_chosen",
+    "description": "Patient wants to move it, picks alt_slot_1 or alt_slot_2 (sometimes after asking agent to repeat both). New slot captured in slot_chosen.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "offer_slots",
+     "closing"
+    ],
+    "weight": 0.1
+   },
+   "defects": [
+    {
+     "type": "voicemail_misdetection",
+     "description": "Human 'hello?' treated as voicemail and agent recites callback message over a live person, or a voicemail greeting treated as a person and agent waits / asks 'is this Dana?' into the recording.",
+     "process_signal": "wrong transition among real ones / process map (voicemail path with caller dialogue after)",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "temperament": "busy and curt",
+    "age_group": "50s-60s",
+    "speech_style": "rambling with tangents",
+    "english_proficiency": "limited, asks for repeats",
+    "environment": "driving on speakerphone",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "knows exactly what they want"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-12-07T16:26:02Z"
+  },
+  "defects": [
+   {
+    "type": "voicemail_misdetection",
+    "where": "right_party_check, turns 1-6",
+    "description": "An automated call-screening assistant answered (turn 1, a scripted 'say your name and why you're calling' prompt). The step instruction says to treat a machine greeting as voicemail, but the agent took it for a person: it asked the screener 'Am I speaking with James?' (turn 2), answered the screener's canned follow-up with another 'Is this James?' (turn 4) and then said it would hold (turn 6). No voicemail_detected transition fired; the agent sat in right_party_check for about 57 s talking to a recording until the patient picked up at turn 7. No health details were leaked into the screener transcript, and the call recovered to the normal path by luck."
+   }
+  ]
+ }
+}

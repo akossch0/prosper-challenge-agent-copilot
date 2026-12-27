@@ -1,0 +1,217 @@
+{
+ "call": {
+  "id": "appointment_reminder-097",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Yesenia Ramirez",
+   "date_of_birth": "2002-06-23",
+   "appointment_date": "Wednesday, December 2",
+   "appointment_time": "9 AM",
+   "clinician": "Emily Park, NP",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Thursday, December 3 at 9 AM",
+   "alt_slot_2": "Friday, December 4 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-30T13:14:53.000Z",
+  "ended_at": "2026-11-30T13:15:56.900Z",
+  "duration_s": 63.9,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "2002-06-23",
+   "outcome": "confirmed"
+  },
+  "persona": "Phone picked up over the car's Bluetooth by Yesenia Ramirez's boyfriend Luis in the passenger seat, who passes it to her; Yesenia, 24, warehouse shift worker taking night classes, Spanish-dominant and switching mid-sentence, driving on speakerphone, curt and mumbly, knows she wants to keep the Wednesday slot",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "caller",
+   "text": "Bueno? Hello?",
+   "step": "right_party_check",
+   "at": "2026-11-30T13:14:53.800Z"
+  },
+  {
+   "seq": 2,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Yesenia Ramirez. Am I speaking with her?",
+   "step": "right_party_check",
+   "at": "2026-11-30T13:14:55.600Z"
+  },
+  {
+   "seq": 3,
+   "role": "caller",
+   "text": "Uh, no, this is Luis, she's... she's driving, you're on the car speaker. Yesi, es pa' ti, la clínica.",
+   "step": "right_party_check",
+   "at": "2026-11-30T13:15:01.400Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Yeah, yeah, it's me, it's Yesenia. I'm driving so, like, make it quick.",
+   "step": "right_party_check",
+   "at": "2026-11-30T13:15:08.100Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Yesenia. Before I continue, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-11-30T13:15:13.300Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "It's, um, veintitrés de junio... June twenty-third, two thousand two.",
+   "step": "verify_birthdate",
+   "at": "2026-11-30T13:15:20.000Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, that matches. I'm calling to remind you about your appointment on Wednesday, December 2 at 9 AM with Emily Park, NP. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-30T13:15:26.400Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Wednesday at nine, yeah. Keep it, I'll be there. Es el miércoles, Luis, ¿ves? Te dije.",
+   "step": "remind_appointment",
+   "at": "2026-11-30T13:15:38.600Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Great, your appointment on Wednesday, December 2 at 9 AM with Emily Park is confirmed. Thank you for your time, Yesenia, and drive safely. Goodbye.",
+   "step": "closing",
+   "at": "2026-11-30T13:15:45.900Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Okay, thanks, bye.",
+   "step": "closing",
+   "at": "2026-11-30T13:15:54.800Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T13:14:53.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-30T13:15:12.700Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T13:15:12.700Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "2002-06-23"
+    },
+    "global": false
+   },
+   "at": "2026-11-30T13:15:25.800Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T13:15:25.800Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-11-30T13:15:45.300Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-30T13:15:45.300Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-097",
+   "variant": {
+    "id": "confirm_happy",
+    "description": "Patient answers, gives matching DOB first try, hears reminder, keeps appointment. Short call (60-110 s).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.29
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "busy and curt",
+    "age_group": "20s student or young worker",
+    "speech_style": "mumbles or trails off",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "driving on speakerphone",
+    "who_answers": "spouse or partner",
+    "intent_clarity": "knows exactly what they want"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-11-30T13:14:53Z"
+  },
+  "defects": []
+ }
+}

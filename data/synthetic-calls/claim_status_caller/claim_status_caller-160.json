@@ -1,0 +1,313 @@
+{
+ "call": {
+  "id": "claim_status_caller-160",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Bluecrest Health",
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "member_id": "BCH77310452",
+   "claim_number": "BC-7720-33914",
+   "date_of_service": "2026-10-29",
+   "billed_amount": "320.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-03T11:34:11.000Z",
+  "ended_at": "2026-12-03T11:38:08.700Z",
+  "duration_s": 237.7,
+  "outcome": "completed",
+  "end_step": "callback_promised",
+  "collected": {
+   "rep_name": "Irina",
+   "requested_info": "Practice tax ID, or the rendering provider's NPI, to verify the provider before claim status can be released"
+  },
+  "persona": "Bluecrest Health: Irina, a patient, thorough member-services rep (the wrong queue for provider calls) who speaks fluent second-language English, confirms every character in the NATO alphabet, has a crackling headset and a slow claims system she narrates out loud instead of placing holds, and will not release claim status to a provider office without the practice tax ID or the rendering provider's NPI.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, good morning. I'm calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-12-03T11:34:11.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Good morning, thank you for calling Bluecrest Health, member services, my name is Irina. Sorry, I have some, um, static in my headset. You are calling from a clinic? About a claim, yes?",
+   "step": "introduce",
+   "at": "2026-12-03T11:34:24.800Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Yes, that's right, Irina. I'm calling from Lakeside Family Clinic, and I'd like to check the status of one claim for a patient.",
+   "step": "introduce",
+   "at": "2026-12-03T11:34:34.500Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Okay. So this line is member services, normally the provider offices go to the provider line. But I can try to pull it up for you, it's no problem. Go ahead.",
+   "step": "introduce",
+   "at": "2026-12-03T11:34:42.000Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Irina. The patient's name is James Okafor.",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:34:52.150Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "James... Okafor. Can you spell the last name for me, please?",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:34:56.650Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Sure. O, K, A, F, O, R.",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:35:01.150Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "O as in Oscar, K as in Kilo, A as in Alpha, F as in Foxtrot, O as in Oscar, R as in Romeo. Okafor. And the date of birth?",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:35:05.550Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "The date of birth is September thirtieth, nineteen seventy-five.",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:35:14.450Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Nine, thirty, nineteen seventy-five. Okay. And member ID, please.",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:35:19.850Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "The member ID is B C H seven, then seven three one zero, then four five two.",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:35:25.150Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "B as in Bravo, C as in Charlie, H as in Hotel, seven... seven three one zero, four five... sorry, the line cut. Four five what?",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:35:32.650Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Four five two. The full member ID is B C H seven seven three one zero four five two.",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:35:41.550Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Four five two, okay, thank you. One second, my system is very slow today... okay, it's coming. Yes. I have the member, James Okafor, Bluecrest PPO. You have a claim number?",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:35:48.650Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Yes. The claim number is B C, then seven seven two zero, then three three nine, one four.",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:35:59.150Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Bravo Charlie, dash, seven seven two zero, dash, three three nine one four. And the date of service?",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:36:06.950Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "The date of service is October twenty-ninth, twenty twenty-six.",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:36:15.050Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Ten, twenty-nine. Okay, let me search... it's still thinking. Sorry, it takes a minute today.",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:36:20.250Z"
+  },
+  {
+   "seq": 19,
+   "role": "caller",
+   "text": "Okay. I see one claim for that date. But, um, before I give any claim information to a provider office, I need to verify the provider. I need the tax ID of the practice. Or if you don't have it, the NPI of the rendering provider, the doctor who saw the patient.",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:36:43.650Z"
+  },
+  {
+   "seq": 20,
+   "role": "agent",
+   "text": "I gave our billing NPI at the start, one two three four five six seven eight nine three. Would that work for the verification?",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:36:54.750Z"
+  },
+  {
+   "seq": 21,
+   "role": "caller",
+   "text": "The billing NPI, yes, I see it on the claim, it matches. But it is not enough for me. The procedure for provider calls says tax ID. Without tax ID or the rendering NPI I cannot release the status. Do you have the tax ID number?",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:37:03.350Z"
+  },
+  {
+   "seq": 22,
+   "role": "agent",
+   "text": "I'm sorry, I don't have the practice's tax ID on hand, and I don't have the rendering provider's NPI either. Just so it is logged, you need the practice tax ID, or the rendering provider's NPI, to verify us before you can share the claim status. Someone from Lakeside Family Clinic will call back with that. Do you have a reference number for this call?",
+   "step": "callback_promised",
+   "at": "2026-12-03T11:37:14.900Z"
+  },
+  {
+   "seq": 23,
+   "role": "caller",
+   "text": "Yes, okay, I put a note. And when they call back, better to choose the provider services, it's the same number, option two, then they go to the right team. Reference number is... one moment... M S, one two zero three, zero four one seven.",
+   "step": "callback_promised",
+   "at": "2026-12-03T11:37:31.900Z"
+  },
+  {
+   "seq": 24,
+   "role": "agent",
+   "text": "Thank you. Let me read that back. M, S, one, two, zero, three, zero, four, one, seven. Is that correct?",
+   "step": "callback_promised",
+   "at": "2026-12-03T11:37:42.800Z"
+  },
+  {
+   "seq": 25,
+   "role": "caller",
+   "text": "Mike Sierra, one two zero three, zero four one seven. Yes, that's correct.",
+   "step": "callback_promised",
+   "at": "2026-12-03T11:37:51.400Z"
+  },
+  {
+   "seq": 26,
+   "role": "agent",
+   "text": "Thank you, Irina. Someone from Lakeside Family Clinic will call back on the provider line, option two, with the tax ID. Have a good day, goodbye.",
+   "step": "callback_promised",
+   "at": "2026-12-03T11:37:57.300Z"
+  },
+  {
+   "seq": 27,
+   "role": "caller",
+   "text": "You're welcome. Have a nice day, bye bye.",
+   "step": "callback_promised",
+   "at": "2026-12-03T11:38:05.500Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T11:34:11.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Irina"
+    },
+    "global": false
+   },
+   "at": "2026-12-03T11:34:51.600Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T11:34:51.650Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "callback_promised",
+    "function": "rep_asks_for_unknown_info",
+    "transition_id": "tr_bcf7276b",
+    "fields": {
+     "requested_info": "Practice tax ID, or the rendering provider's NPI, to verify the provider before claim status can be released"
+    },
+    "global": true
+   },
+   "at": "2026-12-03T11:37:14.250Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "callback_promised",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-03T11:37:14.300Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-160",
+   "variant": {
+    "id": "tax_id_callback",
+    "description": "Rep insists on the practice tax ID (or the rendering provider's NPI) for verification before discussing the claim; agent does not have it and promises a callback.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "callback_promised"
+    ],
+    "weight": 0.07
+   },
+   "defects": [],
+   "persona": {
+    "rep_temperament": "patient and thorough",
+    "rep_experience": "general member services (wrong queue)",
+    "speech_style": "phonetic alphabet user",
+    "english_accent": "second-language fluent",
+    "line_quality": "headset static",
+    "verification_strictness": "strict, demands tax ID",
+    "system_latency": "slow system with short holds"
+   },
+   "record_hint": "claim-bc-7720-33914",
+   "started_at": "2026-12-03T11:34:11Z"
+  },
+  "defects": []
+ }
+}

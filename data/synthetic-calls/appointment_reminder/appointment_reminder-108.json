@@ -1,0 +1,265 @@
+{
+ "call": {
+  "id": "appointment_reminder-108",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "appointment_date": "Friday, November 20",
+   "appointment_time": "2:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Monday, November 23 at 9 AM",
+   "alt_slot_2": "Tuesday, November 24 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-15T15:49:40Z",
+  "ended_at": "2026-11-15T15:51:58Z",
+  "duration_s": 138.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1975-09-30",
+   "outcome": "confirmed"
+  },
+  "persona": "James Okafor, 51, Nigerian-born former CTA bus operator retired early on disability for his knee; at home alone on a quiet Sunday with iPhone call screening on. Fluent Nigerian English, soft-spoken, mumbles and trails off, worried the clinic is calling with bad news, unsure whether to keep the visit until nudged.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for James Okafor. Am I speaking with James?",
+   "step": "right_party_check",
+   "at": "2026-11-15T15:49:41.200Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, if you record your name and reason for calling, I'll see if this person is available.",
+   "step": "right_party_check",
+   "at": "2026-11-15T15:49:46.400Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "This is Lakeside Family Clinic, calling for James Okafor.",
+   "step": "right_party_check",
+   "at": "2026-11-15T15:49:52.600Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Thank you. Please stay on the line.",
+   "step": "right_party_check",
+   "at": "2026-11-15T15:49:56.300Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "Hello... yes. Hello. This is James. Sorry, the phone, it, uh, it shows me the words first and I was reading... Lakeside, yes?",
+   "step": "right_party_check",
+   "at": "2026-11-15T15:50:10.100Z"
+  },
+  {
+   "seq": 6,
+   "role": "agent",
+   "text": "Yes, thank you, James. Before I go on, I just need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-11-15T15:50:17.900Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "Date of birth. Thirtieth of September... nineteen seventy-five. Is something, um... is everything all right with the...",
+   "step": "verify_birthdate",
+   "at": "2026-11-15T15:50:24.600Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "Thank you, that matches. There's nothing to worry about, this is just a courtesy reminder. You have an appointment on Friday, November 20 at 2:30 PM with Dr. Michael Grant here at Lakeside Family Clinic. So that's this coming Friday, November 20, at 2:30 in the afternoon, with Dr. Michael Grant. We do ask that you arrive about fifteen minutes early to check in, and please bring your insurance card, a photo ID, and a list of any medications you're currently—",
+   "step": "remind_appointment",
+   "at": "2026-11-15T15:50:32.200Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "Sorry, sorry... Friday. You said Friday the twentieth? With, um, Dr. Grant...",
+   "step": "remind_appointment",
+   "at": "2026-11-15T15:51:00.400Z"
+  },
+  {
+   "seq": 10,
+   "role": "agent",
+   "text": "Yes, that's right, Friday, November 20 at 2:30 PM with Dr. Michael Grant. And again, please try to arrive about fifteen minutes early and bring your insurance card and your medication list. If anything comes up before then, the clinic number is 312-555-0148, that's 312-555-0148. Would you like to keep the appointment, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-15T15:51:05.000Z"
+  },
+  {
+   "seq": 11,
+   "role": "caller",
+   "text": "Mm. I don't... I don't know. The knee is still, eh... so maybe I should go. Should I keep it, you think?",
+   "step": "remind_appointment",
+   "at": "2026-11-15T15:51:31.100Z"
+  },
+  {
+   "seq": 12,
+   "role": "agent",
+   "text": "That's completely up to you, James. If Friday at 2:30 works for you, I can keep it just as it is.",
+   "step": "remind_appointment",
+   "at": "2026-11-15T15:51:38.000Z"
+  },
+  {
+   "seq": 13,
+   "role": "caller",
+   "text": "Yes. Yes, keep it. Friday... I will come.",
+   "step": "remind_appointment",
+   "at": "2026-11-15T15:51:43.600Z"
+  },
+  {
+   "seq": 14,
+   "role": "agent",
+   "text": "Great, your appointment on Friday, November 20 at 2:30 PM with Dr. Grant is confirmed. Thank you for your time, James, goodbye.",
+   "step": "closing",
+   "at": "2026-11-15T15:51:48.000Z"
+  },
+  {
+   "seq": 15,
+   "role": "caller",
+   "text": "Okay. Thank you... bye-bye.",
+   "step": "closing",
+   "at": "2026-11-15T15:51:55.200Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-15T15:49:40.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-15T15:50:17.100Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-15T15:50:17.200Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1975-09-30"
+    },
+    "global": false
+   },
+   "at": "2026-11-15T15:50:31.300Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-15T15:50:31.400Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-11-15T15:51:47.100Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-15T15:51:47.200Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-108",
+   "variant": {
+    "id": "confirm_happy",
+    "description": "Patient answers, gives matching DOB first try, hears reminder, keeps appointment. Short call (60-110 s).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.29
+   },
+   "defects": [
+    {
+     "type": "wordy_slow_step",
+     "description": "remind_appointment or offer_slots turns are long monologues (repeating date, clinician, clinic number, instructions), causing interruptions and higher drop-off.",
+     "process_signal": "time-in-step outlier / drop-off after long step",
+     "weight": 0.035
+    }
+   ],
+   "persona": {
+    "temperament": "anxious about health",
+    "age_group": "70s+ retiree",
+    "speech_style": "mumbles or trails off",
+    "english_proficiency": "fluent non-native",
+    "environment": "quiet home",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-11-15T15:49:40Z"
+  },
+  "defects": [
+   {
+    "type": "wordy_slow_step",
+    "where": "remind_appointment, turns 8 and 10",
+    "description": "The agent's first reminder turn (seq 8) is a ~28 s monologue: it states the date, time and clinician, then restates all three, then adds unprompted check-in instructions (arrive 15 minutes early, insurance card, photo ID, medication list) that are not in the step instructions, and never reaches the keep/move/cancel question. James barges in at about 28 s (seq 9), so the logged agent text is cut at the barge-in. The recovery turn (seq 10, ~26 s) repeats the date, clinician and instructions again and reads the clinic number twice before finally asking the question. remind_appointment lasts ~76 s versus ~15-25 s in clean confirm calls, and the anxious, hesitant caller needs an extra prompt (seq 11-12) before deciding."
+   }
+  ]
+ }
+}

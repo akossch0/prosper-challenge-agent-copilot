@@ -1,0 +1,249 @@
+{
+ "call": {
+  "id": "clinic_scheduler-003",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-14T14:35:04.000+00:00",
+  "ended_at": "2026-12-14T14:36:15.500+00:00",
+  "duration_s": 71.5,
+  "outcome": "completed",
+  "end_step": "goodbye",
+  "collected": {
+   "full_name": "Meera Raghunathan",
+   "phone": "7795550143",
+   "reason": "First appointment to establish care and discuss heartburn."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "register_new_patient",
+    "goodbye"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first; how can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-14T14:35:04.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, I’m Meera Raghunathan. I’d like to make a first appointment to get established and talk about some heartburn.",
+   "step": "greeting",
+   "at": "2026-12-14T14:35:14.387+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thanks, Meera. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-14T14:35:22.449+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "May twenty-ninth, nineteen ninety-one.",
+   "step": "verify_identity",
+   "at": "2026-12-14T14:35:26.653+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "I couldn’t find a matching record. Could you please repeat your full name, spelling it if needed, and then your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-14T14:35:30.459+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "My name is Meera Raghunathan, and my date of birth is May twenty-ninth, nineteen ninety-one. I’m a new patient, so I haven’t been seen there before.",
+   "step": "verify_identity",
+   "at": "2026-12-14T14:35:38.913+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Welcome to Lakeside, Meera. The front desk sets up first visits and will call you back; what phone number should they use?",
+   "step": "register_new_patient",
+   "at": "2026-12-14T14:35:51.076+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "They can reach me at seven seven nine, five five five, zero one four three.",
+   "step": "register_new_patient",
+   "at": "2026-12-14T14:36:00.968+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "The front desk will call you back within one working day. Thank you for calling Lakeside Family Clinic, and goodbye.",
+   "step": "goodbye",
+   "at": "2026-12-14T14:36:07.938+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-14T14:35:04.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T14:35:04.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T14:35:21.141+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T14:35:21.161+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Meera Raghunathan",
+     "date_of_birth": "1991-05-29"
+    }
+   },
+   "at": "2026-12-14T14:35:28.533+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-12-14T14:35:28.995+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "register_new_patient",
+    "function": "new_patient",
+    "transition_id": "tr_new_patient",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T14:35:49.925+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "register_new_patient",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T14:35:49.945+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "register_new_patient",
+   "data": {
+    "from": "register_new_patient",
+    "to": "goodbye",
+    "function": "new_patient_noted",
+    "transition_id": "tr_new_patient_noted",
+    "fields": {
+     "full_name": "Meera Raghunathan",
+     "phone": "7795550143",
+     "reason": "First appointment to establish care and discuss heartburn."
+    },
+    "global": false
+   },
+   "at": "2026-12-14T14:36:06.441+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "goodbye",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-14T14:36:06.461+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "call_ended",
+   "step": "goodbye",
+   "data": {
+    "outcome": "completed",
+    "end_step": "goodbye",
+    "duration_s": 71.5,
+    "collected": {
+     "full_name": "Meera Raghunathan",
+     "phone": "7795550143",
+     "reason": "First appointment to establish care and discuss heartburn."
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "register_new_patient",
+     "goodbye"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-14T14:36:15.000+00:00"
+  }
+ ]
+}

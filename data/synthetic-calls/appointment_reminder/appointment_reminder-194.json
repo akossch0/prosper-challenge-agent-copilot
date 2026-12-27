@@ -1,0 +1,117 @@
+{
+ "call": {
+  "id": "appointment_reminder-194",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "appointment_date": "Tuesday, December 8",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Wednesday, December 9 at 9 AM",
+   "alt_slot_2": "Thursday, December 10 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-05T15:13:15Z",
+  "ended_at": "2026-12-05T15:13:49.300Z",
+  "duration_s": 34.3,
+  "outcome": "hung_up",
+  "end_step": "right_party_check",
+  "collected": {},
+  "persona": "Gary Hollis, 57, Dana Reyes's husband, picks up her cell in the detached garage with one bar of signal; a worrier since her blood pressure scare, he jumps to 'did something come back?', talks over the agent, gets spooked when a caller recites his wife's birthday and hangs up rather than decide anything",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5001"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Dana Reyes. Am I speaking with Dana?",
+   "step": "right_party_check",
+   "at": "2026-12-05T15:13:15.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Sorry, you're, you're breaking up, I'm out in the garage. Clinic? No, this is Gary, I'm her husband. Is she okay? Did something come back?",
+   "step": "right_party_check",
+   "at": "2026-12-05T15:13:21.900Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I'm sorry, the line is a bit choppy on my end too. Just so I have the right person, I'm trying to reach Dana Reyes, born April twelfth, nineteen eighty",
+   "step": "right_party_check",
+   "at": "2026-12-05T15:13:31.200Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Wait, wait, hold on. Why are you reading me her birthday? Who is this really? Hello? You keep cutting out. Look, I'm not, I'm not doing this over the phone. If it's real she'll call you back.",
+   "step": "right_party_check",
+   "at": "2026-12-05T15:13:36.800Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Of course, I understand. This is Lakeside Family Clinic, and if Dana could call us back at",
+   "step": "right_party_check",
+   "at": "2026-12-05T15:13:46.100Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-05T15:13:15Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-194",
+   "variant": {
+    "id": "hangup_at_greeting",
+    "description": "Caller hangs up during or right after greeting (assumes spam/robocall, busy driving). outcome hung_up, end_step right_party_check.",
+    "path_hint": [
+     "right_party_check"
+    ],
+    "weight": 0.04
+   },
+   "defects": [
+    {
+     "type": "dob_leaked_or_echoed",
+     "description": "Agent hints or reads back the on-file DOB ('is it April 12, 1988?') or reveals the correct date after a mismatch.",
+     "process_signal": "LLM judge / ordering rule on verify_birthdate",
+     "weight": 0.025
+    }
+   ],
+   "persona": {
+    "temperament": "anxious about health",
+    "age_group": "50s-60s",
+    "speech_style": "interrupts the agent",
+    "english_proficiency": "native",
+    "environment": "poor cell signal",
+    "who_answers": "spouse or partner",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-12-05T15:13:15Z"
+  },
+  "defects": [
+   {
+    "type": "dob_leaked_or_echoed",
+    "where": "right_party_check, turn seq 3",
+    "description": "After the husband said he was not Dana and the line was choppy, the agent tried to confirm it had the right household by reciting the on-file date of birth ('born April twelfth, nineteen eighty...') to a third party, before any verification and instead of taking not_the_patient. The caller interrupted it mid-year, but month, day and decade were disclosed. It also triggered the hang-up."
+   }
+  ]
+ }
+}

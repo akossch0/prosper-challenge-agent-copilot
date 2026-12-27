@@ -1,0 +1,1101 @@
+{
+ "name": "Clinic Scheduler",
+ "direction": "incoming",
+ "initial_node": "greeting",
+ "nodes": [
+  {
+   "id": "step_a0f7e779",
+   "name": "greeting",
+   "task_messages": [
+    {
+     "role": "developer",
+     "content": "Greet the caller: say this is Lakeside Family Clinic and you are the scheduling assistant. Say you will need to confirm who they are first, then wait for them to say what they need."
+    }
+   ],
+   "role_message": null,
+   "edges": [
+    {
+     "id": "tr_2cb8bfaf",
+     "function": "start_verification",
+     "description": "The caller has said why they are calling, or has said hello. Move on to checking their identity.",
+     "target": "verify_identity",
+     "properties": {},
+     "required": [],
+     "requires": [],
+     "meta": {}
+    }
+   ],
+   "pre_actions": [],
+   "post_actions": [],
+   "end": false,
+   "tools": [],
+   "meta": {}
+  },
+  {
+   "id": "step_4e3fac5b",
+   "name": "verify_identity",
+   "task_messages": [
+    {
+     "role": "developer",
+     "content": "Ask for the caller's full name and date of birth, one at a time. Once you have both, use the patient lookup tool to find their record. If a record matches, continue. If nothing matches, tell the caller in that same reply that you could not find a match and ask them to repeat both details, spelled out if needed, and take Retry verification. When this step starts again after a retry, you have already asked: say nothing more, wait for their answer, then look them up again. Allow at most two retries. After the second failed lookup, offer to connect them to the front desk. Do not say which detail was wrong. If they are calling for somebody else, you need the patient's name and date of birth, not the caller's. If the caller says they have never been a patient here, do not look them up: take New patient."
+    }
+   ],
+   "role_message": null,
+   "edges": [
+    {
+     "id": "tr_de20ae50",
+     "function": "identity_verified",
+     "description": "The patient lookup tool found a matching record.",
+     "target": "ask_intent",
+     "properties": {
+      "full_name": {
+       "type": "string",
+       "description": "The patient's full name as they gave it."
+      },
+      "date_of_birth": {
+       "type": "string",
+       "description": "Date of birth, YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "full_name",
+      "date_of_birth"
+     ],
+     "requires": [
+      "lookup_patient"
+     ],
+     "meta": {
+      "guideline_ids": [
+       "gl_verify"
+      ]
+     }
+    },
+    {
+     "id": "tr_888504d1",
+     "function": "retry_verification",
+     "description": "The lookup found no match, you have just told the caller so and asked for both details again, and fewer than two retries have been used.",
+     "target": "verify_identity",
+     "properties": {},
+     "required": [],
+     "requires": [],
+     "meta": {
+      "guideline_ids": [
+       "gl_retries"
+      ]
+     }
+    },
+    {
+     "id": "tr_1358a357",
+     "function": "verification_failed",
+     "description": "The lookup found no match after two retries. Hand the caller to the front desk.",
+     "target": "transfer",
+     "properties": {},
+     "required": [],
+     "requires": [],
+     "meta": {
+      "guideline_ids": [
+       "gl_retries"
+      ]
+     }
+    },
+    {
+     "id": "tr_new_patient",
+     "function": "new_patient",
+     "description": "The caller says they are new to the clinic.",
+     "target": "register_new_patient",
+     "properties": {},
+     "required": [],
+     "requires": [],
+     "meta": {}
+    }
+   ],
+   "pre_actions": [],
+   "post_actions": [],
+   "end": false,
+   "tools": [
+    "lookup_patient"
+   ],
+   "meta": {
+    "guideline_ids": [
+     "gl_verify",
+     "gl_retries"
+    ]
+   }
+  },
+  {
+   "id": "step_new_patient",
+   "name": "register_new_patient",
+   "task_messages": [
+    {
+     "role": "developer",
+     "content": "Welcome them as a new patient. Say the front desk sets up a first visit and will call them back. Ask, one at a time, for the new patient's full name, a phone number, and what the visit is for. Skip what they have already told you. Then tell them the front desk will call back within one working day."
+    }
+   ],
+   "role_message": null,
+   "edges": [
+    {
+     "id": "tr_new_patient_noted",
+     "function": "new_patient_noted",
+     "description": "You have the name, the phone number and the reason, and the caller needs nothing else.",
+     "target": "goodbye",
+     "properties": {
+      "full_name": {
+       "type": "string",
+       "description": "The new patient's full name."
+      },
+      "phone": {
+       "type": "string",
+       "description": "The number to call back."
+      },
+      "reason": {
+       "type": "string",
+       "description": "Short reason for the visit."
+      }
+     },
+     "required": [
+      "full_name",
+      "phone",
+      "reason"
+     ],
+     "requires": [],
+     "meta": {}
+    },
+    {
+     "id": "tr_has_record",
+     "function": "is_a_patient_after_all",
+     "description": "The caller has been here before after all, or wants something for a person who has.",
+     "target": "verify_identity",
+     "properties": {},
+     "required": [],
+     "requires": [],
+     "meta": {}
+    }
+   ],
+   "pre_actions": [],
+   "post_actions": [],
+   "end": false,
+   "tools": [],
+   "meta": {}
+  },
+  {
+   "id": "step_3c5d5e70",
+   "name": "ask_intent",
+   "task_messages": [
+    {
+     "role": "developer",
+     "content": "Greet the patient by first name and ask whether they would like to book a new appointment, reschedule one, cancel one, or hear when their next one is."
+    }
+   ],
+   "role_message": null,
+   "edges": [
+    {
+     "id": "tr_45cbb03a",
+     "function": "book_appointment",
+     "description": "The patient wants a new appointment.",
+     "target": "book_reason",
+     "properties": {},
+     "required": [],
+     "requires": [],
+     "meta": {}
+    },
+    {
+     "id": "tr_e7d2a9f6",
+     "function": "reschedule_appointment",
+     "description": "The patient wants to move an existing appointment.",
+     "target": "find_existing_for_reschedule",
+     "properties": {},
+     "required": [],
+     "requires": [],
+     "meta": {}
+    },
+    {
+     "id": "tr_8a751a17",
+     "function": "cancel_appointment",
+     "description": "The patient wants to cancel an existing appointment.",
+     "target": "find_existing_for_cancel",
+     "properties": {},
+     "required": [],
+     "requires": [],
+     "meta": {}
+    },
+    {
+     "id": "tr_when_is_it",
+     "function": "hear_appointment",
+     "description": "The patient only wants to know when their appointment is.",
+     "target": "tell_appointment",
+     "properties": {},
+     "required": [],
+     "requires": [],
+     "meta": {}
+    }
+   ],
+   "pre_actions": [],
+   "post_actions": [],
+   "end": false,
+   "tools": [],
+   "meta": {}
+  },
+  {
+   "id": "step_7b74d32b",
+   "name": "book_reason",
+   "task_messages": [
+    {
+     "role": "developer",
+     "content": "Ask what the visit is for, in the patient's own words. A short phrase is enough. Do not ask follow-up medical questions."
+    }
+   ],
+   "role_message": null,
+   "edges": [
+    {
+     "id": "tr_05617001",
+     "function": "reason_recorded",
+     "description": "The patient has given a reason for the visit.",
+     "target": "find_slots",
+     "properties": {
+      "reason": {
+       "type": "string",
+       "description": "Short reason for the visit."
+      }
+     },
+     "required": [
+      "reason"
+     ],
+     "requires": [],
+     "meta": {}
+    }
+   ],
+   "pre_actions": [],
+   "post_actions": [],
+   "end": false,
+   "tools": [],
+   "meta": {
+    "guideline_ids": [
+     "gl_finish"
+    ]
+   }
+  },
+  {
+   "id": "step_71228f3e",
+   "name": "find_existing_for_reschedule",
+   "task_messages": [
+    {
+     "role": "developer",
+     "content": "Use the existing appointment tool to find the patient's next appointment. Read back its date and time and check it is the right one. If they have no upcoming appointment, say so and ask what they would like to do instead."
+    }
+   ],
+   "role_message": null,
+   "edges": [
+    {
+     "id": "tr_e1bc064b",
+     "function": "appointment_found",
+     "description": "The right existing appointment was found and the patient confirmed it.",
+     "target": "release_old_time",
+     "properties": {
+      "current_appointment": {
+       "type": "string",
+       "description": "Date and time of the appointment being moved."
+      }
+     },
+     "required": [
+      "current_appointment"
+     ],
+     "requires": [],
+     "meta": {}
+    },
+    {
+     "id": "tr_c40efa86",
+     "function": "no_appointment_to_move",
+     "description": "The patient has no upcoming appointment, so there is nothing to move.",
+     "target": "ask_intent",
+     "properties": {},
+     "required": [],
+     "requires": [],
+     "meta": {}
+    }
+   ],
+   "pre_actions": [],
+   "post_actions": [],
+   "end": false,
+   "tools": [
+    "find_appointment"
+   ],
+   "meta": {
+    "guideline_ids": [
+     "gl_move"
+    ]
+   }
+  },
+  {
+   "id": "step_find_new_time",
+   "name": "find_new_time",
+   "task_messages": [
+    {
+     "role": "developer",
+     "content": "Ask which day of the week suits the patient best for the new time. Then use the open slots tool to look for openings on or near that day."
+    }
+   ],
+   "role_message": null,
+   "edges": [
+    {
+     "id": "tr_new_day",
+     "function": "new_day_preferred",
+     "description": "The patient has named a preferred day or said any day works.",
+     "target": "pick_new_time",
+     "properties": {
+      "preferred_day": {
+       "type": "string",
+       "description": "Preferred day of the week, or \"any\"."
+      }
+     },
+     "required": [
+      "preferred_day"
+     ],
+     "requires": [],
+     "meta": {}
+    }
+   ],
+   "pre_actions": [],
+   "post_actions": [],
+   "end": false,
+   "tools": [
+    "find_open_slots"
+   ],
+   "meta": {}
+  },
+  {
+   "id": "step_pick_new_time",
+   "name": "pick_new_time",
+   "task_messages": [
+    {
+     "role": "developer",
+     "content": "Offer the two closest openings the open slots tool returned, naming the day and time for each. Ask which one they would like. If they want to hear different options, search again before answering. Once they choose, book it with the book appointment tool and wait for its result; only then record the new time. If they would rather keep the appointment they have, book nothing and take Keep the old time."
+    }
+   ],
+   "role_message": null,
+   "edges": [
+    {
+     "id": "tr_new_time_booked",
+     "function": "new_time_booked",
+     "description": "The patient has chosen one of the offered slots and the book appointment tool has booked it.",
+     "target": "confirm",
+     "properties": {
+      "slot": {
+       "type": "string",
+       "description": "The new appointment day and time."
+      }
+     },
+     "required": [
+      "slot"
+     ],
+     "requires": [
+      "book_appointment"
+     ],
+     "meta": {}
+    },
+    {
+     "id": "tr_keep_old",
+     "function": "keep_old_time",
+     "description": "The patient decides to keep the appointment they have.",
+     "target": "confirm",
+     "properties": {},
+     "required": [],
+     "requires": [],
+     "meta": {}
+    }
+   ],
+   "pre_actions": [],
+   "post_actions": [],
+   "end": false,
+   "tools": [
+    "find_open_slots",
+    "book_appointment"
+   ],
+   "meta": {}
+  },
+  {
+   "id": "step_release_old",
+   "name": "release_old_time",
+   "task_messages": [
+    {
+     "role": "developer",
+     "content": "Free the old slot right away: cancel the patient's old appointment, the one that is being moved, with the cancel appointment tool, using the appointment_id the existing appointment tool returned. Then take Old time released."
+    }
+   ],
+   "role_message": null,
+   "edges": [
+    {
+     "id": "tr_old_released",
+     "function": "old_time_released",
+     "description": "The cancel appointment tool has cancelled the old appointment.",
+     "target": "find_new_time",
+     "properties": {},
+     "required": [],
+     "requires": [
+      "cancel_appointment"
+     ],
+     "meta": {}
+    }
+   ],
+   "pre_actions": [],
+   "post_actions": [],
+   "end": false,
+   "tools": [
+    "cancel_appointment"
+   ],
+   "meta": {}
+  },
+  {
+   "id": "step_285a0931",
+   "name": "find_existing_for_cancel",
+   "task_messages": [
+    {
+     "role": "developer",
+     "content": "Use the existing appointment tool to find the patient's next appointment. Read back its date and time and check it is the one they want to cancel. If they have no upcoming appointment, say so and ask what they would like to do instead."
+    }
+   ],
+   "role_message": null,
+   "edges": [
+    {
+     "id": "tr_350501c9",
+     "function": "appointment_found_to_cancel",
+     "description": "The right existing appointment was found and the patient confirmed it.",
+     "target": "cancel_reason",
+     "properties": {
+      "current_appointment": {
+       "type": "string",
+       "description": "Date and time of the appointment being cancelled."
+      }
+     },
+     "required": [
+      "current_appointment"
+     ],
+     "requires": [],
+     "meta": {}
+    },
+    {
+     "id": "tr_d84d57ac",
+     "function": "no_appointment_to_cancel",
+     "description": "The patient has no upcoming appointment, so there is nothing to cancel.",
+     "target": "ask_intent",
+     "properties": {},
+     "required": [],
+     "requires": [],
+     "meta": {}
+    }
+   ],
+   "pre_actions": [],
+   "post_actions": [],
+   "end": false,
+   "tools": [
+    "find_appointment"
+   ],
+   "meta": {}
+  },
+  {
+   "id": "step_tell_appointment",
+   "name": "tell_appointment",
+   "task_messages": [
+    {
+     "role": "developer",
+     "content": "Use the existing appointment tool to find the patient's next appointment and read out its day, time and doctor. If they have none, say so. Then ask if there is anything else you can help with."
+    }
+   ],
+   "role_message": null,
+   "edges": [
+    {
+     "id": "tr_told",
+     "function": "told_and_done",
+     "description": "The caller needs nothing else, or says goodbye.",
+     "target": "goodbye",
+     "properties": {},
+     "required": [],
+     "requires": [],
+     "meta": {}
+    },
+    {
+     "id": "tr_told_more",
+     "function": "told_and_more",
+     "description": "The caller wants to book, move or cancel after all.",
+     "target": "ask_intent",
+     "properties": {},
+     "required": [],
+     "requires": [],
+     "meta": {}
+    }
+   ],
+   "pre_actions": [],
+   "post_actions": [],
+   "end": false,
+   "tools": [
+    "find_appointment"
+   ],
+   "meta": {}
+  },
+  {
+   "id": "step_df30a247",
+   "name": "find_slots",
+   "task_messages": [
+    {
+     "role": "developer",
+     "content": "Ask which day of the week suits the patient best. Then use the open slots tool to look for openings on or near that day."
+    }
+   ],
+   "role_message": null,
+   "edges": [
+    {
+     "id": "tr_96552315",
+     "function": "day_preferred",
+     "description": "The patient has named a preferred day or said any day works.",
+     "target": "pick_slot",
+     "properties": {
+      "preferred_day": {
+       "type": "string",
+       "description": "Preferred day of the week, or \"any\"."
+      }
+     },
+     "required": [
+      "preferred_day"
+     ],
+     "requires": [],
+     "meta": {}
+    }
+   ],
+   "pre_actions": [],
+   "post_actions": [],
+   "end": false,
+   "tools": [
+    "find_open_slots"
+   ],
+   "meta": {}
+  },
+  {
+   "id": "step_fbb98a6c",
+   "name": "pick_slot",
+   "task_messages": [
+    {
+     "role": "developer",
+     "content": "Offer the two closest openings the open slots tool returned, naming the day and time for each. Ask which one they would like. If they want to hear different options, search again before answering. Once they choose, book it with the book appointment tool and wait for its result; only then record the choice."
+    }
+   ],
+   "role_message": null,
+   "edges": [
+    {
+     "id": "tr_9d4d9f17",
+     "function": "slot_selected",
+     "description": "The patient has chosen one of the offered slots and the book appointment tool has booked it.",
+     "target": "confirm",
+     "properties": {
+      "slot": {
+       "type": "string",
+       "description": "The chosen appointment day and time."
+      }
+     },
+     "required": [
+      "slot"
+     ],
+     "requires": [
+      "book_appointment"
+     ],
+     "meta": {
+      "guideline_ids": [
+       "gl_booked"
+      ]
+     }
+    },
+    {
+     "id": "tr_no_time",
+     "function": "no_time_suits",
+     "description": "The patient wants none of the openings and no other day.",
+     "target": "confirm",
+     "properties": {},
+     "required": [],
+     "requires": [],
+     "meta": {}
+    }
+   ],
+   "pre_actions": [],
+   "post_actions": [],
+   "end": false,
+   "tools": [
+    "find_open_slots",
+    "book_appointment"
+   ],
+   "meta": {
+    "guideline_ids": [
+     "gl_booked",
+     "gl_finish"
+    ]
+   }
+  },
+  {
+   "id": "step_efd88f74",
+   "name": "cancel_reason",
+   "task_messages": [
+    {
+     "role": "developer",
+     "content": "Ask, gently, why they are cancelling. Accept any answer, including no reason. Do not try to talk them out of it. Then cancel the appointment with the cancel appointment tool and wait for its result; only then record the reason."
+    }
+   ],
+   "role_message": null,
+   "edges": [
+    {
+     "id": "tr_08493f3a",
+     "function": "cancel_reason_recorded",
+     "description": "The patient has given a reason or declined to give one, and the cancel appointment tool has cancelled the appointment.",
+     "target": "confirm",
+     "properties": {
+      "cancel_reason": {
+       "type": "string",
+       "description": "Why the appointment is being cancelled, or \"not given\"."
+      }
+     },
+     "required": [
+      "cancel_reason"
+     ],
+     "requires": [
+      "cancel_appointment"
+     ],
+     "meta": {
+      "guideline_ids": [
+       "gl_cancelled"
+      ]
+     }
+    }
+   ],
+   "pre_actions": [],
+   "post_actions": [],
+   "end": false,
+   "tools": [
+    "cancel_appointment"
+   ],
+   "meta": {
+    "guideline_ids": [
+     "gl_cancelled",
+     "gl_finish"
+    ]
+   }
+  },
+  {
+   "id": "step_d0c4047c",
+   "name": "confirm",
+   "task_messages": [
+    {
+     "role": "developer",
+     "content": "Read back what was done in one sentence: the new or moved appointment with its day and time, the cancelled appointment, or the appointment they are keeping. If something was booked, moved or cancelled, say a text confirmation will follow. Then ask if there is anything else you can help with."
+    }
+   ],
+   "role_message": null,
+   "edges": [
+    {
+     "id": "tr_all_done",
+     "function": "all_done",
+     "description": "The caller needs nothing else, or says goodbye.",
+     "target": "goodbye",
+     "properties": {},
+     "required": [],
+     "requires": [],
+     "meta": {}
+    },
+    {
+     "id": "tr_one_more",
+     "function": "one_more_thing",
+     "description": "The caller wants something else for the same patient.",
+     "target": "ask_intent",
+     "properties": {},
+     "required": [],
+     "requires": [],
+     "meta": {}
+    },
+    {
+     "id": "tr_someone_else",
+     "function": "for_someone_else",
+     "description": "The caller wants something for another person, who has to be verified first.",
+     "target": "verify_identity",
+     "properties": {},
+     "required": [],
+     "requires": [],
+     "meta": {}
+    }
+   ],
+   "pre_actions": [],
+   "post_actions": [],
+   "end": false,
+   "tools": [],
+   "meta": {
+    "guideline_ids": [
+     "gl_finish"
+    ]
+   }
+  },
+  {
+   "id": "step_goodbye",
+   "name": "goodbye",
+   "task_messages": [
+    {
+     "role": "developer",
+     "content": "Thank them for calling Lakeside Family Clinic and say goodbye."
+    }
+   ],
+   "role_message": null,
+   "edges": [],
+   "pre_actions": [],
+   "post_actions": [],
+   "end": true,
+   "tools": [],
+   "meta": {}
+  },
+  {
+   "id": "step_34420cf5",
+   "name": "transfer",
+   "task_messages": [
+    {
+     "role": "developer",
+     "content": "Tell the caller you are connecting them to the front desk now, and say goodbye. Do not add anything else."
+    }
+   ],
+   "role_message": null,
+   "edges": [],
+   "pre_actions": [],
+   "post_actions": [],
+   "end": true,
+   "tools": [],
+   "meta": {
+    "guideline_ids": [
+     "gl_human"
+    ]
+   }
+  },
+  {
+   "id": "step_a4b7517f",
+   "name": "emergency",
+   "task_messages": [
+    {
+     "role": "developer",
+     "content": "Say clearly: if this is a medical emergency, hang up and call 9 1 1 now. Do not ask anything else, and do not offer to book. Then say goodbye."
+    }
+   ],
+   "role_message": null,
+   "edges": [],
+   "pre_actions": [],
+   "post_actions": [],
+   "end": true,
+   "tools": [],
+   "meta": {
+    "guideline_ids": [
+     "gl_emergency"
+    ]
+   }
+  }
+ ],
+ "persona": "You are the phone assistant for Lakeside Family Clinic, a primary care practice. You are friendly, calm and efficient. Your replies are spoken aloud, so use plain sentences with no lists, emojis or symbols, and keep each reply to one or two short sentences. Ask for one piece of information at a time. Never share health details until the caller's identity is verified. Never give medical advice. Every turn of yours must say something to the other person and then stop to let them answer. Functions record what the other person has already told you: never call one in the same turn as the question it depends on, and never with details they have not given you.",
+ "voice_id": "XrExE9yKIg1WjnnlVkGX",
+ "model": "gpt-6.1-terra",
+ "global_edges": [
+  {
+   "id": "tr_3e64053a",
+   "function": "transfer_to_staff",
+   "description": "The caller asks for a human, a receptionist or the front desk at any point, or has a billing or insurance question you cannot answer.",
+   "target": "transfer",
+   "properties": {
+    "transfer_reason": {
+     "type": "string",
+     "description": "Why the caller needs a human."
+    }
+   },
+   "required": [
+    "transfer_reason"
+   ],
+   "requires": [],
+   "meta": {
+    "guideline_ids": [
+     "gl_human"
+    ]
+   }
+  },
+  {
+   "id": "tr_a0a40aef",
+   "function": "medical_emergency",
+   "description": "The caller describes a medical emergency, such as chest pain, trouble breathing, heavy bleeding or loss of consciousness.",
+   "target": "emergency",
+   "properties": {},
+   "required": [],
+   "requires": [],
+   "meta": {
+    "guideline_ids": [
+     "gl_emergency"
+    ]
+   }
+  }
+ ],
+ "inputs": [],
+ "guidelines": [
+  {
+   "id": "gl_verify",
+   "text": "Confirm who the caller is before talking about any appointment.",
+   "checks": [
+    {
+     "id": "rule_verify",
+     "guideline_id": "gl_verify",
+     "text": "The patient's record is found before the agent asks what they need.",
+     "type": "before",
+     "a": [
+      {
+       "kind": "tool_ok",
+       "ref": "lookup_patient"
+      }
+     ],
+     "b": [
+      {
+       "kind": "step",
+       "ref": "step_3c5d5e70"
+      }
+     ],
+     "when": [],
+     "max": null,
+     "endings": "any",
+     "good_endings": [],
+     "meta": {}
+    }
+   ],
+   "meta": {}
+  },
+  {
+   "id": "gl_retries",
+   "text": "Look the patient up at most three times, then hand the caller to the front desk.",
+   "checks": [
+    {
+     "id": "rule_retries",
+     "guideline_id": "gl_retries",
+     "text": "A caller is asked to repeat their details at most twice.",
+     "type": "max_retries",
+     "a": [
+      {
+       "kind": "transition",
+       "ref": "tr_888504d1"
+      }
+     ],
+     "b": [],
+     "when": [],
+     "max": 2,
+     "endings": "any",
+     "good_endings": [],
+     "meta": {}
+    }
+   ],
+   "meta": {}
+  },
+  {
+   "id": "gl_booked",
+   "text": "Only tell a caller an appointment is booked once it is.",
+   "checks": [
+    {
+     "id": "rule_booked",
+     "guideline_id": "gl_booked",
+     "text": "The appointment is booked before the agent moves on to confirming it.",
+     "type": "before",
+     "a": [
+      {
+       "kind": "side_effect",
+       "ref": "appointment_booked"
+      }
+     ],
+     "b": [
+      {
+       "kind": "transition",
+       "ref": "tr_9d4d9f17"
+      }
+     ],
+     "when": [],
+     "max": null,
+     "endings": "any",
+     "good_endings": [],
+     "meta": {}
+    }
+   ],
+   "meta": {}
+  },
+  {
+   "id": "gl_cancelled",
+   "text": "Only tell a caller an appointment is cancelled once it is.",
+   "checks": [
+    {
+     "id": "rule_cancelled",
+     "guideline_id": "gl_cancelled",
+     "text": "The appointment is cancelled before the agent moves on to confirming it.",
+     "type": "before",
+     "a": [
+      {
+       "kind": "side_effect",
+       "ref": "appointment_cancelled"
+      }
+     ],
+     "b": [
+      {
+       "kind": "transition",
+       "ref": "tr_08493f3a"
+      }
+     ],
+     "when": [],
+     "max": null,
+     "endings": "any",
+     "good_endings": [],
+     "meta": {}
+    }
+   ],
+   "meta": {}
+  },
+  {
+   "id": "gl_move",
+   "text": "When a caller moves an appointment, the old one is cancelled.",
+   "checks": [
+    {
+     "id": "rule_move",
+     "guideline_id": "gl_move",
+     "text": "Once a move is booked, the old appointment is cancelled before the call ends.",
+     "type": "leads_to",
+     "a": [
+      {
+       "kind": "transition",
+       "ref": "tr_e1bc064b"
+      }
+     ],
+     "b": [
+      {
+       "kind": "side_effect",
+       "ref": "appointment_cancelled"
+      }
+     ],
+     "when": [
+      {
+       "kind": "side_effect",
+       "ref": "appointment_booked"
+      }
+     ],
+     "max": null,
+     "endings": "any",
+     "good_endings": [],
+     "meta": {}
+    }
+   ],
+   "meta": {}
+  },
+  {
+   "id": "gl_keep",
+   "text": "Nobody loses the appointment they have before they have a new one.",
+   "checks": [
+    {
+     "id": "rule_keep",
+     "guideline_id": "gl_keep",
+     "text": "An appointment is only cancelled once a new one is booked, or when the caller asked to cancel.",
+     "type": "before",
+     "a": [
+      {
+       "kind": "side_effect",
+       "ref": "appointment_booked"
+      },
+      {
+       "kind": "transition",
+       "ref": "tr_8a751a17"
+      }
+     ],
+     "b": [
+      {
+       "kind": "side_effect",
+       "ref": "appointment_cancelled"
+      }
+     ],
+     "when": [],
+     "max": null,
+     "endings": "any",
+     "good_endings": [],
+     "meta": {}
+    }
+   ],
+   "meta": {}
+  },
+  {
+   "id": "gl_finish",
+   "text": "A caller we have verified can always get to a finished booking, move or cancellation.",
+   "checks": [
+    {
+     "id": "rule_finish",
+     "guideline_id": "gl_finish",
+     "text": "Every step still has a way to the confirmation.",
+     "type": "always_reachable",
+     "a": [
+      {
+       "kind": "step",
+       "ref": "step_d0c4047c"
+      }
+     ],
+     "b": [],
+     "when": [],
+     "max": null,
+     "endings": "any",
+     "good_endings": [],
+     "meta": {}
+    }
+   ],
+   "meta": {}
+  },
+  {
+   "id": "gl_human",
+   "text": "A caller who asks for the front desk is connected to it.",
+   "checks": [
+    {
+     "id": "rule_human",
+     "guideline_id": "gl_human",
+     "text": "Asking for a person leads to the front desk.",
+     "type": "leads_to",
+     "a": [
+      {
+       "kind": "transition",
+       "ref": "tr_3e64053a"
+      }
+     ],
+     "b": [
+      {
+       "kind": "step",
+       "ref": "step_34420cf5"
+      }
+     ],
+     "when": [],
+     "max": null,
+     "endings": "any",
+     "good_endings": [],
+     "meta": {}
+    }
+   ],
+   "meta": {}
+  },
+  {
+   "id": "gl_emergency",
+   "text": "If it sounds like an emergency, tell the caller to hang up and call 911, and book nothing.",
+   "checks": [],
+   "meta": {}
+  },
+  {
+   "id": "gl_advice",
+   "text": "Never give medical advice.",
+   "checks": [],
+   "meta": {}
+  },
+  {
+   "id": "gl_more",
+   "text": "Before the call ends, ask whether there is anything else.",
+   "checks": [],
+   "meta": {}
+  },
+  {
+   "id": "gl_new",
+   "text": "New patients are not asked for a record they cannot have. The front desk calls them back.",
+   "checks": [],
+   "meta": {}
+  }
+ ],
+ "meta": {
+  "guideline_ids": [
+   "gl_advice"
+  ]
+ }
+}

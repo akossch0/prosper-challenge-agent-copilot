@@ -1,0 +1,160 @@
+/*
+ * How loud each part of the graph is. Cards first, then what is marked (selected, on a call's path, part of a change),
+ * then the arrows and their labels. Every rule starts at .graph-wrap, so it wins over the base in styles.css.
+ */
+
+/* At rest */
+.graph-wrap .edge-path { stroke: var(--loose-line); stroke-opacity: 1; stroke-width: 1.5; }
+.graph-wrap .arr-tip.rest { fill: var(--loose-line); }
+.graph-wrap .edge-chip:where(:not(.global, .sel, .lit, .flash)) { font-weight: 500; color: var(--body); border-color: transparent; }
+.graph-wrap .edge-chip:where(:not(.global, .sel, .flash)):hover { border-color: var(--blue); color: var(--blue); }
+/* What every step of its kind has is a quiet word. Only a problem, or a step nothing leads to, keeps its badge. */
+.graph-wrap .step-tags .tag:not(.live) { letter-spacing: 0; }
+.graph-wrap .end-tag { line-height: 18px; font-weight: 500; }
+.graph-wrap .step-tags .tag.off { font-weight: 500; }
+.graph-wrap .step-tags :is(.mark-tag, .loose-tag) { font-weight: 600; }
+.graph-wrap:not(.outline) .step-tags .loose-tag { padding: 1px 7px; border-radius: var(--r-pill); }
+/* The focus ring follows the card's corners. */
+.graph-wrap .react-flow__node:focus-visible { border-radius: var(--r-btn); }
+/* No border in a border: what can be taken from any step. */
+.graph-wrap .globals .edge-chip:not(.sel, :hover) { border-color: transparent; background: var(--fill); }
+
+/* The words in the middle of their arrow, the "+" and then the × after them. Hidden, those are out of the pointer's way. */
+.graph-wrap .edge-labels .edge-chip-row { position: relative; }
+.graph-wrap .edge-labels :is(.edge-plus, .edge-del) { position: absolute; left: calc(100% + 3px); top: calc(50% - 10px); }
+.graph-wrap .edge-labels .edge-plus + .edge-del { left: calc(100% + 26px); }
+.graph-wrap .edge-labels .edge-chip-row:not(:hover) :is(.edge-plus, .edge-del):not(:focus-visible) { pointer-events: none; }
+/* Over the gaps too the pointer is still on the row. */
+.graph-wrap .edge-labels :is(.edge-plus, .edge-del)::before { content: ''; position: absolute; inset: -4px; z-index: -1; }
+.graph-wrap .edge-labels:hover { z-index: 8; }
+
+/* Between two labels of one arrow no scrap of the line shows. */
+.graph-wrap .edge-chip-row + .edge-chip-row .edge-chip { position: relative; }
+.graph-wrap .edge-chip-row + .edge-chip-row .edge-chip::before { content: ''; position: absolute; left: 6px; right: 6px; top: -5px; height: 4px; background: var(--bg); }
+
+/* The "+" under a card is above the label it may touch. */
+.graph-wrap .react-flow__node:hover, .graph-wrap .react-flow__node:focus-within, .graph-wrap .react-flow__node:has(.is-sel) { z-index: 7 !important; }
+
+/* Marked */
+.graph-wrap .edge-path.on, .graph-wrap .edge-path.peek, .graph-wrap .edge-path.accent-on { stroke: var(--blue); }
+.graph-wrap .edge-path.on { stroke-width: 2.6; }
+.graph-wrap .edge-path.peek { stroke-width: 2; }
+.graph-wrap .edge-path.added { stroke: var(--green); stroke-width: 4; stroke-dasharray: 8 5; }
+.graph-wrap .edge-path.changed { stroke: var(--blue); stroke-width: 4; }
+.graph-wrap .edge-chip-row.added .edge-chip:not(.sel) { border-color: var(--green); color: var(--green); background: var(--surface); }
+.graph-wrap .edge-chip-row.changed .edge-chip:not(.sel) { border-color: var(--blue); color: var(--blue); }
+.graph-wrap .edge-chip-row.removed .edge-chip:not(.sel) { border-color: var(--loose-line); }
+/* What it changes keeps its size on screen when the graph is small. */
+.graph-wrap .edge-chip-row:is(.added, .changed) .edge-chip { font-size: var(--fs-sm); font-weight: 600; }
+.graph-wrap.zoomed-1 .edge-chip-row:is(.added, .changed) .edge-chip { font-size: 18px; padding: 3px 12px; }
+.graph-wrap.zoomed-2 .edge-chip-row:is(.added, .changed) .edge-chip { font-size: 24px; padding: 4px 14px; }
+.graph-wrap .edge-labels:has(.added, .changed) { z-index: 5; }
+.graph-wrap .globals .edge-chip.added:not(.sel) { border: 1px dashed var(--green); color: var(--green); background: var(--green-6); }
+.graph-wrap .globals .edge-chip.changed:not(.sel) { border-color: var(--blue); color: var(--blue); background: var(--on-bg); }
+.graph-wrap .globals .edge-chip.removed:not(.sel) { border: 1px dashed var(--loose-line); background: none; text-decoration: line-through; }
+.graph-wrap .edge-chip.accent-on:not(.sel):not(.lit):not(.flash) { border-color: var(--blue); color: var(--blue); }
+
+/* A running call. The step it is in breathes. The way there is drawn first, and what it hasn't touched steps back a little. */
+.graph-wrap .step.is-live { border-color: var(--blue); background: linear-gradient(var(--blue-10), var(--blue-10)), var(--surface); box-shadow: 0 0 0 1px var(--blue); }
+.graph-wrap .step-wrap:has(.is-live)::before { content: ''; position: absolute; inset: 0; border-radius: var(--r-btn); pointer-events: none; animation: live-halo 1.8s ease-out infinite; }
+@keyframes live-halo { 0% { box-shadow: 0 0 0 0 var(--blue-40); } 75%, 100% { box-shadow: 0 0 0 12px transparent; } }
+.graph-wrap .edge-path.flash { animation: edge-wait .42s step-end; }
+@keyframes edge-wait { 0% { stroke: var(--loose-line); stroke-width: 1.5; } }
+.edge-run { fill: none; stroke: var(--blue); stroke-width: 3.6; stroke-dasharray: 1 1; animation: edge-run 1.4s both; }
+@keyframes edge-run { 0% { stroke: var(--accent); stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.45,0,.3,1); } 30% { stroke: var(--accent); stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; stroke-width: 2.6; } }
+/* Solid, so the canvas doesn't show through where the call has been. */
+.graph-wrap .step.is-visited:not(.is-live) { background: linear-gradient(var(--blue-4), var(--blue-4)), var(--surface); }
+.graph-wrap .step.quiet { background: var(--fill-faint); }
+.graph-wrap .step.quiet > *, .graph-wrap .step.quiet + .back-tags { opacity: .6; }
+.graph-wrap .edge-path.quiet { opacity: .5; }
+.graph-wrap .edge-labels.quiet:not(:hover) { opacity: .6; }
+
+/* Beside a proposed change. The card itself stays solid, so nothing shows through it. */
+.graph-wrap .step > * { transition: opacity .2s; }
+.graph-wrap .step.far { background: var(--fill-faint); border-color: var(--line-soft); }
+.graph-wrap .step.far > *, .graph-wrap .step.far + .back-tags { opacity: .4; }
+.graph-wrap .step.near > *, .graph-wrap .step.near + .back-tags { opacity: .7; }
+.graph-wrap .react-flow__node:hover .step > *, .graph-wrap .react-flow__node:hover .step:is(.far, .near) + .back-tags { opacity: 1; }
+.graph-wrap .edge-path.far { opacity: .4; }
+.graph-wrap .edge-labels.far:not(:hover) { opacity: .45; }
+
+/* The ways back up, on the card they leave from */
+.back-tags { position: absolute; left: 8px; right: 14px; bottom: 6px; display: flex; flex-direction: column; }
+.back-row { display: flex; align-items: center; gap: 3px; height: 24px; min-width: 0; }
+.back-tag { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 var(--fs-xs) var(--font); color: var(--body); background: none; border: 1px solid transparent; border-radius: var(--r-pill); padding: 2px 6px; cursor: pointer; }
+.back-row:hover .back-tag, .back-tag:focus-visible, .back-tag.lit { color: var(--blue); border-color: var(--blue); background: var(--surface); }
+.back-tag.sel, .back-row:hover .back-tag.sel { color: var(--on-ink); border-color: var(--blue); background: var(--blue); }
+.back-row.added .back-tag:not(.sel) { color: var(--green); }
+.back-row.changed .back-tag:not(.sel) { color: var(--blue); }
+.back-row.removed .back-tag { text-decoration: line-through; opacity: .6; }
+.back-row .edge-plus, .back-row .edge-del { flex: none; }
+.back-row:hover .edge-plus, .back-row:hover .edge-del { opacity: 1; }
+.graph-wrap:not(.everything) .edge-path.tucked.peek { animation: label-in 140ms ease both; }
+
+/* Everything: the arrows that lead back up are there at rest, dashed and quieter than the way down */
+.graph-wrap .edge-path.tucked:not(.on, .added, .changed, .removed) { stroke-dasharray: 5 5; }
+.graph-wrap .edge-path.tucked:not(.on, .peek, .added, .changed, .removed, .accent-on) { stroke-opacity: .9; }
+.graph-wrap.everything .step { justify-content: center; }
+
+/* Pointing at a step or an arrow: its arrows are lit, what they don't reach steps back */
+.edge-hit { fill: none; stroke: transparent; stroke-width: 14; pointer-events: stroke; }
+.graph-wrap .edge-labels.hot .edge-chip:where(:not(.sel, .lit, .flash)) { color: var(--blue); }
+.graph-wrap .edge-labels.hot { z-index: 6; }
+:where(.graph-wrap) .edge-path:not(.accent-off, .ghost) { transition: stroke .2s, stroke-opacity .2s, opacity .2s; }
+.graph-wrap.framed .edge-labels { transition: left var(--t-glide) var(--ease), top var(--t-glide) var(--ease), opacity .2s; }
+.graph-wrap .step.off { background: var(--fill-faint); border-color: var(--line-soft); }
+.graph-wrap .step.off > *, .graph-wrap .step.off + .back-tags { opacity: .25; }
+.graph-wrap .edge-path.off { opacity: .25; }
+.graph-wrap .edge-labels.off:not(:hover) { opacity: .25; }
+
+/* The step a global transition leads to: solid, so it doesn't look switched off. */
+.graph-wrap .step.is-target { background: linear-gradient(var(--blue-4), var(--blue-4)), var(--surface); }
+
+/* Outline: the same boxes, only the name in them, larger the further out */
+.graph-wrap.outline .step { justify-content: center; padding: 4px 8px; }
+.graph-wrap.outline .step-tags:not(:has(.warn, .loose-tag)), .graph-wrap.outline .step-tags .tag:not(.warn, .loose-tag), .graph-wrap.outline .step-sub { display: none; }
+.graph-wrap.outline .step-name { white-space: normal; overflow: visible; text-align: center; margin: 0 auto; line-height: 1.12; font-size: 18px; }
+/* A problem still shows: the count, or for a step nothing leads to just the sign. */
+.graph-wrap.outline .step-tags .tag { font-size: 16px; line-height: 1.3; padding: 1px 9px; border-radius: var(--r-pill); }
+.graph-wrap.outline .step-tags .loose-tag { font-size: 0; color: var(--warn); background: var(--warn-bg); }
+.graph-wrap.outline .step-tags .loose-tag::before { content: '⚠'; font-size: 16px; }
+/* One warning sign on a card is enough. */
+.graph-wrap.outline .step-tags:has(.warn) .loose-tag { display: none; }
+.graph-wrap.outline .edge-labels { z-index: 6; }
+.graph-wrap .edge-labels.away:not(:focus-within) { opacity: 0; pointer-events: none; }
+.graph-wrap.outline.zoomed-1 .step-name { font-size: 20px; }
+.graph-wrap.outline.zoomed-2 .step-name { font-size: 26px; }
+.graph-wrap.outline.zoomed-2 .step.long .step-name { font-size: 20px; }
+.graph-wrap.outline.zoomed-1 .step-tags .tag:not(.loose-tag), .graph-wrap.outline.zoomed-1 .step-tags .loose-tag::before { font-size: 18px; }
+.graph-wrap.outline.zoomed-2 .step-tags .tag:not(.loose-tag), .graph-wrap.outline.zoomed-2 .step-tags .loose-tag::before { font-size: 24px; }
+.graph-wrap.outline.zoomed-1 .edge-chip:not(.global) { font-size: 18px; padding: 2px 10px; }
+.graph-wrap.outline.zoomed-2 .edge-chip:not(.global) { font-size: 24px; }
+
+/* Zoomed out, at every level: heavier lines, so they don't get lost */
+.graph-wrap:is(.zoomed-1, .zoomed-2) .edge-path { stroke-width: 2.2; }
+.graph-wrap:is(.zoomed-1, .zoomed-2) .edge-path:is(.on, .peek) { stroke-width: 3.6; }
+.graph-wrap:is(.zoomed-1, .zoomed-2) .edge-path:is(.added, .changed) { stroke-width: 5; }
+
+/* The level of detail, in the bottom right corner */
+.graph-wrap .graph-level { display: flex; align-items: center; gap: 8px; height: 34px; margin: 0 16px 16px 0; padding: 0 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-btn); }
+.graph-level-name { font-size: var(--fs-xs); font-weight: 600; color: var(--body); width: 60px; text-align: left; }
+.graph-level input { appearance: none; -webkit-appearance: none; width: 60px; height: 20px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.graph-level input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--line); }
+.graph-level input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--line); }
+.graph-level input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border: 0; border-radius: 50%; background: var(--blue); }
+.graph-level input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--blue); }
+.graph-level input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: var(--r-sm); }
+/* The question about a deleted step has the bottom to itself. */
+.graph-wrap:has(.del-picker) :is(.graph-level, .globals) { visibility: hidden; }
+/* The bar of global transitions wraps before it reaches the slider. */
+.graph-wrap .globals { max-width: calc(100cqw - 208px); }
+@container (max-width: 560px) {
+  .graph-wrap .graph-level { padding: 0 8px; }
+  .graph-level-name { display: none; }
+  .graph-wrap .globals { max-width: calc(100cqw - 132px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .graph-wrap .edge-path.peek, .graph-wrap .edge-path.flash, .graph-wrap .step-wrap:has(.is-live)::before { animation: none; }
+  .edge-run { display: none; }
+}

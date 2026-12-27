@@ -1,0 +1,113 @@
+{
+ "call": {
+  "id": "appointment_reminder-125",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "appointment_date": "Wednesday, November 18",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Thursday, November 19 at 9 AM",
+   "alt_slot_2": "Friday, November 20 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-15T17:20:45Z",
+  "ended_at": "2026-11-15T17:21:17.400Z",
+  "duration_s": 32.4,
+  "outcome": "completed",
+  "end_step": "voicemail",
+  "collected": {},
+  "persona": "Voicemail on the family cell Dana Reyes shares with her mother Lourdes Ibarra, 63, who minds Dana's two kids after school; greeting recorded by Lourdes in halting English with a Spanish line at the end, asks callers to speak slowly, and the recording breaks up in the middle from a weak signal",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Dana Reyes. Am I speaking with Dana?",
+   "step": "right_party_check",
+   "at": "2026-11-15T17:20:45.900Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello, you call to Dana and... Lourdes. We cannot... the phone right now. ... Leave the message, the name and the number, please speak slow, slow, okay? Deje su mensaje, gracias.",
+   "step": "right_party_check",
+   "at": "2026-11-15T17:20:50.600Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic with a message for Dana Reyes. Please call us back at three one two... five five five... zero one four eight. Thank you, goodbye.",
+   "step": "voicemail",
+   "at": "2026-11-15T17:21:04.300Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-15T17:20:45.300Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "voicemail",
+    "function": "voicemail_detected",
+    "transition_id": "tr_6080996b",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-15T17:21:03.100Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "voicemail",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-15T17:21:03.150Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-125",
+   "variant": {
+    "id": "voicemail_clean",
+    "description": "Answering machine or carrier voicemail picks up; agent leaves callback-only message with clinic number spoken slowly.",
+    "path_hint": [
+     "right_party_check",
+     "voicemail"
+    ],
+    "weight": 0.16
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "irritated by repeated questions",
+    "age_group": "30s-40s working parent",
+    "speech_style": "clear and direct",
+    "english_proficiency": "limited, asks for repeats",
+    "environment": "poor cell signal",
+    "who_answers": "adult child or caregiver",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-11-15T17:20:45Z"
+  },
+  "defects": []
+ }
+}

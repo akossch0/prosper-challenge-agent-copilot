@@ -1,0 +1,113 @@
+{
+ "call": {
+  "id": "appointment_reminder-135",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "appointment_date": "Tuesday, December 15",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Wednesday, December 16 at 9 AM",
+   "alt_slot_2": "Thursday, December 17 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-12T13:35:52Z",
+  "ended_at": "2026-12-12T13:36:31.200Z",
+  "duration_s": 39.2,
+  "outcome": "completed",
+  "end_step": "voicemail",
+  "collected": {},
+  "persona": "Home answering machine for Dana Reyes; the greeting is recorded by her husband Marco, a clear, direct, health-anxious man who uses it to ask the clinic about test results and for a direct line before anyone gets to leave a message",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Dana Reyes. Am I speaking with Dana?",
+   "step": "right_party_check",
+   "at": "2026-12-12T13:35:52.900Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "[home answering machine, recorded greeting, quiet room] Hi, you've reached Marco and Dana Reyes. We can't get to the phone right now. If this is Dr. Chen's office or the lab, please tell us whether everything came back okay and whether we need to do anything before Tuesday, and leave a direct number, not the main line, so we don't get stuck on hold. Everyone else, name and number please. Thank you. [beep]",
+   "step": "right_party_check",
+   "at": "2026-12-12T13:35:57.600Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic with a message for Dana Reyes. Please call us back at three one two... five five five... zero one four eight. Again, that's three one two, five five five, zero one four eight. Thank you, goodbye.",
+   "step": "voicemail",
+   "at": "2026-12-12T13:36:16.400Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T13:35:52.300Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "voicemail",
+    "function": "voicemail_detected",
+    "transition_id": "tr_6080996b",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-12T13:36:15.600Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "voicemail",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-12T13:36:15.650Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-135",
+   "variant": {
+    "id": "voicemail_clean",
+    "description": "Answering machine or carrier voicemail picks up; agent leaves callback-only message with clinic number spoken slowly.",
+    "path_hint": [
+     "right_party_check",
+     "voicemail"
+    ],
+    "weight": 0.16
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "anxious about health",
+    "age_group": "50s-60s",
+    "speech_style": "clear and direct",
+    "english_proficiency": "native",
+    "environment": "quiet home",
+    "who_answers": "spouse or partner",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-12-12T13:35:52Z"
+  },
+  "defects": []
+ }
+}

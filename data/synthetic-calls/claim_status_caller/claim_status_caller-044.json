@@ -1,0 +1,441 @@
+{
+ "call": {
+  "id": "claim_status_caller-044",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Bluecrest Health",
+   "patient_name": "Robert Kim",
+   "date_of_birth": "1960-11-22",
+   "member_id": "BCH20984417",
+   "claim_number": "BC-7720-40288",
+   "date_of_service": "2026-10-03",
+   "billed_amount": "410.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-24T13:31:34Z",
+  "ended_at": "2026-11-24T13:36:43.600Z",
+  "duration_s": 309.6,
+  "outcome": "completed",
+  "end_step": "wrap_up",
+  "collected": {
+   "rep_name": "Charlene",
+   "claim_number_on_file": "BC-7720-40288",
+   "status": "paid",
+   "paid_amount": "298.15",
+   "paid_date": "2026-11-04",
+   "reference_number": "BCR112460953"
+  },
+  "persona": "Charlene, a brisk Bluecrest provider-claims lead from the escalation desk with a Georgia drawl, talks fast in clipped fragments over a loud call floor, insists on NPI plus three patient identifiers before opening a claim, and waits out a sluggish claims system; the call first lands with Kayla in member services, who transfers it.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, good afternoon. I'm calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-11-24T13:31:35.700Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Bluecrest Health member services, this is Kayla. Um, so you're a doctor's office? Okay, claim status for providers, that's gonna be our provider claims team, I can't pull that up over here. Let me get you transferred, just hold one sec.",
+   "step": "introduce",
+   "at": "2026-11-24T13:31:50Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Of course, I'll hold. Thank you, Kayla.",
+   "step": "restate_context",
+   "at": "2026-11-24T13:32:04.600Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Provider claims, Bluecrest. Go ahead.",
+   "step": "restate_context",
+   "at": "2026-11-24T13:33:58.200Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Hi, good afternoon. I'm calling from Lakeside Family Clinic, and I'm checking the status of one claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please?",
+   "step": "restate_context",
+   "at": "2026-11-24T13:34:00.600Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Charlene. Normally I want the tax ID with the NPI, hon, but hang on, lemme see if the NPI pulls y'all up on its own... system's draggin' today... okay. Yeah, NPI's linked, I got Lakeside Family Clinic. Read me that NPI one more time so I know I got the right one.",
+   "step": "restate_context",
+   "at": "2026-11-24T13:34:14.800Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Sure. One, two, three, four, five, six, seven, eight, nine, three.",
+   "step": "restate_context",
+   "at": "2026-11-24T13:34:28.600Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Matches. Alright. I need patient name, DOB and member ID, all three, 'fore I go in that claim. Go.",
+   "step": "restate_context",
+   "at": "2026-11-24T13:34:34.700Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, Charlene. The patient's name is Robert Kim.",
+   "step": "identify_claim",
+   "at": "2026-11-24T13:34:41.500Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Kim. DOB.",
+   "step": "identify_claim",
+   "at": "2026-11-24T13:34:45.400Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "November twenty-second, nineteen sixty.",
+   "step": "identify_claim",
+   "at": "2026-11-24T13:34:47.300Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Eleven twenty-two sixty. Member ID.",
+   "step": "identify_claim",
+   "at": "2026-11-24T13:34:50.700Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "The member ID is B C H, two zero nine, eight four four, one seven.",
+   "step": "identify_claim",
+   "at": "2026-11-24T13:34:52.700Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "B C H two oh nine eight four four one seven. Hang on, it's thinkin'... okay, I got Mr. Kim. Claim number.",
+   "step": "identify_claim",
+   "at": "2026-11-24T13:34:59.300Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "The claim number is B C, dash, seven seven two zero, dash, four zero two, eight eight.",
+   "step": "identify_claim",
+   "at": "2026-11-24T13:35:11Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Seven seven two oh, four oh two eight... eight-eight?",
+   "step": "identify_claim",
+   "at": "2026-11-24T13:35:17.300Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Yes, four, zero, two, eight, eight. The date of service is October third, twenty twenty-six.",
+   "step": "identify_claim",
+   "at": "2026-11-24T13:35:19.100Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "October third, yep, Dr. Chen, four-ten billed. I got it open.",
+   "step": "identify_claim",
+   "at": "2026-11-24T13:35:26.500Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Great, thank you. What's the current status of that claim? Is it paid, denied, or still pending?",
+   "step": "get_status",
+   "at": "2026-11-24T13:35:32.100Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Paid.",
+   "step": "get_status",
+   "at": "2026-11-24T13:35:36.900Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Thank you. What was the paid amount, and what was the payment date?",
+   "step": "paid_details",
+   "at": "2026-11-24T13:35:38.800Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Paid two ninety-eight fifteen. Went out on the EFT November fourth.",
+   "step": "paid_details",
+   "at": "2026-11-24T13:35:42.900Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "Let me read that back. Paid amount two hundred ninety-eight dollars and fifteen cents, paid on November fourth, twenty twenty-six. Is that right?",
+   "step": "paid_details",
+   "at": "2026-11-24T13:35:48.100Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "That's right. Balance went to contractual and patient responsibility, it's all on the remit.",
+   "step": "paid_details",
+   "at": "2026-11-24T13:35:57.400Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "Okay, thank you. Could I get a reference number for this call, please?",
+   "step": "get_reference",
+   "at": "2026-11-24T13:36:03.800Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "Gotta generate it, hang on... thing's spinnin'... there. B C R, one one two four, six oh nine five three.",
+   "step": "get_reference",
+   "at": "2026-11-24T13:36:08.400Z"
+  },
+  {
+   "seq": 27,
+   "role": "agent",
+   "text": "Let me read that back. B, C, R, one, one, two, four, six, zero, nine, five, three. Is that correct?",
+   "step": "get_reference",
+   "at": "2026-11-24T13:36:26.800Z"
+  },
+  {
+   "seq": 28,
+   "role": "caller",
+   "text": "That's it.",
+   "step": "get_reference",
+   "at": "2026-11-24T13:36:34.700Z"
+  },
+  {
+   "seq": 29,
+   "role": "agent",
+   "text": "Thank you so much, Charlene. That's everything I needed. Have a good afternoon, goodbye.",
+   "step": "wrap_up",
+   "at": "2026-11-24T13:36:36.600Z"
+  },
+  {
+   "seq": 30,
+   "role": "caller",
+   "text": "Mm-hm, you too. Bye now.",
+   "step": "wrap_up",
+   "at": "2026-11-24T13:36:42Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-24T13:31:34.100Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "restate_context",
+    "function": "transferred_or_on_hold",
+    "transition_id": "tr_cdc6e5be",
+    "fields": {},
+    "global": true
+   },
+   "at": "2026-11-24T13:32:03.100Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "restate_context",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-24T13:32:03.200Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "restate_context",
+   "data": {
+    "from": "restate_context",
+    "to": "identify_claim",
+    "function": "new_rep_ready",
+    "transition_id": "tr_14f7061e",
+    "fields": {
+     "rep_name": "Charlene"
+    },
+    "global": false
+   },
+   "at": "2026-11-24T13:34:40.300Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-24T13:34:40.400Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "BC-7720-40288"
+    },
+    "global": false
+   },
+   "at": "2026-11-24T13:35:31.100Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-24T13:35:31.200Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "paid_details",
+    "function": "status_paid",
+    "transition_id": "tr_b013aa03",
+    "fields": {
+     "status": "paid"
+    },
+    "global": false
+   },
+   "at": "2026-11-24T13:35:37.900Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "paid_details",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-24T13:35:38Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "paid_details",
+   "data": {
+    "from": "paid_details",
+    "to": "get_reference",
+    "function": "paid_recorded",
+    "transition_id": "tr_27fc9e00",
+    "fields": {
+     "paid_amount": "298.15",
+     "paid_date": "2026-11-04"
+    },
+    "global": false
+   },
+   "at": "2026-11-24T13:36:02.800Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "get_reference",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-24T13:36:02.900Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "get_reference",
+   "data": {
+    "from": "get_reference",
+    "to": "wrap_up",
+    "function": "reference_recorded",
+    "transition_id": "tr_5da5107e",
+    "fields": {
+     "reference_number": "BCR112460953"
+    },
+    "global": false
+   },
+   "at": "2026-11-24T13:36:35.600Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "wrap_up",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-24T13:36:35.700Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-044",
+   "variant": {
+    "id": "routed_to_claims_dept",
+    "description": "First voice is a general member-services rep who transfers to provider claims right after the intro; agent restates practice and NPI to the new rep and completes normally (any status).",
+    "path_hint": [
+     "introduce",
+     "restate_context",
+     "identify_claim",
+     "get_status",
+     "paid_details",
+     "get_reference",
+     "wrap_up"
+    ],
+    "weight": 0.08
+   },
+   "defects": [],
+   "persona": {
+    "rep_temperament": "brisk and scripted",
+    "rep_experience": "supervisor or escalation desk",
+    "speech_style": "fast clipped",
+    "english_accent": "native US Southern",
+    "line_quality": "busy call floor background",
+    "verification_strictness": "strict, demands tax ID",
+    "system_latency": "slow system with short holds"
+   },
+   "record_hint": "claim-bc-7720-40288",
+   "started_at": "2026-11-24T13:31:34Z"
+  },
+  "defects": []
+ }
+}

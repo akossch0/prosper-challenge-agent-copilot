@@ -1,0 +1,397 @@
+{
+ "call": {
+  "id": "clinic_scheduler-164",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-19T11:30:21Z",
+  "ended_at": "2026-11-19T11:31:25.450Z",
+  "duration_s": 64.45,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "transfer_reason": "Caller is calling for her husband and asked for a person after repeated failed identity lookups."
+  },
+  "persona": "Rosa Becker, 70, calling on her break from the counter of the family panaderia about her husband Tom's appointment; rushed, piles name and birthday into one breath, slips into Spanish when stressed, shouts to coworkers mid-call.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "verify_identity",
+    "verify_identity",
+    "verify_identity",
+    "transfer"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, this is the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-11-19T11:30:22.300Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Sí, hello, yes. I'm calling about my husband's appointment. Tom Becker, he's, um, March seventeen, fifty-one. I'm at work, I don't have a lot of time, okay?",
+   "step": "greeting",
+   "at": "2026-11-19T11:30:32.100Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem, I'll be quick. Just to be sure I have it right, that's Tom Becker, born March 17, 1951?",
+   "step": "verify_identity",
+   "at": "2026-11-19T11:30:36.450Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Yes, yes. Nineteen fifty-one.",
+   "step": "verify_identity",
+   "at": "2026-11-19T11:30:39.350Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "I'm sorry, I couldn't find a match with those details. Could you give me his full name and date of birth again, and spell the last name for me?",
+   "step": "verify_identity",
+   "at": "2026-11-19T11:30:42.550Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Ay, Dios. Okay. Becker, B, E, C, K, E, R. And Tom is, well, Thomas, the real name is Thomas, everybody calls him Tom. Marzo diecisiete, nineteen fifty-one. Espérate... ¡ahorita voy, ahorita voy! Sorry, sorry, go ahead.",
+   "step": "verify_identity",
+   "at": "2026-11-19T11:30:52.150Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you. I'm still not finding a match. Could you tell me his name and date of birth one more time?",
+   "step": "verify_identity",
+   "at": "2026-11-19T11:30:55.250Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "It's the same thing! Tom Becker. March seventeen, fifty-one. He's been going to you guys for years, Dr. Chen, I think, or the other one, I don't know.",
+   "step": "verify_identity",
+   "at": "2026-11-19T11:31:03.350Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Hmm, I'm still not getting a match. It might be the year of birth that doesn't line up with what we have on file. Could you double check the year for me?",
+   "step": "verify_identity",
+   "at": "2026-11-19T11:31:06.650Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "The year? Señorita, I know my husband's birthday, we are married forty-four years. One, nine, five, one. Fifty-one.",
+   "step": "verify_identity",
+   "at": "2026-11-19T11:31:14.050Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Thank you for your patience. I still can't pull up his record. Can you tell me his date of birth once more, the month, day and year?",
+   "step": "verify_identity",
+   "at": "2026-11-19T11:31:17.200Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "No, no, no. Ya basta. Let me talk to a person, the front desk, somebody real, please. I have customers waiting here.",
+   "step": "verify_identity",
+   "at": "2026-11-19T11:31:21.800Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Of course, I'm connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-11-19T11:31:24.250Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T11:30:21Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-19T11:30:33Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T11:30:33.050Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "1951-03-17"
+    }
+   },
+   "at": "2026-11-19T11:30:39.950Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-11-19T11:30:40.400Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-19T11:30:40.900Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T11:30:40.950Z"
+  },
+  {
+   "seq": 8,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Thomas Becker",
+     "date_of_birth": "1951-03-17"
+    }
+   },
+   "at": "2026-11-19T11:30:52.750Z"
+  },
+  {
+   "seq": 9,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-11-19T11:30:53.200Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-19T11:30:53.700Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T11:30:53.750Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "1951-03-17"
+    }
+   },
+   "at": "2026-11-19T11:31:03.950Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-11-19T11:31:04.400Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-19T11:31:04.900Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T11:31:04.950Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "March 17, 1951"
+    }
+   },
+   "at": "2026-11-19T11:31:14.650Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-11-19T11:31:15.100Z"
+  },
+  {
+   "seq": 18,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Caller is calling for her husband and asked for a person after repeated failed identity lookups."
+    },
+    "global": true
+   },
+   "at": "2026-11-19T11:31:22.800Z"
+  },
+  {
+   "seq": 19,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-19T11:31:22.850Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-164",
+   "variant": {
+    "id": "transfer_human_early",
+    "description": "Caller demands a human right after the greeting or while being asked for DOB; global transfer_to_staff before verification completes.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "transfer"
+    ],
+    "weight": 0.05
+   },
+   "defects": [
+    {
+     "type": "verification_loop_overrun",
+     "description": "Agent exceeds two retries (third or fourth lookup) instead of verification_failed, or says which detail was wrong; caller frustration grows.",
+     "process_signal": "process map",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "rushed",
+    "age_group": "senior",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "code-switches Spanish",
+    "environment": "busy workplace",
+    "intent_clarity": "vague ('about my appointment')",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "patient-tom-becker",
+   "started_at": "2026-11-19T11:30:21Z"
+  },
+  "defects": [
+   {
+    "type": "verification_loop_overrun",
+    "where": "verify_identity, events 14 (third retry_verification after the third failed lookup at events 12-13), events 16-17 (fourth lookup), turns 9-12",
+    "description": "Two retries were already used when the third lookup failed, so the agent should have called verification_failed and offered the front desk. Instead it called retry_verification a third time and told the caller the year of birth might be what does not line up with the file, a guess the tool result gave no basis for (lookup_patient only returns found false), which points the caller at one detail as the wrong one and implies a Tom Becker record exists. It then ran a fourth lookup with the same details in a different date format and asked for the date of birth yet again, until the caller demanded a human."
+   }
+  ]
+ }
+}

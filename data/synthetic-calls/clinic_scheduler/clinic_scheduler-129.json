@@ -1,0 +1,645 @@
+{
+ "call": {
+  "id": "clinic_scheduler-129",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-14T11:58:21Z",
+  "ended_at": "2026-12-14T12:01:11.960Z",
+  "duration_s": 171.0,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Robert Kim",
+   "date_of_birth": "1960-11-22",
+   "reason": "blood pressure check",
+   "preferred_day": "Thursday",
+   "slot": "Thursday, December 17 at 1:30 PM with Emily Park, NP"
+  },
+  "persona": "Robert Kim, 66, Korean-born, wears a hearing aid in one ear, calling at 6 AM Chicago time from the back of his family's bakery in Albany Park during early prep with a radio and mixers going; anxious, limited English, asks for repetition, corrects himself mid-sentence; believes he has a Thursday appointment with Dr. Chen to move, but none was ever booked.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_reschedule",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1004",
+     "slot_id": "slot-2026-12-17-1330-park",
+     "provider_id": "prov-park",
+     "date": "2026-12-17",
+     "time": "13:30",
+     "reason": "blood pressure check"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first. How can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-14T11:58:21.450Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Yes, hello. This is, uh, I want to change my appointment. Change the day. Move it.",
+   "step": "greeting",
+   "at": "2026-12-14T11:58:29.850Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Sure, I can help with that. First, what is your full name?",
+   "step": "verify_identity",
+   "at": "2026-12-14T11:58:37.200Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Sorry? Little loud here. You say my name?",
+   "step": "verify_identity",
+   "at": "2026-12-14T11:58:41.800Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Yes. Your full name, please.",
+   "step": "verify_identity",
+   "at": "2026-12-14T11:58:45.500Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Robert. Robert Kim. K, I, M.",
+   "step": "verify_identity",
+   "at": "2026-12-14T11:58:48.600Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, Robert. And what is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-14T11:58:53Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Birthday. November... November twenty-two, nineteen six, no, sorry, nineteen sixty. Sixty.",
+   "step": "verify_identity",
+   "at": "2026-12-14T11:58:57.600Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thanks, Robert, I found you. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-14T11:59:06.650Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Reschedule. Change. I have one this week, I think Wednesday, no, Thursday. Doctor Chen. I cannot come, I am working.",
+   "step": "ask_intent",
+   "at": "2026-12-14T11:59:13.650Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Okay, let me look that up for you.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-14T11:59:23.500Z"
+  },
+  {
+   "seq": 12,
+   "role": "agent",
+   "text": "Robert, I don't see any upcoming appointment for you. What would you like to do instead?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-14T11:59:27.200Z"
+  },
+  {
+   "seq": 13,
+   "role": "caller",
+   "text": "No appointment? Wait, wait. Jinho, turn down, turn down the radio. Okay. You say there is nothing?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-14T11:59:34.100Z"
+  },
+  {
+   "seq": 14,
+   "role": "agent",
+   "text": "That's right. There is no appointment on your record. I can book a new one for you.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-14T11:59:42.500Z"
+  },
+  {
+   "seq": 15,
+   "role": "caller",
+   "text": "Oh. Oh, okay. Maybe the doctor say come back in December, and I think, the girl, she make it. But nobody make it. Okay, yes. Make new one, please.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-14T11:59:48.900Z"
+  },
+  {
+   "seq": 16,
+   "role": "agent",
+   "text": "No problem. What is the visit for?",
+   "step": "book_reason",
+   "at": "2026-12-14T12:00:01.200Z"
+  },
+  {
+   "seq": 17,
+   "role": "caller",
+   "text": "For the, uh, the pressure. Blood pressure. Check again. She say check again after one month, no, two month.",
+   "step": "book_reason",
+   "at": "2026-12-14T12:00:05Z"
+  },
+  {
+   "seq": 18,
+   "role": "agent",
+   "text": "Got it, a blood pressure check. Which day of the week is best for you?",
+   "step": "find_slots",
+   "at": "2026-12-14T12:00:14.150Z"
+  },
+  {
+   "seq": 19,
+   "role": "caller",
+   "text": "Day? Say again, please.",
+   "step": "find_slots",
+   "at": "2026-12-14T12:00:19.150Z"
+  },
+  {
+   "seq": 20,
+   "role": "agent",
+   "text": "Which day of the week is good for you?",
+   "step": "find_slots",
+   "at": "2026-12-14T12:00:21.650Z"
+  },
+  {
+   "seq": 21,
+   "role": "caller",
+   "text": "Thursday. Thursday is good. Thursday my son, he open the store, so I am free.",
+   "step": "find_slots",
+   "at": "2026-12-14T12:00:25.250Z"
+  },
+  {
+   "seq": 22,
+   "role": "agent",
+   "text": "I have Thursday, December 17 at 9 AM, or Thursday, December 17 at 1:30 PM, both with Emily Park, a nurse practitioner. Which one would you like?",
+   "step": "pick_slot",
+   "at": "2026-12-14T12:00:32.700Z"
+  },
+  {
+   "seq": 23,
+   "role": "caller",
+   "text": "Nine. Nine o'clock. No, no, wait. Morning the truck come, the delivery. One-thirty. Afternoon. One-thirty is better.",
+   "step": "pick_slot",
+   "at": "2026-12-14T12:00:42.200Z"
+  },
+  {
+   "seq": 24,
+   "role": "agent",
+   "text": "Okay, Thursday at 1:30 in the afternoon. One moment while I book it.",
+   "step": "pick_slot",
+   "at": "2026-12-14T12:00:51.400Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "You're all set for a blood pressure check on Thursday, December 17 at 1:30 PM with Emily Park. You'll get a text confirmation. Thank you for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-12-14T12:00:57.160Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "Thursday, one-thirty. Okay. Thank you, thank you. Bye-bye.",
+   "step": "confirm",
+   "at": "2026-12-14T12:01:07.560Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T11:58:21.050Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T11:58:36.550Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T11:58:36.600Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    }
+   },
+   "at": "2026-12-14T11:59:05.300Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1004",
+      "full_name": "Robert Kim",
+      "first_name": "Robert",
+      "date_of_birth": "1960-11-22",
+      "phone": "312-555-0144",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-14T11:59:05.700Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T11:59:06Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T11:59:06.050Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_reschedule",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_e7d2a9f6",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T11:59:22.850Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T11:59:22.900Z"
+  },
+  {
+   "seq": 10,
+   "type": "tool_call",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    }
+   },
+   "at": "2026-12-14T11:59:25.900Z"
+  },
+  {
+   "seq": 11,
+   "type": "tool_result",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": false,
+     "patient_id": "pat-1004",
+     "message": "The patient has no upcoming appointment."
+    }
+   },
+   "at": "2026-12-14T11:59:26.300Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "from": "find_existing_for_reschedule",
+    "to": "ask_intent",
+    "function": "no_appointment_to_move",
+    "transition_id": "tr_c40efa86",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T12:00:00.200Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T12:00:00.250Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T12:00:00.550Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T12:00:00.600Z"
+  },
+  {
+   "seq": 16,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "blood pressure check"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T12:00:13.500Z"
+  },
+  {
+   "seq": 17,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T12:00:13.550Z"
+  },
+  {
+   "seq": 18,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Thursday",
+     "reason": "blood pressure check"
+    }
+   },
+   "at": "2026-12-14T12:00:31.250Z"
+  },
+  {
+   "seq": 19,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-17-0900-park",
+       "date": "2026-12-17",
+       "day": "Thursday",
+       "time": "09:00",
+       "spoken": "Thursday, December 17 at 9 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-17-1330-park",
+       "date": "2026-12-17",
+       "day": "Thursday",
+       "time": "13:30",
+       "spoken": "Thursday, December 17 at 1:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-17-1430-chen",
+       "date": "2026-12-17",
+       "day": "Thursday",
+       "time": "14:30",
+       "spoken": "Thursday, December 17 at 2:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-17-1530-grant",
+       "date": "2026-12-17",
+       "day": "Thursday",
+       "time": "15:30",
+       "spoken": "Thursday, December 17 at 3:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-14T12:00:31.750Z"
+  },
+  {
+   "seq": 20,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Thursday"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T12:00:32.050Z"
+  },
+  {
+   "seq": 21,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T12:00:32.100Z"
+  },
+  {
+   "seq": 22,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1004",
+     "slot_id": "slot-2026-12-17-1330-park",
+     "reason": "blood pressure check"
+    }
+   },
+   "at": "2026-12-14T12:00:55.600Z"
+  },
+  {
+   "seq": 23,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-12-17",
+      "day": "Thursday",
+      "time": "13:30",
+      "spoken": "Thursday, December 17 at 1:30 PM",
+      "provider": "Emily Park, NP",
+      "reason": "blood pressure check",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-14T12:00:56.200Z"
+  },
+  {
+   "seq": 24,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1004",
+    "slot_id": "slot-2026-12-17-1330-park",
+    "provider_id": "prov-park",
+    "date": "2026-12-17",
+    "time": "13:30",
+    "reason": "blood pressure check"
+   },
+   "at": "2026-12-14T12:00:56.210Z"
+  },
+  {
+   "seq": 25,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Thursday, December 17 at 1:30 PM with Emily Park, NP"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T12:00:56.510Z"
+  },
+  {
+   "seq": 26,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-14T12:00:56.560Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-129",
+   "variant": {
+    "id": "no_appt_reschedule_to_book",
+    "description": "Patient (often Robert Kim) asks to reschedule but has no upcoming appointment; loops back to ask_intent and books new instead.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.04
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "anxious",
+    "age_group": "elderly caller with hearing difficulty",
+    "speech_style": "corrects self mid-sentence",
+    "english_proficiency": "limited, needs repetition",
+    "environment": "busy workplace",
+    "intent_clarity": "clear from first sentence",
+    "caller_relationship": "the patient"
+   },
+   "record_hint": "appointment-appt-5005",
+   "started_at": "2026-12-14T11:58:21Z"
+  },
+  "defects": []
+ }
+}

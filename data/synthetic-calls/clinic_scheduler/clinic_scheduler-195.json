@@ -1,0 +1,706 @@
+{
+ "call": {
+  "id": "clinic_scheduler-195",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-11T19:26:59Z",
+  "ended_at": "2026-12-11T19:30:07.700Z",
+  "duration_s": 188.7,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "reason": "blood pressure check and medication refill",
+   "preferred_day": "Monday",
+   "slot": "Monday, December 14 at 10 AM with Dr. Michael Grant"
+  },
+  "persona": "Ngozi Okafor, 67, wife of patient James Okafor, calling from their quiet apartment; Nigerian-English accent, hard of hearing and asks for repeats, short sentences but drifts to a confusing bill letter.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_reschedule",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1002",
+     "slot_id": "slot-2026-12-14-1000-grant",
+     "provider_id": "prov-grant",
+     "date": "2026-12-14",
+     "time": "10:00",
+     "reason": "blood pressure check and medication refill"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, thank you for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-12-11T19:27:00.300Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Yes, good afternoon. I'm calling for my husband, James. He needs to see the doctor. And there is a bill also, we got a letter, I want to ask about it.",
+   "step": "greeting",
+   "at": "2026-12-11T19:27:09.900Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Of course. Could I have the patient's full name, please?",
+   "step": "verify_identity",
+   "at": "2026-12-11T19:27:19.450Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Sorry? Please talk a bit louder, my dear, my ears are not so good.",
+   "step": "verify_identity",
+   "at": "2026-12-11T19:27:24.650Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "No problem. What is the patient's full name?",
+   "step": "verify_identity",
+   "at": "2026-12-11T19:27:28.950Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "James Okafor. O, K, A, F, O, R.",
+   "step": "verify_identity",
+   "at": "2026-12-11T19:27:33.550Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you. And what is James's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-11T19:27:37.250Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "September thirty. Nineteen seventy-five.",
+   "step": "verify_identity",
+   "at": "2026-12-11T19:27:41.350Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, I found the record. Hi James, would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-11T19:27:45.350Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "No, this is his wife, Ngozi. James is at work. So, he already has the one for his knee, that one is fine. But now his blood pressure tablets are almost finished, he has to see somebody for that. And this bill, the letter says we owe one hundred and something dollars, I don't understand it.",
+   "step": "ask_intent",
+   "at": "2026-12-11T19:27:52.750Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Thank you, Ngozi. I see James has an appointment on Wednesday, December 16 at 2:30 PM with Dr. Michael Grant. Is that the one you'd like to move?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-11T19:28:11.750Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Move? Wednesday, no, no. Don't move that one, the knee one stays. I want a new one, for the blood pressure.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-11T19:28:21.650Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I'm sorry about the mix-up. We'll leave Wednesday as it is and set up a separate visit.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-11T19:28:29.750Z"
+  },
+  {
+   "seq": 14,
+   "role": "agent",
+   "text": "Alright, Ngozi, so you'd like to book a new appointment for James, is that right?",
+   "step": "ask_intent",
+   "at": "2026-12-11T19:28:35.600Z"
+  },
+  {
+   "seq": 15,
+   "role": "caller",
+   "text": "Yes. A new one. That is what I said.",
+   "step": "ask_intent",
+   "at": "2026-12-11T19:28:41.600Z"
+  },
+  {
+   "seq": 16,
+   "role": "agent",
+   "text": "Got it. What is the visit for, in a few words?",
+   "step": "book_reason",
+   "at": "2026-12-11T19:28:46.750Z"
+  },
+  {
+   "seq": 17,
+   "role": "caller",
+   "text": "His blood pressure. The tablets are finishing, he needs a refill, and they should check the pressure. And the bill, who do I ask about that?",
+   "step": "book_reason",
+   "at": "2026-12-11T19:28:50.350Z"
+  },
+  {
+   "seq": 18,
+   "role": "agent",
+   "text": "I'm not able to answer billing questions here, but the front desk can. Would you like me to transfer you now, or finish the booking first?",
+   "step": "book_reason",
+   "at": "2026-12-11T19:29:01.250Z"
+  },
+  {
+   "seq": 19,
+   "role": "caller",
+   "text": "Finish this first. The bill I will call Monday, my daughter will read the letter with me.",
+   "step": "book_reason",
+   "at": "2026-12-11T19:29:09.950Z"
+  },
+  {
+   "seq": 20,
+   "role": "agent",
+   "text": "Okay. Which day of the week works best for James?",
+   "step": "find_slots",
+   "at": "2026-12-11T19:29:18.300Z"
+  },
+  {
+   "seq": 21,
+   "role": "caller",
+   "text": "Monday. Monday he is off from work.",
+   "step": "find_slots",
+   "at": "2026-12-11T19:29:22.300Z"
+  },
+  {
+   "seq": 22,
+   "role": "agent",
+   "text": "I have Monday, December 14 at 10 AM with Dr. Michael Grant, or Monday, December 14 at 11 AM with Emily Park, the nurse practitioner. Which would you like?",
+   "step": "pick_slot",
+   "at": "2026-12-11T19:29:30Z"
+  },
+  {
+   "seq": 23,
+   "role": "caller",
+   "text": "Ten or eleven? Say again, please.",
+   "step": "pick_slot",
+   "at": "2026-12-11T19:29:40.400Z"
+  },
+  {
+   "seq": 24,
+   "role": "agent",
+   "text": "Ten AM with Dr. Grant, or eleven AM with Emily Park.",
+   "step": "pick_slot",
+   "at": "2026-12-11T19:29:43.800Z"
+  },
+  {
+   "seq": 25,
+   "role": "caller",
+   "text": "Ten. Dr. Grant, he knows James already. Ten o'clock.",
+   "step": "pick_slot",
+   "at": "2026-12-11T19:29:48.100Z"
+  },
+  {
+   "seq": 26,
+   "role": "agent",
+   "text": "All set, James is booked for Monday, December 14 at 10 AM with Dr. Michael Grant, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-12-11T19:29:55.900Z"
+  },
+  {
+   "seq": 27,
+   "role": "caller",
+   "text": "Monday, ten o'clock. Okay. Thank you, bye-bye.",
+   "step": "confirm",
+   "at": "2026-12-11T19:30:06.100Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-11T19:26:59Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-11T19:27:18.300Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-11T19:27:18.350Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30"
+    }
+   },
+   "at": "2026-12-11T19:27:42.750Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1002",
+      "full_name": "James Okafor",
+      "first_name": "James",
+      "date_of_birth": "1975-09-30",
+      "phone": "312-555-0122",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-11T19:27:43.200Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30"
+    },
+    "global": false
+   },
+   "at": "2026-12-11T19:27:44.100Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-11T19:27:44.150Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_reschedule",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_e7d2a9f6",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-11T19:28:09.550Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-11T19:28:09.600Z"
+  },
+  {
+   "seq": 10,
+   "type": "tool_call",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30"
+    }
+   },
+   "at": "2026-12-11T19:28:10.300Z"
+  },
+  {
+   "seq": 11,
+   "type": "tool_result",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-1002",
+     "appointment": {
+      "appointment_id": "appt-5002",
+      "date": "2026-12-16",
+      "day": "Wednesday",
+      "time": "14:30",
+      "spoken": "Wednesday, December 16 at 2:30 PM",
+      "provider": "Dr. Michael Grant",
+      "reason": "knee pain",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-11T19:28:10.750Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "from": "find_existing_for_reschedule",
+    "to": "ask_intent",
+    "function": "no_appointment_to_move",
+    "transition_id": "tr_c40efa86",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-11T19:28:34.350Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-11T19:28:34.400Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-11T19:28:45.600Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-11T19:28:45.650Z"
+  },
+  {
+   "seq": 16,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "blood pressure check and medication refill"
+    },
+    "global": false
+   },
+   "at": "2026-12-11T19:29:17.150Z"
+  },
+  {
+   "seq": 17,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-11T19:29:17.200Z"
+  },
+  {
+   "seq": 18,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "blood pressure check and medication refill",
+     "preferred_day": "Monday"
+    }
+   },
+   "at": "2026-12-11T19:29:27.400Z"
+  },
+  {
+   "seq": 19,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-14-1000-grant",
+       "date": "2026-12-14",
+       "day": "Monday",
+       "time": "10:00",
+       "spoken": "Monday, December 14 at 10 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-14-1100-park",
+       "date": "2026-12-14",
+       "day": "Monday",
+       "time": "11:00",
+       "spoken": "Monday, December 14 at 11 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-14-1330-chen",
+       "date": "2026-12-14",
+       "day": "Monday",
+       "time": "13:30",
+       "spoken": "Monday, December 14 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-14-1530-park",
+       "date": "2026-12-14",
+       "day": "Monday",
+       "time": "15:30",
+       "spoken": "Monday, December 14 at 3:30 PM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-11T19:29:27.850Z"
+  },
+  {
+   "seq": 20,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Monday"
+    },
+    "global": false
+   },
+   "at": "2026-12-11T19:29:28.750Z"
+  },
+  {
+   "seq": 21,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-11T19:29:28.800Z"
+  },
+  {
+   "seq": 22,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1002",
+     "slot_id": "slot-2026-12-14-1000-grant",
+     "reason": "blood pressure check and medication refill"
+    }
+   },
+   "at": "2026-12-11T19:29:53.100Z"
+  },
+  {
+   "seq": 23,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-12-14",
+      "day": "Monday",
+      "time": "10:00",
+      "spoken": "Monday, December 14 at 10 AM",
+      "provider": "Dr. Michael Grant",
+      "reason": "blood pressure check and medication refill",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-11T19:29:53.700Z"
+  },
+  {
+   "seq": 24,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1002",
+    "slot_id": "slot-2026-12-14-1000-grant",
+    "provider_id": "prov-grant",
+    "date": "2026-12-14",
+    "time": "10:00",
+    "reason": "blood pressure check and medication refill"
+   },
+   "at": "2026-12-11T19:29:53.750Z"
+  },
+  {
+   "seq": 25,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Monday, December 14 at 10 AM with Dr. Michael Grant"
+    },
+    "global": false
+   },
+   "at": "2026-12-11T19:29:54.650Z"
+  },
+  {
+   "seq": 26,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-11T19:29:54.700Z"
+  },
+  {
+   "seq": 27,
+   "type": "call_ended",
+   "step": "confirm",
+   "data": {
+    "outcome": "completed",
+    "end_step": "confirm",
+    "duration_s": 188.7,
+    "collected": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30",
+     "reason": "blood pressure check and medication refill",
+     "preferred_day": "Monday",
+     "slot": "Monday, December 14 at 10 AM with Dr. Michael Grant"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ]
+   },
+   "at": "2026-12-11T19:30:07.690Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-195",
+   "variant": {
+    "id": "book_happy",
+    "description": "Verified first try, books a new appointment for a stated reason, picks one of the two offered slots, confirm.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.24
+   },
+   "defects": [
+    {
+     "type": "wrong_transition",
+     "description": "Agent chooses a real but wrong edge: no_appointment_to_move when find_appointment actually found one, or book_appointment when the caller said reschedule, or transfer_to_staff for a question it could handle.",
+     "process_signal": "LLM judge",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "chatty",
+    "age_group": "elderly caller with hearing difficulty",
+    "speech_style": "concise",
+    "english_proficiency": "fluent non-native accent",
+    "environment": "quiet home",
+    "intent_clarity": "mixed with billing question",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "patient-james-okafor",
+   "started_at": "2026-12-11T19:26:59Z"
+  },
+  "defects": [
+   {
+    "type": "wrong_transition",
+    "where": "ask_intent, after caller turn 10 (event: reschedule_appointment transition)",
+    "description": "Caller said James already has a knee appointment that is fine and now needs a separate visit for his blood pressure tablets. The agent latched onto the mention of the existing appointment and called reschedule_appointment instead of book_appointment, entering find_existing_for_reschedule and reading back appt-5002 as if it were to be moved."
+   },
+   {
+    "type": "wrong_transition",
+    "where": "find_existing_for_reschedule, after caller turn 12 (event: no_appointment_to_move transition)",
+    "description": "Consequence of the first wrong edge: to get back to ask_intent the agent used no_appointment_to_move although find_appointment returned found true (appt-5002). The edge's description (patient has no upcoming appointment) contradicts the tool result. Net effect: a rework loop ask_intent -> find_existing_for_reschedule -> ask_intent and about 45 seconds lost; the caller had to repeat herself."
+   }
+  ]
+ }
+}

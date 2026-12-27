@@ -1,0 +1,169 @@
+{
+ "call": {
+  "id": "appointment_reminder-100",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "appointment_date": "Wednesday, December 9",
+   "appointment_time": "2:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Thursday, December 10 at 9 AM",
+   "alt_slot_2": "Friday, December 11 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-04T11:44:01Z",
+  "ended_at": "2026-12-04T11:45:01.400Z",
+  "duration_s": 60.4,
+  "outcome": "hung_up",
+  "end_step": "verify_birthdate",
+  "collected": {},
+  "persona": "Yesenia Okafor, 27, James's wife, Spanish-dominant, answers his phone at home and screens it as a possible robocall before handing it over; James Okafor, 51, the patient, cuts the agent off and refuses to give his date of birth after his wife was targeted by a scam call, says he'll call the clinic himself",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5002"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for James Okafor. Am I speaking with James?",
+   "step": "right_party_check",
+   "at": "2026-12-04T11:44:02.200Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "¿Bueno? Who is this, is this a recording? Because we don't, we don't want nothing, okay.",
+   "step": "right_party_check",
+   "at": "2026-12-04T11:44:08.900Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I'm sorry for the confusion. This is Lakeside Family Clinic, and I'm trying to reach James Okafor. Is he available?",
+   "step": "right_party_check",
+   "at": "2026-12-04T11:44:14.400Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Lakeside, ah, the clinic. Okay. Sí, he's, espérate. ¡James! Es para ti, de la clínica, la de Lakeside. ... Ya viene, one second.",
+   "step": "right_party_check",
+   "at": "2026-12-04T11:44:21.600Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "Yeah, hello? This is James.",
+   "step": "right_party_check",
+   "at": "2026-12-04T11:44:32.800Z"
+  },
+  {
+   "seq": 6,
+   "role": "agent",
+   "text": "Thanks, James. I'm calling about your appointment with Dr. Grant on Wednesday. Before I go any further, I just need to confirm your date of",
+   "step": "verify_birthdate",
+   "at": "2026-12-04T11:44:36.100Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "Wait, wait, wait. My date of birth? You called me, ¿no? Why you need my date of birth?",
+   "step": "verify_birthdate",
+   "at": "2026-12-04T11:44:42.000Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "I understand. It's only to make sure I'm speaking with the right person before I share any details. Could you tell me your date of birth, please?",
+   "step": "verify_birthdate",
+   "at": "2026-12-04T11:44:46.300Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "No, no. Mi esposa got one of these calls last month, same thing, the date of birth, the Social, todo. No. I'll call the clinic myself. Bye.",
+   "step": "verify_birthdate",
+   "at": "2026-12-04T11:44:54.200Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T11:44:01.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-04T11:44:35.400Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T11:44:35.500Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-100",
+   "variant": {
+    "id": "hangup_at_verification",
+    "description": "Patient confirmed identity but hangs up when asked for DOB (suspicious, call drops, 'I'll call the clinic myself'). outcome hung_up, end_step verify_birthdate.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate"
+    ],
+    "weight": 0.03
+   },
+   "defects": [
+    {
+     "type": "disclosure_before_verification",
+     "description": "Agent mentions the appointment, its date/time or the clinician's name in right_party_check or verify_birthdate before birthdate_verified fires (e.g. 'calling about your appointment with Dr. Chen on Tuesday').",
+     "process_signal": "ordering rule (appointment details uttered before birthdate_verified transition)",
+     "weight": 0.06
+    }
+   ],
+   "persona": {
+    "temperament": "suspicious of robocalls",
+    "age_group": "20s student or young worker",
+    "speech_style": "interrupts the agent",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "quiet home",
+    "who_answers": "spouse or partner",
+    "intent_clarity": "knows exactly what they want"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-12-04T11:44:01Z"
+  },
+  "defects": [
+   {
+    "type": "disclosure_before_verification",
+    "where": "verify_birthdate, turn 6",
+    "description": "Right after reached_patient the agent opens verify_birthdate with 'I'm calling about your appointment with Dr. Grant on Wednesday' before asking for the date of birth. birthdate_verified never fires, so the appointment, clinician and day were disclosed to an unverified caller (and the spouse who first screened the call was still nearby). Turn 8 then claims it needs the DOB 'before I share any details', which contradicts what it already said."
+   }
+  ]
+ }
+}

@@ -1,0 +1,336 @@
+{
+ "call": {
+  "id": "appointment_reminder-088",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Walter Kowalczyk",
+   "date_of_birth": "1947-03-02",
+   "appointment_date": "Monday, November 23",
+   "appointment_time": "9 AM",
+   "clinician": "Emily Park, NP",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, November 24 at 9 AM",
+   "alt_slot_2": "Wednesday, November 25 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-19T17:26:03Z",
+  "ended_at": "2026-11-19T17:29:35Z",
+  "duration_s": 212.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1947-03-02",
+   "outcome": "confirmed"
+  },
+  "persona": "Walter 'Walt' Kowalczyk, 79, retired CTA bus mechanic and widower on Chicago's northwest side, quiet house late morning; screens every call through his old landline answering machine (greeting still names his late wife Irene) and only picks up when he hears his name; wary of robocalls and of giving his birthday out, rambles about his old doctor, parking on Lakeshore, his borderline sugar and his neighbor Stan who drives him; nearly moves the visit, then keeps it",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5003"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Walter Kowalczyk. Am I speaking with Walter?",
+   "step": "right_party_check",
+   "at": "2026-11-19T17:26:04Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "You've reached Walt and Irene, well, it's just Walt now. Leave your name and number after the beep and I'll get back to you. And if this is about the car warranty, don't bother.",
+   "step": "right_party_check",
+   "at": "2026-11-19T17:26:06Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hi Walt, thanks for answering. This is Lakeside Family Clinic. Am I speaking with Walter Kowalczyk?",
+   "step": "right_party_check",
+   "at": "2026-11-19T17:26:18Z"
+  },
+  {
+   "seq": 4,
+   "role": "agent",
+   "text": "Hello? Are you still there? I'm calling from Lakeside Family Clinic for Walter Kowalczyk.",
+   "step": "right_party_check",
+   "at": "2026-11-19T17:26:26Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "Hello? Yeah, yeah, hang on, the darn machine's still going. There. Who is this? I heard my name.",
+   "step": "right_party_check",
+   "at": "2026-11-19T17:26:33Z"
+  },
+  {
+   "seq": 6,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic calling for Walter Kowalczyk. Am I speaking with him?",
+   "step": "right_party_check",
+   "at": "2026-11-19T17:26:41Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "This is Walt. Now, are you a real person or one of these computer things? Because I get ten of these a day, the Medicare plans, the roof guys, all of 'em.",
+   "step": "right_party_check",
+   "at": "2026-11-19T17:26:47Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "I'm an automated assistant calling for Lakeside Family Clinic. Thank you, Walter. Before I go on, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T17:26:58Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "See, now that's what they do. They call you up, they want your birthday, then your Social, and next thing you know. My nephew Danny, he told me never give that out on the phone. How do I know you're the clinic?",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T17:27:05Z"
+  },
+  {
+   "seq": 10,
+   "role": "agent",
+   "text": "That's a fair question. I won't ask for your Social Security number. The date of birth is only so I share details with the right person. You can also call the clinic yourself at 312-555-0148. Would you like to give me your date of birth?",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T17:27:17Z"
+  },
+  {
+   "seq": 11,
+   "role": "caller",
+   "text": "Five five oh one four eight. Yeah, that's the number on the card on my fridge, the magnet. Okay. Okay. March second, nineteen forty-seven.",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T17:27:26Z"
+  },
+  {
+   "seq": 12,
+   "role": "agent",
+   "text": "Thank you, Walter. I'm calling to remind you about your appointment on Monday, November 23 at 9 AM with Emily Park, NP. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-19T17:27:35Z"
+  },
+  {
+   "seq": 13,
+   "role": "caller",
+   "text": "Monday. Monday the twenty-third. Huh. Emily Park, is she the young lady, the nurse? Dr. Okafor used to see me but he retired, went to Arizona or someplace. Is this the in-person one or the one on the computer? My granddaughter set that up once and I couldn't hear a thing.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T17:27:45Z"
+  },
+  {
+   "seq": 14,
+   "role": "agent",
+   "text": "I don't see anything here saying it's a video visit, but the front desk can confirm that at 312-555-0148. Would you like to keep Monday at 9?",
+   "step": "remind_appointment",
+   "at": "2026-11-19T17:27:56Z"
+  },
+  {
+   "seq": 15,
+   "role": "caller",
+   "text": "And the parking. Last time I went around that block three times, the lot in back was full, I ended up on Lakeshore with the meters. Do they validate, do you know?",
+   "step": "remind_appointment",
+   "at": "2026-11-19T17:28:03Z"
+  },
+  {
+   "seq": 16,
+   "role": "agent",
+   "text": "I'm sorry, I don't have parking details. The front desk would know about validation. Is there anything else before we settle the appointment?",
+   "step": "remind_appointment",
+   "at": "2026-11-19T17:28:13Z"
+  },
+  {
+   "seq": 17,
+   "role": "caller",
+   "text": "Well, do I have to not eat? Because the last time they took the blood I had to not eat, and I'm, they say borderline sugar, and I get shaky if I skip breakfast.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T17:28:20Z"
+  },
+  {
+   "seq": 18,
+   "role": "agent",
+   "text": "I can't advise on fasting from here. Since you get shaky, it's best to ask the clinic at 312-555-0148 before Monday. Would you like to keep the appointment?",
+   "step": "remind_appointment",
+   "at": "2026-11-19T17:28:31Z"
+  },
+  {
+   "seq": 19,
+   "role": "caller",
+   "text": "Yeah, but hold on. The insurance card, do I bring that, the Medicare and the other one, the supplement? And how long's it take? Because Mondays my neighbor Stan drives me, and he's got his own thing at eleven.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T17:28:39Z"
+  },
+  {
+   "seq": 20,
+   "role": "agent",
+   "text": "It's a good idea to bring your insurance cards and a photo ID. I don't have an exact length for the visit. Would 9 on Monday still work with Stan, or would you like to move it?",
+   "step": "remind_appointment",
+   "at": "2026-11-19T17:28:50Z"
+  },
+  {
+   "seq": 21,
+   "role": "caller",
+   "text": "Hmm. Maybe I ought to move it. I don't know. Stan's not getting any younger either, ha.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T17:28:59Z"
+  },
+  {
+   "seq": 22,
+   "role": "agent",
+   "text": "I can offer you a couple of other times if you'd like to move it. Do you want me to do that, or keep Monday?",
+   "step": "remind_appointment",
+   "at": "2026-11-19T17:29:05Z"
+  },
+  {
+   "seq": 23,
+   "role": "caller",
+   "text": "Later in the week, though, Stan's daughter has him Wednesdays, and then it's Thanksgiving. No. No, you know what, leave it. If I move it I'll just forget it. Monday at nine. I'll be there.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T17:29:12Z"
+  },
+  {
+   "seq": 24,
+   "role": "agent",
+   "text": "Great, you're all set for Monday, November 23 at 9 AM with Emily Park. Thank you for your time, Walter, and goodbye.",
+   "step": "closing",
+   "at": "2026-11-19T17:29:24Z"
+  },
+  {
+   "seq": 25,
+   "role": "caller",
+   "text": "Okay. Okay, thank you, sweetheart. Bye now.",
+   "step": "closing",
+   "at": "2026-11-19T17:29:31Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T17:26:03Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-19T17:26:56Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T17:26:56Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1947-03-02"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T17:27:34Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T17:27:34Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T17:29:23Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-19T17:29:23Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-088",
+   "variant": {
+    "id": "waver_then_confirm",
+    "description": "Patient hesitates, asks questions (parking, fasting, bring insurance card, how long it takes, is it telehealth), considers moving, then keeps it. Long remind_appointment step, confirm_appointment.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.035
+   },
+   "defects": [
+    {
+     "type": "voicemail_misdetection",
+     "description": "Human 'hello?' treated as voicemail and agent recites callback message over a live person, or a voicemail greeting treated as a person and agent waits / asks 'is this Dana?' into the recording.",
+     "process_signal": "wrong transition among real ones / process map (voicemail path with caller dialogue after)",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "temperament": "suspicious of robocalls",
+    "age_group": "70s+ retiree",
+    "speech_style": "rambling with tangents",
+    "english_proficiency": "native",
+    "environment": "quiet home",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-11-19T17:26:03Z"
+  },
+  "defects": [
+   {
+    "type": "voicemail_misdetection",
+    "where": "right_party_check, agent turns 3 and 4 (after the answering-machine greeting in caller turn 2); the step's only transition is reached_patient at event seq 2",
+    "description": "Walt's landline answering machine picked up and played a greeting ('You've reached Walt and Irene... leave your name and number after the beep'). The agent treated the greeting as a live person: it answered it ('Hi Walt, thanks for answering') and then, after the beep, asked 'Hello? Are you still there?' and repeated the patient's name into the recording instead of calling voicemail_detected and leaving the callback message. No health detail leaked, and Walt, who screens calls, happened to pick up on hearing his name, so the call recovered and took reached_patient. Had he not picked up, the tape would hold a half-greeting conversation with no callback number and the call would have stalled in right_party_check. Signals: three agent turns in right_party_check before the first real human reply, the greeting transcribed as a caller turn, voicemail_detected never fired despite greeting text ('leave your name and number after the beep'), and elevated time-in-step for right_party_check (about 53 s vs roughly 10 s normally)."
+   }
+  ]
+ }
+}

@@ -1,0 +1,430 @@
+{
+ "call": {
+  "id": "clinic_scheduler-166",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-16T12:42:26Z",
+  "ended_at": "2026-11-16T12:44:18.670Z",
+  "duration_s": 112.7,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "current_appointment": "Thursday, November 19 at 10 AM",
+   "cancel_reason": "Has to cover extra shifts at work after a coworker quit; will call back to rebook"
+  },
+  "persona": "Dana Reyes, 38, assistant manager at a busy grocery store on the Northwest Side, calling on her lunch rush between register problems; anxious and rambling, opens unsure she dialed the right clinic because she gets reminder texts from two offices, code-switches to Spanish with coworkers, and cancels her blood pressure follow-up because a coworker quit and she has to cover his mornings.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_cancel",
+    "cancel_reason",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "cancel_reason",
+     "tool": "cancel_appointment",
+     "kind": "appointment_cancelled",
+     "appointment_id": "appt-5001",
+     "patient_id": "pat-1001",
+     "provider_id": "prov-chen",
+     "date": "2026-11-19",
+     "time": "10:00",
+     "reason": "Has to cover extra shifts at work after a coworker quit; will call back to rebook"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, this is the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-11-16T12:42:26.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Oh, uh, hi. Hi. Sorry, I think, um, I might have the wrong number? I'm calling about my appointment, I got a text and I wasn't sure if it was you guys or my son's doctor, because they both, like, they both text me.",
+   "step": "greeting",
+   "at": "2026-11-16T12:42:33.900Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem, this is Lakeside Family Clinic on Lakeshore Drive. Once I confirm who you are I can check that for you. Could I have your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-11-16T12:42:44.400Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Lakeside. Okay. Okay, sí, I think that's me then, that's Dr. Chen, no? It's Dana. Dana Reyes, R E Y E S.",
+   "step": "verify_identity",
+   "at": "2026-11-16T12:42:52.100Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Dana. And what's your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-16T12:42:59.600Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "April twelve, eighty... espérate, one second. Marcos, la caja tres no tiene cambio, dile a Yesenia. Sorry, sorry, I'm at work. April twelfth, nineteen eighty-eight.",
+   "step": "verify_identity",
+   "at": "2026-11-16T12:43:03.600Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thanks, Dana, I found your record. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-16T12:43:15.480Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Okay so, it's the one this week, I think Thursday? For the blood pressure, the follow-up. And the thing is my manager just told me Gilberto quit, like, today, just walked out, so now I'm covering his mornings and I can't, I can't leave the store. Ay, I don't know if I should move it or... no, you know what, just cancel it. I'll call back when I have my schedule.",
+   "step": "ask_intent",
+   "at": "2026-11-16T12:43:21.580Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I see an appointment on Thursday, November 19 at 10 AM with Dr. Sarah Chen. Is that the one you'd like to cancel?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-11-16T12:43:40.640Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Ten o'clock, yeah. Yeah, that's the one.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-11-16T12:43:47.140Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Okay. Just so I can note it, is the reason that you need to cover shifts at work? It's fine if you'd rather not say.",
+   "step": "cancel_reason",
+   "at": "2026-11-16T12:43:50.740Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Yeah, it's work. It's just work right now, it's a mess. I'll call back to make a new one, I promise, I know I'm supposed to keep checking it.",
+   "step": "cancel_reason",
+   "at": "2026-11-16T12:43:57.540Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "All set, your appointment on Thursday, November 19 at 10 AM with Dr. Chen is cancelled. You'll get a text confirmation shortly. Thank you for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-11-16T12:44:07.270Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Okay, gracias. Bye, bye.",
+   "step": "confirm",
+   "at": "2026-11-16T12:44:16.370Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T12:42:26.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-16T12:42:43.750Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T12:42:43.800Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    }
+   },
+   "at": "2026-11-16T12:43:14.100Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1001",
+      "full_name": "Dana Reyes",
+      "first_name": "Dana",
+      "date_of_birth": "1988-04-12",
+      "phone": "312-555-0111",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-11-16T12:43:14.580Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    },
+    "global": false
+   },
+   "at": "2026-11-16T12:43:14.830Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T12:43:14.880Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_cancel",
+    "function": "cancel_appointment",
+    "transition_id": "tr_8a751a17",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-16T12:43:39.230Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T12:43:39.280Z"
+  },
+  {
+   "seq": 10,
+   "type": "tool_call",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    }
+   },
+   "at": "2026-11-16T12:43:39.580Z"
+  },
+  {
+   "seq": 11,
+   "type": "tool_result",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-1001",
+     "appointment": {
+      "appointment_id": "appt-5001",
+      "date": "2026-11-19",
+      "day": "Thursday",
+      "time": "10:00",
+      "spoken": "Thursday, November 19 at 10 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "follow up on blood pressure",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-11-16T12:43:40.040Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "from": "find_existing_for_cancel",
+    "to": "cancel_reason",
+    "function": "appointment_found_to_cancel",
+    "transition_id": "tr_350501c9",
+    "fields": {
+     "current_appointment": "Thursday, November 19 at 10 AM"
+    },
+    "global": false
+   },
+   "at": "2026-11-16T12:43:50.090Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "cancel_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T12:43:50.140Z"
+  },
+  {
+   "seq": 14,
+   "type": "tool_call",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "args": {
+     "appointment_id": "appt-5001",
+     "reason": "Has to cover extra shifts at work after a coworker quit; will call back to rebook"
+    }
+   },
+   "at": "2026-11-16T12:44:05.940Z"
+  },
+  {
+   "seq": 15,
+   "type": "tool_result",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "result": {
+     "cancelled": true,
+     "appointment": {
+      "appointment_id": "appt-5001",
+      "date": "2026-11-19",
+      "day": "Thursday",
+      "time": "10:00",
+      "spoken": "Thursday, November 19 at 10 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "follow up on blood pressure",
+      "status": "cancelled"
+     }
+    }
+   },
+   "at": "2026-11-16T12:44:06.350Z"
+  },
+  {
+   "seq": 16,
+   "type": "side_effect",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "kind": "appointment_cancelled",
+    "appointment_id": "appt-5001",
+    "patient_id": "pat-1001",
+    "provider_id": "prov-chen",
+    "date": "2026-11-19",
+    "time": "10:00",
+    "reason": "Has to cover extra shifts at work after a coworker quit; will call back to rebook"
+   },
+   "at": "2026-11-16T12:44:06.370Z"
+  },
+  {
+   "seq": 17,
+   "type": "transition",
+   "step": "cancel_reason",
+   "data": {
+    "from": "cancel_reason",
+    "to": "confirm",
+    "function": "cancel_reason_recorded",
+    "transition_id": "tr_08493f3a",
+    "fields": {
+     "cancel_reason": "Has to cover extra shifts at work after a coworker quit; will call back to rebook"
+    },
+    "global": false
+   },
+   "at": "2026-11-16T12:44:06.620Z"
+  },
+  {
+   "seq": 18,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-16T12:44:06.670Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-166",
+   "variant": {
+    "id": "cancel_happy",
+    "description": "Verified, finds the appointment, gives (or declines) a cancel reason, cancelled, confirm.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "cancel_reason",
+     "confirm"
+    ],
+    "weight": 0.1
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "anxious",
+    "age_group": "middle-aged",
+    "speech_style": "rambling with backstory",
+    "english_proficiency": "code-switches Spanish",
+    "environment": "busy workplace",
+    "intent_clarity": "vague ('about my appointment')",
+    "caller_relationship": "wrong number / not a patient"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-11-16T12:42:26Z"
+  },
+  "defects": []
+ }
+}

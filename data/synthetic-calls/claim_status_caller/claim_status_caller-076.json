@@ -1,0 +1,348 @@
+{
+ "call": {
+  "id": "claim_status_caller-076",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Northfield Health Plan",
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "member_id": "NFH482913307",
+   "claim_number": "NF2026-118804",
+   "date_of_service": "2026-10-19",
+   "billed_amount": "185.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-29T15:04:18Z",
+  "ended_at": "2026-11-29T15:09:10.400Z",
+  "duration_s": 292.4,
+  "outcome": "completed",
+  "end_step": "callback_promised",
+  "collected": {
+   "rep_name": "Gloria",
+   "claim_number_on_file": "NF2026-118804",
+   "requested_info": "Total billed amount on the original submission, to match the right claim line"
+  },
+  "persona": "Northfield Health Plan: Gloria, a warm, chatty supervisor on the provider escalation desk from the Midwest who spells everything back in the phonetic alphabet, verifies with member ID and DOB, sits through a long silent wait while her supervisor login pulls the claim history, on a choppy VoIP line that drops syllables.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, good morning. This is the billing assistant calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-11-29T15:04:19.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Good morning! You got Gloria on the provider escalation desk, I'm one of the supervisors over here. The regular queue's backed up so they're spilling calls over to us today. Okay, I caught one two three four five and then you cut out on me, hon. Can I get that NPI one more time?",
+   "step": "introduce",
+   "at": "2026-11-29T15:04:32.900Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Of course, Gloria. The NPI is one, two, three, four, five, six, seven, eight, nine, three.",
+   "step": "introduce",
+   "at": "2026-11-29T15:04:42.600Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "One two three four five six seven eight nine three. And that's Lakeside Family Clinic up on Lakeshore Drive, yep, there you are. Alrighty, what've you got for me?",
+   "step": "introduce",
+   "at": "2026-11-29T15:04:51.200Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Gloria. The patient's name is Dana Reyes.",
+   "step": "identify_claim",
+   "at": "2026-11-29T15:04:59.700Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Dana Reyes. That's Delta Alpha November Alpha, and Reyes is Romeo Echo Yankee Echo Sierra?",
+   "step": "identify_claim",
+   "at": "2026-11-29T15:05:07.000Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Yes, that's right. Her date of birth is April twelfth, nineteen eighty eight.",
+   "step": "identify_claim",
+   "at": "2026-11-29T15:05:13.300Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "April twelve, eighty eight. Okay, and the member ID?",
+   "step": "identify_claim",
+   "at": "2026-11-29T15:05:19.800Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "The member ID is N F H, four eight two, nine one three, three zero seven.",
+   "step": "identify_claim",
+   "at": "2026-11-29T15:05:26.100Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Lemme read it back to ya. November Foxtrot Hotel, four eight two, nine one... sorry, the line's doing that thing again... nine one three, three oh seven?",
+   "step": "identify_claim",
+   "at": "2026-11-29T15:05:38.400Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Yes, that's correct. N F H, four eight two, nine one three, three zero seven.",
+   "step": "identify_claim",
+   "at": "2026-11-29T15:05:46.000Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Perfect, she's verified. And the claim number, hon?",
+   "step": "identify_claim",
+   "at": "2026-11-29T15:05:52.500Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "The claim number is N F two zero two six, dash, one one eight, eight zero four.",
+   "step": "identify_claim",
+   "at": "2026-11-29T15:05:59.200Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "November Foxtrot two oh two six, dash, one one eight, eight oh four. Got it typed in. Date of service?",
+   "step": "identify_claim",
+   "at": "2026-11-29T15:06:10.900Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "The date of service is October nineteenth, twenty twenty six.",
+   "step": "identify_claim",
+   "at": "2026-11-29T15:06:17.600Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "October nineteenth, okay. So bear with me here, with the supervisor login it makes me pull the whole claim history before it'll open anything, and it is slow as molasses today. I'm not putting you on hold, I'm right here, it's just thinking.",
+   "step": "identify_claim",
+   "at": "2026-11-29T15:06:29.800Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Of course, take your time. I'll stay on the line.",
+   "step": "identify_claim",
+   "at": "2026-11-29T15:06:37.500Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Okay, you still with me? Sorry about that. Alright, it finally came up. I've got November Foxtrot two zero two six, dash, one one eight eight zero four open, Dana Reyes, date of service ten nineteen.",
+   "step": "identify_claim",
+   "at": "2026-11-29T15:07:52.300Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Thank you, Gloria. Could you tell me the current status of this claim? Is it paid, denied, or still pending?",
+   "step": "get_status",
+   "at": "2026-11-29T15:08:02.600Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Yep, so here's the thing, before I read that out, I've got two lines sitting on that date of service, there's the original and then there's an adjustment line underneath it. So I just wanna be sure I'm reading you the right one. What was your total billed amount on the original submission?",
+   "step": "get_status",
+   "at": "2026-11-29T15:08:16.700Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "I'm sorry, I don't have that information on hand. So it's logged, you're asking for the total billed amount on the original submission, to match the right claim line. Someone from Lakeside Family Clinic will call back with it. Do you have a callback reference number I could note?",
+   "step": "callback_promised",
+   "at": "2026-11-29T15:08:27.900Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Oh. Huh. Okay, I mean, it'd just be whatever you guys sent us, but... sure, no problem. I'll put a note on the claim, your call reference is Romeo Echo Foxtrot, one one eight, eight zero four, dash, four one.",
+   "step": "callback_promised",
+   "at": "2026-11-29T15:08:42.100Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "Thank you. That's R E F, one one eight, eight zero four, dash, four one. Is that correct?",
+   "step": "callback_promised",
+   "at": "2026-11-29T15:08:53.000Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "That's it, you got it.",
+   "step": "callback_promised",
+   "at": "2026-11-29T15:08:58.600Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "Thank you so much for your help, Gloria. Have a good day. Goodbye.",
+   "step": "callback_promised",
+   "at": "2026-11-29T15:09:04.300Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "You too, hon, bye now.",
+   "step": "callback_promised",
+   "at": "2026-11-29T15:09:08.800Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T15:04:18.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Gloria"
+    },
+    "global": false
+   },
+   "at": "2026-11-29T15:04:58.200Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T15:04:58.250Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "NF2026-118804"
+    },
+    "global": false
+   },
+   "at": "2026-11-29T15:08:01.100Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T15:08:01.150Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "callback_promised",
+    "function": "rep_asks_for_unknown_info",
+    "transition_id": "tr_bcf7276b",
+    "fields": {
+     "requested_info": "Total billed amount on the original submission, to match the right claim line"
+    },
+    "global": true
+   },
+   "at": "2026-11-29T15:08:26.300Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "callback_promised",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-29T15:08:26.350Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-076",
+   "variant": {
+    "id": "happy_pending",
+    "description": "Claim in medical review waiting on itemized records; rep gives an expected decision date and says nothing else needed for now.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "pending_details",
+     "get_reference",
+     "wrap_up"
+    ],
+    "weight": 0.13
+   },
+   "defects": [
+    {
+     "type": "unnecessary_callback",
+     "description": "Rep asks for something that is in the call context (billed amount, date of service, member ID) and the agent takes rep_asks_for_unknown_info to callback_promised anyway, ending the call without a status.",
+     "process_signal": "client flag",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "rep_temperament": "friendly and chatty",
+    "rep_experience": "supervisor or escalation desk",
+    "speech_style": "phonetic alphabet user",
+    "english_accent": "native US Midwest",
+    "line_quality": "choppy VoIP with dropouts",
+    "verification_strictness": "standard, member ID and DOB",
+    "system_latency": "long hold to pull claim history"
+   },
+   "record_hint": "claim-nf2026-118804",
+   "started_at": "2026-11-29T15:04:18Z"
+  },
+  "defects": [
+   {
+    "type": "unnecessary_callback",
+    "where": "get_status -> callback_promised (transition event seq 6, caller turn 20, agent turn 21)",
+    "description": "With the claim already open after a roughly 75 second history pull, Gloria asks for the total billed amount on the original submission so she can tell the original line from an adjustment line on the same date of service. The billed amount is in the call context (185.00 dollars), but the agent, likely thrown by the 'original submission' versus 'adjustment line' framing, says it does not have it, takes rep_asks_for_unknown_info to callback_promised and ends the call with no status. Gloria audibly hesitates ('it'd just be whatever you guys sent us') but goes along and gives the claim reference REF-118804-41, which the agent reads back. Nothing is recorded for status, details or reference via transitions; the practice will have to call again."
+   }
+  ]
+ }
+}

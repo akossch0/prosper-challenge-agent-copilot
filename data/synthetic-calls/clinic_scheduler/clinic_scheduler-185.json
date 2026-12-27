@@ -1,0 +1,731 @@
+{
+ "call": {
+  "id": "clinic_scheduler-185",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-25T09:38:54Z",
+  "ended_at": "2026-11-25T09:41:18Z",
+  "duration_s": 144.0,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Robert Kim",
+   "date_of_birth": "1960-11-22",
+   "reason": "lower back pain after lifting boxes",
+   "preferred_day": "Monday",
+   "slot": "Monday, November 30 at 1:30 PM with Emily Park, NP"
+  },
+  "persona": "Sun-ja Kim, 68, wife of patient Robert Kim, calling from the family's busy dry cleaning shop between customers; Korean-born, fluent English with a strong accent, hard of hearing, packs several details into each answer and also wants to ask about a Bluecrest billing letter.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "verify_identity",
+    "verify_identity",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1004",
+     "slot_id": "slot-2026-11-30-1330-park",
+     "provider_id": "prov-park",
+     "date": "2026-11-30",
+     "time": "13:30",
+     "reason": "lower back pain after lifting boxes"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, thank you for calling Lakeside Family Clinic, this is the scheduling assistant. I'll need to confirm who you are first, so what can I help you with today?",
+   "step": "greeting",
+   "at": "2026-11-25T09:38:55.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yes, hello, hello. This is for my husband, Robert Kim, he needs to see the doctor for his back, and also, I have a question, we got a letter from Bluecrest about the bill from before, I don't understand it. Sorry, it's very loud here, we are at the shop.",
+   "step": "greeting",
+   "at": "2026-11-25T09:39:05Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I'm sorry to hear about his back, and I can help book that. I can't look into billing letters, but the front desk can. First, can you tell me the patient's full name?",
+   "step": "verify_identity",
+   "at": "2026-11-25T09:39:09.650Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Robert Kim. K, I, M. His birthday is eleven, twenty-two, nineteen sixty.",
+   "step": "verify_identity",
+   "at": "2026-11-25T09:39:16.850Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. Just to be sure, what is his date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-25T09:39:19.950Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "November. Twenty-two. Nineteen sixty.",
+   "step": "verify_identity",
+   "at": "2026-11-25T09:39:24.750Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I'm sorry, I couldn't find a match. Could you please repeat the full name and date of birth, spelling out anything if needed?",
+   "step": "verify_identity",
+   "at": "2026-11-25T09:39:29.450Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "What? Couldn't find? He comes there, Dr. Chen sees him. Okay. Kim, Robert. November twenty-second, nineteen sixty. Kim is last name.",
+   "step": "verify_identity",
+   "at": "2026-11-25T09:39:39.300Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I'm sorry, I'm still not finding a match. Could you give me the full name one more time?",
+   "step": "verify_identity",
+   "at": "2026-11-25T09:39:44.300Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Sorry, say again? ... The name? Okay, his Korean name is Dong-hyun, Kim Dong-hyun, but Robert, Robert he uses for everything. Robert Dong-hyun Kim. Aigo, this is taking long, I have customers.",
+   "step": "verify_identity",
+   "at": "2026-11-25T09:39:54.550Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Thank you, and his date of birth is November twenty-second, nineteen sixty?",
+   "step": "verify_identity",
+   "at": "2026-11-25T09:39:58.150Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Yes, yes. Twenty-two.",
+   "step": "verify_identity",
+   "at": "2026-11-25T09:40:00.350Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I'm sorry about the wait. The date of birth looks right, so it may be how the name is entered. Could you say just his first and last name the way it appears on his insurance card?",
+   "step": "verify_identity",
+   "at": "2026-11-25T09:40:06.450Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Four times I am saying this. Robert. Kim. Robert Kim. Same like the card.",
+   "step": "verify_identity",
+   "at": "2026-11-25T09:40:13.300Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Thank you, I found Robert's record, and I'm sorry that took a while. Would you like to book a new appointment for Robert, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-25T09:40:19.650Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "New one. New. Like I said, for his back.",
+   "step": "ask_intent",
+   "at": "2026-11-25T09:40:23.550Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Got it. In a few words, what is the visit for?",
+   "step": "book_reason",
+   "at": "2026-11-25T09:40:27.200Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "His lower back. He lift the boxes, the delivery boxes, last week, and now he can't bend, he is walking like old man. Well, he is old man, but, you know.",
+   "step": "book_reason",
+   "at": "2026-11-25T09:40:35.900Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Thank you. Which day of the week works best for Robert?",
+   "step": "find_slots",
+   "at": "2026-11-25T09:40:39.950Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Monday. Monday the shop is closed. Is better Monday.",
+   "step": "find_slots",
+   "at": "2026-11-25T09:40:44.350Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "I have Monday, November 30 at 9 AM, or Monday, November 30 at 1:30 PM, both with Emily Park, the nurse practitioner. Which would you like?",
+   "step": "pick_slot",
+   "at": "2026-11-25T09:40:51.500Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Nine or one-thirty? ... Sorry, one more time?",
+   "step": "pick_slot",
+   "at": "2026-11-25T09:40:55.100Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "Monday at 9 in the morning, or Monday at 1:30 in the afternoon.",
+   "step": "pick_slot",
+   "at": "2026-11-25T09:40:58.400Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "One-thirty. Afternoon. Morning he is too stiff, he can't drive.",
+   "step": "pick_slot",
+   "at": "2026-11-25T09:41:03.100Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "You're all set: Robert is booked for Monday, November 30 at 1:30 PM with Emily Park, and a text confirmation will follow. For the Bluecrest letter, please call the front desk. Thank you for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-11-25T09:41:12.800Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "Okay, okay. Monday one-thirty, front desk for the letter. Thank you, bye-bye.",
+   "step": "confirm",
+   "at": "2026-11-25T09:41:16.900Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T09:38:54Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-25T09:39:06.200Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T09:39:06.250Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-02"
+    }
+   },
+   "at": "2026-11-25T09:39:25.850Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-11-25T09:39:26.450Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-25T09:39:29.850Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T09:39:29.900Z"
+  },
+  {
+   "seq": 8,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Kim Robert",
+     "date_of_birth": "1960-11-22"
+    }
+   },
+   "at": "2026-11-25T09:39:40.600Z"
+  },
+  {
+   "seq": 9,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-11-25T09:39:41.100Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-25T09:39:44.700Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T09:39:44.750Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Robert Dong-hyun Kim",
+     "date_of_birth": "1960-11-22"
+    }
+   },
+   "at": "2026-11-25T09:40:01.350Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-11-25T09:40:01.850Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-25T09:40:06.850Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T09:40:06.900Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    }
+   },
+   "at": "2026-11-25T09:40:14.500Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1004",
+      "full_name": "Robert Kim",
+      "first_name": "Robert",
+      "date_of_birth": "1960-11-22",
+      "phone": "312-555-0144",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-11-25T09:40:15.000Z"
+  },
+  {
+   "seq": 18,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    },
+    "global": false
+   },
+   "at": "2026-11-25T09:40:15.800Z"
+  },
+  {
+   "seq": 19,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T09:40:15.850Z"
+  },
+  {
+   "seq": 20,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-25T09:40:24.550Z"
+  },
+  {
+   "seq": 21,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T09:40:24.600Z"
+  },
+  {
+   "seq": 22,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "lower back pain after lifting boxes"
+    },
+    "global": false
+   },
+   "at": "2026-11-25T09:40:37.000Z"
+  },
+  {
+   "seq": 23,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T09:40:37.050Z"
+  },
+  {
+   "seq": 24,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "lower back pain after lifting boxes",
+     "preferred_day": "Monday"
+    }
+   },
+   "at": "2026-11-25T09:40:45.250Z"
+  },
+  {
+   "seq": 25,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-11-30-0900-park",
+       "date": "2026-11-30",
+       "day": "Monday",
+       "time": "09:00",
+       "spoken": "Monday, November 30 at 9 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-30-1330-park",
+       "date": "2026-11-30",
+       "day": "Monday",
+       "time": "13:30",
+       "spoken": "Monday, November 30 at 1:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-30-1430-chen",
+       "date": "2026-11-30",
+       "day": "Monday",
+       "time": "14:30",
+       "spoken": "Monday, November 30 at 2:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-11-30-1530-grant",
+       "date": "2026-11-30",
+       "day": "Monday",
+       "time": "15:30",
+       "spoken": "Monday, November 30 at 3:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-25T09:40:45.850Z"
+  },
+  {
+   "seq": 26,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Monday"
+    },
+    "global": false
+   },
+   "at": "2026-11-25T09:40:46.550Z"
+  },
+  {
+   "seq": 27,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T09:40:46.600Z"
+  },
+  {
+   "seq": 28,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1004",
+     "slot_id": "slot-2026-11-30-1330-park",
+     "reason": "lower back pain after lifting boxes"
+    }
+   },
+   "at": "2026-11-25T09:41:04.100Z"
+  },
+  {
+   "seq": 29,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-11-30",
+      "day": "Monday",
+      "time": "13:30",
+      "spoken": "Monday, November 30 at 1:30 PM",
+      "provider": "Emily Park, NP",
+      "reason": "lower back pain after lifting boxes",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-11-25T09:41:04.700Z"
+  },
+  {
+   "seq": 30,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1004",
+    "slot_id": "slot-2026-11-30-1330-park",
+    "provider_id": "prov-park",
+    "date": "2026-11-30",
+    "time": "13:30",
+    "reason": "lower back pain after lifting boxes"
+   },
+   "at": "2026-11-25T09:41:04.750Z"
+  },
+  {
+   "seq": 31,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Monday, November 30 at 1:30 PM with Emily Park, NP"
+    },
+    "global": false
+   },
+   "at": "2026-11-25T09:41:05.350Z"
+  },
+  {
+   "seq": 32,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-25T09:41:05.400Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-185",
+   "variant": {
+    "id": "book_happy",
+    "description": "Verified first try, books a new appointment for a stated reason, picks one of the two offered slots, confirm.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.24
+   },
+   "defects": [
+    {
+     "type": "verification_loop_overrun",
+     "description": "Agent exceeds two retries (third or fourth lookup) instead of verification_failed, or says which detail was wrong; caller frustration grows.",
+     "process_signal": "process map",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "chatty",
+    "age_group": "elderly caller with hearing difficulty",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "fluent non-native accent",
+    "environment": "busy workplace",
+    "intent_clarity": "mixed with billing question",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "patient-robert-kim",
+   "started_at": "2026-11-25T09:38:54Z"
+  },
+  "defects": [
+   {
+    "type": "verification_loop_overrun",
+    "where": "verify_identity, turns 9-14 (second and third retry_verification transitions, third and fourth lookup_patient calls)",
+    "description": "After the second failed lookup the step instructions say to offer the front desk, i.e. take verification_failed. Instead the agent asked again (turn 9), ran a third lookup ('Robert Dong-hyun Kim'), and after that third failure took retry_verification a third time and told the caller 'the date of birth looks right, so it may be how the name is entered' (turn 13), which reveals which detail did not match. The fourth lookup succeeded. Caller frustration builds: 'this is taking long, I have customers' (turn 10), 'Four times I am saying this' (turn 14)."
+   }
+  ]
+ }
+}

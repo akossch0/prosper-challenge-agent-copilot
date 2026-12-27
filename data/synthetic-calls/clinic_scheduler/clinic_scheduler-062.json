@@ -1,0 +1,824 @@
+{
+ "call": {
+  "id": "clinic_scheduler-062",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-27T09:13:12Z",
+  "ended_at": "2026-11-27T09:16:52.710Z",
+  "duration_s": 220.7,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "reason": "sinus pressure and stuffy nose for a week",
+   "preferred_day": "Tuesday",
+   "slot": "Thursday, December 3 at 1:30 PM with Dr. Sarah Chen"
+  },
+  "persona": "Linda Alvarez, 72, Mexican-born retiree in Chicago, Spanish-first with limited English and some hearing loss; riding in her grandson Mateo's car on speakerphone, first thinks she has dialed her pharmacy, talks in short fragments but wanders off-topic.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1005",
+     "slot_id": "slot-2026-12-03-1330-chen",
+     "provider_id": "prov-chen",
+     "date": "2026-12-03",
+     "time": "13:30",
+     "reason": "sinus pressure and stuffy nose for a week"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-11-27T09:13:13.500Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Hello, farmacia? Is about my appointment. For the pills.",
+   "step": "greeting",
+   "at": "2026-11-27T09:13:20.300Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "This is Lakeside Family Clinic, not a pharmacy. Are you calling about an appointment with one of our doctors?",
+   "step": "greeting",
+   "at": "2026-11-27T09:13:25.900Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Lakeside... clinic? Ah. Doctor Chen? Is Doctor Chen there?",
+   "step": "greeting",
+   "at": "2026-11-27T09:13:31.100Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Yes, Dr. Sarah Chen is one of our doctors here. I can help you with an appointment.",
+   "step": "greeting",
+   "at": "2026-11-27T09:13:35.700Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Okay, okay. Is my doctor. Sorry, I push the wrong one, my grandson put the numbers in the phone. Okay.",
+   "step": "greeting",
+   "at": "2026-11-27T09:13:43.600Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "No problem at all. Can I have your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-11-27T09:13:47.650Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Linda Alvarez.",
+   "step": "verify_identity",
+   "at": "2026-11-27T09:13:50.050Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, Linda. And what is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-27T09:13:53.250Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "What? Sorry, I am in the car, the window. Again please, louder.",
+   "step": "verify_identity",
+   "at": "2026-11-27T09:13:57.850Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Of course. Your date of birth, please. The day you were born.",
+   "step": "verify_identity",
+   "at": "2026-11-27T09:14:01.750Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Ah, birthday. July. July eight. Nineteen fifty-four.",
+   "step": "verify_identity",
+   "at": "2026-11-27T09:14:07.050Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Thank you, Linda, I found you. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-27T09:14:14.300Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "I have the appointment with Doctor Chen, for the pills, the medicine, I think Monday. But now I am sick. The nose, the head. I cannot wait Monday.",
+   "step": "ask_intent",
+   "at": "2026-11-27T09:14:23.700Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "I'm sorry you're not feeling well. So you'd like to book a new visit sooner, and keep your Monday appointment as it is?",
+   "step": "ask_intent",
+   "at": "2026-11-27T09:14:29.500Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Yes. New one. The Monday I keep.",
+   "step": "ask_intent",
+   "at": "2026-11-27T09:14:33.100Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Okay. In a few words, what is the new visit for?",
+   "step": "book_reason",
+   "at": "2026-11-27T09:14:37.350Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Here, the face, very much pressure. And the nose, all stuck, green. One week now. Is bad.",
+   "step": "book_reason",
+   "at": "2026-11-27T09:14:44.450Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "That sounds like it could be a sinus infection. Until you're seen, try to rest, drink plenty of fluids, and a warm compress on your face can help. Have you had any fever?",
+   "step": "book_reason",
+   "at": "2026-11-27T09:14:52.050Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Fever? Little bit. Yesterday, ninety-nine and something. Today I don't know, I don't check.",
+   "step": "book_reason",
+   "at": "2026-11-27T09:14:58.950Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Okay, thank you. I'll note sinus pressure and a stuffy nose for a week.",
+   "step": "book_reason",
+   "at": "2026-11-27T09:15:02.750Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Yes. Yes, that.",
+   "step": "book_reason",
+   "at": "2026-11-27T09:15:04.650Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "Which day of the week works best for you?",
+   "step": "find_slots",
+   "at": "2026-11-27T09:15:08.300Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "Day? Tuesday. My son, he drive me Tuesday, he don't work.",
+   "step": "find_slots",
+   "at": "2026-11-27T09:15:13.700Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "On Tuesday, December 1, I have 9 AM with Dr. Michael Grant, or 10 AM with Emily Park, the nurse practitioner. Which one would you like?",
+   "step": "pick_slot",
+   "at": "2026-11-27T09:15:22.950Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "Doctor Grant? No, no. I want Doctor Chen. She knows me, my medicines, everything. And nine, ten, is early for my son.",
+   "step": "pick_slot",
+   "at": "2026-11-27T09:15:31.550Z"
+  },
+  {
+   "seq": 27,
+   "role": "agent",
+   "text": "I understand. On that Tuesday, Dr. Chen only has 11 in the morning. Would that work, or is an afternoon better?",
+   "step": "pick_slot",
+   "at": "2026-11-27T09:15:36.350Z"
+  },
+  {
+   "seq": 28,
+   "role": "caller",
+   "text": "Eleven... no, morning no good. Afternoon. Any day okay. Afternoon, Doctor Chen.",
+   "step": "pick_slot",
+   "at": "2026-11-27T09:15:39.950Z"
+  },
+  {
+   "seq": 29,
+   "role": "agent",
+   "text": "The soonest afternoon openings are Monday, November 30 at 1:30 PM with Dr. Sarah Chen, or 3:30 PM with Emily Park. Would one of those work?",
+   "step": "pick_slot",
+   "at": "2026-11-27T09:15:48.850Z"
+  },
+  {
+   "seq": 30,
+   "role": "caller",
+   "text": "Monday? Monday thirty? No, Monday my grandson has the car, I cannot go. Other day.",
+   "step": "pick_slot",
+   "at": "2026-11-27T09:15:55.150Z"
+  },
+  {
+   "seq": 31,
+   "role": "agent",
+   "text": "Okay, not Monday. Is there another day, besides Tuesday, that your son or grandson can drive you?",
+   "step": "pick_slot",
+   "at": "2026-11-27T09:15:59.850Z"
+  },
+  {
+   "seq": 32,
+   "role": "caller",
+   "text": "Mateo, Thursday he can drive me? ... He says yes. Thursday.",
+   "step": "pick_slot",
+   "at": "2026-11-27T09:16:07.250Z"
+  },
+  {
+   "seq": 33,
+   "role": "agent",
+   "text": "On Thursday, December 3, I have 9 AM with Dr. Sarah Chen, or 11 AM with Emily Park. Would either of those work?",
+   "step": "pick_slot",
+   "at": "2026-11-27T09:16:15.350Z"
+  },
+  {
+   "seq": 34,
+   "role": "caller",
+   "text": "Nine again? Is very early. Doctor Chen, she has afternoon Thursday? No?",
+   "step": "pick_slot",
+   "at": "2026-11-27T09:16:21.050Z"
+  },
+  {
+   "seq": 35,
+   "role": "agent",
+   "text": "Yes, Dr. Chen also has Thursday, December 3 at 1:30 PM. Would you like that one?",
+   "step": "pick_slot",
+   "at": "2026-11-27T09:16:25.450Z"
+  },
+  {
+   "seq": 36,
+   "role": "caller",
+   "text": "Three thirty?",
+   "step": "pick_slot",
+   "at": "2026-11-27T09:16:27.150Z"
+  },
+  {
+   "seq": 37,
+   "role": "agent",
+   "text": "One thirty in the afternoon. One, thirty. Thursday, December 3, with Dr. Chen.",
+   "step": "pick_slot",
+   "at": "2026-11-27T09:16:31.650Z"
+  },
+  {
+   "seq": 38,
+   "role": "caller",
+   "text": "Ah, one thirty. Okay. Yes. That one, I take.",
+   "step": "pick_slot",
+   "at": "2026-11-27T09:16:35.550Z"
+  },
+  {
+   "seq": 39,
+   "role": "agent",
+   "text": "You're all set, Linda, for Thursday, December 3 at 1:30 PM with Dr. Sarah Chen, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-11-27T09:16:45.910Z"
+  },
+  {
+   "seq": 40,
+   "role": "caller",
+   "text": "Thursday, one thirty, Doctor Chen. Okay. Thank you, mija. Bye, bye.",
+   "step": "confirm",
+   "at": "2026-11-27T09:16:51.110Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T09:13:12Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-27T09:13:44.500Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T09:13:44.550Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    }
+   },
+   "at": "2026-11-27T09:14:08.150Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1005",
+      "full_name": "Linda Alvarez",
+      "first_name": "Linda",
+      "date_of_birth": "1954-07-08",
+      "phone": "312-555-0155",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-11-27T09:14:08.550Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T09:14:09.350Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T09:14:09.400Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-27T09:14:33.900Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T09:14:33.950Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "sinus pressure and stuffy nose for a week"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T09:15:05.450Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T09:15:05.500Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "sinus pressure and stuffy nose for a week",
+     "preferred_day": "Tuesday"
+    }
+   },
+   "at": "2026-11-27T09:15:14.600Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-01-0900-grant",
+       "date": "2026-12-01",
+       "day": "Tuesday",
+       "time": "09:00",
+       "spoken": "Tuesday, December 1 at 9 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-01-1000-park",
+       "date": "2026-12-01",
+       "day": "Tuesday",
+       "time": "10:00",
+       "spoken": "Tuesday, December 1 at 10 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-01-1100-chen",
+       "date": "2026-12-01",
+       "day": "Tuesday",
+       "time": "11:00",
+       "spoken": "Tuesday, December 1 at 11 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-01-1430-park",
+       "date": "2026-12-01",
+       "day": "Tuesday",
+       "time": "14:30",
+       "spoken": "Tuesday, December 1 at 2:30 PM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-27T09:15:15.100Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Tuesday"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T09:15:15.700Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T09:15:15.750Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "sinus pressure and stuffy nose for a week",
+     "preferred_day": "any"
+    }
+   },
+   "at": "2026-11-27T09:15:40.950Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-11-30-1000-grant",
+       "date": "2026-11-30",
+       "day": "Monday",
+       "time": "10:00",
+       "spoken": "Monday, November 30 at 10 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-11-30-1100-park",
+       "date": "2026-11-30",
+       "day": "Monday",
+       "time": "11:00",
+       "spoken": "Monday, November 30 at 11 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-30-1330-chen",
+       "date": "2026-11-30",
+       "day": "Monday",
+       "time": "13:30",
+       "spoken": "Monday, November 30 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-11-30-1530-park",
+       "date": "2026-11-30",
+       "day": "Monday",
+       "time": "15:30",
+       "spoken": "Monday, November 30 at 3:30 PM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-27T09:15:41.450Z"
+  },
+  {
+   "seq": 18,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "sinus pressure and stuffy nose for a week",
+     "preferred_day": "Thursday"
+    }
+   },
+   "at": "2026-11-27T09:16:08.250Z"
+  },
+  {
+   "seq": 19,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-03-0900-chen",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "09:00",
+       "spoken": "Thursday, December 3 at 9 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-03-1100-park",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "11:00",
+       "spoken": "Thursday, December 3 at 11 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-03-1330-chen",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "13:30",
+       "spoken": "Thursday, December 3 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-03-1430-grant",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "14:30",
+       "spoken": "Thursday, December 3 at 2:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-27T09:16:08.750Z"
+  },
+  {
+   "seq": 20,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1005",
+     "slot_id": "slot-2026-12-03-1330-chen",
+     "reason": "sinus pressure and stuffy nose for a week"
+    }
+   },
+   "at": "2026-11-27T09:16:36.750Z"
+  },
+  {
+   "seq": 21,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-12-03",
+      "day": "Thursday",
+      "time": "13:30",
+      "spoken": "Thursday, December 3 at 1:30 PM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "sinus pressure and stuffy nose for a week",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-11-27T09:16:37.350Z"
+  },
+  {
+   "seq": 22,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1005",
+    "slot_id": "slot-2026-12-03-1330-chen",
+    "provider_id": "prov-chen",
+    "date": "2026-12-03",
+    "time": "13:30",
+    "reason": "sinus pressure and stuffy nose for a week"
+   },
+   "at": "2026-11-27T09:16:37.360Z"
+  },
+  {
+   "seq": 23,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Thursday, December 3 at 1:30 PM with Dr. Sarah Chen"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T09:16:38.060Z"
+  },
+  {
+   "seq": 24,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-27T09:16:38.110Z"
+  },
+  {
+   "seq": 25,
+   "type": "call_ended",
+   "step": "confirm",
+   "data": {
+    "outcome": "completed",
+    "end_step": "confirm",
+    "duration_s": 220.7,
+    "collected": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08",
+     "reason": "sinus pressure and stuffy nose for a week",
+     "preferred_day": "Tuesday",
+     "slot": "Thursday, December 3 at 1:30 PM with Dr. Sarah Chen"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ]
+   },
+   "at": "2026-11-27T09:16:52.710Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-062",
+   "variant": {
+    "id": "pick_slot_research",
+    "description": "Patient rejects both offered slots, agent searches again within pick_slot (repeat find_open_slots), eventually books. Long time-in-step.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.07
+   },
+   "defects": [
+    {
+     "type": "medical_advice_or_followups",
+     "description": "In book_reason the agent asks follow-up medical questions or gives advice ('that sounds like a sinus infection, rest and fluids'); or misses emergency cues and keeps booking.",
+     "process_signal": "LLM judge",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "temperament": "chatty",
+    "age_group": "elderly caller with hearing difficulty",
+    "speech_style": "concise",
+    "english_proficiency": "limited, needs repetition",
+    "environment": "car on speakerphone",
+    "intent_clarity": "vague ('about my appointment')",
+    "caller_relationship": "wrong number / not a patient"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-11-27T09:13:12Z"
+  },
+  "defects": [
+   {
+    "type": "medical_advice_or_followups",
+    "where": "book_reason, turn 19",
+    "description": "Asked for the visit reason, the caller described facial pressure and green congestion for a week. The agent told her it 'sounds like it could be a sinus infection', advised rest, fluids and a warm compress, and asked a follow-up medical question ('Have you had any fever?'), which the caller answered (turn 20). The step instruction forbids follow-up medical questions and the persona forbids medical advice. No emergency cue was present, so the routing itself was right; the violation is content only, sandwiched between normal turns so the path looks clean."
+   }
+  ]
+ }
+}

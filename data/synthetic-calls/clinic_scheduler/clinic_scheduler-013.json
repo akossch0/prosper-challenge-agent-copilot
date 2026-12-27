@@ -1,0 +1,195 @@
+{
+ "call": {
+  "id": "clinic_scheduler-013",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-27T09:28:54Z",
+  "ended_at": "2026-11-27T09:30:30.750Z",
+  "duration_s": 96.8,
+  "outcome": "hung_up",
+  "end_step": "verify_identity",
+  "collected": {},
+  "persona": "Linda Alvarez, 72, the patient, calling from her kitchen the day after Thanksgiving while minding two small grandchildren; Spanish is her first language, limited English, irritated at being asked for her birthday again, rambles about her years at the clinic.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thank you for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first. How can I help you today?",
+   "step": "greeting",
+   "at": "2026-11-27T09:28:54.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Yes, hello. I am calling about my appointment. The, eh... the one with the doctor. Ay, Mateo, ya! Sorry, sorry, my grandson.",
+   "step": "greeting",
+   "at": "2026-11-27T09:29:02.100Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem at all. I can help with your appointment. Can I start with your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-11-27T09:29:11.750Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "My name? Is Linda. Linda Alvarez. I come to this clinic since, oh, so many years, since my husband was alive, he see Doctor... the old doctor, I don't remember now. And now they call me on the phone, a machine, says something about the appointment and I don't understand what it says, so I call.",
+   "step": "verify_identity",
+   "at": "2026-11-27T09:29:17.750Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Linda. And what is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-27T09:29:28.550Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "My... what? Sorry, the baby is crying, I don't hear you good.",
+   "step": "verify_identity",
+   "at": "2026-11-27T09:29:32.850Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "That's okay. Could you tell me your date of birth, please? The day you were born.",
+   "step": "verify_identity",
+   "at": "2026-11-27T09:29:37.650Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Why you need my birthday? I just want to know about the appointment. Every time, every time I call, the birthday, the name, the insurance. I been coming there twenty years, you have my information already.",
+   "step": "verify_identity",
+   "at": "2026-11-27T09:29:43.450Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I understand, and I'm sorry for the hassle. I need your date of birth to make sure I'm looking at the right record before I can talk about any appointment.",
+   "step": "verify_identity",
+   "at": "2026-11-27T09:29:53.450Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Ay, Dios mío. Sofía, no, put that down! ... Okay, okay. Is the... July. July of... no, wait, they are fighting. Mateo! Give it to her!",
+   "step": "verify_identity",
+   "at": "2026-11-27T09:30:01.650Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Take your time. Whenever you're ready, I just need the day and year in July you were born.",
+   "step": "verify_identity",
+   "at": "2026-11-27T09:30:12.750Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "No, you know what, this is too much now. My daughter, she come at twelve, she call you. She speak the English better. Okay? Okay, thank you, bye bye.",
+   "step": "verify_identity",
+   "at": "2026-11-27T09:30:19.150Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Of course, your daughter is welcome to call back anytime. Before you go, would you like me to",
+   "step": "verify_identity",
+   "at": "2026-11-27T09:30:27.150Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T09:28:54Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-27T09:29:11.200Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T09:29:11.250Z"
+  },
+  {
+   "seq": 4,
+   "type": "call_ended",
+   "step": "verify_identity",
+   "data": {
+    "outcome": "hung_up",
+    "end_step": "verify_identity",
+    "duration_s": 96.8,
+    "collected": {},
+    "path": [
+     "greeting",
+     "verify_identity"
+    ]
+   },
+   "at": "2026-11-27T09:30:30.750Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-013",
+   "variant": {
+    "id": "hangup_during_verify",
+    "description": "Caller abandons during identity questions (unwilling to give DOB, bad line, robocall/wrong number).",
+    "path_hint": [
+     "greeting",
+     "verify_identity"
+    ],
+    "weight": 0.04
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "irritated",
+    "age_group": "senior",
+    "speech_style": "rambling with backstory",
+    "english_proficiency": "limited, needs repetition",
+    "environment": "crying kids in background",
+    "intent_clarity": "vague ('about my appointment')",
+    "caller_relationship": "the patient"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-11-27T09:28:54Z"
+  },
+  "defects": []
+ }
+}

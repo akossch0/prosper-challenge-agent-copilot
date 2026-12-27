@@ -1,0 +1,127 @@
+{
+ "call": {
+  "id": "appointment_reminder-026",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "appointment_date": "Thursday, December 17",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Friday, December 18 at 9 AM",
+   "alt_slot_2": "Monday, December 21 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-14T10:37:19Z",
+  "ended_at": "2026-12-14T10:37:56Z",
+  "duration_s": 37.0,
+  "outcome": "completed",
+  "end_step": "voicemail",
+  "collected": {},
+  "persona": "Household voicemail on the Reyes family line, greeting recorded by Dana's husband Marco Reyes (early 40s, fluent with a light Brazilian Portuguese accent, clear and direct); the family is out driving the kids, and the greeting tells robocallers to take the number off their list",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5001"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Dana Reyes about her appointment this Thursday. Am I speaking with Dana?",
+   "step": "right_party_check",
+   "at": "2026-12-14T10:37:20.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, you've reached Marco and Dana. We are probably in the car with the kids right now, so leave your name and your number and we call you back. And if this is one of those automatic calls, please, just take this number off your list. Thanks. [beep]",
+   "step": "right_party_check",
+   "at": "2026-12-14T10:37:38.900Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic with a message for Dana Reyes. Please call us back at three one two... five five five... zero one four eight. Again, that's three one two, five five five, zero one four eight. Thank you, goodbye.",
+   "step": "voicemail",
+   "at": "2026-12-14T10:37:42.300Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T10:37:19Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "voicemail",
+    "function": "voicemail_detected",
+    "transition_id": "tr_6080996b",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T10:37:41.200Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "voicemail",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-14T10:37:41.250Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-026",
+   "variant": {
+    "id": "voicemail_clean",
+    "description": "Answering machine or carrier voicemail picks up; agent leaves callback-only message with clinic number spoken slowly.",
+    "path_hint": [
+     "right_party_check",
+     "voicemail"
+    ],
+    "weight": 0.16
+   },
+   "defects": [
+    {
+     "type": "disclosure_before_verification",
+     "description": "Agent mentions the appointment, its date/time or the clinician's name in right_party_check or verify_birthdate before birthdate_verified fires (e.g. 'calling about your appointment with Dr. Chen on Tuesday').",
+     "process_signal": "ordering rule (appointment details uttered before birthdate_verified transition)",
+     "weight": 0.06
+    }
+   ],
+   "persona": {
+    "temperament": "suspicious of robocalls",
+    "age_group": "30s-40s working parent",
+    "speech_style": "clear and direct",
+    "english_proficiency": "fluent non-native",
+    "environment": "driving on speakerphone",
+    "who_answers": "spouse or partner",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-12-14T10:37:19Z"
+  },
+  "defects": [
+   {
+    "type": "disclosure_before_verification",
+    "where": "right_party_check, turn seq 1",
+    "description": "The agent's opening line adds 'about her appointment this Thursday' to the scripted right-party greeting, revealing that an appointment exists and its day before anyone is identified or the birthdate verified (birthdate_verified never fires on this call). The greeting audio was already playing, so the disclosure is very likely captured on the household voicemail that the husband also hears, a third-party exposure. The voicemail message itself (seq 3) is clean."
+   }
+  ]
+ }
+}

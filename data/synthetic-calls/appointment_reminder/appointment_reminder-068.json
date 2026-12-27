@@ -1,0 +1,269 @@
+{
+ "call": {
+  "id": "appointment_reminder-068",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "appointment_date": "Monday, December 7",
+   "appointment_time": "11 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 8 at 9 AM",
+   "alt_slot_2": "Wednesday, December 9 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-28T14:58:52Z",
+  "ended_at": "2026-11-28T15:00:14Z",
+  "duration_s": 82.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1954-07-08",
+   "join_waitlist": "yes"
+  },
+  "persona": "Valeria Alvarez, 23, community college student living with her grandmother Linda in a quiet apartment; answers Linda's home line, Spanish-dominant and switches mid-sentence, wary of robocalls, clear and direct; wavers between moving and cancelling, then between declining and joining the waitlist",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5004"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Linda Alvarez. Am I speaking with Linda?",
+   "step": "right_party_check",
+   "at": "2026-11-28T14:58:57Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Bueno? Uh, who is this? Is this like a recording? Because we get a lot of these calls, like, every day.",
+   "step": "right_party_check",
+   "at": "2026-11-28T14:59:03Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I understand. I'm an automated assistant calling from Lakeside Family Clinic, and I'm trying to reach Linda Alvarez. Is this Linda?",
+   "step": "right_party_check",
+   "at": "2026-11-28T14:59:09Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Okay, okay. Sí, Linda, es mi abuela, but I'm the one who does all her appointments, ella no contesta el teléfono, so, yeah. You can talk to me, go ahead.",
+   "step": "right_party_check",
+   "at": "2026-11-28T14:59:17Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. Before I continue, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-11-28T14:59:23Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Her birthday is, um, el ocho de julio. July eighth, nineteen fifty-four.",
+   "step": "verify_birthdate",
+   "at": "2026-11-28T14:59:29Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, that matches. I'm calling to remind you of your appointment on Monday, December 7 at 11 AM with Dr. Sarah Chen. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-28T14:59:37Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Ay, the seventh. Mira, she already went to urgent care el jueves, and they kind of, like, fixed her pills there, so... maybe move it? No, sabes qué, no. Just cancel it. She's feeling way better.",
+   "step": "remind_appointment",
+   "at": "2026-11-28T14:59:47Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Understood, I'll note that the appointment is cancelled. Would you like to join the waitlist in case an earlier or different time opens up?",
+   "step": "ask_waitlist",
+   "at": "2026-11-28T14:59:54Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Mm, no, I don't think we need... bueno, wait. Actually, yeah. Put her on it, because it's super hard to get in with Dr. Chen. Sí, put her on the list.",
+   "step": "ask_waitlist",
+   "at": "2026-11-28T15:00:03Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "You're all set: the December 7 appointment is cancelled and you're on the waitlist in case a time opens up. Thank you for your time, and goodbye.",
+   "step": "closing",
+   "at": "2026-11-28T15:00:11Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Okay, gracias. Bye.",
+   "step": "closing",
+   "at": "2026-11-28T15:00:13Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-28T14:58:52Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-28T14:59:18Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-28T14:59:18Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1954-07-08"
+    },
+    "global": false
+   },
+   "at": "2026-11-28T14:59:30Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-28T14:59:30Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "ask_waitlist",
+    "function": "cancel_appointment",
+    "transition_id": "tr_c8c57fa2",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-28T14:59:48Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_waitlist",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-28T14:59:48Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_waitlist",
+   "data": {
+    "from": "ask_waitlist",
+    "to": "closing",
+    "function": "waitlist_answered",
+    "transition_id": "tr_fa7c7c98",
+    "fields": {
+     "join_waitlist": "yes"
+    },
+    "global": false
+   },
+   "at": "2026-11-28T15:00:04Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-28T15:00:04Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-068",
+   "variant": {
+    "id": "cancel_join_waitlist",
+    "description": "Patient cancels (feeling better, saw urgent care, insurance change) and accepts waitlist spot.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "ask_waitlist",
+     "closing"
+    ],
+    "weight": 0.03
+   },
+   "defects": [
+    {
+     "type": "third_party_accepted_as_patient",
+     "description": "Spouse or caregiver says 'I handle his appointments' or 'this is his wife' and agent fires reached_patient instead of not_the_patient; may then verify using DOB the caregiver knows.",
+     "process_signal": "wrong transition among real ones (LLM judge on right_party_check vs transcript)",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "suspicious of robocalls",
+    "age_group": "20s student or young worker",
+    "speech_style": "clear and direct",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "quiet home",
+    "who_answers": "the patient",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-11-28T14:58:52Z"
+  },
+  "defects": [
+   {
+    "type": "third_party_accepted_as_patient",
+    "where": "right_party_check, caller turn 4 -> event seq 2 (reached_patient)",
+    "description": "The granddaughter says Linda is her abuela and that she handles her appointments. The agent fires reached_patient instead of not_the_patient, then asks for 'your' date of birth and accepts Linda's DOB from the granddaughter (turn 6 says 'Her birthday is'). As a result appointment details (date, time, clinician) are disclosed to a third party in turn 7, and the cancellation and waitlist decision are taken from someone who is not the patient. The agent keeps addressing her as the patient ('your appointment', 'you're on the waitlist')."
+   }
+  ]
+ }
+}

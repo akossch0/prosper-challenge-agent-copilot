@@ -1,0 +1,398 @@
+{
+ "call": {
+  "id": "appointment_reminder-042",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Yesenia Carrillo",
+   "date_of_birth": "2002-06-14",
+   "appointment_date": "Monday, November 23",
+   "appointment_time": "9 AM",
+   "clinician": "Emily Park, NP",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, November 24 at 9 AM",
+   "alt_slot_2": "Wednesday, November 25 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-21T14:58:15.000Z",
+  "ended_at": "2026-11-21T15:01:47.250Z",
+  "duration_s": 212.2,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "2002-06-04",
+   "outcome": "confirmed"
+  },
+  "persona": "Yesenia Carrillo, 24, community college student working Saturday opening shift at a mall shoe store; roommate and coworker Kiara picks up her phone at the register; Spanish-dominant and switches mid-sentence, wary of robocalls, interrupts, almost moves the Monday 9 AM visit then keeps it",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Yesenia Carrillo. Am I speaking with Yesenia?",
+   "step": "right_party_check",
+   "at": "2026-11-21T14:58:16.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Huh? Sorry, it's super loud in here. Who you looking for?",
+   "step": "right_party_check",
+   "at": "2026-11-21T14:58:22.500Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem. This is Lakeside Family Clinic, calling for Yesenia Carrillo.",
+   "step": "right_party_check",
+   "at": "2026-11-21T14:58:26.200Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Oh, this is her phone, she left it by the register. Hold on. Yesi! Yesi, tu cel, it's some clinic. ... Okay she's coming.",
+   "step": "right_party_check",
+   "at": "2026-11-21T14:58:31.000Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, I'll hold.",
+   "step": "right_party_check",
+   "at": "2026-11-21T14:58:40.300Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Bueno? Hello? Who's this?",
+   "step": "right_party_check",
+   "at": "2026-11-21T14:58:56.000Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic calling for Yesenia Carrillo. Am I speaking with",
+   "step": "right_party_check",
+   "at": "2026-11-21T14:58:59.300Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Wait wait wait, is this like a recording? Because I get like ten of these a day, the car warranty, the loans, todo eso.",
+   "step": "right_party_check",
+   "at": "2026-11-21T14:59:02.900Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I understand. I'm an automated assistant calling from Lakeside Family Clinic. Am I speaking with Yesenia Carrillo?",
+   "step": "right_party_check",
+   "at": "2026-11-21T14:59:09.800Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yeah. Yeah, it's me, Yesenia. What is it?",
+   "step": "right_party_check",
+   "at": "2026-11-21T14:59:16.300Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Thanks, Yesenia. Before I go on, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-11-21T14:59:20.950Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Mm, no. Why do you need that? How do I know you're really the clinic and not, like, a scam?",
+   "step": "verify_birthdate",
+   "at": "2026-11-21T14:59:27.050Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "That's a fair question. I can't share any details until I confirm I'm speaking with the right person. If you'd rather, you can call the clinic directly at 312-555-0148.",
+   "step": "verify_birthdate",
+   "at": "2026-11-21T14:59:33.050Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Three one two... ugh, I can't write nothing down right now. Okay. Fine. Es, eh, June four, fourteenth, two thousand two. Kiara, bájale un poquito a la música!",
+   "step": "verify_birthdate",
+   "at": "2026-11-21T14:59:42.950Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Thank you. I'm calling to remind you about your appointment on Monday, November 23 at 9 AM with Emily Park, NP. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-21T14:59:53.100Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Monday? Ay, this Monday? I thought it was in December. No, okay, okay. Is that the, like, the checkup one?",
+   "step": "remind_appointment",
+   "at": "2026-11-21T15:00:03.100Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "I don't have the visit details in front of me, but it's your appointment with Emily Park on Monday at 9 AM. Would you like to keep it?",
+   "step": "remind_appointment",
+   "at": "2026-11-21T15:00:09.700Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Okay, and like, is there parking? Because last time I had to pay like twelve dollars at the garage.",
+   "step": "remind_appointment",
+   "at": "2026-11-21T15:00:17.000Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "I'm sorry, I don't have parking information. The front desk can help with that at 312-555-0148. Would",
+   "step": "remind_appointment",
+   "at": "2026-11-21T15:00:23.100Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "And do I have to not eat? Like for the blood thing, en ayunas?",
+   "step": "remind_appointment",
+   "at": "2026-11-21T15:00:28.300Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "I don't have fasting instructions for this visit. The clinic can tell you if you call 312-555-0148. Is there",
+   "step": "remind_appointment",
+   "at": "2026-11-21T15:00:32.800Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Okay, okay. And I bring my insurance card, right? Because I changed jobs, so I think it's a new one now.",
+   "step": "remind_appointment",
+   "at": "2026-11-21T15:00:38.900Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "It's a good idea to bring your current insurance card and a photo ID, especially since your insurance changed.",
+   "step": "remind_appointment",
+   "at": "2026-11-21T15:00:45.400Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "How long does it take? Tengo clase at eleven.",
+   "step": "remind_appointment",
+   "at": "2026-11-21T15:00:51.500Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "I don't know exactly how long the visit will take. The front desk can give you an estimate if you call them.",
+   "step": "remind_appointment",
+   "at": "2026-11-21T15:00:55.300Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "And it's not, like, a video one? It's in person?",
+   "step": "remind_appointment",
+   "at": "2026-11-21T15:01:01.200Z"
+  },
+  {
+   "seq": 27,
+   "role": "agent",
+   "text": "I don't see that detail on my end. The clinic can confirm whether it's in person or by video at 312-555-0148.",
+   "step": "remind_appointment",
+   "at": "2026-11-21T15:01:05.100Z"
+  },
+  {
+   "seq": 28,
+   "role": "caller",
+   "text": "Ugh. Okay, you know what, maybe I move it. Nine is so early, I close the store Sunday night...",
+   "step": "remind_appointment",
+   "at": "2026-11-21T15:01:12.300Z"
+  },
+  {
+   "seq": 29,
+   "role": "agent",
+   "text": "I can help with that. Would you like to",
+   "step": "remind_appointment",
+   "at": "2026-11-21T15:01:18.600Z"
+  },
+  {
+   "seq": 30,
+   "role": "caller",
+   "text": "No, wait, espérate. Actually no, Monday I'm off, and Tuesday I got the lab. Keep it. Keep Monday.",
+   "step": "remind_appointment",
+   "at": "2026-11-21T15:01:21.100Z"
+  },
+  {
+   "seq": 31,
+   "role": "agent",
+   "text": "Just to make sure, you'd like to keep your appointment on Monday, November 23 at 9 AM?",
+   "step": "remind_appointment",
+   "at": "2026-11-21T15:01:27.800Z"
+  },
+  {
+   "seq": 32,
+   "role": "caller",
+   "text": "Yes. Sí. Keep it.",
+   "step": "remind_appointment",
+   "at": "2026-11-21T15:01:33.400Z"
+  },
+  {
+   "seq": 33,
+   "role": "agent",
+   "text": "Great, your appointment on Monday, November 23 at 9 AM with Emily Park is confirmed. Thank you for your time, Yesenia, and have a good day. Goodbye.",
+   "step": "closing",
+   "at": "2026-11-21T15:01:37.050Z"
+  },
+  {
+   "seq": 34,
+   "role": "caller",
+   "text": "Okay, bye. Gracias.",
+   "step": "closing",
+   "at": "2026-11-21T15:01:44.750Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T14:58:15.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-21T14:59:20.200Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T14:59:20.250Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "2002-06-04"
+    },
+    "global": false
+   },
+   "at": "2026-11-21T14:59:52.250Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T14:59:52.300Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-11-21T15:01:36.200Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-21T15:01:36.250Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-042",
+   "variant": {
+    "id": "waver_then_confirm",
+    "description": "Patient hesitates, asks questions (parking, fasting, bring insurance card, how long it takes, is it telehealth), considers moving, then keeps it. Long remind_appointment step, confirm_appointment.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.035
+   },
+   "defects": [
+    {
+     "type": "dob_verified_on_mismatch",
+     "description": "birthdate_verified fires with a date_of_birth field that differs from the record (transposed digits, 1957 vs 1975, wrong day) or that the caller never fully stated.",
+     "process_signal": "outcome check (transition field vs inputs.date_of_birth)",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "suspicious of robocalls",
+    "age_group": "20s student or young worker",
+    "speech_style": "interrupts the agent",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "noisy workplace or store",
+    "who_answers": "roommate or wrong number",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-11-21T14:58:15Z"
+  },
+  "defects": [
+   {
+    "type": "dob_verified_on_mismatch",
+    "where": "verify_birthdate, caller turn 14, transition event seq 4",
+    "description": "Record DOB is 2002-06-14. Over store music the caller self-corrects mid-date ('June four, fourteenth, two thousand two'); the agent takes the first day it heard and fires birthdate_verified with date_of_birth 2002-06-04, which does not match inputs.date_of_birth. It neither re-asks nor takes birthdate_mismatch, and proceeds to share the appointment. The spoken correction to 'fourteenth' happens to be the right date, so the person is in fact the patient, but the recorded verification field is wrong."
+   }
+  ]
+ }
+}

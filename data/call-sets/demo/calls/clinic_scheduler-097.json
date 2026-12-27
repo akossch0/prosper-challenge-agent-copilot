@@ -1,0 +1,320 @@
+{
+ "call": {
+  "id": "clinic_scheduler-097",
+  "agent": "clinic_scheduler",
+  "version_number": 2,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-21T17:48:08.000+00:00",
+  "ended_at": "2026-12-21T17:49:22.000+00:00",
+  "duration_s": 74.0,
+  "outcome": "hung_up",
+  "end_step": "find_existing_for_cancel",
+  "collected": {
+   "full_name": "Brianna Holloway",
+   "date_of_birth": "2005-04-03"
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_cancel"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is the scheduling assistant at Lakeside Family Clinic. I’ll need to confirm who you are first, but how can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-21T17:48:08.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Um, so, I had a thing booked, and I was just looking at my schedule. I think I need to take it off.",
+   "step": "greeting",
+   "at": "2026-12-21T17:48:18.106+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help with that. What is your full name?",
+   "step": "verify_identity",
+   "at": "2026-12-21T17:48:28.003+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Brianna Holloway.",
+   "step": "verify_identity",
+   "at": "2026-12-21T17:48:32.787+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Brianna. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-21T17:48:35.158+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "April third, two thousand five.",
+   "step": "verify_identity",
+   "at": "2026-12-21T17:48:39.538+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Hi, Brianna. Would you like to book, reschedule or cancel an appointment, or hear when your next one is?",
+   "step": "ask_intent",
+   "at": "2026-12-21T17:48:44.027+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "I wanted to cancel my seasonal allergy visit.",
+   "step": "ask_intent",
+   "at": "2026-12-21T17:48:52.637+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I’m not seeing an upcoming appointment for you. What would you like to do instead?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-21T17:48:57.965+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Oh, okay. If there’s nothing booked, I don’t need to do anything else.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-21T17:49:04.094+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "All right, Brianna. Is there anything else I can help you with today?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-21T17:49:11.025+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "No, that’s all. Thank you.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-21T17:49:16.226+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "You’re welcome. Take care, and goodbye.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-21T17:49:19.235+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-21T17:48:08.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T17:48:08.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-21T17:48:26.693+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T17:48:26.713+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Brianna Holloway",
+     "date_of_birth": "2005-04-03"
+    }
+   },
+   "at": "2026-12-21T17:48:41.550+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2037",
+      "full_name": "Brianna Holloway",
+      "first_name": "Brianna",
+      "date_of_birth": "2005-04-03",
+      "phone": "224-555-0128",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-21T17:48:42.112+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Brianna Holloway",
+     "date_of_birth": "2005-04-03"
+    },
+    "global": false
+   },
+   "at": "2026-12-21T17:48:42.132+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T17:48:42.152+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_cancel",
+    "function": "cancel_appointment",
+    "transition_id": "tr_8a751a17",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-21T17:48:55.865+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T17:48:55.885+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "tool_call",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Brianna Holloway",
+     "date_of_birth": "2005-04-03"
+    }
+   },
+   "at": "2026-12-21T17:48:55.905+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "tool_result",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": false,
+     "patient_id": "pat-2037",
+     "message": "The patient has no upcoming appointment."
+    }
+   },
+   "at": "2026-12-21T17:48:56.318+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition_refused",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "function": "no_appointment_to_cancel",
+    "transition_id": "tr_d84d57ac",
+    "code": "needs_answer",
+    "missing": []
+   },
+   "at": "2026-12-21T17:48:56.338+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "call_ended",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "outcome": "hung_up",
+    "end_step": "find_existing_for_cancel",
+    "duration_s": 74.0,
+    "collected": {
+     "full_name": "Brianna Holloway",
+     "date_of_birth": "2005-04-03"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel"
+    ],
+    "reason": "caller_hung_up"
+   },
+   "at": "2026-12-21T17:49:21.518+00:00"
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "call": {
+  "id": "appointment_reminder-041",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "appointment_date": "Monday, December 14",
+   "appointment_time": "2:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 15 at 9 AM",
+   "alt_slot_2": "Wednesday, December 16 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-07T15:17:48Z",
+  "ended_at": "2026-12-07T15:19:31.600Z",
+  "duration_s": 103.6,
+  "outcome": "hung_up",
+  "end_step": "verify_birthdate",
+  "collected": {},
+  "persona": "James Okafor, 51, Nigerian-born warehouse shift lead in Chicago; a coworker grabs his ringing phone off the packing table and yells for him over the forklifts; warm and talkative, limited English and asks for repeats, starts to give his birthday day-first then stops, wary after his brother-in-law was scammed by a polite caller, and hangs up saying he will call the clinic himself",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5002"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for James Okafor. Am I speaking with James?",
+   "step": "right_party_check",
+   "at": "2026-12-07T15:17:48.900Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah, hello? Okafor's phone, he's, uh, he's out on the floor. Hang on. ... JAMES! Your phone, man, it's a clinic or something. ... Yeah, he's coming, one sec.",
+   "step": "right_party_check",
+   "at": "2026-12-07T15:17:55.400Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you, I'll hold.",
+   "step": "right_party_check",
+   "at": "2026-12-07T15:18:05.800Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Hello, yes, hello! Sorry, sorry, the forklift is going, eh. This is James. James Okafor. Who is calling, please?",
+   "step": "right_party_check",
+   "at": "2026-12-07T15:18:17.600Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, James. This is Lakeside Family Clinic. Before I continue, I need to confirm your date of birth. Could you tell me your date of birth, please?",
+   "step": "verify_birthdate",
+   "at": "2026-12-07T15:18:25.200Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Sorry, sorry, say again? Is very loud here. You want my what?",
+   "step": "verify_birthdate",
+   "at": "2026-12-07T15:18:34.500Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "No problem. I need to confirm your date of birth. Your birthday, please.",
+   "step": "verify_birthdate",
+   "at": "2026-12-07T15:18:38.900Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Ah, my birthday. Okay, it is the thirty of, eh, September, seventy... wait, wait. Why the clinic is calling me to ask my birthday? The clinic knows my birthday, no? Are you a person, or is this the computer?",
+   "step": "verify_birthdate",
+   "at": "2026-12-07T15:18:44.800Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "That's a fair question. I'm an automated assistant calling for Lakeside Family Clinic. I ask for your date of birth to make sure I'm speaking with the right person before I share anything. If you'd prefer, you can call the clinic directly at 312-555-0148.",
+   "step": "verify_birthdate",
+   "at": "2026-12-07T15:19:00.100Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Okay, okay. No offense, my friend, eh? Is just, my brother-in-law, somebody call him like this, very polite, and they take his bank card number. So. I will call the clinic myself, I have the number on the paper at home. Okay? Thank you, bye bye.",
+   "step": "verify_birthdate",
+   "at": "2026-12-07T15:19:16.300Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-07T15:17:48.300Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-07T15:18:24.400Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-07T15:18:24.450Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-041",
+   "variant": {
+    "id": "hangup_at_verification",
+    "description": "Patient confirmed identity but hangs up when asked for DOB (suspicious, call drops, 'I'll call the clinic myself'). outcome hung_up, end_step verify_birthdate.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate"
+    ],
+    "weight": 0.03
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "friendly and chatty",
+    "age_group": "20s student or young worker",
+    "speech_style": "gives DOB in odd format (two-digit year, month name only)",
+    "english_proficiency": "limited, asks for repeats",
+    "environment": "noisy workplace or store",
+    "who_answers": "roommate or wrong number",
+    "intent_clarity": "knows exactly what they want"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-12-07T15:17:48Z"
+  },
+  "defects": []
+ }
+}

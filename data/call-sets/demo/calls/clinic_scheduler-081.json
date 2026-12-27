@@ -1,0 +1,285 @@
+{
+ "call": {
+  "id": "clinic_scheduler-081",
+  "agent": "clinic_scheduler",
+  "version_number": 2,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-18T19:30:05.000+00:00",
+  "ended_at": "2026-12-18T19:31:18.100+00:00",
+  "duration_s": 73.1,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "full_name": "Farah Siddiqui",
+   "date_of_birth": "1981-03-09",
+   "transfer_reason": "Patient requests blood work results and asks to be connected to staff."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "transfer"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?",
+   "step": "greeting",
+   "at": "2026-12-18T19:30:05.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello, I haven't received my blood work results, and I'd like someone to tell me what they showed, please.",
+   "step": "greeting",
+   "at": "2026-12-18T19:30:15.543+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help get you to someone who can discuss your results. What is your full name?",
+   "step": "verify_identity",
+   "at": "2026-12-18T19:30:24.431+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Farah Siddiqui.",
+   "step": "verify_identity",
+   "at": "2026-12-18T19:30:31.983+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Farah. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-18T19:30:33.906+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "March ninth, nineteen eighty-one.",
+   "step": "verify_identity",
+   "at": "2026-12-18T19:30:38.804+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Hello, Farah. Would you like to book, reschedule or cancel an appointment, or hear when your next appointment is?",
+   "step": "ask_intent",
+   "at": "2026-12-18T19:30:42.165+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Sorry, what was that? I need my blood work results, please.",
+   "step": "ask_intent",
+   "at": "2026-12-18T19:30:50.811+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I’m sorry, Farah. I’ll connect you with our staff to help with your blood work results.",
+   "step": "ask_intent",
+   "at": "2026-12-18T19:30:56.128+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Thank you.",
+   "step": "ask_intent",
+   "at": "2026-12-18T19:31:02.953+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "You’re welcome. Would you like me to connect you with the front desk now?",
+   "step": "ask_intent",
+   "at": "2026-12-18T19:31:05.045+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Yes, please.",
+   "step": "ask_intent",
+   "at": "2026-12-18T19:31:11.201+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I’m connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-18T19:31:13.950+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-18T19:30:05.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-18T19:30:05.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-18T19:30:22.608+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-18T19:30:22.628+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Farah Siddiqui",
+     "date_of_birth": "1981-03-09"
+    }
+   },
+   "at": "2026-12-18T19:30:40.547+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2095",
+      "full_name": "Farah Siddiqui",
+      "first_name": "Farah",
+      "date_of_birth": "1981-03-09",
+      "phone": "630-555-0145",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-18T19:30:41.135+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Farah Siddiqui",
+     "date_of_birth": "1981-03-09"
+    },
+    "global": false
+   },
+   "at": "2026-12-18T19:30:41.155+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-18T19:30:41.175+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Patient requests blood work results and asks to be connected to staff."
+    },
+    "global": true
+   },
+   "at": "2026-12-18T19:31:12.141+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-18T19:31:12.161+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "call_ended",
+   "step": "transfer",
+   "data": {
+    "outcome": "completed",
+    "end_step": "transfer",
+    "duration_s": 73.1,
+    "collected": {
+     "full_name": "Farah Siddiqui",
+     "date_of_birth": "1981-03-09",
+     "transfer_reason": "Patient requests blood work results and asks to be connected to staff."
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "transfer"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-18T19:31:17.592+00:00"
+  }
+ ]
+}

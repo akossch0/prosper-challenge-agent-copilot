@@ -1,0 +1,572 @@
+{
+ "call": {
+  "id": "clinic_scheduler-091",
+  "agent": "clinic_scheduler",
+  "version_number": 2,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-21T16:27:20.000+00:00",
+  "ended_at": "2026-12-21T16:29:05.700+00:00",
+  "duration_s": 105.7,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "full_name": "Kwame Boateng",
+   "date_of_birth": "1979-03-14",
+   "current_appointment": "Monday, December 28, 2026 at 10:30 AM",
+   "preferred_day": "any",
+   "slot": "Tuesday, December 22, 2026 at 9:00 AM",
+   "transfer_reason": "Patient requests cancellation of the December 28 appointment after booking a replacement; cancellation tool is unavailable."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_reschedule",
+    "find_slots",
+    "pick_slot",
+    "confirm",
+    "transfer"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6911",
+     "patient_id": "pat-2026",
+     "slot_id": "slot-2026-12-22-0900-grant",
+     "provider_id": "prov-grant",
+     "date": "2026-12-22",
+     "time": "09:00",
+     "reason": "blood sugar check"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-21T16:27:20.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, I’m Kwame Boateng. I need to reschedule my blood sugar check because work’s sending me to a training course in Milwaukee.",
+   "step": "greeting",
+   "at": "2026-12-21T16:27:29.890+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you, Kwame. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-21T16:27:39.640+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "March fourteenth, nineteen seventy-nine.",
+   "step": "verify_identity",
+   "at": "2026-12-21T16:27:44.368+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Hello, Kwame. Would you like to book, reschedule, cancel, or hear when your next appointment is?",
+   "step": "ask_intent",
+   "at": "2026-12-21T16:27:47.877+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "I’d like to reschedule my blood sugar check, please.",
+   "step": "ask_intent",
+   "at": "2026-12-21T16:27:55.455+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Your next appointment is Monday, December twenty eighth at ten thirty in the morning. Is that the one you’d like to reschedule?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-21T16:28:00.783+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Yes, that’s the one.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-21T16:28:09.825+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Which day of the week suits you best?",
+   "step": "find_slots",
+   "at": "2026-12-21T16:28:13.207+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Any day works for me, and any time. The first opening you have would be great.",
+   "step": "find_slots",
+   "at": "2026-12-21T16:28:16.533+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "The earliest openings are Tuesday, December twenty second at nine in the morning, and Monday, December twenty eighth at eight thirty in the morning. Which would you like?",
+   "step": "pick_slot",
+   "at": "2026-12-21T16:28:25.124+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Tuesday, December twenty-second at nine in the morning, please.",
+   "step": "pick_slot",
+   "at": "2026-12-21T16:28:36.129+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Your new appointment is booked for Tuesday, December twenty second at nine in the morning, and a text confirmation will follow; your December twenty eighth appointment has not yet been cancelled. Is there anything else I can help you with?",
+   "step": "confirm",
+   "at": "2026-12-21T16:28:41.721+00:00"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Could you please cancel the December twenty-eighth appointment too?",
+   "step": "confirm",
+   "at": "2026-12-21T16:28:56.735+00:00"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "I’m connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-21T16:29:01.746+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-21T16:27:20.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T16:27:20.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-21T16:27:38.259+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T16:27:38.279+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Kwame Boateng",
+     "date_of_birth": "1979-03-14"
+    }
+   },
+   "at": "2026-12-21T16:27:45.981+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2026",
+      "full_name": "Kwame Boateng",
+      "first_name": "Kwame",
+      "date_of_birth": "1979-03-14",
+      "phone": "630-555-0170",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-21T16:27:46.644+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Kwame Boateng",
+     "date_of_birth": "1979-03-14"
+    },
+    "global": false
+   },
+   "at": "2026-12-21T16:27:46.664+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T16:27:46.684+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_reschedule",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_e7d2a9f6",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-21T16:27:59.092+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T16:27:59.112+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "tool_call",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Kwame Boateng",
+     "date_of_birth": "1979-03-14"
+    }
+   },
+   "at": "2026-12-21T16:27:59.132+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "tool_result",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-2026",
+     "appointment": {
+      "appointment_id": "appt-7026",
+      "date": "2026-12-28",
+      "day": "Monday",
+      "time": "10:30",
+      "spoken": "Monday, December 28 at 10:30 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "blood sugar check",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-21T16:27:59.341+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "from": "find_existing_for_reschedule",
+    "to": "find_slots",
+    "function": "appointment_found",
+    "transition_id": "tr_e1bc064b",
+    "fields": {
+     "current_appointment": "Monday, December 28, 2026 at 10:30 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-21T16:28:11.483+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T16:28:11.503+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "any"
+    },
+    "global": false
+   },
+   "at": "2026-12-21T16:28:23.364+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T16:28:23.384+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "blood sugar check",
+     "preferred_day": "any"
+    }
+   },
+   "at": "2026-12-21T16:28:23.404+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-22-0900-grant",
+       "date": "2026-12-22",
+       "day": "Tuesday",
+       "time": "09:00",
+       "spoken": "Tuesday, December 22 at 9 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-28-0830-park",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "08:30",
+       "spoken": "Monday, December 28 at 8:30 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-28-1330-chen",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "13:30",
+       "spoken": "Monday, December 28 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-28-1400-grant",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "14:00",
+       "spoken": "Monday, December 28 at 2 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-21T16:28:23.762+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-2026",
+     "slot_id": "slot-2026-12-22-0900-grant",
+     "reason": "blood sugar check"
+    }
+   },
+   "at": "2026-12-21T16:28:39.952+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6911",
+      "date": "2026-12-22",
+      "day": "Tuesday",
+      "time": "09:00",
+      "spoken": "Tuesday, December 22 at 9 AM",
+      "provider": "Dr. Michael Grant",
+      "reason": "blood sugar check",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-21T16:28:40.521+00:00"
+  },
+  {
+   "seq": 21,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6911",
+    "patient_id": "pat-2026",
+    "slot_id": "slot-2026-12-22-0900-grant",
+    "provider_id": "prov-grant",
+    "date": "2026-12-22",
+    "time": "09:00",
+    "reason": "blood sugar check"
+   },
+   "at": "2026-12-21T16:28:40.541+00:00"
+  },
+  {
+   "seq": 22,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Tuesday, December 22, 2026 at 9:00 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-21T16:28:40.561+00:00"
+  },
+  {
+   "seq": 23,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T16:28:40.581+00:00"
+  },
+  {
+   "seq": 24,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Patient requests cancellation of the December 28 appointment after booking a replacement; cancellation tool is unavailable."
+    },
+    "global": true
+   },
+   "at": "2026-12-21T16:29:00.206+00:00"
+  },
+  {
+   "seq": 25,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-21T16:29:00.226+00:00"
+  },
+  {
+   "seq": 26,
+   "type": "call_ended",
+   "step": "transfer",
+   "data": {
+    "outcome": "completed",
+    "end_step": "transfer",
+    "duration_s": 105.7,
+    "collected": {
+     "full_name": "Kwame Boateng",
+     "date_of_birth": "1979-03-14",
+     "current_appointment": "Monday, December 28, 2026 at 10:30 AM",
+     "preferred_day": "any",
+     "slot": "Tuesday, December 22, 2026 at 9:00 AM",
+     "transfer_reason": "Patient requests cancellation of the December 28 appointment after booking a replacement; cancellation tool is unavailable."
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "find_slots",
+     "pick_slot",
+     "confirm",
+     "transfer"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-21T16:29:05.225+00:00"
+  }
+ ]
+}

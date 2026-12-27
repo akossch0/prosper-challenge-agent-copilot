@@ -1,0 +1,374 @@
+{
+ "call": {
+  "id": "claim_status_caller-025",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Bluecrest Health",
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "member_id": "BCH77310452",
+   "claim_number": "BC-7720-33914",
+   "date_of_service": "2026-10-29",
+   "billed_amount": "320.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-03T11:18:42.000Z",
+  "ended_at": "2026-12-03T11:21:44.450Z",
+  "duration_s": 182.45,
+  "outcome": "completed",
+  "end_step": "callback_promised",
+  "collected": {
+   "rep_name": "Oksana",
+   "claim_number_on_file": "BC-7720-33914",
+   "status": "denied",
+   "requested_info": "To open a retro-authorization reconsideration on the call: the practice tax ID, the referring provider NPI, and the visit notes for date of service 2026-10-29"
+  },
+  "persona": "Bluecrest Health provider services: Oksana, a brisk new-hire rep who speaks fluent second-language English, reads her verification and denial scripts straight off the screen, swallows the middle of numbers over a crackly headset, and will only open a reconsideration on the call with the practice tax ID, referring provider NPI and visit notes in hand.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "role": "agent",
+   "text": "Hi, this is the billing assistant calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-12-03T11:18:43.250Z",
+   "seq": 1
+  },
+  {
+   "role": "caller",
+   "text": "Thank you for calling Bluecrest Health provider services, my name is Oksana, this call may be recorded for quality. NPI one two three four... sorry, the headset is cutting. Can you repeat the last four digits?",
+   "step": "introduce",
+   "at": "2026-12-03T11:18:52.400Z",
+   "seq": 2
+  },
+  {
+   "role": "agent",
+   "text": "Of course. The last four digits are seven, eight, nine, three. The full NPI is one, two, three, four, five, six, seven, eight, nine, three.",
+   "step": "introduce",
+   "at": "2026-12-03T11:19:02.100Z",
+   "seq": 3
+  },
+  {
+   "role": "caller",
+   "text": "Okay. One two three four five six seven eight nine three, Lakeside Family Clinic, Chicago. Verified. I can help with one claim. Go ahead please.",
+   "step": "introduce",
+   "at": "2026-12-03T11:19:10.300Z",
+   "seq": 4
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Oksana. The patient's name is James Okafor.",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:19:21.800Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "James Okafor. Date of birth please.",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:19:25.800Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "His date of birth is September thirtieth, nineteen seventy five.",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:19:29.000Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Nine thirty seventy-five. Member ID.",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:19:33.100Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "The member ID is B C H, seven seven three, one zero, four five two.",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:19:36.000Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "B C H seven seven three one... [static] ...four five two. Okay. For the claim I need the claim number and date of service.",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:19:41.800Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Sure. The claim number is B C, dash, seven seven two zero, dash, three three nine, one four.",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:19:48.600Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Seven seven two zero three three nine one four.",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:19:54.800Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Yes, that's right. And the date of service is October twenty-ninth, twenty twenty-six. Are you able to see the claim?",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:19:58.300Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Yes. I have it open. B C seven seven two zero, three three nine one four, date of service ten twenty-nine, billed three twenty.",
+   "step": "identify_claim",
+   "at": "2026-12-03T11:20:04.600Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Great, thank you. What's the current status of that claim? Is it paid, denied, or still pending?",
+   "step": "get_status",
+   "at": "2026-12-03T11:20:11.750Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "This claim is denied. Denied on... November fourteenth.",
+   "step": "get_status",
+   "at": "2026-12-03T11:20:17.150Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Okay, thank you. Could you give me the denial reason code and what it means?",
+   "step": "denied_details",
+   "at": "2026-12-03T11:20:21.900Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Reason code is C O, one nine... seven. C O one nine seven. Precertification or authorization was absent.",
+   "step": "denied_details",
+   "at": "2026-12-03T11:20:26.400Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Sorry, the line crackled a little. Was that C O one nine seven, authorization was absent?",
+   "step": "denied_details",
+   "at": "2026-12-03T11:20:33.300Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Yes, correct. C O one ninety-seven. No prior auth on file for this service.",
+   "step": "denied_details",
+   "at": "2026-12-03T11:20:38.500Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Thank you. And what would the next step be for us? A corrected claim, a written appeal, or a records request?",
+   "step": "denied_details",
+   "at": "2026-12-03T11:20:43.500Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Okay, so... per my screen, for C O one ninety-seven, I can open a reconsideration for retro authorization now, on this call. For this I need the tax ID of the practice, the referring provider NPI, and the visit notes for date of service ten twenty-nine. Do you have this information?",
+   "step": "denied_details",
+   "at": "2026-12-03T11:20:49.700Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "I'm sorry, I don't have that information on hand. So it's logged correctly, you need the practice's tax ID, the referring provider's NPI, and the visit notes for the October twenty-ninth visit, to open a reconsideration for retro authorization. Someone from Lakeside Family Clinic will call you back with those. Do you have a callback reference number for this call?",
+   "step": "callback_promised",
+   "at": "2026-12-03T11:21:04.150Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "Okay, I note it on the claim. Reference number is R E F, zero three three... nine one four, dash, three five.",
+   "step": "callback_promised",
+   "at": "2026-12-03T11:21:19.950Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "Let me read that back. R, E, F, zero, three, three, nine, one, four, then three, five. Is that correct?",
+   "step": "callback_promised",
+   "at": "2026-12-03T11:21:27.050Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "Zero three three nine one four, dash three five. Yes, correct.",
+   "step": "callback_promised",
+   "at": "2026-12-03T11:21:33.750Z"
+  },
+  {
+   "seq": 27,
+   "role": "agent",
+   "text": "Thank you so much for your help, Oksana. Have a good day, goodbye.",
+   "step": "callback_promised",
+   "at": "2026-12-03T11:21:37.650Z"
+  },
+  {
+   "seq": 28,
+   "role": "caller",
+   "text": "Thank you for calling Bluecrest, bye.",
+   "step": "callback_promised",
+   "at": "2026-12-03T11:21:41.850Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T11:18:42.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Oksana"
+    },
+    "global": false
+   },
+   "at": "2026-12-03T11:19:20.850Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T11:19:20.900Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "BC-7720-33914"
+    },
+    "global": false
+   },
+   "at": "2026-12-03T11:20:10.900Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T11:20:10.950Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "denied_details",
+    "function": "status_denied",
+    "transition_id": "tr_aab30bf4",
+    "fields": {
+     "status": "denied"
+    },
+    "global": false
+   },
+   "at": "2026-12-03T11:20:21.050Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "denied_details",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T11:20:21.100Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "denied_details",
+   "data": {
+    "from": "denied_details",
+    "to": "callback_promised",
+    "function": "rep_asks_for_unknown_info",
+    "transition_id": "tr_bcf7276b",
+    "fields": {
+     "requested_info": "To open a retro-authorization reconsideration on the call: the practice tax ID, the referring provider NPI, and the visit notes for date of service 2026-10-29"
+    },
+    "global": true
+   },
+   "at": "2026-12-03T11:21:02.800Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "callback_promised",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-03T11:21:02.850Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-025",
+   "variant": {
+    "id": "denied_records_callback",
+    "description": "After giving the denial, rep asks for the referring provider NPI or visit notes to open a reconsideration on the call; agent logs the request and promises a callback.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "denied_details",
+     "callback_promised"
+    ],
+    "weight": 0.04
+   },
+   "defects": [],
+   "persona": {
+    "rep_temperament": "brisk and scripted",
+    "rep_experience": "new hire reading from screen",
+    "speech_style": "mumbles numbers",
+    "english_accent": "second-language fluent",
+    "line_quality": "headset static",
+    "verification_strictness": "strict, demands tax ID",
+    "system_latency": "instant lookup"
+   },
+   "record_hint": "claim-bc-7720-40288",
+   "started_at": "2026-12-03T11:18:42Z"
+  },
+  "defects": []
+ }
+}

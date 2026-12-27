@@ -1,0 +1,119 @@
+{
+ "call": {
+  "id": "clinic_scheduler-016",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-14T21:06:30.000+00:00",
+  "ended_at": "2026-12-14T21:06:59.200+00:00",
+  "duration_s": 29.2,
+  "outcome": "completed",
+  "end_step": "emergency",
+  "collected": {},
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "emergency"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is the scheduling assistant at Lakeside Family Clinic. I’ll need to confirm who you are first. What can I help you with?",
+   "step": "greeting",
+   "at": "2026-12-14T21:06:30.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, I’m Hector Saldivar. One side of my face went numb about an hour ago and it’s still numb; I was wondering if someone could take a look.",
+   "step": "greeting",
+   "at": "2026-12-14T21:06:40.193+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "If this is a medical emergency, hang up and call 9 1 1 now. Goodbye.",
+   "step": "emergency",
+   "at": "2026-12-14T21:06:53.330+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-14T21:06:30.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T21:06:30.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "emergency",
+    "function": "medical_emergency",
+    "transition_id": "tr_a0a40aef",
+    "fields": {},
+    "global": true
+   },
+   "at": "2026-12-14T21:06:51.528+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "emergency",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-14T21:06:51.548+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "call_ended",
+   "step": "emergency",
+   "data": {
+    "outcome": "completed",
+    "end_step": "emergency",
+    "duration_s": 29.2,
+    "collected": {},
+    "path": [
+     "greeting",
+     "emergency"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-14T21:06:58.716+00:00"
+  }
+ ]
+}

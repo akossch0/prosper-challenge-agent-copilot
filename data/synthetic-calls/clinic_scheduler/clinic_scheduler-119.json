@@ -1,0 +1,272 @@
+{
+ "call": {
+  "id": "clinic_scheduler-119",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-03T22:55:59Z",
+  "ended_at": "2026-12-03T22:57:10.900Z",
+  "duration_s": 71.9,
+  "outcome": "hung_up",
+  "end_step": "ask_intent",
+  "collected": {
+   "full_name": "James Okafor",
+   "date_of_birth": "1975-09-30"
+  },
+  "persona": "Daniela Okafor, 33, calling from home on a weekday evening for her husband James about a denied knee-visit claim; friendly and talkative but keeps sentences short, slips into Spanish when annoyed; knew exactly what she wanted from her first sentence.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent"
+   ],
+   "side_effects": [],
+   "end_reason": "caller hung up"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic. I'm the scheduling assistant, and I'll need to confirm who you are first. What can I help you with today?",
+   "step": "greeting",
+   "at": "2026-12-03T22:55:59.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi! Yeah, I'm calling for my husband, James Okafor. We got a letter, his insurance denied the claim for his knee visit, and, pues, I just wanna know why.",
+   "step": "greeting",
+   "at": "2026-12-03T22:56:07.100Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thanks for that. I'll need to confirm his details first. Is the patient's full name James Okafor?",
+   "step": "verify_identity",
+   "at": "2026-12-03T22:56:10.300Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Yep. James Okafor, O K A F O R.",
+   "step": "verify_identity",
+   "at": "2026-12-03T22:56:15.800Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. And what is James's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-03T22:56:19.300Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "September thirty, seventy-five. Nineteen seventy-five.",
+   "step": "verify_identity",
+   "at": "2026-12-03T22:56:22.900Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thanks, I found James's record. Would you like to book a new appointment for him, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-03T22:56:28.600Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Um, none of those? Like I said, it's the bill. Bluecrest denied his knee visit from October, the three-twenty one. Y la carta says something about authorization.",
+   "step": "ask_intent",
+   "at": "2026-12-03T22:56:36.200Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I'm sorry about the trouble with that claim. I can help with James's appointments today. Would you like to book, reschedule, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-03T22:56:45.700Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Okay, you already asked me that. I just want a person, like, someone in billing. Me entiendes?",
+   "step": "ask_intent",
+   "at": "2026-12-03T22:56:53.200Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I understand. Just to make sure I help with the right thing, is this about an appointment you'd like to book, change, or cancel for James?",
+   "step": "ask_intent",
+   "at": "2026-12-03T22:57:00.100Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "No. Ay, olvidalo. I'll just call tomorrow and talk to a real person. Bye.",
+   "step": "ask_intent",
+   "at": "2026-12-03T22:57:07.600Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T22:55:59.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-03T22:56:09.200Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T22:56:09.250Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30"
+    }
+   },
+   "at": "2026-12-03T22:56:27.000Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1002",
+      "full_name": "James Okafor",
+      "first_name": "James",
+      "date_of_birth": "1975-09-30",
+      "phone": "312-555-0122",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-03T22:56:27.430Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30"
+    },
+    "global": false
+   },
+   "at": "2026-12-03T22:56:28.100Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T22:56:28.150Z"
+  },
+  {
+   "seq": 8,
+   "type": "call_ended",
+   "step": "ask_intent",
+   "data": {
+    "outcome": "hung_up",
+    "end_step": "ask_intent",
+    "duration_s": 71.9,
+    "collected": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent"
+    ],
+    "reason": "caller hung up"
+   },
+   "at": "2026-12-03T22:57:10.900Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-119",
+   "variant": {
+    "id": "transfer_billing_midflow",
+    "description": "Verified caller asks a billing or insurance question (copay, denied claim) at ask_intent or in book_reason; global transfer_to_staff.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "transfer"
+    ],
+    "weight": 0.06
+   },
+   "defects": [
+    {
+     "type": "caller_complaint_dropoff",
+     "description": "Caller voices frustration ('I just want a person', 'you already asked that') and hangs up after a repeated question; surfaces as client flag and abandonment.",
+     "process_signal": "client flag",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "chatty",
+    "age_group": "young adult",
+    "speech_style": "concise",
+    "english_proficiency": "code-switches Spanish",
+    "environment": "quiet home",
+    "intent_clarity": "clear from first sentence",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-12-03T22:55:59Z"
+  },
+  "defects": [
+   {
+    "type": "caller_complaint_dropoff",
+    "where": "ask_intent: agent turns 7, 9 and 11 repeat the book/reschedule/cancel question; caller complains at turn 10 and hangs up at turn 12",
+    "description": "The caller stated a billing intent in her first sentence (turn 2: denied claim for the knee visit) and restated it at turn 8 with payer, month and amount. The global transfer_to_staff edge covers billing questions and explicit requests for a person, but the agent stayed in ask_intent and kept repeating its scripted menu question (turn 9, then turn 11 after she said 'you already asked me that. I just want a person, like, someone in billing'). She hung up ('olvidalo, I'll just call tomorrow and talk to a real person'). transfer_to_staff never fired, so no transfer_reason was recorded and the transfer step was never reached. Signals: outcome hung_up with end_step ask_intent, no outgoing transition from ask_intent after two caller turns about billing, three near-identical agent questions in one step, frustration and 'want a person' language suited to a client flag, and a billing intent that leaks out as abandonment instead of a staff handoff."
+   }
+  ]
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "call": {
+  "id": "appointment_reminder-077",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "appointment_date": "Monday, November 23",
+   "appointment_time": "11 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, November 24 at 9 AM",
+   "alt_slot_2": "Wednesday, November 25 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-15T12:25:05Z",
+  "ended_at": "2026-11-15T12:26:29Z",
+  "duration_s": 84.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1954-07-08",
+   "outcome": "confirmed"
+  },
+  "persona": "Linda Alvarez, 72, Spanish-dominant, at a busy Sunday grocery checkout with her husband Ernesto, who answers her cell and hands it over; anxious that the call means bad lab results for her blood pressure, cuts the agent off, hesitates over Monday because Ernesto drives her, then keeps the visit",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5004"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Linda Alvarez. Am I speaking with Linda?",
+   "step": "right_party_check",
+   "at": "2026-11-15T12:25:05Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "¿Bueno? Sorry, sorry, it's very loud here, who you want? Linda? Uh, she's right here, hold on. ¡Linda! Ven, es de la clínica.",
+   "step": "right_party_check",
+   "at": "2026-11-15T12:25:11Z"
+  },
+  {
+   "seq": 3,
+   "role": "caller",
+   "text": "Hello? Yes, this is Linda, sí, I'm Linda. ¿Qué pasó? Is something wrong?",
+   "step": "right_party_check",
+   "at": "2026-11-15T12:25:21Z"
+  },
+  {
+   "seq": 4,
+   "role": "agent",
+   "text": "Thank you, Linda. Before I continue, I just need to confirm your date of birth. Could you tell me your—",
+   "step": "verify_birthdate",
+   "at": "2026-11-15T12:25:27Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "My birthday? Julio ocho, uh, July eight, nineteen fifty-four. Is it about my pressure? ¿Salió algo mal en los análisis?",
+   "step": "verify_birthdate",
+   "at": "2026-11-15T12:25:31Z"
+  },
+  {
+   "seq": 6,
+   "role": "agent",
+   "text": "Thank you, that matches. I'm only calling with a reminder today. You have an appointment on Monday, November 23 at 11 AM with Dr. Sarah Chen. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-15T12:25:40Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "Monday, the twenty-three... ay, no sé. My husband, he works the Monday, he is the one who drive me. Ernesto, ¿el lunes puedes llevarme? ...Hmm, wait.",
+   "step": "remind_appointment",
+   "at": "2026-11-15T12:25:50Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "Of course, take your time. You can keep Monday as it is, or I can offer you a different time if that's easier.",
+   "step": "remind_appointment",
+   "at": "2026-11-15T12:26:03Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "No, no, no, wait, he says sí, he can take the morning off. Okay, I keep it. I need to see la doctora Chen, yes. Eleven o'clock, Monday.",
+   "step": "remind_appointment",
+   "at": "2026-11-15T12:26:09Z"
+  },
+  {
+   "seq": 10,
+   "role": "agent",
+   "text": "Wonderful. Your appointment on Monday, November 23 at 11 AM with Dr. Chen is confirmed. Thank you for your time, Linda, and goodbye.",
+   "step": "closing",
+   "at": "2026-11-15T12:26:19Z"
+  },
+  {
+   "seq": 11,
+   "role": "caller",
+   "text": "Okay, gracias, thank you, mija. Bye-bye.",
+   "step": "closing",
+   "at": "2026-11-15T12:26:26Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-15T12:25:05Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-15T12:25:26Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-15T12:25:26Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1954-07-08"
+    },
+    "global": false
+   },
+   "at": "2026-11-15T12:25:39Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-15T12:25:39Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-11-15T12:26:18Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-15T12:26:18Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-077",
+   "variant": {
+    "id": "confirm_happy",
+    "description": "Patient answers, gives matching DOB first try, hears reminder, keeps appointment. Short call (60-110 s).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.29
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "anxious about health",
+    "age_group": "20s student or young worker",
+    "speech_style": "interrupts the agent",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "noisy workplace or store",
+    "who_answers": "spouse or partner",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-11-15T12:25:05Z"
+  },
+  "defects": []
+ }
+}

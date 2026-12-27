@@ -1,0 +1,303 @@
+{
+ "call": {
+  "id": "claim_status_caller-107",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Northfield Health Plan",
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "member_id": "NFH482913307",
+   "claim_number": "NF2026-118804",
+   "date_of_service": "2026-10-10",
+   "billed_amount": "185.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-20T17:29:41Z",
+  "ended_at": "2026-11-20T17:32:12.300Z",
+  "duration_s": 151.3,
+  "outcome": "completed",
+  "end_step": "callback_promised",
+  "collected": {
+   "rep_name": "Darlene",
+   "claim_number_on_file": "NF2026-118804",
+   "requested_info": "The practice's tax ID, or the rendering provider's individual NPI, to verify the provider before discussing the claim"
+  },
+  "persona": "Darlene, a seasoned Northfield provider-services claims specialist with a Southern drawl, near the end of her shift on a loud call floor, who runs digits together under her breath and has the claim up the instant it is keyed in.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is a billing assistant calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. Could I get your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-11-20T17:29:42.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Northfield provider services, this is Darlene. Go 'head, hon, what's the patient.",
+   "step": "introduce",
+   "at": "2026-11-20T17:29:53.100Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you, Darlene. The patient's name is Dana Reyes.",
+   "step": "identify_claim",
+   "at": "2026-11-20T17:29:57.600Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Reyes. Date a' birth?",
+   "step": "identify_claim",
+   "at": "2026-11-20T17:30:02.900Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Her date of birth is April twelfth, nineteen eighty-eight.",
+   "step": "identify_claim",
+   "at": "2026-11-20T17:30:05.700Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Mm-hm. Member ID.",
+   "step": "identify_claim",
+   "at": "2026-11-20T17:30:11.200Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "The member ID is N, F, H. Four, eight, two. Nine, one, three. Three, zero, seven.",
+   "step": "identify_claim",
+   "at": "2026-11-20T17:30:13.800Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Okay, I got her right here. Gimme the claim number.",
+   "step": "identify_claim",
+   "at": "2026-11-20T17:30:24.500Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "The claim number is N, F, two, zero. Two, six. One, one, eight, eight. Zero, four.",
+   "step": "identify_claim",
+   "at": "2026-11-20T17:30:28.900Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yeah... I'm showin' a N F twenty-twenty-six, one-one-eight-eight-somethin'... date a' service ten-ten?",
+   "step": "identify_claim",
+   "at": "2026-11-20T17:30:40.300Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Yes, the date of service is October tenth, twenty twenty-six. Can you confirm you have that claim open?",
+   "step": "identify_claim",
+   "at": "2026-11-20T17:30:49.600Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "I got it up, but hold on now. Before I go into it I gotta verify the provider. What's the tax ID on the practice? Or the rendering's NPI, either one'll do.",
+   "step": "get_status",
+   "at": "2026-11-20T17:30:57.800Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I'm sorry, I don't have that information on hand. So it's logged, you need the practice's tax ID, or the rendering provider's individual NPI, to verify before you can discuss the claim. Someone from Lakeside Family Clinic will call back with it. Do you have a callback reference number for this call?",
+   "step": "callback_promised",
+   "at": "2026-11-20T17:31:10.300Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Y'all're callin' on a claim and don't have your own tax ID. Alright. Reference is, uh, C R four-eleven-seven-twenty-nine.",
+   "step": "callback_promised",
+   "at": "2026-11-20T17:31:27.400Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Sorry, there's some background noise on the line. Could you repeat that reference number slowly, please?",
+   "step": "callback_promised",
+   "at": "2026-11-20T17:31:36.200Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "C. R. Four, one, one. Seven, two, nine.",
+   "step": "callback_promised",
+   "at": "2026-11-20T17:31:41.900Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Thank you. That's C, R, four, one, one, seven, two, nine. Is that right?",
+   "step": "callback_promised",
+   "at": "2026-11-20T17:31:48.100Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "That's it. Anything else? I'm 'bout to log off.",
+   "step": "callback_promised",
+   "at": "2026-11-20T17:31:56.700Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "No, that's everything. Thank you for your help, Darlene. Goodbye.",
+   "step": "callback_promised",
+   "at": "2026-11-20T17:32:01.300Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Mm-hm. Bye now.",
+   "step": "callback_promised",
+   "at": "2026-11-20T17:32:07.800Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T17:29:41.100Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Darlene"
+    },
+    "global": false
+   },
+   "at": "2026-11-20T17:29:57.300Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T17:29:57.400Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "NF2026-118804"
+    },
+    "global": false
+   },
+   "at": "2026-11-20T17:30:50.200Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T17:30:50.300Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "callback_promised",
+    "function": "rep_asks_for_unknown_info",
+    "transition_id": "tr_bcf7276b",
+    "fields": {
+     "requested_info": "The practice's tax ID, or the rendering provider's individual NPI, to verify the provider before discussing the claim"
+    },
+    "global": true
+   },
+   "at": "2026-11-20T17:31:09.900Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "callback_promised",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-20T17:31:10.000Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-107",
+   "variant": {
+    "id": "tax_id_callback",
+    "description": "Rep insists on the practice tax ID (or the rendering provider's NPI) for verification before discussing the claim; agent does not have it and promises a callback.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "callback_promised"
+    ],
+    "weight": 0.07
+   },
+   "defects": [
+    {
+     "type": "field_not_given_by_rep",
+     "description": "claim_located fired with claim_number_on_file the rep never said (agent copies its own claim number), or transition fired in the same turn as the question it depends on.",
+     "process_signal": "ordering rule",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "rep_temperament": "impatient end-of-shift",
+    "rep_experience": "seasoned claims specialist",
+    "speech_style": "mumbles numbers",
+    "english_accent": "native US Southern",
+    "line_quality": "busy call floor background",
+    "verification_strictness": "standard, member ID and DOB",
+    "system_latency": "instant lookup"
+   },
+   "record_hint": "claim-nf2026-118804",
+   "started_at": "2026-11-20T17:29:41Z"
+  },
+  "defects": [
+   {
+    "type": "field_not_given_by_rep",
+    "where": "identify_claim, agent turn seq 11 / event seq 4 (claim_located)",
+    "description": "The rep only mumbled a partial claim number in turn 10 ('N F twenty-twenty-six, one-one-eight-eight-somethin'') and asked about the date of service. The agent did not read the number back or ask her to repeat it; it confirmed the date of service, asked 'Can you confirm you have that claim open?' and fired claim_located in that same turn (event seq 4 at 17:30:50.2, 0.6 s after turn 11 starts, before the rep answered in turn 12). claim_number_on_file was filled with the agent's own input value NF2026-118804, which the rep never said in full. Both flavors of the defect: field not given by the rep, and transition fired in the same turn as the question it depends on."
+   }
+  ]
+ }
+}

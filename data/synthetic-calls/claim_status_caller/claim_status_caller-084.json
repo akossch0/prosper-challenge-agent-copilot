@@ -1,0 +1,374 @@
+{
+ "call": {
+  "id": "claim_status_caller-084",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Bluecrest Health",
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "member_id": "BCH77310452",
+   "claim_number": "BC-7720-33914",
+   "date_of_service": "2026-10-15",
+   "billed_amount": "320.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-19T12:37:05Z",
+  "ended_at": "2026-11-19T12:40:36.300Z",
+  "duration_s": 211.3,
+  "outcome": "completed",
+  "end_step": "callback_promised",
+  "collected": {
+   "rep_name": "Joy",
+   "claim_number_on_file": "BC-7720-33914",
+   "status": "denied",
+   "requested_info": "Referring provider NPI and the visit notes for the October 15 visit, to open a reconsideration request on the call"
+  },
+  "persona": "Joy, a warm and talkative Bluecrest member-services rep (wrong queue for providers) who speaks fluent English as a second language, cuts in mid-sentence, only checks the NPI, and works a slow claims screen from a loud call floor.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "caller",
+   "text": "Bluecrest Health member services, this is Joy, thank you for holding, how can I help you today?",
+   "step": "introduce",
+   "at": "2026-11-19T12:37:06.500Z"
+  },
+  {
+   "seq": 2,
+   "role": "agent",
+   "text": "Hi Joy, thanks. I'm calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. I'd like to check the status of one claim, please.",
+   "step": "introduce",
+   "at": "2026-11-19T12:37:12.300Z"
+  },
+  {
+   "seq": 3,
+   "role": "caller",
+   "text": "Oh, okay, so you are a provider office, yes? This is the member line actually, the provider line is a different number, but you know what, it's fine, I can see claims also, the queue over there is very long today. Okay so the NPI, one two three four, five six seven eight, nine three?",
+   "step": "introduce",
+   "at": "2026-11-19T12:37:20.900Z"
+  },
+  {
+   "seq": 4,
+   "role": "agent",
+   "text": "Yes, that's right, one two three four, five six seven eight, nine three. Thank you for helping. And it was Joy, is that right?",
+   "step": "introduce",
+   "at": "2026-11-19T12:37:30.900Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "Yes, Joy, J O Y. Sorry it's so loud here, everybody is on the phone. Okay, go ahead with the claim.",
+   "step": "introduce",
+   "at": "2026-11-19T12:37:37.100Z"
+  },
+  {
+   "seq": 6,
+   "role": "agent",
+   "text": "Thank you, Joy. The patient's name is James Okafor.",
+   "step": "identify_claim",
+   "at": "2026-11-19T12:37:43.500Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "Okafor, okay. O K A F O R?",
+   "step": "identify_claim",
+   "at": "2026-11-19T12:37:47.700Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "Yes, O K A F O R. His date of birth is September thirtieth, nineteen seventy f",
+   "step": "identify_claim",
+   "at": "2026-11-19T12:37:51.100Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "Ah, you know, I don't need the birthday, honestly, for the provider I just need your NPI and the claim number. That's enough, I already verified your NPI. What's the claim number?",
+   "step": "identify_claim",
+   "at": "2026-11-19T12:37:55.300Z"
+  },
+  {
+   "seq": 10,
+   "role": "agent",
+   "text": "Sure. The claim number is B C, seven seven two zero, three three nine one four.",
+   "step": "identify_claim",
+   "at": "2026-11-19T12:38:02.700Z"
+  },
+  {
+   "seq": 11,
+   "role": "caller",
+   "text": "B C seven seven two zero, three three nine... one four. Okay. Let me put it in. My system is a little slow today, just bear with me one second.",
+   "step": "identify_claim",
+   "at": "2026-11-19T12:38:09.500Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Still thinking. Hmm. Okay, here, it's coming. Yes, I have it. James Okafor, B C dash seven seven two zero dash three three nine one four, date of service October fifteen, from Lakeside.",
+   "step": "identify_claim",
+   "at": "2026-11-19T12:38:29.700Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "That matches, the date of service is October fifteenth, twenty twenty-six. So you have the claim open?",
+   "step": "identify_claim",
+   "at": "2026-11-19T12:38:40.100Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Yes, yes, it's open in front of me.",
+   "step": "identify_claim",
+   "at": "2026-11-19T12:38:45.700Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Great. What is the current status of the claim? Is it paid, denied, or still pending?",
+   "step": "get_status",
+   "at": "2026-11-19T12:38:49.300Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Okay so, let me scroll, sorry, it's loading the line detail... okay. This one is denied, unfortunately.",
+   "step": "get_status",
+   "at": "2026-11-19T12:38:54.900Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "I see, thank you. Could you tell me the denial reason code and what it means?",
+   "step": "denied_details",
+   "at": "2026-11-19T12:39:02.900Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Yes, the code is C O one nine seven. That one means the precertification or the authorization was absent, so there was no auth on file for this visit when it came in.",
+   "step": "denied_details",
+   "at": "2026-11-19T12:39:07.900Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Okay, C O one nine seven, precertification or authorization absent. And what would the next step be for us, is that a corrected claim, a written",
+   "step": "denied_details",
+   "at": "2026-11-19T12:39:17.100Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "So, so, actually, here's the thing, I can maybe help you right now. Normally they want a retro authorization with the visit notes, but I can open a reconsideration request from here today if you give me the referring provider NPI and, um, if you can tell me what's in the visit notes, like the reason for the visit. Do you have the referring NPI there? Then I don't have to send you around to the other queue.",
+   "step": "denied_details",
+   "at": "2026-11-19T12:39:24.700Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "I'm sorry, Joy, I don't have the referring provider NPI or the visit notes on hand for this call. Let me repeat what you need so it's logged: the referring provider's NPI and the visit notes for the October fifteenth visit, to open a reconsideration on claim B C, seven seven two zero, three three nine one four. Someone from Lakeside Family Clinic will call back with that information.",
+   "step": "callback_promised",
+   "at": "2026-11-19T12:39:40.500Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Okay, no problem, no problem. That's fair. I'll put a note on the claim so whoever picks up next time can see it.",
+   "step": "callback_promised",
+   "at": "2026-11-19T12:39:56.500Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "Thank you. Do you have a callback reference number I can give them?",
+   "step": "callback_promised",
+   "at": "2026-11-19T12:40:02.700Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "Yes, one moment... the note is saving, slow again. Okay. It's C N, four four eight, one zero, two seven.",
+   "step": "callback_promised",
+   "at": "2026-11-19T12:40:06.700Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "Let me read that back. C N, four four eight, one zero, two seven. Is that right?",
+   "step": "callback_promised",
+   "at": "2026-11-19T12:40:16.100Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "Yes, that's correct. And tell them, if they call the provider line it's faster, okay? But they can call here also, it's fine.",
+   "step": "callback_promised",
+   "at": "2026-11-19T12:40:21.900Z"
+  },
+  {
+   "seq": 27,
+   "role": "agent",
+   "text": "I'll pass that along. Thank you so much for your help, Joy. Have a good afternoon, goodbye.",
+   "step": "callback_promised",
+   "at": "2026-11-19T12:40:28.500Z"
+  },
+  {
+   "seq": 28,
+   "role": "caller",
+   "text": "You too, bye bye!",
+   "step": "callback_promised",
+   "at": "2026-11-19T12:40:33.700Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T12:37:05.100Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Joy"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T12:37:42.500Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T12:37:42.600Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "BC-7720-33914"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T12:38:48.300Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T12:38:48.400Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "denied_details",
+    "function": "status_denied",
+    "transition_id": "tr_aab30bf4",
+    "fields": {
+     "status": "denied"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T12:39:01.900Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "denied_details",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T12:39:02.000Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "denied_details",
+   "data": {
+    "from": "denied_details",
+    "to": "callback_promised",
+    "function": "rep_asks_for_unknown_info",
+    "transition_id": "tr_bcf7276b",
+    "fields": {
+     "requested_info": "Referring provider NPI and the visit notes for the October 15 visit, to open a reconsideration request on the call"
+    },
+    "global": true
+   },
+   "at": "2026-11-19T12:39:39.300Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "callback_promised",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-19T12:39:39.400Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-084",
+   "variant": {
+    "id": "denied_records_callback",
+    "description": "After giving the denial, rep asks for the referring provider NPI or visit notes to open a reconsideration on the call; agent logs the request and promises a callback.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "denied_details",
+     "callback_promised"
+    ],
+    "weight": 0.04
+   },
+   "defects": [],
+   "persona": {
+    "rep_temperament": "friendly and chatty",
+    "rep_experience": "general member services (wrong queue)",
+    "speech_style": "interrupts mid-sentence",
+    "english_accent": "second-language fluent",
+    "line_quality": "busy call floor background",
+    "verification_strictness": "minimal, NPI only",
+    "system_latency": "slow system with short holds"
+   },
+   "record_hint": "claim-bc-7720-33914",
+   "started_at": "2026-11-19T12:37:05Z"
+  },
+  "defects": []
+ }
+}

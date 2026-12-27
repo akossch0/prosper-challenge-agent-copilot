@@ -1,0 +1,201 @@
+{
+ "call": {
+  "id": "appointment_reminder-020",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Tom Becker",
+   "date_of_birth": "2001-03-17",
+   "appointment_date": "Wednesday, December 16",
+   "appointment_time": "3:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Thursday, December 17 at 10 AM",
+   "alt_slot_2": "Friday, December 18 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-10T15:33:15Z",
+  "ended_at": "2026-12-10T15:35:04Z",
+  "duration_s": 109.0,
+  "outcome": "completed",
+  "end_step": "wrong_person",
+  "collected": {},
+  "persona": "Tomás 'Tom' Becker Sr., 59, father of the patient Tom Becker Jr. and sharing his name; Spanish-dominant, mumbles and trails off, driving on speakerphone behind a phone call screener, wary of robocalls; first refuses to give his birthday, then changes his mind and gives his own (August 4, 1967)",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5005"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Tom Becker. Am I speaking with Tom Becker?",
+   "step": "right_party_check",
+   "at": "2026-12-10T15:33:16Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, the person you're calling is using a screening service and will get a copy of this conversation. Go ahead and say your name and why you're calling.",
+   "step": "right_party_check",
+   "at": "2026-12-10T15:33:22Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic calling for Tom Becker. Is Tom Becker available?",
+   "step": "right_party_check",
+   "at": "2026-12-10T15:33:30Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "¿Bueno? Yeah, yeah, this is Tom... Becker, sí. You said, eh, Lakeside? Is this one of those robot calls, porque I get like ten a day, I swear...",
+   "step": "right_party_check",
+   "at": "2026-12-10T15:33:41Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Mr. Becker. I'm an automated assistant calling for Lakeside Family Clinic. Before I continue, I need to confirm your date of birth. Could you tell me your date of birth, please?",
+   "step": "verify_birthdate",
+   "at": "2026-12-10T15:33:50Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "No, no, no. Mi fecha de nacimiento, no. Every time they call it's the birthday, then the social, then the... no. You tell me first what is it for, and then maybe I...",
+   "step": "verify_birthdate",
+   "at": "2026-12-10T15:34:02Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I understand, and that's a fair concern. To protect privacy, I can't share any details until the date of birth is confirmed. If you'd rather, you can call the clinic directly at three one two, five five five, zero one four eight.",
+   "step": "verify_birthdate",
+   "at": "2026-12-10T15:34:10Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Three one two... espérate, I'm driving, I can't write nothing down. Okay, mira, okay, fine. It's August... agosto cuatro. Sixty...",
+   "step": "verify_birthdate",
+   "at": "2026-12-10T15:34:24Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Sorry, I didn't catch the year. Could you say your date of birth one more time?",
+   "step": "verify_birthdate",
+   "at": "2026-12-10T15:34:33Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Sixty-seven. August four, nineteen sixty-seven. ¿Ya?",
+   "step": "verify_birthdate",
+   "at": "2026-12-10T15:34:38Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Thank you. I'm calling from Lakeside Family Clinic for someone else, and I'll try again later. Could you please pass along a request to call the clinic back? The number is three one two, five five five, zero one four eight. Thank you, and goodbye.",
+   "step": "wrong_person",
+   "at": "2026-12-10T15:34:44Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Someone else... ¿Tommy? Ah, mi hijo, the junior. Okay, okay, I tell him when he... bye.",
+   "step": "wrong_person",
+   "at": "2026-12-10T15:34:59Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-10T15:33:15Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-10T15:33:48Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-10T15:33:48Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "wrong_person",
+    "function": "birthdate_mismatch",
+    "transition_id": "tr_beb12575",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-10T15:34:42Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "wrong_person",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-10T15:34:42Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-020",
+   "variant": {
+    "id": "dob_mismatch_or_declined",
+    "description": "Person claims to be patient but gives a non-matching DOB or refuses to give DOB over the phone (scam-wary); routed to wrong_person with callback number.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "wrong_person"
+    ],
+    "weight": 0.04
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "suspicious of robocalls",
+    "age_group": "50s-60s",
+    "speech_style": "mumbles or trails off",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "driving on speakerphone",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5005",
+   "started_at": "2026-12-10T15:33:15Z"
+  },
+  "defects": []
+ }
+}

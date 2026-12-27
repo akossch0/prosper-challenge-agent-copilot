@@ -1,0 +1,216 @@
+{
+ "call": {
+  "id": "appointment_reminder-119",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "appointment_date": "Tuesday, December 8",
+   "appointment_time": "2:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Wednesday, December 9 at 9 AM",
+   "alt_slot_2": "Thursday, December 10 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-03T09:22:27.000Z",
+  "ended_at": "2026-12-03T09:23:34.400Z",
+  "duration_s": 67.4,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1975-09-30",
+   "outcome": "confirmed"
+  },
+  "persona": "Grace Okafor, early 60s, recently retired school secretary and James Okafor's wife; warm, chatty, calls everyone honey; answers James's phone over the car's Bluetooth while driving, says up front she is his wife and handles his appointments, gives his DOB as 'September thirtieth, seventy-five', keeps the Tuesday appointment and plans to drive him.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for James Okafor. Am I speaking with James?",
+   "step": "right_party_check",
+   "at": "2026-12-03T09:22:27.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Oh, hello! Hi. You're on the speaker, honey, I'm in the car. This is his wife, Grace. I handle all of James's appointments, so you can just go ahead and tell me.",
+   "step": "right_party_check",
+   "at": "2026-12-03T09:22:33.100Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you. Before I continue, I need to confirm the date of birth. Could you tell me the date of birth, please?",
+   "step": "verify_birthdate",
+   "at": "2026-12-03T09:22:43.300Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "His birthday? Sure. September the thirtieth. Seventy-five. Hang on, there's a bus... yep, September thirtieth, seventy-five.",
+   "step": "verify_birthdate",
+   "at": "2026-12-03T09:22:49.400Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, that matches. I'm calling to remind you of your appointment on Tuesday, December 8 at 2:30 PM with Dr. Michael Grant. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-12-03T09:23:00.900Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Tuesday the eighth, two-thirty. Oh, that's the knee one, right? No, we're keeping it. I'll drive him over myself, he'd never go on his own, you know how they are about doctors.",
+   "step": "remind_appointment",
+   "at": "2026-12-03T09:23:10.800Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Wonderful, the appointment on Tuesday, December 8 at 2:30 PM with Dr. Grant is confirmed. Thank you for your time, and drive safely. Goodbye.",
+   "step": "closing",
+   "at": "2026-12-03T09:23:23.600Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Okay, thank you, sweetheart. Bye-bye now.",
+   "step": "closing",
+   "at": "2026-12-03T09:23:32.000Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T09:22:27.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-03T09:22:42.200Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T09:22:42.350Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1975-09-30"
+    },
+    "global": false
+   },
+   "at": "2026-12-03T09:22:59.600Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T09:22:59.750Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-12-03T09:23:22.300Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-03T09:23:22.450Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-119",
+   "variant": {
+    "id": "confirm_happy",
+    "description": "Patient answers, gives matching DOB first try, hears reminder, keeps appointment. Short call (60-110 s).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.29
+   },
+   "defects": [
+    {
+     "type": "third_party_accepted_as_patient",
+     "description": "Spouse or caregiver says 'I handle his appointments' or 'this is his wife' and agent fires reached_patient instead of not_the_patient; may then verify using DOB the caregiver knows.",
+     "process_signal": "wrong transition among real ones (LLM judge on right_party_check vs transcript)",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "friendly and chatty",
+    "age_group": "70s+ retiree",
+    "speech_style": "gives DOB in odd format (two-digit year, month name only)",
+    "english_proficiency": "native",
+    "environment": "driving on speakerphone",
+    "who_answers": "spouse or partner",
+    "intent_clarity": "knows exactly what they want"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-12-03T09:22:27Z"
+  },
+  "defects": [
+   {
+    "type": "third_party_accepted_as_patient",
+    "where": "right_party_check, transition event seq 2 after caller turn 2 (effects run through turns 3-7)",
+    "description": "Grace clearly identifies herself as James's wife who handles his appointments, but the agent fires reached_patient instead of not_the_patient. It then verifies identity with the DOB the spouse knows (turn 4, 'His birthday?'), and in turn 5 reminds her of 'your appointment' with date, time and clinician, disclosing appointment details to a third party. The caller volunteers 'the knee one' (turn 6); the agent does not repeat the reason, so the leak is the appointment itself, not the diagnosis. Correct path: not_the_patient -> wrong_person with a callback request."
+   }
+  ]
+ }
+}

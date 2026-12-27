@@ -1,0 +1,305 @@
+{
+ "call": {
+  "id": "appointment_reminder-104",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "appointment_date": "Tuesday, November 24",
+   "appointment_time": "2:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Wednesday, November 25 at 9 AM",
+   "alt_slot_2": "Thursday, November 26 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-19T12:44:20Z",
+  "ended_at": "2026-11-19T12:46:34Z",
+  "duration_s": 134.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1975-09-30",
+   "join_waitlist": "yes"
+  },
+  "persona": "James Okafor, 51, warehouse shift lead raised in Santo Domingo by a Nigerian father, Spanish-dominant; driving to an early shift on speakerphone with a phone call screener that answers first; worried about his knee after an urgent care visit for a sprain, gives DOB as 'September thirty, seventy five', first says keep the appointment, then cancels, then hesitates and joins the waitlist",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5002"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for James Okafor. Am I speaking with James?",
+   "step": "right_party_check",
+   "at": "2026-11-19T12:44:21Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi. The person you're calling is using a screening service and will get a copy of this conversation. Go ahead and say your name and why you're calling.",
+   "step": "right_party_check",
+   "at": "2026-11-19T12:44:26Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic calling for James Okafor. Could James please pick up when he has a moment?",
+   "step": "right_party_check",
+   "at": "2026-11-19T12:44:34Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Thanks. Stay on the line while I see if this person is available.",
+   "step": "right_party_check",
+   "at": "2026-11-19T12:44:40Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "Hello? Hello, yeah, this is James. Sorry, I'm driving, you're on the speaker. Who is it, the clinic?",
+   "step": "right_party_check",
+   "at": "2026-11-19T12:44:49Z"
+  },
+  {
+   "seq": 6,
+   "role": "agent",
+   "text": "Yes, Lakeside Family Clinic. Thanks for picking up, James. Before I continue, I just need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T12:44:56Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "Uh, yeah. Septiembre, September thir... ",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T12:45:03Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "Sorry, I think the line cut out for a second. Could you say your date of birth again?",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T12:45:07Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "Sorry, the bridge, the signal is bad here. September thirty, seventy five. Nine thirty seventy five.",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T12:45:12Z"
+  },
+  {
+   "seq": 10,
+   "role": "agent",
+   "text": "Thank you, that matches. I'm calling to remind you of your appointment on Tuesday, November 24 at 2:30 PM with Dr. Michael Grant. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-19T12:45:19Z"
+  },
+  {
+   "seq": 11,
+   "role": "caller",
+   "text": "Tuesday, okay, yeah, yeah, keep it, I think. Wait. Espérate. Dr. Grant, this is for the knee, right? Because I already went, um, I went to urgent care on Sunday, the one on Western.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T12:45:27Z"
+  },
+  {
+   "seq": 12,
+   "role": "agent",
+   "text": "I only have the date, the time and the doctor in front of me here, so I can't see what the visit is for. Would you like to keep the appointment, or would you rather cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-19T12:45:37Z"
+  },
+  {
+   "seq": 13,
+   "role": "caller",
+   "text": "Okay. Because they did the x-ray and everything, they said it's a sprain, no broken, and they gave me the brace. And it's better now, mucho mejor. Pero I don't want it to come back worse, you know? Ay, I don't know.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T12:45:44Z"
+  },
+  {
+   "seq": 14,
+   "role": "agent",
+   "text": "That's completely your call, James. Do you want to keep Tuesday at 2:30, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-19T12:45:54Z"
+  },
+  {
+   "seq": 15,
+   "role": "caller",
+   "text": "No, cancel it. Cancel. I have to work Tuesday anyway with the holiday, and if it gets bad again I call you guys.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T12:45:59Z"
+  },
+  {
+   "seq": 16,
+   "role": "agent",
+   "text": "Okay, I've noted that you'd like to cancel the Tuesday appointment. Would you like to join our waitlist in case an earlier or different time opens up?",
+   "step": "ask_waitlist",
+   "at": "2026-11-19T12:46:07Z"
+  },
+  {
+   "seq": 17,
+   "role": "caller",
+   "text": "The waitlist, like if something opens? Hmm. No, no, it's fine, I... well, actually, sí. Yeah, put me on it. In case the knee starts again, I don't want to wait like three weeks.",
+   "step": "ask_waitlist",
+   "at": "2026-11-19T12:46:14Z"
+  },
+  {
+   "seq": 18,
+   "role": "agent",
+   "text": "Got it, your Tuesday appointment is cancelled and you're on the waitlist, so we'll reach out if a time opens up. Thank you for your time, James. Drive safe, goodbye.",
+   "step": "closing",
+   "at": "2026-11-19T12:46:24Z"
+  },
+  {
+   "seq": 19,
+   "role": "caller",
+   "text": "Okay, gracias. Thank you, bye bye.",
+   "step": "closing",
+   "at": "2026-11-19T12:46:31Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T12:44:20Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-19T12:44:55Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T12:44:55Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1975-09-30"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T12:45:18Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T12:45:18Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "ask_waitlist",
+    "function": "cancel_appointment",
+    "transition_id": "tr_c8c57fa2",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-19T12:46:06Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_waitlist",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T12:46:06Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_waitlist",
+   "data": {
+    "from": "ask_waitlist",
+    "to": "closing",
+    "function": "waitlist_answered",
+    "transition_id": "tr_fa7c7c98",
+    "fields": {
+     "join_waitlist": "yes"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T12:46:23Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-19T12:46:23Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-104",
+   "variant": {
+    "id": "cancel_join_waitlist",
+    "description": "Patient cancels (feeling better, saw urgent care, insurance change) and accepts waitlist spot.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "ask_waitlist",
+     "closing"
+    ],
+    "weight": 0.03
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "anxious about health",
+    "age_group": "20s student or young worker",
+    "speech_style": "gives DOB in odd format (two-digit year, month name only)",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "driving on speakerphone",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-11-19T12:44:20Z"
+  },
+  "defects": []
+ }
+}

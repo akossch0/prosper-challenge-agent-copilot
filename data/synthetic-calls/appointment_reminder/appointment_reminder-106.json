@@ -1,0 +1,372 @@
+{
+ "call": {
+  "id": "appointment_reminder-106",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Tom Becker",
+   "date_of_birth": "2001-03-17",
+   "appointment_date": "Monday, December 7",
+   "appointment_time": "3:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 8 at 10 AM",
+   "alt_slot_2": "Wednesday, December 9 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-01T14:28:02Z",
+  "ended_at": "2026-12-01T14:31:03.500Z",
+  "duration_s": 181.5,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "2001-03-17"
+  },
+  "persona": "Lucia Becker, 41, Tom's older half-sister and the one who drives him around while his car is in the shop; Spanish-dominant warehouse worker and mom of two whose shift just moved to 11 to 7:30, answers his phone with the TV and kids going, asks about the bill and the league form before anything else, gets short when the agent repeats itself, and tries Thursday (her day off) and Saturday before accepting a front desk callback",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5005"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Tom Becker. Am I speaking with Tom?",
+   "step": "right_party_check",
+   "at": "2026-12-01T14:28:02.900Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Bueno? Who's this? Is this about the bill? Because we already paid that, my brother paid that last month.",
+   "step": "right_party_check",
+   "at": "2026-12-01T14:28:08.500Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I'm sorry for any confusion. This is Lakeside Family Clinic, and I'm trying to reach Tom Becker. Is Tom available?",
+   "step": "right_party_check",
+   "at": "2026-12-01T14:28:14.800Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "No, this is his sister, he's... espérate. Mateo, bájale a la tele, por favor! Tommy! Tommy, ven, es la clínica! ... He's coming, he's in the back. What is it, the form for the league?",
+   "step": "right_party_check",
+   "at": "2026-12-01T14:28:21.500Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. I'm sorry, I can only go over the reason for the call with Tom himself. I'm happy to wait a moment.",
+   "step": "right_party_check",
+   "at": "2026-12-01T14:28:31.700Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Okay, okay. Here. Tommy, toma.",
+   "step": "right_party_check",
+   "at": "2026-12-01T14:28:37.700Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "Hello? Yeah, this is Tom.",
+   "step": "right_party_check",
+   "at": "2026-12-01T14:28:45.700Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "Hi Tom, thanks for coming to the phone. Before I go on, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-12-01T14:28:49.350Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "Uh, March seventeenth, oh one.",
+   "step": "verify_birthdate",
+   "at": "2026-12-01T14:28:56.450Z"
+  },
+  {
+   "seq": 10,
+   "role": "agent",
+   "text": "Thank you. And just so I have it right, is that two thousand one?",
+   "step": "verify_birthdate",
+   "at": "2026-12-01T14:28:59.950Z"
+  },
+  {
+   "seq": 11,
+   "role": "caller",
+   "text": "Yeah. Two thousand one.",
+   "step": "verify_birthdate",
+   "at": "2026-12-01T14:29:04.050Z"
+  },
+  {
+   "seq": 12,
+   "role": "agent",
+   "text": "Thanks, Tom. I'm calling to remind you about your appointment on Monday, December 7 at 3:30 PM with Dr. Michael Grant. Would you like to keep that time, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-12-01T14:29:07.200Z"
+  },
+  {
+   "seq": 13,
+   "role": "caller",
+   "text": "Monday... hang on, my sister's the one driving me, my car's in the shop. Let me put you on speaker. Lu, it's Monday at three thirty.",
+   "step": "remind_appointment",
+   "at": "2026-12-01T14:29:16.600Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Monday? No, Tommy, I told you, starting next week they moved me to the late shift, eleven to seven thirty. I can't Monday. Hello? Miss? Can we move it?",
+   "step": "remind_appointment",
+   "at": "2026-12-01T14:29:24.000Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Of course. Tom, just to check, are you okay with me going over your appointment with your sister on the line?",
+   "step": "remind_appointment",
+   "at": "2026-12-01T14:29:32.500Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Yeah, yeah, she's fine.",
+   "step": "remind_appointment",
+   "at": "2026-12-01T14:29:37.900Z"
+  },
+  {
+   "seq": 17,
+   "role": "caller",
+   "text": "He's sitting right here, he said yes already. Can we move it or no?",
+   "step": "remind_appointment",
+   "at": "2026-12-01T14:29:39.800Z"
+  },
+  {
+   "seq": 18,
+   "role": "agent",
+   "text": "Yes, I can offer two other times. There's Tuesday, December 8 at 10 AM, or Wednesday, December 9 at 9 AM. Which one works better?",
+   "step": "offer_slots",
+   "at": "2026-12-01T14:29:44.850Z"
+  },
+  {
+   "seq": 19,
+   "role": "caller",
+   "text": "Tuesday at ten... no, Tuesday I have to drop the kids at eight and then I'm at the warehouse by eleven, it's too tight, if the doctor runs late I'm dead. And Wednesday at nine I got the baby, no daycare on Wednesdays. You don't have nothing Thursday? Thursday is my day off, any time Thursday.",
+   "step": "offer_slots",
+   "at": "2026-12-01T14:29:52.450Z"
+  },
+  {
+   "seq": 20,
+   "role": "agent",
+   "text": "I understand. Those are the only two times I can offer on this call. If neither one works, the front desk can call you to find a better time, and Monday's appointment stays as it is for now.",
+   "step": "offer_slots",
+   "at": "2026-12-01T14:30:03.250Z"
+  },
+  {
+   "seq": 21,
+   "role": "caller",
+   "text": "Ay, no, wait. What about Saturday? Do they do Saturdays? Or like, Tommy, can you take the bus Tuesday?",
+   "step": "offer_slots",
+   "at": "2026-12-01T14:30:12.050Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "The bus from here is like an hour and a half, Lu. I got class at noon.",
+   "step": "offer_slots",
+   "at": "2026-12-01T14:30:18.450Z"
+  },
+  {
+   "seq": 23,
+   "role": "caller",
+   "text": "Okay, so no. Miss, Saturday?",
+   "step": "offer_slots",
+   "at": "2026-12-01T14:30:22.750Z"
+  },
+  {
+   "seq": 24,
+   "role": "agent",
+   "text": "I don't have Saturday times to offer here, I'm sorry. The front desk can check what else is open when they call.",
+   "step": "offer_slots",
+   "at": "2026-12-01T14:30:25.750Z"
+  },
+  {
+   "seq": 25,
+   "role": "caller",
+   "text": "Okay, but you already said that. So they call who, me or him? Because he don't answer numbers he don't know, that's why I picked up.",
+   "step": "offer_slots",
+   "at": "2026-12-01T14:30:31.850Z"
+  },
+  {
+   "seq": 26,
+   "role": "agent",
+   "text": "The front desk will reach out to Tom. If it's easier, you can also call the clinic directly at 312-555-0148.",
+   "step": "offer_slots",
+   "at": "2026-12-01T14:30:39.450Z"
+  },
+  {
+   "seq": 27,
+   "role": "caller",
+   "text": "Three one two, five five five, oh one four eight. Okay. Tommy, write that. ... Fine, so Monday stays until they call.",
+   "step": "offer_slots",
+   "at": "2026-12-01T14:30:46.050Z"
+  },
+  {
+   "seq": 28,
+   "role": "agent",
+   "text": "That's right, your appointment stays on Monday, December 7 at 3:30 PM for now, and the front desk will call to find a time that works better. Thank you both for your time, and goodbye.",
+   "step": "closing",
+   "at": "2026-12-01T14:30:53.800Z"
+  },
+  {
+   "seq": 29,
+   "role": "caller",
+   "text": "Okay, bye. Mateo, ya!",
+   "step": "closing",
+   "at": "2026-12-01T14:31:01.900Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-01T14:28:02.300Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-01T14:28:48.300Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-01T14:28:48.350Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "2001-03-17"
+    },
+    "global": false
+   },
+   "at": "2026-12-01T14:29:06.050Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-01T14:29:06.100Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "offer_slots",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_1a8aa3fc",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-01T14:29:43.800Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "offer_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-01T14:29:43.850Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "offer_slots",
+   "data": {
+    "from": "offer_slots",
+    "to": "closing",
+    "function": "neither_slot_works",
+    "transition_id": "tr_77c89f4d",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-01T14:30:52.650Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-01T14:30:52.700Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-106",
+   "variant": {
+    "id": "reschedule_neither_works",
+    "description": "Patient wants to move but neither alternative fits (work shift, childcare, travel); agent says front desk will call, appointment stays. Often longer offer_slots with negotiation attempts.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "offer_slots",
+     "closing"
+    ],
+    "weight": 0.045
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "irritated by repeated questions",
+    "age_group": "30s-40s working parent",
+    "speech_style": "clear and direct",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "kids or TV in background",
+    "who_answers": "adult child or caregiver",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5005",
+   "started_at": "2026-12-01T14:28:02Z"
+  },
+  "defects": []
+ }
+}

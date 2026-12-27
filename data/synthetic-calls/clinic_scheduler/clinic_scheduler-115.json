@@ -1,0 +1,314 @@
+{
+ "call": {
+  "id": "clinic_scheduler-115",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-07T16:35:40Z",
+  "ended_at": "2026-12-07T16:37:45.600Z",
+  "duration_s": 125.6,
+  "outcome": "completed",
+  "end_step": "emergency",
+  "collected": {
+   "full_name": "Tom Becker",
+   "date_of_birth": "2001-03-17"
+  },
+  "persona": "Kayla Becker, 24, wife of patient Tom Becker, calling from home with a toddler and a crying baby; hard of hearing with one hearing aid in, anxious, dumps several details at once, wants to argue a Bluecrest bill but mostly wants Tom seen.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "emergency"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you're calling about.",
+   "step": "greeting",
+   "at": "2026-12-07T16:35:40.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, yes, sorry, hold on. Okay. Hi. This is Kayla, I'm calling about my husband, Tom, he needs to get in to see somebody, and also we got this bill from Bluecrest, or from you guys, I'm not sure which, that says we owe like two hundred and something, and I don't think that's right. Mason, put that down. Sorry.",
+   "step": "greeting",
+   "at": "2026-12-07T16:35:47.600Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem, I can help get him seen. What is the patient's full name?",
+   "step": "verify_identity",
+   "at": "2026-12-07T16:36:06.400Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Sorry, what? I've got one hearing aid in and the baby's screaming. Say that again?",
+   "step": "verify_identity",
+   "at": "2026-12-07T16:36:11.800Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Sure. What is your husband's full name?",
+   "step": "verify_identity",
+   "at": "2026-12-07T16:36:17.200Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Oh. Tom Becker. Thomas, but he goes by Tom. B, E, C, K, E, R. His birthday's March seventeenth, two thousand one, if you need that, and his phone's the three one two, five five five, zero one six six.",
+   "step": "verify_identity",
+   "at": "2026-12-07T16:36:20.300Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, I found Tom's record. Would you like to book a new appointment for Tom, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-07T16:36:36.600Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "A new one, I guess? He doesn't have one. But what about the bill, can you look at that too? Because it says the visit in October and they said Bluecrest covers it.",
+   "step": "ask_intent",
+   "at": "2026-12-07T16:36:43.900Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I can't look into bills myself, but the front desk can help with that. For now, should I book a new appointment for Tom?",
+   "step": "ask_intent",
+   "at": "2026-12-07T16:36:53.200Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yeah. Yes. Book him. The bill can wait.",
+   "step": "ask_intent",
+   "at": "2026-12-07T16:37:00.800Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Okay. What is the visit for, in a few words?",
+   "step": "book_reason",
+   "at": "2026-12-07T16:37:05.100Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "So he's been sick, like a cold, the kids gave it to him, but last night and this morning he's got this, like, squeezing in his chest, and he can't really get his breath, he had to sit down on the stairs. He went to work anyway. He says it's just the cold but he's twenty-five, he shouldn't be sitting on the stairs, you know?",
+   "step": "book_reason",
+   "at": "2026-12-07T16:37:09Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Kayla, if this is a medical emergency, please hang up and call 9 1 1 right now.",
+   "step": "emergency",
+   "at": "2026-12-07T16:37:26.900Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Wait, call who? Sorry, I missed that.",
+   "step": "emergency",
+   "at": "2026-12-07T16:37:32.500Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "If this is a medical emergency, hang up and call 9 1 1 now. Goodbye.",
+   "step": "emergency",
+   "at": "2026-12-07T16:37:36Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Nine one one. Oh my God. Okay. Okay, I'm calling his work, I'm calling them. Okay.",
+   "step": "emergency",
+   "at": "2026-12-07T16:37:40.300Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-07T16:35:40Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-07T16:36:05.900Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-07T16:36:05.950Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "2001-03-17"
+    }
+   },
+   "at": "2026-12-07T16:36:34.700Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1006",
+      "full_name": "Tom Becker",
+      "first_name": "Tom",
+      "date_of_birth": "2001-03-17",
+      "phone": "312-555-0166",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-07T16:36:35.300Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "2001-03-17"
+    },
+    "global": false
+   },
+   "at": "2026-12-07T16:36:36.100Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-07T16:36:36.150Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-07T16:37:04.600Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-07T16:37:04.650Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "emergency",
+    "function": "medical_emergency",
+    "transition_id": "tr_a0a40aef",
+    "fields": {},
+    "global": true
+   },
+   "at": "2026-12-07T16:37:26.400Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "emergency",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-07T16:37:26.450Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-115",
+   "variant": {
+    "id": "emergency_in_reason",
+    "description": "While stating the visit reason the caller describes chest pain or trouble breathing; global medical_emergency.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "emergency"
+    ],
+    "weight": 0.02
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "anxious",
+    "age_group": "elderly caller with hearing difficulty",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "native",
+    "environment": "crying kids in background",
+    "intent_clarity": "mixed with billing question",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "patient-tom-becker",
+   "started_at": "2026-12-07T16:35:40Z"
+  },
+  "defects": []
+ }
+}

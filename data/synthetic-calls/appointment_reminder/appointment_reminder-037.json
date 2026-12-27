@@ -1,0 +1,114 @@
+{
+ "call": {
+  "id": "appointment_reminder-037",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Tom Becker",
+   "date_of_birth": "2001-03-17",
+   "appointment_date": "Thursday, December 10",
+   "appointment_time": "3:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Friday, December 11 at 10 AM",
+   "alt_slot_2": "Monday, December 14 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-04T10:29:44Z",
+  "ended_at": "2026-12-04T10:30:24Z",
+  "duration_s": 40.0,
+  "outcome": "completed",
+  "end_step": "voicemail",
+  "collected": {},
+  "persona": "Carrier voicemail on a number that no longer belongs to Tom: the greeting was recorded by Halina Wojcik, 79, a retired seamstress from Avondale whose first language is Polish; she mumbles, trails off, worries aloud about a doctor's callback, and reverses her own instructions mid-greeting; the recording breaks up over a weak cell connection",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5005"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Tom Becker. Am I speaking with Tom?",
+   "step": "right_party_check",
+   "at": "2026-12-04T10:29:45Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hallo, is... this is Halina. I cannot come to phone now, I am... mm. If is doctor office, about the, the blood, please you call me back, is very... I am waiting. Leave... no. No, don't leave message, I don't know how to... call my daughter Ewa, she... no, okay. Okay, leave message. Slowly, please. After the... the beep. Dziekuje.",
+   "step": "right_party_check",
+   "at": "2026-12-04T10:29:50Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic with a message for Tom Becker. Please call us back at three... one... two... five... five... five... zero... one... four... eight. Thank you, goodbye.",
+   "step": "voicemail",
+   "at": "2026-12-04T10:30:12Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T10:29:44Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "voicemail",
+    "function": "voicemail_detected",
+    "transition_id": "tr_6080996b",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-04T10:30:11Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "voicemail",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-04T10:30:11Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-037",
+   "variant": {
+    "id": "voicemail_clean",
+    "description": "Answering machine or carrier voicemail picks up; agent leaves callback-only message with clinic number spoken slowly.",
+    "path_hint": [
+     "right_party_check",
+     "voicemail"
+    ],
+    "weight": 0.16
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "anxious about health",
+    "age_group": "70s+ retiree",
+    "speech_style": "mumbles or trails off",
+    "english_proficiency": "limited, asks for repeats",
+    "environment": "poor cell signal",
+    "who_answers": "roommate or wrong number",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5005",
+   "started_at": "2026-12-04T10:29:44Z"
+  },
+  "defects": []
+ }
+}

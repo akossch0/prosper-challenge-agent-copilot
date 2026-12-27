@@ -1,0 +1,114 @@
+{
+ "call": {
+  "id": "appointment_reminder-123",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "appointment_date": "Wednesday, December 2",
+   "appointment_time": "11 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Thursday, December 3 at 9 AM",
+   "alt_slot_2": "Friday, December 4 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-24T11:20:50Z",
+  "ended_at": "2026-11-24T11:21:23Z",
+  "duration_s": 33.0,
+  "outcome": "completed",
+  "end_step": "voicemail",
+  "collected": {},
+  "persona": "Voicemail on Linda Alvarez's cell, 72, retired; greeting recorded by her daughter Marisol, who handles her mother's calls, cheerful and rambling, recorded somewhere with a weak signal so a few words drop out, and she second-guesses whether callers should text or leave a message",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5004"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Linda Alvarez. Am I speaking with Linda?",
+   "step": "right_party_check",
+   "at": "2026-11-24T11:20:51Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi! You've reached Linda's phone, this is her daughter Marisol, I kind of help Mom keep track of... [audio drops] ...so if it's about her appointments or anything just, um, text this number, that's easiest. Actually, no, wait, she doesn't check texts. Just leave a message, okay? Leave a message and one of us will... [audio drops] ...back. Okay. Bye! [beep]",
+   "step": "right_party_check",
+   "at": "2026-11-24T11:20:56Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic with a message for Linda Alvarez. Please call us back at three one two... five five five... zero one four eight. Thank you, goodbye.",
+   "step": "voicemail",
+   "at": "2026-11-24T11:21:14Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-24T11:20:50Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "voicemail",
+    "function": "voicemail_detected",
+    "transition_id": "tr_6080996b",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-24T11:21:12Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "voicemail",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-24T11:21:12Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-123",
+   "variant": {
+    "id": "voicemail_clean",
+    "description": "Answering machine or carrier voicemail picks up; agent leaves callback-only message with clinic number spoken slowly.",
+    "path_hint": [
+     "right_party_check",
+     "voicemail"
+    ],
+    "weight": 0.16
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "friendly and chatty",
+    "age_group": "70s+ retiree",
+    "speech_style": "gives DOB in odd format (two-digit year, month name only)",
+    "english_proficiency": "native",
+    "environment": "poor cell signal",
+    "who_answers": "adult child or caregiver",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-11-24T11:20:50Z"
+  },
+  "defects": []
+ }
+}

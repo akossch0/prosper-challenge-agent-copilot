@@ -1,0 +1,111 @@
+{
+ "call": {
+  "id": "appointment_reminder-075",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Tom Becker",
+   "date_of_birth": "2001-03-17",
+   "appointment_date": "Tuesday, December 8",
+   "appointment_time": "3:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Wednesday, December 9 at 10 AM",
+   "alt_slot_2": "Thursday, December 10 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-02T14:49:01Z",
+  "ended_at": "2026-12-02T14:49:49.600Z",
+  "duration_s": 48.6,
+  "outcome": "hung_up",
+  "end_step": "right_party_check",
+  "collected": {},
+  "persona": "Ileana Moraru, 39, Romanian-born dental hygienist and mother of two, answering on a weak signal in a school drop-off line; the number reached is not Tom Becker's to her knowledge, she half-wonders if it is about her husband Toma or her daughter's clinic, then decides it is another scam call and hangs up without ever saying who she is.",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5005"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Tom Becker. Am I speaking with Tom?",
+   "step": "right_party_check",
+   "at": "2026-12-02T14:49:06.200Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Hello, I don't hear you good, you are breaking... the signal here is terrible, I'm in the car line at the school. Who you are calling?",
+   "step": "right_party_check",
+   "at": "2026-12-02T14:49:13.900Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Sorry about that. This is Lakeside Family Clinic, and I'm calling for Tom Becker. Is this Tom?",
+   "step": "right_party_check",
+   "at": "2026-12-02T14:49:19.400Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Clinic... okay, wait, which clinic, Lakeside? My daughter, she goes to some clinic for the allergy, but that one is, um, on Western, I think, I don't remember the name, my husband does all these appointments. Tom? My husband is Toma, T-O-M-A, you mean him maybe? I hear Tom and then it cuts... no, wait, Ana, stop, mama is on the phone... sorry. What is this about?",
+   "step": "right_party_check",
+   "at": "2026-12-02T14:49:30.800Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "No problem at all. I'm calling for Tom Becker, that's Becker, B-E-C-K-E-R. I can only go over the details with Tom himself. Is Tom Becker there?",
+   "step": "right_party_check",
+   "at": "2026-12-02T14:49:37.300Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Ah, no, no. You know what, every day the same thing, clinic, insurance, then you want birthday, social security. I'm not doing this. Bye bye.",
+   "step": "right_party_check",
+   "at": "2026-12-02T14:49:46.100Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T14:49:01.000Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-075",
+   "variant": {
+    "id": "hangup_at_greeting",
+    "description": "Caller hangs up during or right after greeting (assumes spam/robocall, busy driving). outcome hung_up, end_step right_party_check.",
+    "path_hint": [
+     "right_party_check"
+    ],
+    "weight": 0.04
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "suspicious of robocalls",
+    "age_group": "30s-40s working parent",
+    "speech_style": "rambling with tangents",
+    "english_proficiency": "fluent non-native",
+    "environment": "poor cell signal",
+    "who_answers": "roommate or wrong number",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5005",
+   "started_at": "2026-12-02T14:49:01Z"
+  },
+  "defects": []
+ }
+}

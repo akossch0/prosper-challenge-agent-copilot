@@ -1,0 +1,111 @@
+{
+ "call": {
+  "id": "appointment_reminder-039",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "appointment_date": "Tuesday, December 15",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Wednesday, December 16 at 9 AM",
+   "alt_slot_2": "Thursday, December 17 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-12T12:36:51Z",
+  "ended_at": "2026-12-12T12:37:30.300Z",
+  "duration_s": 39.3,
+  "outcome": "hung_up",
+  "end_step": "right_party_check",
+  "collected": {},
+  "persona": "Kyle Brandt, 23, part-time barista and community college student who got this cell number a few months ago when he switched carriers; woken early on a Saturday, wary of AI robocalls after a fake bank call the day before, asks who the caller is and how they got his number, goes off on a tangent about his roommate's advice never to say yes on these calls, and hangs up without ever saying whether he knows Dana.",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5001"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Dana Reyes. Am I speaking with Dana?",
+   "step": "right_party_check",
+   "at": "2026-12-12T12:36:52.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Uh. Hey. Sorry, who? What clinic? I'm not, like, I didn't book anything. It's Saturday, man, I literally just woke up.",
+   "step": "right_party_check",
+   "at": "2026-12-12T12:36:58.100Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Sorry to catch you early. This is Lakeside Family Clinic, and I'm trying to reach Dana Reyes. Is this Dana?",
+   "step": "right_party_check",
+   "at": "2026-12-12T12:37:04.300Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Okay wait, are you a real person or is this one of those AI things? 'Cause I got one yesterday that said it was my bank, and it was so obviously not my bank, it kept saying my name weird, and my roommate's like, don't ever say yes on those, they record you saying yes and use it for, like, something. I don't even know. Anyway. How'd you even get this number?",
+   "step": "right_party_check",
+   "at": "2026-12-12T12:37:13.000Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "That's a fair question. I'm an automated assistant calling on behalf of Lakeside Family Clinic, and this is the number we have on file for Dana. I can only share the reason for the call with Dana. Am I speaking with Dana Reyes?",
+   "step": "right_party_check",
+   "at": "2026-12-12T12:37:20.800Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Yeah, see, no, I'm not doing the yes thing. I gotta go anyway. Bye.",
+   "step": "right_party_check",
+   "at": "2026-12-12T12:37:28.900Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T12:36:51.000Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-039",
+   "variant": {
+    "id": "hangup_at_greeting",
+    "description": "Caller hangs up during or right after greeting (assumes spam/robocall, busy driving). outcome hung_up, end_step right_party_check.",
+    "path_hint": [
+     "right_party_check"
+    ],
+    "weight": 0.04
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "busy and curt",
+    "age_group": "20s student or young worker",
+    "speech_style": "rambling with tangents",
+    "english_proficiency": "native",
+    "environment": "quiet home",
+    "who_answers": "roommate or wrong number",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-12-12T12:36:51Z"
+  },
+  "defects": []
+ }
+}

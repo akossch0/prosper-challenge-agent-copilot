@@ -1,0 +1,233 @@
+{
+ "call": {
+  "id": "clinic_scheduler-176",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-13T12:41:29.000Z",
+  "ended_at": "2026-12-13T12:42:50.500Z",
+  "duration_s": 81.5,
+  "outcome": "hung_up",
+  "end_step": "verify_identity",
+  "collected": {},
+  "persona": "Robert Kim, 66, retired high school chemistry teacher in Chicago, warm and unhurried, native English speaker; calling at twenty to seven on a Sunday morning while walking his beagle Biscuit along a windy street with traffic; opens vaguely with 'about my appointment' and rattles off his name and birth date in one breath.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "verify_identity"
+   ],
+   "side_effects": [],
+   "end_reason": "caller_hangup"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who I'm speaking with first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-12-13T12:41:29.900Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Oh hi, good morning! Yeah, I'm calling about my appointment, um. This is Robert Kim, and uh, my date of birth is eleven, twenty two, sixty. Sorry, I'm out walking the dog, it's a little windy.",
+   "step": "greeting",
+   "at": "2026-12-13T12:41:38.400Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thanks, Robert. I'm sorry, I couldn't find a match with those details. Could you give me your full name and date of birth one more time, and spell the name out for me?",
+   "step": "verify_identity",
+   "at": "2026-12-13T12:41:50.600Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Oh, huh. Okay, sure. Robert, R O B E R T, Kim, K I M. And it's November [inaudible] nineteen sixty. Sorry, a bus just went by.",
+   "step": "verify_identity",
+   "at": "2026-12-13T12:41:59.200Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "No problem. I caught November nineteen sixty, but I missed the day. What day in November were you born?",
+   "step": "verify_identity",
+   "at": "2026-12-13T12:42:09.800Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "The twenty [inaudible] Biscuit, no, leave it. Leave it! Sorry, hold on one sec.",
+   "step": "verify_identity",
+   "at": "2026-12-13T12:42:16.100Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Of course, take your time.",
+   "step": "verify_identity",
+   "at": "2026-12-13T12:42:22.000Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Okay, sorry about that. You know what, this is a bad time, I've got the dog and the wind and everything. I'll just call back when I'm inside. Thanks though, have a good one.",
+   "step": "verify_identity",
+   "at": "2026-12-13T12:42:35.400Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "No problem at all, Robert. You can call us back anytime. Have a good morning.",
+   "step": "verify_identity",
+   "at": "2026-12-13T12:42:45.200Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-13T12:41:29.150Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-13T12:41:47.600Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-13T12:41:47.650Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-22-11"
+    }
+   },
+   "at": "2026-12-13T12:41:48.400Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-12-13T12:41:49.300Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-13T12:41:49.900Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-13T12:41:49.950Z"
+  },
+  {
+   "seq": 8,
+   "type": "call_ended",
+   "step": "verify_identity",
+   "data": {
+    "outcome": "hung_up",
+    "end_step": "verify_identity",
+    "duration_s": 81.5,
+    "collected": {},
+    "path": [
+     "greeting",
+     "verify_identity",
+     "verify_identity"
+    ],
+    "reason": "caller_hangup"
+   },
+   "at": "2026-12-13T12:42:50.500Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-176",
+   "variant": {
+    "id": "hangup_during_verify",
+    "description": "Caller abandons during identity questions (unwilling to give DOB, bad line, robocall/wrong number).",
+    "path_hint": [
+     "greeting",
+     "verify_identity"
+    ],
+    "weight": 0.04
+   },
+   "defects": [
+    {
+     "type": "tool_wrong_args",
+     "description": "Tool misuse: lookup_patient called with DOB not yet given or in wrong format (1988-12-04 for April 12), find_open_slots called in the same turn as the day question, or cancel_appointment with a guessed appointment_id.",
+     "process_signal": "ordering rule",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "patient and friendly",
+    "age_group": "young adult",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "native",
+    "environment": "outdoors with wind/traffic",
+    "intent_clarity": "vague ('about my appointment')",
+    "caller_relationship": "the patient"
+   },
+   "record_hint": "patient-robert-kim",
+   "started_at": "2026-12-13T12:41:29Z"
+  },
+  "defects": [
+   {
+    "type": "tool_wrong_args",
+    "where": "verify_identity, event seq 4 (lookup_patient), right after caller turn 2",
+    "description": "The caller gave his birth date as 'eleven, twenty two, sixty' (November 22, 1960). The agent converted it to date_of_birth '1960-22-11' (year-day-month, not a valid YYYY-MM-DD date), so lookup_patient returned found=false for a patient who exists (pat-1004, DOB 1960-11-22). The agent then told the caller it could not find a match and took retry_verification. The failed lookup was a formatting error, not the caller's mistake. It cost a retry on a noisy line, and the caller dropped off before the second lookup ran. Detectable as a lookup_patient arg that matches no accepted date format, followed by a retry loop and an abandon."
+   }
+  ]
+ }
+}

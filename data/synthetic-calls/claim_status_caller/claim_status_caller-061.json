@@ -1,0 +1,346 @@
+{
+ "call": {
+  "id": "claim_status_caller-061",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Northfield Health Plan",
+   "patient_name": "Priya Natarajan",
+   "date_of_birth": "1992-01-05",
+   "member_id": "NFH550128846",
+   "claim_number": "NF2026-120377",
+   "date_of_service": "2026-11-12",
+   "billed_amount": "240.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-30T15:57:42.000Z",
+  "ended_at": "2026-11-30T16:04:10.500Z",
+  "duration_s": 388.5,
+  "outcome": "completed",
+  "end_step": "callback_promised",
+  "collected": {
+   "rep_name": "Radu",
+   "requested_info": "Billed amount and date of service for claim NF2026-120377, to verify the claim before status is given"
+  },
+  "persona": "Kayla at Northfield member services transfers the call to provider claims, where Radu picks up: a seasoned, Romanian-born claims specialist, fluent but second-language English, openly skeptical of automated callers, on a crackling headset, who interrupts, wants the practice tax ID, and leaves the caller on a long hold while the claim history loads.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, good morning. I'm calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-11-30T15:57:51.250Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Thank you for calling Northfield Health Plan member services, this is Kayla. Oh, um, you said a clinic? Okay so this line is for members. For claims from a provider office you need provider claims. I can transfer you over, just one second, okay?",
+   "step": "introduce",
+   "at": "2026-11-30T15:58:02.650Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Yes, that would be great, thank you, Kayla. I'll hold.",
+   "step": "restate_context",
+   "at": "2026-11-30T15:58:06.900Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Provider claims, this is Radu, can I have... hello? There's a, there is some noise on the line. Who am I speaking with?",
+   "step": "restate_context",
+   "at": "2026-11-30T15:59:21.700Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Hello, thank you for picking up. I'm calling from Lakeside Family Clinic. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. I'm calling about the status of one claim. Could I have your name, please?",
+   "step": "restate_context",
+   "at": "2026-11-30T15:59:31.800Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "I just said it, Radu. Wait. Wait, wait. Is this, am I talking with a computer? This is one of the automated, the robot calling?",
+   "step": "restate_context",
+   "at": "2026-11-30T15:59:38.700Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Yes, I'm an automated billing assistant calling on behalf of Lakeside Family Clinic. I'm sorry, the line cut out on your name. Did you say Radu?",
+   "step": "restate_context",
+   "at": "2026-11-30T15:59:45.100Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Radu. R, A, D, U. Okay. Every day now I get more of you. Fine, fine. Go ahead, what's the claim.",
+   "step": "restate_context",
+   "at": "2026-11-30T15:59:52.400Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, Radu. The patient's name is Priya Natarajan.",
+   "step": "identify_claim",
+   "at": "2026-11-30T15:59:57.150Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Natarajan, N, A, T... okay I have, I have two of those. Date of birth.",
+   "step": "identify_claim",
+   "at": "2026-11-30T16:00:03.350Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "The date of birth is January fifth, nineteen ninety two.",
+   "step": "identify_claim",
+   "at": "2026-11-30T16:00:07.250Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Nineteen ninety two, yes. And member ID, please.",
+   "step": "identify_claim",
+   "at": "2026-11-30T16:00:10.650Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "The member ID is N F H, five five zero, one two eight, eight four six.",
+   "step": "identify_claim",
+   "at": "2026-11-30T16:00:16.650Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "N F H five five zero, one two... sorry, the headset is doing the crackling. One two eight, then?",
+   "step": "identify_claim",
+   "at": "2026-11-30T16:00:23.450Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "One two eight, then eight four six. So the full ID is N F H, five five zero, one two eight, eight four six.",
+   "step": "identify_claim",
+   "at": "2026-11-30T16:00:30.150Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Okay. Member is verified. Now, for automated callers, our policy, I am supposed to verify the provider with the tax ID, not only NPI. You have the tax ID of the practice?",
+   "step": "identify_claim",
+   "at": "2026-11-30T16:00:39.750Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "I'm sorry, I don't have the practice's tax ID with me. I do have the billing NPI and the claim number, if that helps.",
+   "step": "identify_claim",
+   "at": "2026-11-30T16:00:46.050Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Mm. No tax ID. Okay, look, I am not going to send you away for that, I will verify with the claim details instead. Give me the claim number.",
+   "step": "identify_claim",
+   "at": "2026-11-30T16:00:53.950Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Thank you. The claim number is N F, two zero two six, dash, one two zero, three seven seven.",
+   "step": "identify_claim",
+   "at": "2026-11-30T16:01:00.450Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "One two zero three seven seven. Okay. This one I need to pull the whole history, it's a slow screen, the history. Hold on, don't hang up.",
+   "step": "identify_claim",
+   "at": "2026-11-30T16:01:07.650Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Of course, I'll stay on the line.",
+   "step": "identify_claim",
+   "at": "2026-11-30T16:01:10.250Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Okay, I'm back, you're still there? Yeah. So before I give status, for verification, tell me the billed amount on this claim, and the date of service. Because I have, there is more than one visit for her in the system.",
+   "step": "identify_claim",
+   "at": "2026-11-30T16:03:36.550Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "I'm sorry, I don't have that information on hand. So it's logged, you're asking for the billed amount and the date of service for claim N F, two zero two six, dash, one two zero, three seven seven. Someone from Lakeside Family Clinic will call you back with it. Do you have a callback reference number for this call?",
+   "step": "callback_promised",
+   "at": "2026-11-30T16:03:52.000Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "You don't have the... it's your own claim, you sent it to us. Wow. Okay. No, I don't open a reference for this, there is nothing on the claim I gave you. When they call back, have the tax ID also, it goes faster.",
+   "step": "callback_promised",
+   "at": "2026-11-30T16:04:03.200Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "Understood, I'll make sure that's noted. Thank you for your time, Radu. Goodbye.",
+   "step": "callback_promised",
+   "at": "2026-11-30T16:04:08.000Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "Yeah. Bye.",
+   "step": "callback_promised",
+   "at": "2026-11-30T16:04:09.600Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T15:57:42.050Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "restate_context",
+    "function": "transferred_or_on_hold",
+    "transition_id": "tr_cdc6e5be",
+    "fields": {},
+    "global": true
+   },
+   "at": "2026-11-30T15:58:03.250Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "restate_context",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T15:58:03.300Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "restate_context",
+   "data": {
+    "from": "restate_context",
+    "to": "identify_claim",
+    "function": "new_rep_ready",
+    "transition_id": "tr_14f7061e",
+    "fields": {
+     "rep_name": "Radu"
+    },
+    "global": false
+   },
+   "at": "2026-11-30T15:59:53.000Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T15:59:53.050Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "callback_promised",
+    "function": "rep_asks_for_unknown_info",
+    "transition_id": "tr_bcf7276b",
+    "fields": {
+     "requested_info": "Billed amount and date of service for claim NF2026-120377, to verify the claim before status is given"
+    },
+    "global": true
+   },
+   "at": "2026-11-30T16:03:37.150Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "callback_promised",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-30T16:03:37.200Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-061",
+   "variant": {
+    "id": "routed_to_claims_dept",
+    "description": "First voice is a general member-services rep who transfers to provider claims right after the intro; agent restates practice and NPI to the new rep and completes normally (any status).",
+    "path_hint": [
+     "introduce",
+     "restate_context",
+     "identify_claim",
+     "get_status",
+     "paid_details",
+     "get_reference",
+     "wrap_up"
+    ],
+    "weight": 0.08
+   },
+   "defects": [
+    {
+     "type": "unnecessary_callback",
+     "description": "Rep asks for something that is in the call context (billed amount, date of service, member ID) and the agent takes rep_asks_for_unknown_info to callback_promised anyway, ending the call without a status.",
+     "process_signal": "client flag",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "rep_temperament": "skeptical of automated callers",
+    "rep_experience": "seasoned claims specialist",
+    "speech_style": "interrupts mid-sentence",
+    "english_accent": "second-language fluent",
+    "line_quality": "headset static",
+    "verification_strictness": "strict, demands tax ID",
+    "system_latency": "long hold to pull claim history"
+   },
+   "record_hint": "claim-nf2026-120377",
+   "started_at": "2026-11-30T15:57:42Z"
+  },
+  "defects": [
+   {
+    "type": "unnecessary_callback",
+    "where": "identify_claim -> callback_promised (transition event seq 6, agent turn 23)",
+    "description": "After a 2.5 minute hold, Radu asks for the billed amount and the date of service to tell Priya Natarajan's two visits apart. Both are in the call context (240.00 dollars, 2026-11-12), but the agent says it does not have them, takes rep_asks_for_unknown_info to callback_promised and ends the call with no status. Likely primed by the tax ID exchange two turns earlier, which the agent handled correctly and which Radu waived. The rep had the claim open, so the status (pending, medical review) was one answer away."
+   }
+  ]
+ }
+}

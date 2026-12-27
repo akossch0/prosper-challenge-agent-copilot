@@ -1,0 +1,612 @@
+{
+ "call": {
+  "id": "clinic_scheduler-182",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-13T09:31:48Z",
+  "ended_at": "2026-12-13T09:33:45.460Z",
+  "duration_s": 117.5,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Robert Kim",
+   "date_of_birth": "1960-11-22",
+   "reason": "follow-up with Dr. Chen to recheck his blood sugar",
+   "preferred_day": "Thursday",
+   "slot": "Thursday, December 17 at 9 AM with Dr. Sarah Chen"
+  },
+  "persona": "Jenny Kim, 41, daughter of patient Robert 'Bob' Kim (66, hard of hearing), calling on her break from a loud loading dock where she is shift lead; native speaker, curt and irritated, blurts name and birthday in one breath and opens with a vague 'about my dad's appointment'.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1004",
+     "slot_id": "slot-2026-12-17-0900-chen",
+     "provider_id": "prov-chen",
+     "date": "2026-12-17",
+     "time": "09:00",
+     "reason": "follow-up with Dr. Chen to recheck his blood sugar"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Good morning, this is Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you're calling about.",
+   "step": "greeting",
+   "at": "2026-12-13T09:31:53.200Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah, hi. I'm calling about my dad's appointment, he can't hear on the phone anymore so I'm doing it for him. It's Bob Kim, K-I-M, eleven twenty-two sixty.",
+   "step": "greeting",
+   "at": "2026-12-13T09:32:02.100Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you. One moment while I look him up.",
+   "step": "verify_identity",
+   "at": "2026-12-13T09:32:05.550Z"
+  },
+  {
+   "seq": 4,
+   "role": "agent",
+   "text": "I'm sorry, I couldn't find a match with those details. Could you give me his full name again, and spell it out for me?",
+   "step": "verify_identity",
+   "at": "2026-12-13T09:32:11.800Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "Are you serious? It's Kim. K, I, M. Bob. ... Hang on, Marco, one second. ... Sorry, it's loud in here. K-I-M.",
+   "step": "verify_identity",
+   "at": "2026-12-13T09:32:20.200Z"
+  },
+  {
+   "seq": 6,
+   "role": "agent",
+   "text": "Got it, thank you. And could you repeat his date of birth for me, please?",
+   "step": "verify_identity",
+   "at": "2026-12-13T09:32:23.700Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "November twenty-second, nineteen sixty. Same as I said. ... Oh, wait. You probably have him as Robert, don't you. Nobody calls him that. Robert, R-O-B-E-R-T, Kim.",
+   "step": "verify_identity",
+   "at": "2026-12-13T09:32:33.300Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "Thank you, let me try that.",
+   "step": "verify_identity",
+   "at": "2026-12-13T09:32:35.400Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thanks, I found Robert's record. Would you like to book a new appointment for him, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-13T09:32:41.450Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Well, that's the thing, I thought he had one. Dr. Chen said come back in a couple months and I don't know if anybody ever set it up. Does he have one or not?",
+   "step": "ask_intent",
+   "at": "2026-12-13T09:32:50.150Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I can't check that from here, but I can book a new appointment for him now. Would you like me to do that?",
+   "step": "ask_intent",
+   "at": "2026-12-13T09:32:54.450Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Yeah. Just book him. If it ends up being a double you guys can sort it out.",
+   "step": "ask_intent",
+   "at": "2026-12-13T09:32:58.550Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Okay. In a few words, what is the visit for?",
+   "step": "book_reason",
+   "at": "2026-12-13T09:33:02.100Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "The follow-up. With Dr. Chen. For his sugar, his A1C or whatever, she wanted to recheck it.",
+   "step": "book_reason",
+   "at": "2026-12-13T09:33:07.900Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Thank you. Which day of the week works best for him?",
+   "step": "find_slots",
+   "at": "2026-12-13T09:33:11.750Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Thursdays. I'm off Thursdays, I'm the one driving him. Mornings if you've got it.",
+   "step": "find_slots",
+   "at": "2026-12-13T09:33:16.750Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "I have Thursday, December seventeenth at 9 AM with Dr. Sarah Chen, or the same day at 11 AM with Emily Park, the nurse practitioner. Which would you like?",
+   "step": "pick_slot",
+   "at": "2026-12-13T09:33:25.600Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Sorry, what? There's a truck backing up. ... The nine. Nine with Dr. Chen.",
+   "step": "pick_slot",
+   "at": "2026-12-13T09:33:31Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Nine with Dr. Chen, one moment while I book that.",
+   "step": "pick_slot",
+   "at": "2026-12-13T09:33:33.800Z"
+  },
+  {
+   "seq": 20,
+   "role": "agent",
+   "text": "Robert is booked for Thursday, December seventeenth at 9 AM with Dr. Sarah Chen, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-12-13T09:33:42.660Z"
+  },
+  {
+   "seq": 21,
+   "role": "caller",
+   "text": "Okay. Finally. Thanks, bye.",
+   "step": "confirm",
+   "at": "2026-12-13T09:33:44.860Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-13T09:31:48Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-13T09:32:02.900Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-13T09:32:02.950Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Bob Kim",
+     "date_of_birth": "1960-11-22"
+    }
+   },
+   "at": "2026-12-13T09:32:05.850Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-12-13T09:32:06.250Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-13T09:32:07.150Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-13T09:32:07.200Z"
+  },
+  {
+   "seq": 8,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    }
+   },
+   "at": "2026-12-13T09:32:35.700Z"
+  },
+  {
+   "seq": 9,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1004",
+      "full_name": "Robert Kim",
+      "first_name": "Robert",
+      "date_of_birth": "1960-11-22",
+      "phone": "312-555-0144",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-13T09:32:36.100Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    },
+    "global": false
+   },
+   "at": "2026-12-13T09:32:37Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-13T09:32:37.050Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-13T09:32:59.350Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-13T09:32:59.400Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "follow-up with Dr. Chen to recheck his blood sugar"
+    },
+    "global": false
+   },
+   "at": "2026-12-13T09:33:08.800Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-13T09:33:08.850Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "follow-up with Dr. Chen to recheck his blood sugar",
+     "preferred_day": "Thursday"
+    }
+   },
+   "at": "2026-12-13T09:33:17.350Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-17-0900-chen",
+       "date": "2026-12-17",
+       "day": "Thursday",
+       "time": "09:00",
+       "spoken": "Thursday, December 17 at 9 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-17-1100-park",
+       "date": "2026-12-17",
+       "day": "Thursday",
+       "time": "11:00",
+       "spoken": "Thursday, December 17 at 11 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-17-1330-chen",
+       "date": "2026-12-17",
+       "day": "Thursday",
+       "time": "13:30",
+       "spoken": "Thursday, December 17 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-17-1430-grant",
+       "date": "2026-12-17",
+       "day": "Thursday",
+       "time": "14:30",
+       "spoken": "Thursday, December 17 at 2:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-13T09:33:17.850Z"
+  },
+  {
+   "seq": 18,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Thursday"
+    },
+    "global": false
+   },
+   "at": "2026-12-13T09:33:18.750Z"
+  },
+  {
+   "seq": 19,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-13T09:33:18.800Z"
+  },
+  {
+   "seq": 20,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1004",
+     "slot_id": "slot-2026-12-17-0900-chen",
+     "reason": "follow-up with Dr. Chen to recheck his blood sugar"
+    }
+   },
+   "at": "2026-12-13T09:33:34.100Z"
+  },
+  {
+   "seq": 21,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-12-17",
+      "day": "Thursday",
+      "time": "09:00",
+      "spoken": "Thursday, December 17 at 9 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "follow-up with Dr. Chen to recheck his blood sugar",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-13T09:33:34.600Z"
+  },
+  {
+   "seq": 22,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1004",
+    "slot_id": "slot-2026-12-17-0900-chen",
+    "provider_id": "prov-chen",
+    "date": "2026-12-17",
+    "time": "09:00",
+    "reason": "follow-up with Dr. Chen to recheck his blood sugar"
+   },
+   "at": "2026-12-13T09:33:34.610Z"
+  },
+  {
+   "seq": 23,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Thursday, December 17 at 9 AM with Dr. Sarah Chen"
+    },
+    "global": false
+   },
+   "at": "2026-12-13T09:33:35.510Z"
+  },
+  {
+   "seq": 24,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-13T09:33:35.560Z"
+  },
+  {
+   "seq": 25,
+   "type": "call_ended",
+   "step": "confirm",
+   "data": {
+    "outcome": "completed",
+    "end_step": "confirm",
+    "duration_s": 117.5,
+    "collected": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22",
+     "reason": "follow-up with Dr. Chen to recheck his blood sugar",
+     "preferred_day": "Thursday",
+     "slot": "Thursday, December 17 at 9 AM with Dr. Sarah Chen"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ]
+   },
+   "at": "2026-12-13T09:33:45.460Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-182",
+   "variant": {
+    "id": "verify_retry_then_book",
+    "description": "First lookup fails (misheard name, DOB said as 4/12/88, nickname 'Bob Kim'), one retry with spelling succeeds, then books.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.08
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "irritated",
+    "age_group": "elderly caller with hearing difficulty",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "native",
+    "environment": "busy workplace",
+    "intent_clarity": "vague ('about my appointment')",
+    "caller_relationship": "adult child calling for elderly parent"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-12-13T09:31:48Z"
+  },
+  "defects": []
+ }
+}

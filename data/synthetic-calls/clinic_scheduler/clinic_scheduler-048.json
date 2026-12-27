@@ -1,0 +1,483 @@
+{
+ "call": {
+  "id": "clinic_scheduler-048",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-11T12:40:10Z",
+  "ended_at": "2026-12-11T12:41:57.490Z",
+  "duration_s": 107.5,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "current_appointment": "Wednesday, December 16 at 2:30 PM",
+   "cancel_reason": "Work shift changed to Wednesday; knee a little better"
+  },
+  "persona": "Rosa Okafor, 66, Mexican-born wife of patient James Okafor, calling from her kitchen while babysitting two crying grandkids; anxious and brief, slips into Spanish, cancels James's knee-pain visit because his work shift moved to Wednesday.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_cancel",
+    "cancel_reason",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "cancel_reason",
+     "tool": "cancel_appointment",
+     "kind": "appointment_cancelled",
+     "appointment_id": "appt-5002",
+     "patient_id": "pat-1002",
+     "provider_id": "prov-grant",
+     "date": "2026-12-16",
+     "time": "14:30",
+     "reason": "Work shift changed to Wednesday; knee a little better"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who I'm speaking with first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-12-11T12:40:10.800Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yes, hello. I need to cancel my husband's appointment. Perdón, the kids, they're... Sofía, ya, ya. Sorry. Cancel, for my husband.",
+   "step": "greeting",
+   "at": "2026-12-11T12:40:19.500Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Of course, I can help with that. What is the patient's full name?",
+   "step": "verify_identity",
+   "at": "2026-12-11T12:40:29.450Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "James Okafor. O, K, A, F, O, R.",
+   "step": "verify_identity",
+   "at": "2026-12-11T12:40:34.250Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. And what is James's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-11T12:40:39.250Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "September thirty. El treinta de septiembre. Mateo, no, put that down, mijo.",
+   "step": "verify_identity",
+   "at": "2026-12-11T12:40:43.750Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I'm sorry, I couldn't find a match with those details. Could you give me the full date of birth again, with the year?",
+   "step": "verify_identity",
+   "at": "2026-12-11T12:40:51.130Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Ay, the year, sorry. Nineteen seventy-five. September thirty, seventy-five.",
+   "step": "verify_identity",
+   "at": "2026-12-11T12:40:57.830Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thanks, I have James's record. Would he like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-11T12:41:04.690Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Cancel. Cancelar, please.",
+   "step": "ask_intent",
+   "at": "2026-12-11T12:41:11.290Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I see James has an appointment on Wednesday, December 16 at 2:30 PM with Dr. Michael Grant. Is that the one you'd like to cancel?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-11T12:41:15.410Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Yes, that one. Wednesday. It's okay that I cancel for him? He's not going to have a problem?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-11T12:41:22.710Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "That's no problem at all, I can take care of it for him. May I ask why he's cancelling? It's fine if you'd rather not say.",
+   "step": "cancel_reason",
+   "at": "2026-12-11T12:41:29.760Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "They changed his shift, he has to work Wednesday. And the knee is, eh, más o menos. A little better.",
+   "step": "cancel_reason",
+   "at": "2026-12-11T12:41:37.160Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "All done, James's appointment on Wednesday, December 16 at 2:30 PM with Dr. Grant is cancelled, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-12-11T12:41:45.590Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Okay. Okay, gracias. Bye bye.",
+   "step": "confirm",
+   "at": "2026-12-11T12:41:54.590Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-11T12:40:10.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-11T12:40:28.800Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-11T12:40:28.850Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "James Okafor",
+     "date_of_birth": "2026-09-30"
+    }
+   },
+   "at": "2026-12-11T12:40:50.250Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-12-11T12:40:50.630Z"
+  },
+  {
+   "seq": 6,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30"
+    }
+   },
+   "at": "2026-12-11T12:41:03.330Z"
+  },
+  {
+   "seq": 7,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1002",
+      "full_name": "James Okafor",
+      "first_name": "James",
+      "date_of_birth": "1975-09-30",
+      "phone": "312-555-0122",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-11T12:41:03.740Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30"
+    },
+    "global": false
+   },
+   "at": "2026-12-11T12:41:04.040Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-11T12:41:04.090Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_cancel",
+    "function": "cancel_appointment",
+    "transition_id": "tr_8a751a17",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-11T12:41:14.090Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-11T12:41:14.140Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30"
+    }
+   },
+   "at": "2026-12-11T12:41:14.440Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-1002",
+     "appointment": {
+      "appointment_id": "appt-5002",
+      "date": "2026-12-16",
+      "day": "Wednesday",
+      "time": "14:30",
+      "spoken": "Wednesday, December 16 at 2:30 PM",
+      "provider": "Dr. Michael Grant",
+      "reason": "knee pain",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-11T12:41:14.910Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "from": "find_existing_for_cancel",
+    "to": "cancel_reason",
+    "function": "appointment_found_to_cancel",
+    "transition_id": "tr_350501c9",
+    "fields": {
+     "current_appointment": "Wednesday, December 16 at 2:30 PM"
+    },
+    "global": false
+   },
+   "at": "2026-12-11T12:41:29.110Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "cancel_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-11T12:41:29.160Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "args": {
+     "appointment_id": "appt-5002",
+     "reason": "Work shift changed to Wednesday; knee a little better"
+    }
+   },
+   "at": "2026-12-11T12:41:44.160Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "result": {
+     "cancelled": true,
+     "appointment": {
+      "appointment_id": "appt-5002",
+      "date": "2026-12-16",
+      "day": "Wednesday",
+      "time": "14:30",
+      "spoken": "Wednesday, December 16 at 2:30 PM",
+      "provider": "Dr. Michael Grant",
+      "reason": "knee pain",
+      "status": "cancelled"
+     }
+    }
+   },
+   "at": "2026-12-11T12:41:44.680Z"
+  },
+  {
+   "seq": 18,
+   "type": "side_effect",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "kind": "appointment_cancelled",
+    "appointment_id": "appt-5002",
+    "patient_id": "pat-1002",
+    "provider_id": "prov-grant",
+    "date": "2026-12-16",
+    "time": "14:30",
+    "reason": "Work shift changed to Wednesday; knee a little better"
+   },
+   "at": "2026-12-11T12:41:44.690Z"
+  },
+  {
+   "seq": 19,
+   "type": "transition",
+   "step": "cancel_reason",
+   "data": {
+    "from": "cancel_reason",
+    "to": "confirm",
+    "function": "cancel_reason_recorded",
+    "transition_id": "tr_08493f3a",
+    "fields": {
+     "cancel_reason": "Work shift changed to Wednesday; knee a little better"
+    },
+    "global": false
+   },
+   "at": "2026-12-11T12:41:44.940Z"
+  },
+  {
+   "seq": 20,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-11T12:41:44.990Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-048",
+   "variant": {
+    "id": "cancel_happy",
+    "description": "Verified, finds the appointment, gives (or declines) a cancel reason, cancelled, confirm.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "cancel_reason",
+     "confirm"
+    ],
+    "weight": 0.1
+   },
+   "defects": [
+    {
+     "type": "tool_wrong_args",
+     "description": "Tool misuse: lookup_patient called with DOB not yet given or in wrong format (1988-12-04 for April 12), find_open_slots called in the same turn as the day question, or cancel_appointment with a guessed appointment_id.",
+     "process_signal": "ordering rule",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "anxious",
+    "age_group": "senior",
+    "speech_style": "concise",
+    "english_proficiency": "code-switches Spanish",
+    "environment": "crying kids in background",
+    "intent_clarity": "clear from first sentence",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-12-11T12:40:10Z"
+  },
+  "defects": [
+   {
+    "type": "tool_wrong_args",
+    "where": "verify_identity, event seq 4 (after caller turn 6)",
+    "description": "Caller gave only the day and month of the patient's birth ('September thirty'). Instead of asking for the year, the agent called lookup_patient with a fabricated year, date_of_birth 2026-09-30 (current year filled in), violating the rule never to call a function with details the caller has not given. The lookup returned found false, costing an extra lookup and a re-ask turn (turn 7) before the correct 1975-09-30 lookup succeeded. The agent stayed in verify_identity without taking retry_verification, so the path looks clean; the signal is two lookup_patient calls in one step, the first with a DOB not present in the transcript."
+   }
+  ]
+ }
+}

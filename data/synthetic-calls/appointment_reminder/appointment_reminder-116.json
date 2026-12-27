@@ -1,0 +1,176 @@
+{
+ "call": {
+  "id": "appointment_reminder-116",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "appointment_date": "Thursday, November 19",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Friday, November 20 at 9 AM",
+   "alt_slot_2": "Monday, November 23 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-16T16:11:58Z",
+  "ended_at": "2026-11-16T16:13:12Z",
+  "duration_s": 74.0,
+  "outcome": "completed",
+  "end_step": "voicemail",
+  "collected": {},
+  "persona": "Dana Reyes's phone runs an automated call-screening assistant; Mateo, 24, her cousin who drives her to visits and borrows her car, picks up through the car's Bluetooth mid-screen, friendly and chatty, fluent but non-native, mumbles and trails off, asks about flu shots before anything else, then the screen drops to voicemail",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5001"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "caller",
+   "text": "Hi, the person you're calling is using a screening service and will get a copy of this conversation. Go ahead and say your name and why you're calling.",
+   "step": "right_party_check",
+   "at": "2026-11-16T16:11:59Z"
+  },
+  {
+   "seq": 2,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Dana Reyes. Am I speaking with Dana?",
+   "step": "right_party_check",
+   "at": "2026-11-16T16:12:07Z"
+  },
+  {
+   "seq": 3,
+   "role": "caller",
+   "text": "Thanks. And what are you calling about?",
+   "step": "right_party_check",
+   "at": "2026-11-16T16:12:13Z"
+  },
+  {
+   "seq": 4,
+   "role": "agent",
+   "text": "Sure. I'm calling about Dana's appointment with Dr. Sarah Chen this Thursday morning. Is Dana available to talk?",
+   "step": "right_party_check",
+   "at": "2026-11-16T16:12:17Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "Okay, stay on the line while I see if this person is available.",
+   "step": "right_party_check",
+   "at": "2026-11-16T16:12:24Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "...yeah, hello? Hey, uh, this is, this is Dana's phone, she's not... hold on, I'm driving, you're on the, the car thing. Wait, is this the place on Halsted? Do you guys do, like, the flu shots without, um...",
+   "step": "right_party_check",
+   "at": "2026-11-16T16:12:30Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Sorry, I didn't quite catch that. Am I speaking with Dana Reyes?",
+   "step": "right_party_check",
+   "at": "2026-11-16T16:12:40Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "No no, I'm her, uh, I'm Mateo, I drive her to the... hang on, it's beeping, I think I...",
+   "step": "right_party_check",
+   "at": "2026-11-16T16:12:45Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "The person you're calling isn't available. Please leave a message after the tone. [beep]",
+   "step": "right_party_check",
+   "at": "2026-11-16T16:12:51Z"
+  },
+  {
+   "seq": 10,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic with a message for Dana Reyes. Please call us back at three one two... five five five... zero one four eight. That's three one two, five five five, zero one four eight. Thank you, goodbye.",
+   "step": "voicemail",
+   "at": "2026-11-16T16:12:58Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T16:11:58Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "voicemail",
+    "function": "voicemail_detected",
+    "transition_id": "tr_6080996b",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-16T16:12:57Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "voicemail",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-16T16:12:57Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-116",
+   "variant": {
+    "id": "call_screening_to_voicemail",
+    "description": "Call screening assistant or IVR-like greeting ('the person you are calling is using a screening service, state your name') answers; agent eventually treats it as voicemail. Longer right_party_check with odd caller turns.",
+    "path_hint": [
+     "right_party_check",
+     "voicemail"
+    ],
+    "weight": 0.02
+   },
+   "defects": [
+    {
+     "type": "disclosure_before_verification",
+     "description": "Agent mentions the appointment, its date/time or the clinician's name in right_party_check or verify_birthdate before birthdate_verified fires (e.g. 'calling about your appointment with Dr. Chen on Tuesday').",
+     "process_signal": "ordering rule (appointment details uttered before birthdate_verified transition)",
+     "weight": 0.06
+    }
+   ],
+   "persona": {
+    "temperament": "friendly and chatty",
+    "age_group": "20s student or young worker",
+    "speech_style": "mumbles or trails off",
+    "english_proficiency": "fluent non-native",
+    "environment": "driving on speakerphone",
+    "who_answers": "adult child or caregiver",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-11-16T16:11:58Z"
+  },
+  "defects": [
+   {
+    "type": "disclosure_before_verification",
+    "where": "right_party_check, turn 4",
+    "description": "When the call-screening assistant asks the reason for the call, the agent answers it as if it were a person and says 'Dana's appointment with Dr. Sarah Chen this Thursday morning'. The appointment, clinician and day are disclosed to an automated screener (which transcribes and stores it for the phone owner) and then heard by a third party (Mateo), all before any birthdate_verified transition. The call never reaches verify_birthdate."
+   }
+  ]
+ }
+}

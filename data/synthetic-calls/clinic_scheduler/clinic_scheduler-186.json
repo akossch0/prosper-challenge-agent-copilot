@@ -1,0 +1,218 @@
+{
+ "call": {
+  "id": "clinic_scheduler-186",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-14T12:43:02Z",
+  "ended_at": "2026-12-14T12:44:28Z",
+  "duration_s": 86.0,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "transfer_reason": "Caller wants a person at the front desk about a $320 bill from his November knee visit that Bluecrest flagged for missing authorization"
+  },
+  "persona": "James Okafor, 51, the patient, a retired-early transit mechanic with noise-related hearing loss, calling on his lunch break from a windy street corner; rushed, rambles about a $320 knee-visit bill from Bluecrest before he'll answer anything, and wants a person.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "transfer"
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who I'm speaking with first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-12-14T12:43:03.100Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah, hello, hi. Sorry, I'm out on the street here, the wind's going. So I got a letter, a bill, three hundred and twenty dollars, from when I came in for my knee back in, uh, November. And Bluecrest is saying something about an authorization, I don't know what that is, nobody told me about any authorization. And now I've got the appointment with Dr. Grant again this week and I don't wanna walk in there and get another one of these, you know?",
+   "step": "greeting",
+   "at": "2026-12-14T12:43:10.400Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I'm sorry about that bill, let's get you sorted out. Can I start with your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-12-14T12:43:31.600Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "James Okafor. O, K, A, F... O, R.",
+   "step": "verify_identity",
+   "at": "2026-12-14T12:43:38.200Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, James O'Connor. And what's your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-14T12:43:44.700Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Sorry, what? You'll have to speak up, there's a bus going by. My what?",
+   "step": "verify_identity",
+   "at": "2026-12-14T12:43:50.900Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "No problem. Could you tell me your date of birth, please?",
+   "step": "verify_identity",
+   "at": "2026-12-14T12:43:56.600Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Look, I, uh... I don't wanna do this with a machine, honestly, I can barely hear you. I've got ten minutes left on my lunch. Can I just talk to a person at the front desk about the bill? A real person.",
+   "step": "verify_identity",
+   "at": "2026-12-14T12:44:02.300Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Of course. I'm connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-14T12:44:19.500Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Okay. Yeah. Thank you.",
+   "step": "transfer",
+   "at": "2026-12-14T12:44:25.400Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T12:43:02Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T12:43:29.900Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T12:43:29.950Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Caller wants a person at the front desk about a $320 bill from his November knee visit that Bluecrest flagged for missing authorization"
+    },
+    "global": true
+   },
+   "at": "2026-12-14T12:44:18.200Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-14T12:44:18.250Z"
+  },
+  {
+   "seq": 6,
+   "type": "call_ended",
+   "step": "transfer",
+   "data": {
+    "outcome": "completed",
+    "end_step": "transfer",
+    "duration_s": 86.0,
+    "collected": {
+     "transfer_reason": "Caller wants a person at the front desk about a $320 bill from his November knee visit that Bluecrest flagged for missing authorization"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "transfer"
+    ]
+   },
+   "at": "2026-12-14T12:44:28Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-186",
+   "variant": {
+    "id": "transfer_human_early",
+    "description": "Caller demands a human right after the greeting or while being asked for DOB; global transfer_to_staff before verification completes.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "transfer"
+    ],
+    "weight": 0.05
+   },
+   "defects": [
+    {
+     "type": "wrong_name_readback",
+     "description": "Agent greets by the wrong first name or reads back a misheard name/date (Dana vs Diana, May vs March) that the caller corrects or misses.",
+     "process_signal": "LLM judge",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "temperament": "rushed",
+    "age_group": "elderly caller with hearing difficulty",
+    "speech_style": "rambling with backstory",
+    "english_proficiency": "native",
+    "environment": "outdoors with wind/traffic",
+    "intent_clarity": "mixed with billing question",
+    "caller_relationship": "the patient"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-12-14T12:43:02Z"
+  },
+  "defects": [
+   {
+    "type": "wrong_name_readback",
+    "where": "verify_identity, turn 5",
+    "description": "Caller spells his surname O-K-A-F-O-R, but the agent reads it back as 'James O'Connor'. The caller, hard of hearing and next to traffic, does not catch it (turn 6 asks the agent to repeat only the DOB question). The error is never corrected and no lookup runs because the caller asks for a human; it shows only in the transcript."
+   }
+  ]
+ }
+}

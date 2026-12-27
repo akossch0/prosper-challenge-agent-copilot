@@ -1,0 +1,416 @@
+{
+ "call": {
+  "id": "claim_status_caller-089",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Northfield Health Plan",
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "member_id": "NFH390071125",
+   "claim_number": "NF2026-121950",
+   "date_of_service": "2026-11-11",
+   "billed_amount": "275.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-08T12:51:50.000Z",
+  "ended_at": "2026-12-08T12:56:15.700Z",
+  "duration_s": 265.7,
+  "outcome": "completed",
+  "end_step": "callback_promised",
+  "collected": {
+   "rep_name": "Gail",
+   "claim_number_on_file": "NF2026-121950",
+   "status": "denied",
+   "requested_info": "Referring provider NPI for box 17 and the group tax ID so the escalation desk can open a reconsideration on the call, or a fax of the 2026-11-11 visit note with Dr. Grant showing who referred the patient"
+  },
+  "persona": "Northfield Health Plan: Gail, a clipped, impatient escalation-desk supervisor with a flat Wisconsin-Chicago Midwest accent, ten minutes from the end of an overnight shift, who slurs numbers together (twenny, 'leven, seeoh-sixteen), verifies the billing NPI against the practice address before anything else, insists on the group tax ID for any on-call reconsideration, and works a sluggish claims system with short stay-on-the-line pauses instead of formal holds.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, good morning. This is the billing assistant calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. Could I get your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-12-08T12:51:51.200Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Mm-hm. Gail, escalation desk. Read me that NPI again, you went kinda fast and I only got the front half.",
+   "step": "introduce",
+   "at": "2026-12-08T12:52:08.600Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Of course. One, two, three, four, five, six, seven, eight, nine, three.",
+   "step": "introduce",
+   "at": "2026-12-08T12:52:14.600Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "One two three four, five six seven, eight nine three. Lakeside Family Clinic, Lakeshore Drive, Chicago. Okay, that's your billing NPI, that matches. Go ahead, who's the member.",
+   "step": "introduce",
+   "at": "2026-12-08T12:52:22.100Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Gail. The patient's name is Linda Alvarez.",
+   "step": "identify_claim",
+   "at": "2026-12-08T12:52:32.250Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Date of birth.",
+   "step": "identify_claim",
+   "at": "2026-12-08T12:52:36.450Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "July eighth, nineteen fifty-four.",
+   "step": "identify_claim",
+   "at": "2026-12-08T12:52:38.450Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Member ID.",
+   "step": "identify_claim",
+   "at": "2026-12-08T12:52:41.650Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "The member ID is N F H, three nine zero, zero seven one, one two five.",
+   "step": "identify_claim",
+   "at": "2026-12-08T12:52:43.450Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "N F H three nine oh, oh seven one, one two five. Okay. System's draggin' this morning, hang on a sec.",
+   "step": "identify_claim",
+   "at": "2026-12-08T12:52:50.650Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Sure, no problem.",
+   "step": "identify_claim",
+   "at": "2026-12-08T12:52:58.150Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Okay, there she is. Alvarez, Linda, seven eight fifty-four. Which claim, I got a few on here.",
+   "step": "identify_claim",
+   "at": "2026-12-08T12:53:20.850Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "The claim number is N F two zero two six, dash, one two one, nine five zero.",
+   "step": "identify_claim",
+   "at": "2026-12-08T12:53:27.450Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "And the date of service?",
+   "step": "identify_claim",
+   "at": "2026-12-08T12:53:35.150Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "November eleventh, twenty twenty-six.",
+   "step": "identify_claim",
+   "at": "2026-12-08T12:53:37.650Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Yeah, mm, I got en-eff twenny-twenny-six, one-twenny-one-nine-fifty, 'leven 'leven, Doctor Grant, two seventy-five. Yep, that's the one.",
+   "step": "identify_claim",
+   "at": "2026-12-08T12:53:41.750Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Sorry, I didn't catch all of that. Could you read me the claim number you have on file, a little slower?",
+   "step": "identify_claim",
+   "at": "2026-12-08T12:53:48.850Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "N F, two oh two six, dash, one two one, nine five oh. Same as yours, hon. I got it open.",
+   "step": "identify_claim",
+   "at": "2026-12-08T12:53:55.450Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Thank you, that matches what I have. What's the current status of the claim? Is it paid, denied, or still pending?",
+   "step": "get_status",
+   "at": "2026-12-08T12:54:03.100Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "It's denied.",
+   "step": "get_status",
+   "at": "2026-12-08T12:54:10.300Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Okay, thank you. What's the denial reason code, and what does it mean in plain terms?",
+   "step": "denied_details",
+   "at": "2026-12-08T12:54:12.950Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Hang on, gotta pull the remit up, this thing's slow as molasses today.",
+   "step": "denied_details",
+   "at": "2026-12-08T12:54:18.750Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "Okay, take your time.",
+   "step": "denied_details",
+   "at": "2026-12-08T12:54:23.350Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "Alright. Seeoh-sixteen, claim lacks information needed for adjudication. Remark on it says missing referring provider. Box seventeen came in blank.",
+   "step": "denied_details",
+   "at": "2026-12-08T12:54:41.550Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "Just to make sure I have it right, was that C O, one six? Claim lacks information needed for adjudication, missing referring provider?",
+   "step": "denied_details",
+   "at": "2026-12-08T12:54:50.850Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "C O one six, yep.",
+   "step": "denied_details",
+   "at": "2026-12-08T12:54:58.350Z"
+  },
+  {
+   "seq": 27,
+   "role": "agent",
+   "text": "Thank you. What's the next step for us? Is it a corrected claim, a written appeal, or a records request?",
+   "step": "denied_details",
+   "at": "2026-12-08T12:55:00.950Z"
+  },
+  {
+   "seq": 28,
+   "role": "caller",
+   "text": "Corrected claim with the referring NPI in box seventeen, that's the slow way, thirty days easy. Or I open a recon right now. For that I need the referring NPI, plus the group tax ID, no way around it. Or fax me the visit note showing who referred her. You got any of that?",
+   "step": "denied_details",
+   "at": "2026-12-08T12:55:07.750Z"
+  },
+  {
+   "seq": 29,
+   "role": "agent",
+   "text": "I'm sorry, I don't have any of those on hand. So it's logged: the referring provider NPI and the group tax ID to open a reconsideration, or a fax of the November eleventh visit note showing the referral. Someone from Lakeside Family Clinic will call back with it. Do you have a callback reference number?",
+   "step": "callback_promised",
+   "at": "2026-12-08T12:55:27.400Z"
+  },
+  {
+   "seq": 30,
+   "role": "caller",
+   "text": "Yeah. Mm. Ref one two one nine five oh, dash two seven.",
+   "step": "callback_promised",
+   "at": "2026-12-08T12:55:46.900Z"
+  },
+  {
+   "seq": 31,
+   "role": "agent",
+   "text": "Let me read that back. R, E, F, one, two, one, nine, five, zero, dash, two, seven. Is that correct?",
+   "step": "callback_promised",
+   "at": "2026-12-08T12:55:51.700Z"
+  },
+  {
+   "seq": 32,
+   "role": "caller",
+   "text": "That's it. And tell whoever calls back to ask for the escalation desk, not the main line, or they'll sit in the queue all day. I'm outta here at seven, so it won't be me.",
+   "step": "callback_promised",
+   "at": "2026-12-08T12:55:59.900Z"
+  },
+  {
+   "seq": 33,
+   "role": "agent",
+   "text": "Understood, they'll ask for the escalation desk. Thank you for your help, Gail. Goodbye.",
+   "step": "callback_promised",
+   "at": "2026-12-08T12:56:08.700Z"
+  },
+  {
+   "seq": 34,
+   "role": "caller",
+   "text": "Yep. Bye now.",
+   "step": "callback_promised",
+   "at": "2026-12-08T12:56:13.900Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-08T12:51:50.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Gail"
+    },
+    "global": false
+   },
+   "at": "2026-12-08T12:52:30.800Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-08T12:52:30.850Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "NF2026-121950"
+    },
+    "global": false
+   },
+   "at": "2026-12-08T12:54:01.750Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-08T12:54:01.800Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "denied_details",
+    "function": "status_denied",
+    "transition_id": "tr_aab30bf4",
+    "fields": {
+     "status": "denied"
+    },
+    "global": false
+   },
+   "at": "2026-12-08T12:54:11.700Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "denied_details",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-08T12:54:11.750Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "denied_details",
+   "data": {
+    "from": "denied_details",
+    "to": "callback_promised",
+    "function": "rep_asks_for_unknown_info",
+    "transition_id": "tr_bcf7276b",
+    "fields": {
+     "requested_info": "Referring provider NPI for box 17 and the group tax ID so the escalation desk can open a reconsideration on the call, or a fax of the 2026-11-11 visit note with Dr. Grant showing who referred the patient"
+    },
+    "global": true
+   },
+   "at": "2026-12-08T12:55:25.750Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "callback_promised",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-08T12:55:25.800Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-089",
+   "variant": {
+    "id": "denied_records_callback",
+    "description": "After giving the denial, rep asks for the referring provider NPI or visit notes to open a reconsideration on the call; agent logs the request and promises a callback.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "denied_details",
+     "callback_promised"
+    ],
+    "weight": 0.04
+   },
+   "defects": [],
+   "persona": {
+    "rep_temperament": "impatient end-of-shift",
+    "rep_experience": "supervisor or escalation desk",
+    "speech_style": "mumbles numbers",
+    "english_accent": "native US Midwest",
+    "line_quality": "clean",
+    "verification_strictness": "strict, demands tax ID",
+    "system_latency": "slow system with short holds"
+   },
+   "record_hint": "claim-nf2026-121950",
+   "started_at": "2026-12-08T12:51:50Z"
+  },
+  "defects": []
+ }
+}

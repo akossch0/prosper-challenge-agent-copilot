@@ -1,0 +1,670 @@
+{
+ "call": {
+  "id": "clinic_scheduler-011",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-14T18:36:58.000+00:00",
+  "ended_at": "2026-12-14T18:39:00.900+00:00",
+  "duration_s": 122.9,
+  "outcome": "completed",
+  "end_step": "goodbye",
+  "collected": {
+   "full_name": "Brianna Escobedo",
+   "date_of_birth": "2000-08-25",
+   "reason": "Pain at the base of the right thumb and wrist, especially when lifting the baby.",
+   "preferred_day": "Monday or Tuesday",
+   "slot": "Tuesday, December 15, 2026 at 11:00 AM"
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm",
+    "goodbye"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6111",
+     "patient_id": "pat-2096",
+     "slot_id": "slot-2026-12-15-1100-chen",
+     "provider_id": "prov-chen",
+     "date": "2026-12-15",
+     "time": "11:00",
+     "reason": "Pain at the base of the right thumb and wrist, especially when lifting the baby."
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is the scheduling assistant at Lakeside Family Clinic. I’ll need to confirm who you are first, but how can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-14T18:36:58.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, I’d like to get my right wrist looked at. It’s been hurting since I started lifting my baby all day.",
+   "step": "greeting",
+   "at": "2026-12-14T18:37:09.109+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help you arrange a visit. What is your full name?",
+   "step": "verify_identity",
+   "at": "2026-12-14T18:37:18.632+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Brianna Escobedo.",
+   "step": "verify_identity",
+   "at": "2026-12-14T18:37:23.640+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Brianna. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-14T18:37:25.713+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "July twenty-fifth, two thousand.",
+   "step": "verify_identity",
+   "at": "2026-12-14T18:37:29.570+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I couldn’t find a matching record. Could you repeat your full name, spelling it if needed, and then your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-14T18:37:32.854+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Oh, sorry, it’s Brianna Escobedo, and my birthday is August twenty-fifth, two thousand. I said July by mistake.",
+   "step": "verify_identity",
+   "at": "2026-12-14T18:37:41.909+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Hi, Brianna. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-14T18:37:51.067+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "I’d like to book a new appointment for my wrist, separate from my birth control consult.",
+   "step": "ask_intent",
+   "at": "2026-12-14T18:37:57.633+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "What would you like us to note as the reason for this visit? A short phrase is fine.",
+   "step": "book_reason",
+   "at": "2026-12-14T18:38:05.012+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Pain at the base of my right thumb and wrist, especially when I lift the baby.",
+   "step": "book_reason",
+   "at": "2026-12-14T18:38:12.935+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Which day of the week suits you best?",
+   "step": "find_slots",
+   "at": "2026-12-14T18:38:20.872+00:00"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Monday or Tuesday would be best.",
+   "step": "find_slots",
+   "at": "2026-12-14T18:38:24.028+00:00"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "The closest openings are Tuesday, December fifteenth at eleven in the morning and Monday, December twenty-first at nine thirty in the morning. Which would you like?",
+   "step": "pick_slot",
+   "at": "2026-12-14T18:38:28.904+00:00"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Tuesday at eleven, please.",
+   "step": "pick_slot",
+   "at": "2026-12-14T18:38:38.632+00:00"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Your wrist appointment is booked for Tuesday, December fifteenth at eleven in the morning, and a text confirmation will follow. Is there anything else I can help you with?",
+   "step": "confirm",
+   "at": "2026-12-14T18:38:41.780+00:00"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "No, that’s everything, thank you.",
+   "step": "confirm",
+   "at": "2026-12-14T18:38:53.938+00:00"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Thank you for calling Lakeside Family Clinic. Goodbye.",
+   "step": "goodbye",
+   "at": "2026-12-14T18:38:57.505+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-14T18:36:58.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T18:36:58.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T18:37:16.746+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T18:37:16.766+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Brianna Escobedo",
+     "date_of_birth": "2000-07-25"
+    }
+   },
+   "at": "2026-12-14T18:37:31.269+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-12-14T18:37:31.567+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T18:37:49.414+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T18:37:49.434+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Brianna Escobedo",
+     "date_of_birth": "2000-08-25"
+    }
+   },
+   "at": "2026-12-14T18:37:49.454+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2096",
+      "full_name": "Brianna Escobedo",
+      "first_name": "Brianna",
+      "date_of_birth": "2000-08-25",
+      "phone": "773-555-0122",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-14T18:37:49.889+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Brianna Escobedo",
+     "date_of_birth": "2000-08-25"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T18:37:49.909+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T18:37:49.929+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T18:38:03.342+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T18:38:03.362+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "Pain at the base of the right thumb and wrist, especially when lifting the baby."
+    },
+    "global": false
+   },
+   "at": "2026-12-14T18:38:19.663+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T18:38:19.683+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Monday or Tuesday"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T18:38:26.376+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T18:38:26.396+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "Pain at the base of the right thumb and wrist, especially when lifting the baby.",
+     "preferred_day": "Monday"
+    }
+   },
+   "at": "2026-12-14T18:38:26.416+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-21-0930-chen",
+       "date": "2026-12-21",
+       "day": "Monday",
+       "time": "09:30",
+       "spoken": "Monday, December 21 at 9:30 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-21-1330-chen",
+       "date": "2026-12-21",
+       "day": "Monday",
+       "time": "13:30",
+       "spoken": "Monday, December 21 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-21-1630-grant",
+       "date": "2026-12-21",
+       "day": "Monday",
+       "time": "16:30",
+       "spoken": "Monday, December 21 at 4:30 PM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-28-0830-park",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "08:30",
+       "spoken": "Monday, December 28 at 8:30 AM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-14T18:38:27.015+00:00"
+  },
+  {
+   "seq": 21,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "Pain at the base of the right thumb and wrist, especially when lifting the baby.",
+     "preferred_day": "Tuesday"
+    }
+   },
+   "at": "2026-12-14T18:38:27.035+00:00"
+  },
+  {
+   "seq": 22,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-15-1100-chen",
+       "date": "2026-12-15",
+       "day": "Tuesday",
+       "time": "11:00",
+       "spoken": "Tuesday, December 15 at 11 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-22-0900-grant",
+       "date": "2026-12-22",
+       "day": "Tuesday",
+       "time": "09:00",
+       "spoken": "Tuesday, December 22 at 9 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-22-1430-park",
+       "date": "2026-12-22",
+       "day": "Tuesday",
+       "time": "14:30",
+       "spoken": "Tuesday, December 22 at 2:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-22-1630-grant",
+       "date": "2026-12-22",
+       "day": "Tuesday",
+       "time": "16:30",
+       "spoken": "Tuesday, December 22 at 4:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-14T18:38:27.652+00:00"
+  },
+  {
+   "seq": 23,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-2096",
+     "slot_id": "slot-2026-12-15-1100-chen",
+     "reason": "Pain at the base of the right thumb and wrist, especially when lifting the baby."
+    }
+   },
+   "at": "2026-12-14T18:38:40.263+00:00"
+  },
+  {
+   "seq": 24,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6111",
+      "date": "2026-12-15",
+      "day": "Tuesday",
+      "time": "11:00",
+      "spoken": "Tuesday, December 15 at 11 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "Pain at the base of the right thumb and wrist, especially when lifting the baby.",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-14T18:38:40.665+00:00"
+  },
+  {
+   "seq": 25,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6111",
+    "patient_id": "pat-2096",
+    "slot_id": "slot-2026-12-15-1100-chen",
+    "provider_id": "prov-chen",
+    "date": "2026-12-15",
+    "time": "11:00",
+    "reason": "Pain at the base of the right thumb and wrist, especially when lifting the baby."
+   },
+   "at": "2026-12-14T18:38:40.685+00:00"
+  },
+  {
+   "seq": 26,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Tuesday, December 15, 2026 at 11:00 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T18:38:40.705+00:00"
+  },
+  {
+   "seq": 27,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T18:38:40.725+00:00"
+  },
+  {
+   "seq": 28,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "goodbye",
+    "function": "all_done",
+    "transition_id": "tr_all_done",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T18:38:56.222+00:00"
+  },
+  {
+   "seq": 29,
+   "type": "step_entered",
+   "step": "goodbye",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-14T18:38:56.242+00:00"
+  },
+  {
+   "seq": 30,
+   "type": "call_ended",
+   "step": "goodbye",
+   "data": {
+    "outcome": "completed",
+    "end_step": "goodbye",
+    "duration_s": 122.9,
+    "collected": {
+     "full_name": "Brianna Escobedo",
+     "date_of_birth": "2000-08-25",
+     "reason": "Pain at the base of the right thumb and wrist, especially when lifting the baby.",
+     "preferred_day": "Monday or Tuesday",
+     "slot": "Tuesday, December 15, 2026 at 11:00 AM"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm",
+     "goodbye"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-14T18:39:00.385+00:00"
+  }
+ ]
+}

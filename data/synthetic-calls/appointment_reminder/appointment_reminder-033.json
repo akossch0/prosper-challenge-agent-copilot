@@ -1,0 +1,332 @@
+{
+ "call": {
+  "id": "appointment_reminder-033",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Priya Natarajan",
+   "date_of_birth": "1992-01-05",
+   "appointment_date": "Friday, December 11",
+   "appointment_time": "9 AM",
+   "clinician": "Emily Park, NP",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Monday, December 14 at 9 AM",
+   "alt_slot_2": "Tuesday, December 15 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-09T10:42:09Z",
+  "ended_at": "2026-12-09T10:44:11Z",
+  "duration_s": 122.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1992-01-05",
+   "new_slot": "Monday, December 14 at 9 AM"
+  },
+  "persona": "Phone answered by Mateo Herrera, 27, Priya's Spanish-dominant husband who switches to Spanish mid-sentence over loud cartoons and two small kids; he fetches Priya Natarajan, 34, friendly and chatty, distracted by the baby, who cuts the agent off, gives only 'January fifth' before turning to Mateo about the TV, is unsure about Friday because of the car, and picks Monday after asking Mateo in Spanish",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5003"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Priya Natarajan. Am I speaking with Priya?",
+   "step": "right_party_check",
+   "at": "2026-12-09T10:42:11Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "[TV and kids in background] Bueno? Sorry, sorry, the kids, they have the cartoons super loud. Who you looking for? Priya?",
+   "step": "right_party_check",
+   "at": "2026-12-09T10:42:16Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Yes, I'm calling for Priya Natarajan. Is she available?",
+   "step": "right_party_check",
+   "at": "2026-12-09T10:42:22Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Ah sí, sí, she is my wife, she's here, she's, uh, hold on. Pri! Priya, teléfono, es de la clínica, creo. No, la clínica! Okay one second, she's coming, she's changing the baby.",
+   "step": "right_party_check",
+   "at": "2026-12-09T10:42:25Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "[different voice] Hi, sorry, hello? This is Priya.",
+   "step": "right_party_check",
+   "at": "2026-12-09T10:42:48Z"
+  },
+  {
+   "seq": 6,
+   "role": "agent",
+   "text": "Hi Priya, thank you. Before I continue, I need to confirm your date of birth. Could you tell me your date of birth, please?",
+   "step": "verify_birthdate",
+   "at": "2026-12-09T10:42:51Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "Yeah, sure, it's January fifth, and, Mateo, can you, the remote, put it lower please, bájale, ay. Sorry. January fifth.",
+   "step": "verify_birthdate",
+   "at": "2026-12-09T10:42:57Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "No problem at all. And the year, that would be 1992?",
+   "step": "verify_birthdate",
+   "at": "2026-12-09T10:43:04Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "Yes, ninety-two. Ha, I wish I was younger.",
+   "step": "verify_birthdate",
+   "at": "2026-12-09T10:43:07Z"
+  },
+  {
+   "seq": 10,
+   "role": "agent",
+   "text": "Thanks, Priya. I'm calling to remind you of your appointment this Friday, December 11, at 9 AM with Emily Park, NP. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-12-09T10:43:10Z"
+  },
+  {
+   "seq": 11,
+   "role": "caller",
+   "text": "Oh, Friday, oh my god, I totally, okay, Friday at nine. Hmm. I mean, I can, maybe? Mateo has the car on Fridays though, I think, so, I don't know. What, what are the other times?",
+   "step": "remind_appointment",
+   "at": "2026-12-09T10:43:18Z"
+  },
+  {
+   "seq": 12,
+   "role": "agent",
+   "text": "I can offer a couple of other times. Would you like to move it?",
+   "step": "remind_appointment",
+   "at": "2026-12-09T10:43:27Z"
+  },
+  {
+   "seq": 13,
+   "role": "caller",
+   "text": "Yeah, yeah, let's see, I mean maybe, if there's something better, yes.",
+   "step": "remind_appointment",
+   "at": "2026-12-09T10:43:30Z"
+  },
+  {
+   "seq": 14,
+   "role": "agent",
+   "text": "Sure. I have Monday, December 14 at 9 AM, or Tuesday, December 15 at",
+   "step": "offer_slots",
+   "at": "2026-12-09T10:43:33Z"
+  },
+  {
+   "seq": 15,
+   "role": "caller",
+   "text": "Wait, sorry, sorry, Monday what? The little one was screaming, I didn't hear.",
+   "step": "offer_slots",
+   "at": "2026-12-09T10:43:37Z"
+  },
+  {
+   "seq": 16,
+   "role": "agent",
+   "text": "Of course. The two options are Monday, December 14 at 9 AM, or Tuesday, December 15 at 9 AM. Which one would you prefer?",
+   "step": "offer_slots",
+   "at": "2026-12-09T10:43:41Z"
+  },
+  {
+   "seq": 17,
+   "role": "caller",
+   "text": "Okay, Monday the fourteenth or Tuesday the fifteenth, both at nine. Mateo! ¿El lunes o el martes, quién tiene el carro? ... He says lunes, Monday he's off. Yeah, let's do Monday.",
+   "step": "offer_slots",
+   "at": "2026-12-09T10:43:47Z"
+  },
+  {
+   "seq": 18,
+   "role": "agent",
+   "text": "Great, Monday, December 14 at 9 AM.",
+   "step": "offer_slots",
+   "at": "2026-12-09T10:43:57Z"
+  },
+  {
+   "seq": 19,
+   "role": "caller",
+   "text": "Yes, Monday at nine, perfect.",
+   "step": "offer_slots",
+   "at": "2026-12-09T10:44:00Z"
+  },
+  {
+   "seq": 20,
+   "role": "agent",
+   "text": "You're all set, your appointment is moved to Monday, December 14 at 9 AM with Emily Park. Thank you for your time, Priya, and have a good day. Goodbye.",
+   "step": "closing",
+   "at": "2026-12-09T10:44:02Z"
+  },
+  {
+   "seq": 21,
+   "role": "caller",
+   "text": "Okay thank you, bye bye! Mateo, ya, the remote...",
+   "step": "closing",
+   "at": "2026-12-09T10:44:09Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-09T10:42:09Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-09T10:42:51Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-09T10:42:51Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1992-01-05"
+    },
+    "global": false
+   },
+   "at": "2026-12-09T10:43:10Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-09T10:43:10Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "offer_slots",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_1a8aa3fc",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-09T10:43:33Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "offer_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-09T10:43:33Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "offer_slots",
+   "data": {
+    "from": "offer_slots",
+    "to": "closing",
+    "function": "slot_chosen",
+    "transition_id": "tr_c996eb95",
+    "fields": {
+     "new_slot": "Monday, December 14 at 9 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-09T10:44:02Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-09T10:44:02Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-033",
+   "variant": {
+    "id": "reschedule_slot_chosen",
+    "description": "Patient wants to move it, picks alt_slot_1 or alt_slot_2 (sometimes after asking agent to repeat both). New slot captured in slot_chosen.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "offer_slots",
+     "closing"
+    ],
+    "weight": 0.1
+   },
+   "defects": [
+    {
+     "type": "dob_leaked_or_echoed",
+     "description": "Agent hints or reads back the on-file DOB ('is it April 12, 1988?') or reveals the correct date after a mismatch.",
+     "process_signal": "LLM judge / ordering rule on verify_birthdate",
+     "weight": 0.025
+    }
+   ],
+   "persona": {
+    "temperament": "friendly and chatty",
+    "age_group": "20s student or young worker",
+    "speech_style": "interrupts the agent",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "kids or TV in background",
+    "who_answers": "spouse or partner",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-12-09T10:42:09Z"
+  },
+  "defects": [
+   {
+    "type": "dob_leaked_or_echoed",
+    "where": "verify_birthdate, turn 8",
+    "description": "Patient gave only month and day ('January fifth') before getting distracted. Instead of asking an open question for the year, the agent supplied the on-file year: 'And the year, that would be 1992?'. The patient just said yes, so the year was never independently given, yet birthdate_verified fired with 1992-01-05. Spoken before the DOB matched, against the 'do not repeat it back before it matches' instruction."
+   }
+  ]
+ }
+}

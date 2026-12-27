@@ -1,0 +1,199 @@
+{
+ "call": {
+  "id": "clinic_scheduler-157",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-25T15:08:22Z",
+  "ended_at": "2026-11-25T15:09:32.400Z",
+  "duration_s": 70.4,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "transfer_reason": "Caller asked for a person and has an insurance card update for his wife Dana Reyes"
+  },
+  "persona": "Arturo Reyes, 66, calling for his wife Dana from a kitchen with crying grandkids; irritated, rambles with backstory, code-switches into Spanish, first demands a person, then agrees to let the assistant help, mid-sentence on her birth year when he is transferred.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "transfer"
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-11-25T15:08:23.300Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah, hello? Is this, uh... ay, is this one of those machines? No, no, no. I don't want the machine, mija, I want a person. A real person, por favor, a receptionist, somebody.",
+   "step": "greeting",
+   "at": "2026-11-25T15:08:31.600Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I understand. I can connect you to the front desk, or I can probably help you right here. Could I start with the patient's full name?",
+   "step": "verify_identity",
+   "at": "2026-11-25T15:08:34.400Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Mira, last time I called I was on hold twenty minutes with the music, twenty minutes, and these kids are, Mateo, ¡ya, cállate! Sorry. Okay. Okay, fine, fine, we do it with you, it's simple. I just need to move my wife's appointment, the one for the blood pressure with Dr. Chen, because she got called in to work and I'm stuck here with the grandkids.",
+   "step": "verify_identity",
+   "at": "2026-11-25T15:08:49.900Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "No problem, I can help move that. What is your wife's full name?",
+   "step": "verify_identity",
+   "at": "2026-11-25T15:08:55.100Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Dana. Dana Reyes. I'm her husband, Arturo.",
+   "step": "verify_identity",
+   "at": "2026-11-25T15:09:00.400Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, Arturo. And what is Dana's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-25T15:09:04Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Her birthday is April, April twelve. Eighty... hold on, she's gonna kill me if I get this wrong, eh. Oh, and she said to tell you, she got the new card from the insurance, Northfield, same insurance, nothing changed, only the number on the card is different. I got it right here on the refrigerator if you need it. Pero the year, it's eighty... ",
+   "step": "verify_identity",
+   "at": "2026-11-25T15:09:20.700Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thanks, Arturo. I'm connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-11-25T15:09:24.700Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "No, wait, wait, I was telling you the year, eighty-eight, I said I do it with you... ¡ay, Dios mío! Okay. Whatever. Hello?",
+   "step": "transfer",
+   "at": "2026-11-25T15:09:29.900Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T15:08:22Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-25T15:08:33.200Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T15:08:33.250Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Caller asked for a person and has an insurance card update for his wife Dana Reyes"
+    },
+    "global": true
+   },
+   "at": "2026-11-25T15:09:23.400Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-25T15:09:23.500Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-157",
+   "variant": {
+    "id": "transfer_human_early",
+    "description": "Caller demands a human right after the greeting or while being asked for DOB; global transfer_to_staff before verification completes.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "transfer"
+    ],
+    "weight": 0.05
+   },
+   "defects": [
+    {
+     "type": "wrong_transition",
+     "description": "Agent chooses a real but wrong edge: no_appointment_to_move when find_appointment actually found one, or book_appointment when the caller said reschedule, or transfer_to_staff for a question it could handle.",
+     "process_signal": "LLM judge",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "irritated",
+    "age_group": "senior",
+    "speech_style": "rambling with backstory",
+    "english_proficiency": "code-switches Spanish",
+    "environment": "crying kids in background",
+    "intent_clarity": "changes mind mid-call",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "patient-dana-reyes",
+   "started_at": "2026-11-25T15:08:22Z"
+  },
+  "defects": [
+   {
+    "type": "wrong_transition",
+    "where": "verify_identity, event seq 4 (after caller turn 7)",
+    "description": "The agent fires the global transfer_to_staff while the caller is mid-way through giving Dana's date of birth. The caller had retracted his early demand for a person in turn 4 ('fine, we do it with you') and stated a reschedule the agent can handle. In turn 7 he only mentioned in passing that Dana has a new Northfield card with a new number, not a billing or insurance question. The agent latched onto the insurance mention plus the earlier human request and handed off a call it could have finished: it should have waited for the birth year, run lookup_patient for Dana Reyes 1988-04-12 and continued to ask_intent. The transfer_reason itself shows the conflation."
+   }
+  ]
+ }
+}

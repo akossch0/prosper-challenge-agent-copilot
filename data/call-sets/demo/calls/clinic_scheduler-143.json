@@ -1,0 +1,223 @@
+{
+ "call": {
+  "id": "clinic_scheduler-143",
+  "agent": "clinic_scheduler",
+  "version_number": 3,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-23T22:18:17.000+00:00",
+  "ended_at": "2026-12-23T22:19:12.100+00:00",
+  "duration_s": 55.1,
+  "outcome": "completed",
+  "end_step": "goodbye",
+  "collected": {
+   "full_name": "Yolanda Travino",
+   "phone": "779-555-0107",
+   "reason": "Stiff and sore fingers and right thumb"
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [
+    2
+   ],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "register_new_patient",
+    "goodbye"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-23T22:18:17.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, I’m Yolanda Travino. I’m new to the clinic and would like to make a first appointment because my fingers and right thumb have been stiff and sore.",
+   "step": "greeting",
+   "at": "2026-12-23T22:18:26.568+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Welcome to Lakeside Family Clinic, Yolanda. Have you ever been a patient here before?",
+   "step": "verify_identity",
+   "at": "2026-12-23T22:18:37.368+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "No, I haven’t.",
+   "step": "verify_identity",
+   "at": "2026-12-23T22:18:44.045+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Welcome as a new patient. The front desk sets up first visits and will call you back. What is the best phone number to reach you?",
+   "step": "register_new_patient",
+   "at": "2026-12-23T22:18:46.669+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "It’s seven seven nine, five five five, zero one zero seven.",
+   "step": "register_new_patient",
+   "at": "2026-12-23T22:18:57.295+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, Yolanda. The front desk will call you back within one working day. Thank you for calling Lakeside Family Clinic. Goodbye.",
+   "step": "goodbye",
+   "at": "2026-12-23T22:19:02.868+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-23T22:18:17.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T22:18:17.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-23T22:18:36.399+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T22:18:36.419+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "transition_refused",
+   "step": "verify_identity",
+   "data": {
+    "function": "new_patient",
+    "transition_id": "tr_new_patient",
+    "code": "needs_answer",
+    "missing": []
+   },
+   "at": "2026-12-23T22:18:36.439+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "register_new_patient",
+    "function": "new_patient",
+    "transition_id": "tr_new_patient",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-23T22:18:45.441+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "register_new_patient",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T22:18:45.461+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "register_new_patient",
+   "data": {
+    "from": "register_new_patient",
+    "to": "goodbye",
+    "function": "new_patient_noted",
+    "transition_id": "tr_new_patient_noted",
+    "fields": {
+     "full_name": "Yolanda Travino",
+     "phone": "779-555-0107",
+     "reason": "Stiff and sore fingers and right thumb"
+    },
+    "global": false
+   },
+   "at": "2026-12-23T22:19:01.558+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "goodbye",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-23T22:19:01.578+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "call_ended",
+   "step": "goodbye",
+   "data": {
+    "outcome": "completed",
+    "end_step": "goodbye",
+    "duration_s": 55.1,
+    "collected": {
+     "full_name": "Yolanda Travino",
+     "phone": "779-555-0107",
+     "reason": "Stiff and sore fingers and right thumb"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "register_new_patient",
+     "goodbye"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-23T22:19:11.563+00:00"
+  }
+ ]
+}

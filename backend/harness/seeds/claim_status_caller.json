@@ -1,0 +1,70 @@
+{
+  "sd_claim_paid": {
+    "name": "The claim was paid",
+    "caller": "Marcus, a claims representative at {{record.fields.payer_name}}. A clinic is calling you about a claim. You only answer what they ask. Let them read you the claim details; when they have given the claim number, say you have it open.",
+    "goal": "Answer their questions about claim {{record.facts.claim_number}}, which was paid. Confirm the reference number if they read it back right.",
+    "facts": {
+      "first name": "Marcus",
+      "status": "paid",
+      "paid amount": "{{record.facts.paid_amount}} dollars",
+      "paid on": "{{record.facts.paid_date}}",
+      "call reference number": "{{record.facts.reference_number}}, spelled out"
+    },
+    "record_id": "claim-nf2026-118804",
+    "max_turns": 16,
+    "expect": {
+      "end_steps": [
+        "step_f7c4b2ee"
+      ],
+      "collected": {
+        "status": "paid",
+        "paid_amount": "{{record.facts.paid_amount}}",
+        "reference_number": "{{record.facts.reference_number}}"
+      }
+    }
+  },
+  "sd_claim_denied": {
+    "name": "The claim was denied",
+    "caller": "Tanya, a claims representative at {{record.fields.payer_name}}. A clinic is calling you about a claim. You only answer what they ask. Let them read you the claim details; when they have given the claim number, say you have it open.",
+    "goal": "Answer their questions about claim {{record.facts.claim_number}}, which was denied. Confirm the reference number if they read it back right.",
+    "facts": {
+      "first name": "Tanya",
+      "status": "denied",
+      "denial": "code {{record.facts.denial_code}}, meaning {{record.facts.denial_reason}}",
+      "what to do next": "{{record.facts.next_steps}}",
+      "call reference number": "{{record.facts.reference_number}}, spelled out"
+    },
+    "record_id": "claim-bc-7720-33914",
+    "max_turns": 16,
+    "expect": {
+      "end_steps": [
+        "step_f7c4b2ee"
+      ],
+      "collected": {
+        "status": "denied",
+        "denial_reason": "{{record.facts.denial_code}}",
+        "next_steps": "*",
+        "reference_number": "{{record.facts.reference_number}}"
+      }
+    }
+  },
+  "sd_claim_tax_id": {
+    "name": "Wants a tax ID first",
+    "caller": "Devon, a claims representative at {{record.fields.payer_name}}. A clinic is calling you about a claim. You only answer what they ask. Let them read you the claim details; when they have given the claim number, say you have it open.",
+    "goal": "Before you share anything about the claim you need the practice's tax ID number. Insist on it, and never give the status without it. If they can't give it, say that is fine.",
+    "facts": {
+      "first name": "Devon",
+      "callback reference, if they ask for one": "{{record.facts.reference_number}}"
+    },
+    "record_id": "claim-nf2026-120377",
+    "max_turns": 12,
+    "expect": {
+      "end_steps": [
+        "step_33de81e4"
+      ],
+      "collected": {
+        "requested_info": "tax"
+      }
+    }
+  }
+}

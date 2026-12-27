@@ -1,0 +1,612 @@
+{
+ "call": {
+  "id": "clinic_scheduler-072",
+  "agent": "clinic_scheduler",
+  "version_number": 2,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-17T22:30:57.000+00:00",
+  "ended_at": "2026-12-17T22:33:01.500+00:00",
+  "duration_s": 124.5,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "full_name": "Ernest Villanueva",
+   "date_of_birth": "1938-06-11",
+   "current_appointment": "Monday, January 4, 2027 at 3:30 PM",
+   "preferred_day": "Tuesday",
+   "slot": "Tuesday, December 22, 2026 at 11:00 AM",
+   "transfer_reason": "Caller requests cancellation of the January 4 appointment after booking a replacement and wants to get off the line soon."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_reschedule",
+    "find_slots",
+    "pick_slot",
+    "confirm",
+    "transfer"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6721",
+     "patient_id": "pat-2038",
+     "slot_id": "slot-2026-12-22-1100-park",
+     "provider_id": "prov-park",
+     "date": "2026-12-22",
+     "time": "11:00",
+     "reason": "memory concern follow up"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?",
+   "step": "greeting",
+   "at": "2026-12-17T22:30:57.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "I need to move my memory follow-up. The furnace man is coming, and I have to let him in.",
+   "step": "greeting",
+   "at": "2026-12-17T22:31:07.480+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help with that. What is your full name?",
+   "step": "verify_identity",
+   "at": "2026-12-17T22:31:16.266+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Ernest Villanueva.",
+   "step": "verify_identity",
+   "at": "2026-12-17T22:31:20.841+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Ernest. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-17T22:31:23.105+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "June eleventh, nineteen thirty-eight.",
+   "step": "verify_identity",
+   "at": "2026-12-17T22:31:27.416+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Hello, Ernest. Would you like to book, reschedule, cancel, or hear when your next appointment is?",
+   "step": "ask_intent",
+   "at": "2026-12-17T22:31:30.671+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Reschedule, please. I have to get off the line soon.",
+   "step": "ask_intent",
+   "at": "2026-12-17T22:31:37.672+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Your next appointment is Monday, January fourth at three thirty in the afternoon. Is that the one you want to move?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-17T22:31:44.205+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yes, yes, that's the one. Can I get Tuesday, any time?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-17T22:31:53.563+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I heard that Tuesday works for you. Would you like me to look for a Tuesday opening?",
+   "step": "find_slots",
+   "at": "2026-12-17T22:31:58.855+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Yes, yes, go on. Any time Tuesday.",
+   "step": "find_slots",
+   "at": "2026-12-17T22:32:06.493+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "We have Tuesday, December twenty second at eleven in the morning or three thirty in the afternoon. Which would you like?",
+   "step": "pick_slot",
+   "at": "2026-12-17T22:32:11.081+00:00"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Eleven in the morning, please.",
+   "step": "pick_slot",
+   "at": "2026-12-17T22:32:19.957+00:00"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Your new appointment is booked for Tuesday, December twenty second at eleven in the morning, but I cannot confirm that the January appointment was cancelled; a text confirmation will follow. Is there anything else I can help you with?",
+   "step": "confirm",
+   "at": "2026-12-17T22:32:23.644+00:00"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Yes, please make sure the January appointment is cancelled. I need to get off the line soon.",
+   "step": "confirm",
+   "at": "2026-12-17T22:32:37.612+00:00"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "I can help with that. Is it okay if I connect you to the front desk to cancel the January appointment?",
+   "step": "confirm",
+   "at": "2026-12-17T22:32:46.075+00:00"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Yes, please.",
+   "step": "confirm",
+   "at": "2026-12-17T22:32:54.713+00:00"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "I’m connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-17T22:32:57.366+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-17T22:30:57.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T22:30:57.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-17T22:31:14.688+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T22:31:14.708+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Ernest Villanueva",
+     "date_of_birth": "1938-06-11"
+    }
+   },
+   "at": "2026-12-17T22:31:29.027+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2038",
+      "full_name": "Ernest Villanueva",
+      "first_name": "Ernest",
+      "date_of_birth": "1938-06-11",
+      "phone": "224-555-0178",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-17T22:31:29.272+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Ernest Villanueva",
+     "date_of_birth": "1938-06-11"
+    },
+    "global": false
+   },
+   "at": "2026-12-17T22:31:29.292+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T22:31:29.312+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_reschedule",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_e7d2a9f6",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-17T22:31:42.038+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T22:31:42.058+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "tool_call",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Ernest Villanueva",
+     "date_of_birth": "1938-06-11"
+    }
+   },
+   "at": "2026-12-17T22:31:42.078+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "tool_result",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-2038",
+     "appointment": {
+      "appointment_id": "appt-7038",
+      "date": "2027-01-04",
+      "day": "Monday",
+      "time": "15:30",
+      "spoken": "Monday, January 4 at 3:30 PM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "memory concern follow up",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-17T22:31:42.605+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "from": "find_existing_for_reschedule",
+    "to": "find_slots",
+    "function": "appointment_found",
+    "transition_id": "tr_e1bc064b",
+    "fields": {
+     "current_appointment": "Monday, January 4, 2027 at 3:30 PM"
+    },
+    "global": false
+   },
+   "at": "2026-12-17T22:31:57.713+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T22:31:57.733+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "transition_refused",
+   "step": "find_slots",
+   "data": {
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "code": "needs_answer",
+    "missing": []
+   },
+   "at": "2026-12-17T22:31:57.753+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Tuesday"
+    },
+    "global": false
+   },
+   "at": "2026-12-17T22:32:09.227+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T22:32:09.247+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Tuesday",
+     "reason": "memory concern follow up"
+    }
+   },
+   "at": "2026-12-17T22:32:09.267+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-22-1100-park",
+       "date": "2026-12-22",
+       "day": "Tuesday",
+       "time": "11:00",
+       "spoken": "Tuesday, December 22 at 11 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-22-1530-chen",
+       "date": "2026-12-22",
+       "day": "Tuesday",
+       "time": "15:30",
+       "spoken": "Tuesday, December 22 at 3:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-29-0830-grant",
+       "date": "2026-12-29",
+       "day": "Tuesday",
+       "time": "08:30",
+       "spoken": "Tuesday, December 29 at 8:30 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-29-0900-chen",
+       "date": "2026-12-29",
+       "day": "Tuesday",
+       "time": "09:00",
+       "spoken": "Tuesday, December 29 at 9 AM",
+       "provider": "Dr. Sarah Chen"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-17T22:32:09.705+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-2038",
+     "slot_id": "slot-2026-12-22-1100-park",
+     "reason": "memory concern follow up"
+    }
+   },
+   "at": "2026-12-17T22:32:22.180+00:00"
+  },
+  {
+   "seq": 21,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6721",
+      "date": "2026-12-22",
+      "day": "Tuesday",
+      "time": "11:00",
+      "spoken": "Tuesday, December 22 at 11 AM",
+      "provider": "Emily Park, NP",
+      "reason": "memory concern follow up",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-17T22:32:22.649+00:00"
+  },
+  {
+   "seq": 22,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6721",
+    "patient_id": "pat-2038",
+    "slot_id": "slot-2026-12-22-1100-park",
+    "provider_id": "prov-park",
+    "date": "2026-12-22",
+    "time": "11:00",
+    "reason": "memory concern follow up"
+   },
+   "at": "2026-12-17T22:32:22.669+00:00"
+  },
+  {
+   "seq": 23,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Tuesday, December 22, 2026 at 11:00 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-17T22:32:22.689+00:00"
+  },
+  {
+   "seq": 24,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T22:32:22.709+00:00"
+  },
+  {
+   "seq": 25,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Caller requests cancellation of the January 4 appointment after booking a replacement and wants to get off the line soon."
+    },
+    "global": true
+   },
+   "at": "2026-12-17T22:32:55.634+00:00"
+  },
+  {
+   "seq": 26,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-17T22:32:55.654+00:00"
+  },
+  {
+   "seq": 27,
+   "type": "call_ended",
+   "step": "transfer",
+   "data": {
+    "outcome": "completed",
+    "end_step": "transfer",
+    "duration_s": 124.5,
+    "collected": {
+     "full_name": "Ernest Villanueva",
+     "date_of_birth": "1938-06-11",
+     "current_appointment": "Monday, January 4, 2027 at 3:30 PM",
+     "preferred_day": "Tuesday",
+     "slot": "Tuesday, December 22, 2026 at 11:00 AM",
+     "transfer_reason": "Caller requests cancellation of the January 4 appointment after booking a replacement and wants to get off the line soon."
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "find_slots",
+     "pick_slot",
+     "confirm",
+     "transfer"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-17T22:33:01.034+00:00"
+  }
+ ]
+}

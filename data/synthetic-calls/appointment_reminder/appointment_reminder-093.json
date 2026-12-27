@@ -1,0 +1,128 @@
+{
+ "call": {
+  "id": "appointment_reminder-093",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "appointment_date": "Tuesday, December 1",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Wednesday, December 2 at 9 AM",
+   "alt_slot_2": "Thursday, December 3 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-28T17:14:30Z",
+  "ended_at": "2026-11-28T17:15:24Z",
+  "duration_s": 54.0,
+  "outcome": "completed",
+  "end_step": "voicemail",
+  "collected": {},
+  "persona": "Dana Reyes's own answering-machine greeting on the Reyes house line: a fake-live 'Bueno? Hello?' prank opener, then a rambling Spanish-English greeting that warns off robocallers, tells her son to turn the TV down and sends her aunt to her cell before the beep",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5001"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Dana Reyes. Am I speaking with Dana?",
+   "step": "right_party_check",
+   "at": "2026-11-28T17:14:31Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "¿Bueno? ... Hello? ¿Quién habla?",
+   "step": "right_party_check",
+   "at": "2026-11-28T17:14:36Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic, calling for Dana Reyes. Is this Dana?",
+   "step": "right_party_check",
+   "at": "2026-11-28T17:14:39Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Ja, te agarré, it's the machine. Soy Dana, deja tu mensaje y... Mateo, bájale a la tele, por favor, I'm recording... sorry. Okay, if you're calling about the car warranty or the, the student loan thing, no gracias, I don't call back numbers I don't know, so say who you are, okay? Y si eres tú, tía Lupe, call my cell, nobody checks this one. Okay. Después del tono. Bye.",
+   "step": "right_party_check",
+   "at": "2026-11-28T17:14:45Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic with a message for Dana Reyes. Please call us back at three... one... two... five... five... five... zero... one... four... eight. Thank you, goodbye.",
+   "step": "voicemail",
+   "at": "2026-11-28T17:15:10Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-28T17:14:30Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "voicemail",
+    "function": "voicemail_detected",
+    "transition_id": "tr_6080996b",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-28T17:15:09Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "voicemail",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-28T17:15:09Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-093",
+   "variant": {
+    "id": "voicemail_clean",
+    "description": "Answering machine or carrier voicemail picks up; agent leaves callback-only message with clinic number spoken slowly.",
+    "path_hint": [
+     "right_party_check",
+     "voicemail"
+    ],
+    "weight": 0.16
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "suspicious of robocalls",
+    "age_group": "50s-60s",
+    "speech_style": "rambling with tangents",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "kids or TV in background",
+    "who_answers": "the patient",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-11-28T17:14:30Z"
+  },
+  "defects": []
+ }
+}

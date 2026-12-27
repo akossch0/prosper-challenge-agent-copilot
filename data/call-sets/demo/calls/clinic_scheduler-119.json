@@ -1,0 +1,125 @@
+{
+ "call": {
+  "id": "clinic_scheduler-119",
+  "agent": "clinic_scheduler",
+  "version_number": 3,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-22T16:38:04.000+00:00",
+  "ended_at": "2026-12-22T16:38:33.200+00:00",
+  "duration_s": 29.2,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "transfer_reason": "Caller requested the front desk to leave a message for a nurse or doctor."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "transfer"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-22T16:38:04.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "So, it's kind of a thing, I've been running and training for a race, and my shin's been aching. Could I speak to the front desk to leave a message for a nurse or doctor?",
+   "step": "greeting",
+   "at": "2026-12-22T16:38:13.786+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I’m connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-22T16:38:29.120+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-22T16:38:04.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T16:38:04.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Caller requested the front desk to leave a message for a nurse or doctor."
+    },
+    "global": true
+   },
+   "at": "2026-12-22T16:38:27.762+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-22T16:38:27.782+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "call_ended",
+   "step": "transfer",
+   "data": {
+    "outcome": "completed",
+    "end_step": "transfer",
+    "duration_s": 29.2,
+    "collected": {
+     "transfer_reason": "Caller requested the front desk to leave a message for a nurse or doctor."
+    },
+    "path": [
+     "greeting",
+     "transfer"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-22T16:38:32.721+00:00"
+  }
+ ]
+}

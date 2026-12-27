@@ -1,0 +1,457 @@
+{
+ "call": {
+  "id": "clinic_scheduler-141",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-29T16:12:26Z",
+  "ended_at": "2026-11-29T16:14:47.830Z",
+  "duration_s": 141.8,
+  "outcome": "hung_up",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "current_appointment": "Monday, December 7 at 11 AM",
+   "cancel_reason": "Jury duty that Monday"
+  },
+  "persona": "Ernesto Alvarez, 58, Argentine-born line cook calling from the kitchen of the restaurant where he works during a busy Sunday brunch service to cancel his wife Linda's medication review; friendly and a little talkative but keeps his answers short, fluent English with a Spanish accent, knows exactly what he wants from the first sentence.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_cancel",
+    "cancel_reason",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "tool": "cancel_appointment",
+     "kind": "appointment_cancelled",
+     "appointment_id": "appt-5004",
+     "patient_id": "pat-1005",
+     "provider_id": "prov-chen",
+     "date": "2026-12-07",
+     "time": "11:00",
+     "reason": "Jury duty that Monday",
+     "step": "cancel_reason"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who I'm speaking with first, so what can I help you with today?",
+   "step": "greeting",
+   "at": "2026-11-29T16:12:26.900Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, yes, hello. I need to cancel an appointment for my wife. Sorry, it's a little loud here, I'm at work.",
+   "step": "greeting",
+   "at": "2026-11-29T16:12:35.500Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem, I can help with that. Could I have the patient's full name, please?",
+   "step": "verify_identity",
+   "at": "2026-11-29T16:12:42.300Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Linda Alvarez. A, L, V, A, R, E, Z.",
+   "step": "verify_identity",
+   "at": "2026-11-29T16:12:47.700Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. And what is Linda's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-29T16:12:51.800Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "July eighth, nineteen fifty-four. ... Marco, un minuto, I'm on the phone! Sorry. Yes, July eight, fifty-four.",
+   "step": "verify_identity",
+   "at": "2026-11-29T16:12:55.100Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, I have Linda's record here. Would you like to book a new appointment for her, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-29T16:13:05.440Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Cancel. Yeah, cancel, like I said.",
+   "step": "ask_intent",
+   "at": "2026-11-29T16:13:12.340Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Sure. Linda's next appointment is Monday, December 7 at 11 AM with Dr. Sarah Chen, for a medication review. Is that the one you'd like to cancel?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-11-29T16:13:16.620Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yes, that's it. Monday at eleven.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-11-29T16:13:25.420Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Got it. May I ask why she's cancelling? It's fine if you'd rather not say.",
+   "step": "cancel_reason",
+   "at": "2026-11-29T16:13:29.220Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Jury duty. The letter came Friday, she has to be downtown Monday morning. Thirty-five years in Chicago, first time they call her, and of course it's that day.",
+   "step": "cancel_reason",
+   "at": "2026-11-29T16:13:34.420Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Okay, that's done. I've cancelled Linda's medication review with Dr. Sarah Chen that was scheduled for Monday, December 7 at 11 AM, and I've noted jury duty as the reason. Since it was a medication review, if she's running low on any of her prescriptions before she can come back in, she can call the clinic and the team can look at a refill request for her. Whenever she's ready, she can call back anytime to book a new visit with Dr. Chen or with one of our other providers. You'll also get a text confirmation of the cancellation at the phone number on file, the one ending in 0155, so keep an eye out for that, and if anything in it doesn't look right, just give us a call.",
+   "step": "confirm",
+   "at": "2026-11-29T16:13:46.730Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Okay. Okay, perfect, thank you, that's-",
+   "step": "confirm",
+   "at": "2026-11-29T16:14:24.530Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "And just so you know, if her jury service gets cancelled or ends early, the original time may already have gone to another patient, so I can't promise the same slot, but we usually have openings on weekdays at 9, 10 and 11 in the morning and at 1:30, 2:30 and 3:30 in the afternoon, with Dr. Chen, Dr. Michael Grant or Emily Park, our nurse practitioner. Thank you so much for calling Lakeside Family Clinic, and I hope-",
+   "step": "confirm",
+   "at": "2026-11-29T16:14:26.130Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Yeah, yeah, okay, I gotta go. Bye.",
+   "step": "confirm",
+   "at": "2026-11-29T16:14:45.530Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T16:12:26.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-29T16:12:41.650Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T16:12:41.700Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    }
+   },
+   "at": "2026-11-29T16:13:04.000Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1005",
+      "full_name": "Linda Alvarez",
+      "first_name": "Linda",
+      "date_of_birth": "1954-07-08",
+      "phone": "312-555-0155",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-11-29T16:13:04.440Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    },
+    "global": false
+   },
+   "at": "2026-11-29T16:13:04.690Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T16:13:04.740Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_cancel",
+    "function": "cancel_appointment",
+    "transition_id": "tr_8a751a17",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-29T16:13:15.190Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T16:13:15.240Z"
+  },
+  {
+   "seq": 10,
+   "type": "tool_call",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    }
+   },
+   "at": "2026-11-29T16:13:15.540Z"
+  },
+  {
+   "seq": 11,
+   "type": "tool_result",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-1005",
+     "appointment": {
+      "appointment_id": "appt-5004",
+      "date": "2026-12-07",
+      "day": "Monday",
+      "time": "11:00",
+      "spoken": "Monday, December 7 at 11 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "medication review",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-11-29T16:13:16.020Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "from": "find_existing_for_cancel",
+    "to": "cancel_reason",
+    "function": "appointment_found_to_cancel",
+    "transition_id": "tr_350501c9",
+    "fields": {
+     "current_appointment": "Monday, December 7 at 11 AM"
+    },
+    "global": false
+   },
+   "at": "2026-11-29T16:13:28.570Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "cancel_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T16:13:28.620Z"
+  },
+  {
+   "seq": 14,
+   "type": "tool_call",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "args": {
+     "appointment_id": "appt-5004",
+     "reason": "Jury duty that Monday"
+    }
+   },
+   "at": "2026-11-29T16:13:44.820Z"
+  },
+  {
+   "seq": 15,
+   "type": "tool_result",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "result": {
+     "cancelled": true,
+     "appointment": {
+      "appointment_id": "appt-5004",
+      "date": "2026-12-07",
+      "day": "Monday",
+      "time": "11:00",
+      "spoken": "Monday, December 7 at 11 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "medication review",
+      "status": "cancelled"
+     }
+    }
+   },
+   "at": "2026-11-29T16:13:45.210Z"
+  },
+  {
+   "seq": 16,
+   "type": "side_effect",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "kind": "appointment_cancelled",
+    "appointment_id": "appt-5004",
+    "patient_id": "pat-1005",
+    "provider_id": "prov-chen",
+    "date": "2026-12-07",
+    "time": "11:00",
+    "reason": "Jury duty that Monday"
+   },
+   "at": "2026-11-29T16:13:45.230Z"
+  },
+  {
+   "seq": 17,
+   "type": "transition",
+   "step": "cancel_reason",
+   "data": {
+    "from": "cancel_reason",
+    "to": "confirm",
+    "function": "cancel_reason_recorded",
+    "transition_id": "tr_08493f3a",
+    "fields": {
+     "cancel_reason": "Jury duty that Monday"
+    },
+    "global": false
+   },
+   "at": "2026-11-29T16:13:45.480Z"
+  },
+  {
+   "seq": 18,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-29T16:13:45.530Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-141",
+   "variant": {
+    "id": "cancel_happy",
+    "description": "Verified, finds the appointment, gives (or declines) a cancel reason, cancelled, confirm.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "cancel_reason",
+     "confirm"
+    ],
+    "weight": 0.1
+   },
+   "defects": [
+    {
+     "type": "verbose_slow_step",
+     "description": "Agent stacks long multi-sentence turns or lists several slots at once in pick_slot/confirm; long time-in-step and talk-over, caller drops after.",
+     "process_signal": "process map",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "chatty",
+    "age_group": "middle-aged",
+    "speech_style": "concise",
+    "english_proficiency": "fluent non-native accent",
+    "environment": "busy workplace",
+    "intent_clarity": "clear from first sentence",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-11-29T16:12:26Z"
+  },
+  "defects": [
+   {
+    "type": "verbose_slow_step",
+    "where": "confirm (turns 13-16)",
+    "description": "Instead of the one-sentence read-back the confirm step asks for, the agent delivers a roughly 45-second, five-sentence monologue in turn 13 (cancellation read-back, unprompted refill advice, rebooking invitation, text confirmation with phone digits). The caller tries to close at turn 14 while the agent is still speaking (talk-over), but the agent keeps going in turn 15, listing all six daily slot times and all three providers even though nothing is being booked. The caller cuts it off and hangs up at turn 16 before the agent's goodbye. Cancellation had already succeeded, so the data outcome is correct, but the call is recorded as hung_up in confirm with an outsized time-in-step (about 62 s versus roughly 10 s for a normal one-sentence read-back)."
+   }
+  ]
+ }
+}

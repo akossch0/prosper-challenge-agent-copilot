@@ -1,0 +1,836 @@
+{
+ "call": {
+  "id": "clinic_scheduler-153",
+  "agent": "clinic_scheduler",
+  "version_number": 3,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-28T17:19:44.000+00:00",
+  "ended_at": "2026-12-28T17:22:25.900+00:00",
+  "duration_s": 161.9,
+  "outcome": "completed",
+  "end_step": "goodbye",
+  "collected": {
+   "full_name": "Nayeli Zamudio",
+   "date_of_birth": "2012-08-15",
+   "current_appointment": "Thursday, December 31, 2026 at 1:00 PM",
+   "preferred_day": "Monday",
+   "slot": "Thursday, December 31, 2026 at 1:00 PM"
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [
+    4,
+    10
+   ],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_reschedule",
+    "release_old_time",
+    "find_new_time",
+    "pick_new_time",
+    "confirm",
+    "goodbye"
+   ],
+   "side_effects": [
+    {
+     "step": "release_old_time",
+     "tool": "cancel_appointment",
+     "kind": "appointment_cancelled",
+     "appointment_id": "appt-7034",
+     "patient_id": "pat-2034",
+     "provider_id": "prov-chen",
+     "date": "2026-12-31",
+     "time": "13:00",
+     "reason": "Soccer practice conflicts with appointment."
+    },
+    {
+     "step": "pick_new_time",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-7531",
+     "patient_id": "pat-2034",
+     "slot_id": "slot-2026-12-31-1300-chen",
+     "provider_id": "prov-chen",
+     "date": "2026-12-31",
+     "time": "13:00",
+     "reason": "sports physical"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-28T17:19:44.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, I’m Rosa Zamudio, Nayeli’s mother. Her soccer practice now is at the same time as her physical, so I want to ask about a Monday appointment.",
+   "step": "greeting",
+   "at": "2026-12-28T17:19:53.761+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help with that. What is Nayeli’s full name?",
+   "step": "verify_identity",
+   "at": "2026-12-28T17:20:05.257+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Nayeli Samoodio.",
+   "step": "verify_identity",
+   "at": "2026-12-28T17:20:09.848+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "What is Nayeli’s date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-28T17:20:12.484+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "August fifteenth, twenty twelve.",
+   "step": "verify_identity",
+   "at": "2026-12-28T17:20:16.101+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I couldn’t find a matching record. Could you repeat Nayeli’s full name, spelling it if needed?",
+   "step": "verify_identity",
+   "at": "2026-12-28T17:20:19.593+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Nayeli Zamudio. Nayeli is N-A-Y-E-L-I, and Zamudio is Z-A-M-U-D-I-O.",
+   "step": "verify_identity",
+   "at": "2026-12-28T17:20:25.794+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you. What is Nayeli’s date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-28T17:20:31.065+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "August fiftieth, twenty twelve.",
+   "step": "verify_identity",
+   "at": "2026-12-28T17:20:34.924+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Could you please repeat the day in August?",
+   "step": "verify_identity",
+   "at": "2026-12-28T17:20:37.907+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "The fifteenth.",
+   "step": "verify_identity",
+   "at": "2026-12-28T17:20:41.632+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Hello, Nayeli. Would you like to book, reschedule, cancel, or hear when your next appointment is?",
+   "step": "ask_intent",
+   "at": "2026-12-28T17:20:44.549+00:00"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "I’m her mother, Rosa. I’d like to reschedule her sports physical for a Monday, if there is a better time.",
+   "step": "ask_intent",
+   "at": "2026-12-28T17:20:51.537+00:00"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "I found an appointment for Thursday, December thirty first, at one in the afternoon. Is that the one you’d like to move?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-28T17:21:01.419+00:00"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Yes, Thursday, December thirty first at one in the afternoon. Her coach put practice at the same time.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-28T17:21:10.359+00:00"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "The Thursday appointment has been canceled. Which day of the week works best for the new appointment?",
+   "step": "find_new_time",
+   "at": "2026-12-28T17:21:19.098+00:00"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Monday, please. But I wanted to hear the times before canceling the Thursday appointment.",
+   "step": "find_new_time",
+   "at": "2026-12-28T17:21:26.262+00:00"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "I’m sorry I canceled Thursday’s appointment before you chose a new time. Monday, January fourth is available at ten thirty or eleven thirty in the morning; which would you prefer?",
+   "step": "pick_new_time",
+   "at": "2026-12-28T17:21:32.887+00:00"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Ten thirty or eleven thirty on Monday, January fourth? Neither is better for us, so please put her back on Thursday, December thirty first at one.",
+   "step": "pick_new_time",
+   "at": "2026-12-28T17:21:43.497+00:00"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Nayeli is booked again for Thursday, December thirty first, at one in the afternoon, and a text confirmation will follow. Is there anything else I can help you with?",
+   "step": "confirm",
+   "at": "2026-12-28T17:21:56.222+00:00"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "So she is booked for Thursday, December thirty first at one in the afternoon? Thank you, that’s all.",
+   "step": "confirm",
+   "at": "2026-12-28T17:22:08.715+00:00"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "Yes, she is booked for Thursday, December thirty first at one in the afternoon. Thank you for calling Lakeside Family Clinic. Goodbye.",
+   "step": "goodbye",
+   "at": "2026-12-28T17:22:17.254+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-28T17:19:44.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-28T17:19:44.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-28T17:20:03.370+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-28T17:20:03.390+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Nayeli Samoodio",
+     "date_of_birth": "2012-08-15"
+    }
+   },
+   "at": "2026-12-28T17:20:17.705+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-12-28T17:20:18.007+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-28T17:20:42.585+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-28T17:20:42.605+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Nayeli Zamudio",
+     "date_of_birth": "2012-08-15"
+    }
+   },
+   "at": "2026-12-28T17:20:42.625+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2034",
+      "full_name": "Nayeli Zamudio",
+      "first_name": "Nayeli",
+      "date_of_birth": "2012-08-15",
+      "phone": "773-555-0159",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-28T17:20:43.022+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Nayeli Zamudio",
+     "date_of_birth": "2012-08-15"
+    },
+    "global": false
+   },
+   "at": "2026-12-28T17:20:43.042+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-28T17:20:43.062+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_reschedule",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_e7d2a9f6",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-28T17:20:59.324+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-28T17:20:59.344+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "tool_call",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Nayeli Zamudio",
+     "date_of_birth": "2012-08-15"
+    }
+   },
+   "at": "2026-12-28T17:20:59.364+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "tool_result",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-2034",
+     "appointment": {
+      "appointment_id": "appt-7034",
+      "date": "2026-12-31",
+      "day": "Thursday",
+      "time": "13:00",
+      "spoken": "Thursday, December 31 at 1 PM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "sports physical",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-28T17:20:59.893+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "transition",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "from": "find_existing_for_reschedule",
+    "to": "release_old_time",
+    "function": "appointment_found",
+    "transition_id": "tr_e1bc064b",
+    "fields": {
+     "current_appointment": "Thursday, December 31, 2026 at 1:00 PM"
+    },
+    "global": false
+   },
+   "at": "2026-12-28T17:21:17.065+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "step_entered",
+   "step": "release_old_time",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-28T17:21:17.085+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "tool_call",
+   "step": "release_old_time",
+   "data": {
+    "tool": "cancel_appointment",
+    "args": {
+     "appointment_id": "appt-7034",
+     "reason": "Soccer practice conflicts with appointment."
+    }
+   },
+   "at": "2026-12-28T17:21:17.105+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "tool_result",
+   "step": "release_old_time",
+   "data": {
+    "tool": "cancel_appointment",
+    "result": {
+     "cancelled": true,
+     "appointment": {
+      "appointment_id": "appt-7034",
+      "date": "2026-12-31",
+      "day": "Thursday",
+      "time": "13:00",
+      "spoken": "Thursday, December 31 at 1 PM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "sports physical",
+      "status": "cancelled"
+     }
+    }
+   },
+   "at": "2026-12-28T17:21:17.801+00:00"
+  },
+  {
+   "seq": 21,
+   "type": "side_effect",
+   "step": "release_old_time",
+   "data": {
+    "tool": "cancel_appointment",
+    "kind": "appointment_cancelled",
+    "appointment_id": "appt-7034",
+    "patient_id": "pat-2034",
+    "provider_id": "prov-chen",
+    "date": "2026-12-31",
+    "time": "13:00",
+    "reason": "Soccer practice conflicts with appointment."
+   },
+   "at": "2026-12-28T17:21:17.821+00:00"
+  },
+  {
+   "seq": 22,
+   "type": "transition",
+   "step": "release_old_time",
+   "data": {
+    "from": "release_old_time",
+    "to": "find_new_time",
+    "function": "old_time_released",
+    "transition_id": "tr_old_released",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-28T17:21:17.841+00:00"
+  },
+  {
+   "seq": 23,
+   "type": "step_entered",
+   "step": "find_new_time",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-28T17:21:17.861+00:00"
+  },
+  {
+   "seq": 24,
+   "type": "transition_refused",
+   "step": "find_new_time",
+   "data": {
+    "function": "new_day_preferred",
+    "transition_id": "tr_new_day",
+    "code": "needs_answer",
+    "missing": []
+   },
+   "at": "2026-12-28T17:21:17.881+00:00"
+  },
+  {
+   "seq": 25,
+   "type": "transition",
+   "step": "find_new_time",
+   "data": {
+    "from": "find_new_time",
+    "to": "pick_new_time",
+    "function": "new_day_preferred",
+    "transition_id": "tr_new_day",
+    "fields": {
+     "preferred_day": "Monday"
+    },
+    "global": false
+   },
+   "at": "2026-12-28T17:21:31.328+00:00"
+  },
+  {
+   "seq": 26,
+   "type": "step_entered",
+   "step": "pick_new_time",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-28T17:21:31.348+00:00"
+  },
+  {
+   "seq": 27,
+   "type": "tool_call",
+   "step": "pick_new_time",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Monday",
+     "reason": "sports physical"
+    }
+   },
+   "at": "2026-12-28T17:21:31.368+00:00"
+  },
+  {
+   "seq": 28,
+   "type": "tool_result",
+   "step": "pick_new_time",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2027-01-04-1030-grant",
+       "date": "2027-01-04",
+       "day": "Monday",
+       "time": "10:30",
+       "spoken": "Monday, January 4 at 10:30 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2027-01-04-1130-chen",
+       "date": "2027-01-04",
+       "day": "Monday",
+       "time": "11:30",
+       "spoken": "Monday, January 4 at 11:30 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2027-01-04-1130-grant",
+       "date": "2027-01-04",
+       "day": "Monday",
+       "time": "11:30",
+       "spoken": "Monday, January 4 at 11:30 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2027-01-04-1600-chen",
+       "date": "2027-01-04",
+       "day": "Monday",
+       "time": "16:00",
+       "spoken": "Monday, January 4 at 4 PM",
+       "provider": "Dr. Sarah Chen"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-28T17:21:31.621+00:00"
+  },
+  {
+   "seq": 29,
+   "type": "tool_call",
+   "step": "pick_new_time",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "2026-12-31",
+     "reason": "sports physical"
+    }
+   },
+   "at": "2026-12-28T17:21:53.871+00:00"
+  },
+  {
+   "seq": 30,
+   "type": "tool_result",
+   "step": "pick_new_time",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-31-1300-chen",
+       "date": "2026-12-31",
+       "day": "Thursday",
+       "time": "13:00",
+       "spoken": "Thursday, December 31 at 1 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-31-1300-park",
+       "date": "2026-12-31",
+       "day": "Thursday",
+       "time": "13:00",
+       "spoken": "Thursday, December 31 at 1 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-31-1500-park",
+       "date": "2026-12-31",
+       "day": "Thursday",
+       "time": "15:00",
+       "spoken": "Thursday, December 31 at 3 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-31-1630-chen",
+       "date": "2026-12-31",
+       "day": "Thursday",
+       "time": "16:30",
+       "spoken": "Thursday, December 31 at 4:30 PM",
+       "provider": "Dr. Sarah Chen"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-28T17:21:54.338+00:00"
+  },
+  {
+   "seq": 31,
+   "type": "tool_call",
+   "step": "pick_new_time",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-2034",
+     "slot_id": "slot-2026-12-31-1300-chen",
+     "reason": "sports physical"
+    }
+   },
+   "at": "2026-12-28T17:21:54.358+00:00"
+  },
+  {
+   "seq": 32,
+   "type": "tool_result",
+   "step": "pick_new_time",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-7531",
+      "date": "2026-12-31",
+      "day": "Thursday",
+      "time": "13:00",
+      "spoken": "Thursday, December 31 at 1 PM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "sports physical",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-28T17:21:54.979+00:00"
+  },
+  {
+   "seq": 33,
+   "type": "side_effect",
+   "step": "pick_new_time",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-7531",
+    "patient_id": "pat-2034",
+    "slot_id": "slot-2026-12-31-1300-chen",
+    "provider_id": "prov-chen",
+    "date": "2026-12-31",
+    "time": "13:00",
+    "reason": "sports physical"
+   },
+   "at": "2026-12-28T17:21:54.999+00:00"
+  },
+  {
+   "seq": 34,
+   "type": "transition",
+   "step": "pick_new_time",
+   "data": {
+    "from": "pick_new_time",
+    "to": "confirm",
+    "function": "new_time_booked",
+    "transition_id": "tr_new_time_booked",
+    "fields": {
+     "slot": "Thursday, December 31, 2026 at 1:00 PM"
+    },
+    "global": false
+   },
+   "at": "2026-12-28T17:21:55.019+00:00"
+  },
+  {
+   "seq": 35,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-28T17:21:55.039+00:00"
+  },
+  {
+   "seq": 36,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "goodbye",
+    "function": "all_done",
+    "transition_id": "tr_all_done",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-28T17:22:15.975+00:00"
+  },
+  {
+   "seq": 37,
+   "type": "step_entered",
+   "step": "goodbye",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-28T17:22:15.995+00:00"
+  },
+  {
+   "seq": 38,
+   "type": "call_ended",
+   "step": "goodbye",
+   "data": {
+    "outcome": "completed",
+    "end_step": "goodbye",
+    "duration_s": 161.9,
+    "collected": {
+     "full_name": "Nayeli Zamudio",
+     "date_of_birth": "2012-08-15",
+     "current_appointment": "Thursday, December 31, 2026 at 1:00 PM",
+     "preferred_day": "Monday",
+     "slot": "Thursday, December 31, 2026 at 1:00 PM"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "release_old_time",
+     "find_new_time",
+     "pick_new_time",
+     "confirm",
+     "goodbye"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-28T17:22:25.449+00:00"
+  }
+ ]
+}

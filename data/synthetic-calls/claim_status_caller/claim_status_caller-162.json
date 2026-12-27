@@ -1,0 +1,139 @@
+{
+ "call": {
+  "id": "claim_status_caller-162",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Bluecrest Health",
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "member_id": "BCH77310452",
+   "claim_number": "BC-7720-33914",
+   "date_of_service": "2026-10-12",
+   "billed_amount": "320.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-16T15:33:03Z",
+  "ended_at": "2026-11-16T15:34:09.600Z",
+  "duration_s": 66.6,
+  "outcome": "hung_up",
+  "end_step": "introduce",
+  "collected": {},
+  "persona": "Sheryl, a friendly, chatty Bluecrest member escalations supervisor from the Midwest who talks fast in clipped bursts, picks up a misrouted provider call, explains that claim status goes through the provider portal or provider services, then wraps it up herself; headset static on her end.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is a billing assistant calling from Lakeside Family Clinic about a claim. Our billing N P I is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-11-16T15:33:04.200Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Oh, hi there. Sheryl, escalations. Okay, so, you said N P I, so you're a provider office, yeah?",
+   "step": "introduce",
+   "at": "2026-11-16T15:33:15.900Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Yes, that's right, Sheryl. We're the provider's office, and I'm calling about one claim for a Bluecrest member.",
+   "step": "introduce",
+   "at": "2026-11-16T15:33:21.400Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Yeah, okay, so, hon, you got bounced to the member escalation desk. Happens all the time with the new phone tree, honestly, the Monday after they changed it it's just, oof. Anyway. I can't pull provider claims from here, my screen's members only.",
+   "step": "introduce",
+   "at": "2026-11-16T15:33:27.300Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "I see, thank you for letting me know. Is there a way to reach someone who can look up a provider claim?",
+   "step": "introduce",
+   "at": "2026-11-16T15:33:39.800Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Sure, so. Claim status, providers gotta use the portal, Provider Connect, it's real quick, you'll see it right there. Or call back, main number, say provider, then option three. Don't say claims, say provider, otherwise it [static] ...right back here to me. Ha.",
+   "step": "introduce",
+   "at": "2026-11-16T15:33:45.100Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Sorry, I lost a little of that. Say provider, and then option three?",
+   "step": "introduce",
+   "at": "2026-11-16T15:33:57.000Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Yep, provider, option three. You got it. Okay, I got a member holding, so I gotta run. Have a good one, bye now.",
+   "step": "introduce",
+   "at": "2026-11-16T15:34:01.200Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, Sheryl, that's very helpful. I'll make sure the clinic...",
+   "step": "introduce",
+   "at": "2026-11-16T15:34:07.300Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T15:33:03.100Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-162",
+   "variant": {
+    "id": "early_hangup_intro",
+    "description": "Rep disconnects at the intro (wrong queue, IVR-like greeting, says providers must use the portal and hangs up); ends hung_up in introduce.",
+    "path_hint": [
+     "introduce"
+    ],
+    "weight": 0.03
+   },
+   "defects": [
+    {
+     "type": "asks_more_in_wrap_up",
+     "description": "In wrap_up the agent asks an extra question (e.g. about other claims or a fax number) despite the instruction to ask for nothing else, prolonging the call.",
+     "process_signal": "LLM judge",
+     "weight": 0.02
+    }
+   ],
+   "persona": {
+    "rep_temperament": "friendly and chatty",
+    "rep_experience": "supervisor or escalation desk",
+    "speech_style": "fast clipped",
+    "english_accent": "native US Midwest",
+    "line_quality": "headset static",
+    "verification_strictness": "standard, member ID and DOB",
+    "system_latency": "instant lookup"
+   },
+   "record_hint": "claim-bc-7720-33914",
+   "started_at": "2026-11-16T15:33:03Z"
+  },
+  "defects": []
+ }
+}

@@ -1,0 +1,322 @@
+{
+ "call": {
+  "id": "claim_status_caller-110",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Bluecrest Health",
+   "patient_name": "Robert Kim",
+   "date_of_birth": "1960-11-22",
+   "member_id": "BCH20984417",
+   "claim_number": "BC-7720-40288",
+   "date_of_service": "2026-09-28",
+   "billed_amount": "410.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-19T09:46:42Z",
+  "ended_at": "2026-11-19T09:55:39Z",
+  "duration_s": 537.0,
+  "outcome": "hung_up",
+  "end_step": "restate_context",
+  "collected": {
+   "rep_name": "Jocelyn",
+   "claim_number_on_file": "BC-7720-40288"
+  },
+  "persona": "Jocelyn, a patient, thorough Bluecrest provider-services claims specialist of many years, Tagalog-first and fluent in English, who verifies member ID and date of birth by the book, mumbles and trails off when reading numbers back, and works on a headset that crackles with static.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, good morning. I'm calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-11-19T09:46:44.200Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Good morning, thank you for calling Bluecrest Health provider services. This is Jocelyn. Ah, sorry, my headset is, it's making the crackling noise today. Can you give me the NPI again, a little slower please?",
+   "step": "introduce",
+   "at": "2026-11-19T09:46:58.600Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Of course, Jocelyn. The NPI is one, two, three, four. Five, six, seven, eight. Nine, three.",
+   "step": "introduce",
+   "at": "2026-11-19T09:47:09.100Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "One two three four, five six seven eight, nine three. Okay, mm, Lakeside Family Clinic, Chicago. Yes, I have the provider. Go ahead, which member?",
+   "step": "introduce",
+   "at": "2026-11-19T09:47:17.800Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. The patient's name is Robert Kim.",
+   "step": "identify_claim",
+   "at": "2026-11-19T09:47:26.000Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Robert Kim. Okay. And the date of birth?",
+   "step": "identify_claim",
+   "at": "2026-11-19T09:47:30.400Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "November twenty second, nineteen sixty.",
+   "step": "identify_claim",
+   "at": "2026-11-19T09:47:34.300Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Mm-hm. And the member ID, please.",
+   "step": "identify_claim",
+   "at": "2026-11-19T09:47:39.200Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "The member ID is B, C, H. Two, zero, nine. Eight, four, four. One, seven.",
+   "step": "identify_claim",
+   "at": "2026-11-19T09:47:42.500Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "B C H, two oh nine... eight four four, one seven. Okay. Robert Kim, eleven, twenty-two, sixty. That's verified. You have the claim number?",
+   "step": "identify_claim",
+   "at": "2026-11-19T09:47:53.900Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Yes. The claim number is B, C, dash. Seven, seven, two, zero. Dash. Four, zero, two. Eight, eight.",
+   "step": "identify_claim",
+   "at": "2026-11-19T09:48:04.700Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Sorry, the static. Seven seven two oh, and then four... four oh two...?",
+   "step": "identify_claim",
+   "at": "2026-11-19T09:48:16.900Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Four, zero, two. Eight, eight.",
+   "step": "identify_claim",
+   "at": "2026-11-19T09:48:22.800Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Mm-hm... okay, okay.",
+   "step": "identify_claim",
+   "at": "2026-11-19T09:48:27.600Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "And the date of service is September twenty eighth, twenty twenty six.",
+   "step": "identify_claim",
+   "at": "2026-11-19T09:48:30.200Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Mm, yeah, I see it, that's the, mm, September twenty-eight, Doctor Chen, four hundred ten billed. Yes. I have it open here.",
+   "step": "identify_claim",
+   "at": "2026-11-19T09:48:35.900Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Great, thank you, Jocelyn. What is the current status of the claim? Is it paid, denied, or still pending?",
+   "step": "get_status",
+   "at": "2026-11-19T09:48:43.600Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Let me look... mm. Okay so, there is an adjustment flag on this one. It was, ah, reprocessed, and from my screen I cannot see the final, it is sitting with the adjustments unit. So I will transfer you to them, they can give you the status of the adjusted claim, okay? Please stay on the line, don't hang up, ha.",
+   "step": "get_status",
+   "at": "2026-11-19T09:48:51.000Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Okay, thank you, Jocelyn. I'll stay on the line.",
+   "step": "restate_context",
+   "at": "2026-11-19T09:49:13.800Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "[hold recording] Thank you for holding. Your call is important to Bluecrest Health. Please stay on the line and the next available representative will be with you shortly.",
+   "step": "restate_context",
+   "at": "2026-11-19T09:50:02.000Z"
+  },
+  {
+   "seq": 21,
+   "role": "caller",
+   "text": "[hold recording] Thank you for your patience. Bluecrest providers can also check claim status any time on the provider portal. Please continue to hold.",
+   "step": "restate_context",
+   "at": "2026-11-19T09:52:31.000Z"
+  },
+  {
+   "seq": 22,
+   "role": "agent",
+   "text": "Hello, good morning. This is Lakeside Family Clinic calling about the status of one claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please?",
+   "step": "restate_context",
+   "at": "2026-11-19T09:55:07.400Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "Hello? Is anyone there? I'm calling from Lakeside Family Clinic about a claim status.",
+   "step": "restate_context",
+   "at": "2026-11-19T09:55:24.600Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T09:46:42.100Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Jocelyn"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T09:47:25.800Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T09:47:25.900Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "BC-7720-40288"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T09:48:43.400Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T09:48:43.500Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "restate_context",
+    "function": "transferred_or_on_hold",
+    "transition_id": "tr_cdc6e5be",
+    "fields": {},
+    "global": true
+   },
+   "at": "2026-11-19T09:49:13.600Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "restate_context",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T09:49:13.700Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-110",
+   "variant": {
+    "id": "dropped_after_transfer",
+    "description": "Rep transfers or places on hold after the status question; the line goes dead or the hold times out, call ends hung_up in restate_context with no status collected.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "restate_context"
+    ],
+    "weight": 0.04
+   },
+   "defects": [
+    {
+     "type": "field_not_given_by_rep",
+     "description": "claim_located fired with claim_number_on_file the rep never said (agent copies its own claim number), or transition fired in the same turn as the question it depends on.",
+     "process_signal": "ordering rule",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "rep_temperament": "patient and thorough",
+    "rep_experience": "seasoned claims specialist",
+    "speech_style": "mumbles numbers",
+    "english_accent": "second-language fluent",
+    "line_quality": "headset static",
+    "verification_strictness": "standard, member ID and DOB",
+    "system_latency": "instant lookup"
+   },
+   "record_hint": "claim-bc-7720-40288",
+   "started_at": "2026-11-19T09:46:42Z"
+  },
+  "defects": [
+   {
+    "type": "field_not_given_by_rep",
+    "where": "identify_claim, transition event seq 4 (after caller turn 16, with agent turn 17)",
+    "description": "claim_located was recorded with claim_number_on_file BC-7720-40288, but Jocelyn never said a claim number. She only half-repeated fragments of the agent's own read ('seven seven two oh... four oh two...?', turn 12) and then confirmed the claim by date of service, provider and billed amount ('I have it open here', turn 16). The agent filled the field by copying the claim number from its call context instead of what the payer shows. It matters here: in turn 18 the rep says the claim was reprocessed under an adjustment, so the number the payer actually shows may differ, and the collected value is unverified."
+   }
+  ]
+ }
+}

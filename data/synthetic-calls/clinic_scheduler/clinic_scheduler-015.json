@@ -1,0 +1,476 @@
+{
+ "call": {
+  "id": "clinic_scheduler-015",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-07T18:25:04Z",
+  "ended_at": "2026-12-07T18:26:28.620Z",
+  "duration_s": 84.62,
+  "outcome": "hung_up",
+  "end_step": "cancel_reason",
+  "collected": {
+   "full_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "current_appointment": "Thursday, December 10 at 10 AM with Dr. Sarah Chen"
+  },
+  "persona": "Dana Reyes, 38, the patient, a line cook whose shift moved to Thursdays; hard of hearing on the phone, Spanish is her first language and her English is limited, calling from her quiet apartment; irritated and short with the bot from the start.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_cancel",
+    "cancel_reason"
+   ],
+   "side_effects": [
+    {
+     "step": "cancel_reason",
+     "tool": "cancel_appointment",
+     "kind": "appointment_cancelled",
+     "appointment_id": "appt-5001",
+     "patient_id": "pat-1001",
+     "provider_id": "prov-chen",
+     "date": "2026-12-10",
+     "time": "10:00",
+     "reason": "work shift changed"
+    }
+   ],
+   "end_reason": "caller_hangup"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thank you for calling Lakeside Family Clinic, this is the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-12-07T18:25:05.200Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yes. Hello. Is about my appointment.",
+   "step": "greeting",
+   "at": "2026-12-07T18:25:13.800Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Sure, I can help with your appointment. Can I have your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-12-07T18:25:16.350Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "What? Sorry. More slow, please. I don't hear good on the phone.",
+   "step": "verify_identity",
+   "at": "2026-12-07T18:25:22.250Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Of course. What is your full name?",
+   "step": "verify_identity",
+   "at": "2026-12-07T18:25:24.850Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Dana Reyes. R, E, Y, E, S.",
+   "step": "verify_identity",
+   "at": "2026-12-07T18:25:29.650Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you. And what is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-07T18:25:32.750Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "April twelve. Nineteen eighty-eight.",
+   "step": "verify_identity",
+   "at": "2026-12-07T18:25:37.150Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thanks, Dana, I found your record. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-07T18:25:41.120Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Cancel. I want cancel it.",
+   "step": "ask_intent",
+   "at": "2026-12-07T18:25:45.320Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Okay. I see an appointment on Thursday, December 10 at 10 AM with Dr. Sarah Chen. Is that the one you want to cancel?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-07T18:25:48.850Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Thursday the... ten? Yes. Yes, that one. With Doctor Chen.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-07T18:25:56.950Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Got it. May I ask why you're cancelling? It's okay if you'd rather not say.",
+   "step": "cancel_reason",
+   "at": "2026-12-07T18:25:59.600Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Work. They change my shift. Now I work Thursday.",
+   "step": "cancel_reason",
+   "at": "2026-12-07T18:26:04.900Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "I'm sorry, I want to make sure I get this right. Could you tell me the reason you'd like to cancel?",
+   "step": "cancel_reason",
+   "at": "2026-12-07T18:26:08.300Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "I tell you already. Work. You already ask me that.",
+   "step": "cancel_reason",
+   "at": "2026-12-07T18:26:14.500Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Sorry about that. And just to confirm, you want to cancel the appointment on Thursday, December 10 at 10 AM?",
+   "step": "cancel_reason",
+   "at": "2026-12-07T18:26:17.400Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Yes! Ay, every question two times. Forget it. Next time I call, I talk to a person.",
+   "step": "cancel_reason",
+   "at": "2026-12-07T18:26:24.800Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Thank you, Dana. Your appointment on Thursday, December 10 at",
+   "step": "cancel_reason",
+   "at": "2026-12-07T18:26:27.020Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-07T18:25:04Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-07T18:25:14.900Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-07T18:25:14.950Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    }
+   },
+   "at": "2026-12-07T18:25:38.450Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1001",
+      "full_name": "Dana Reyes",
+      "first_name": "Dana",
+      "date_of_birth": "1988-04-12",
+      "phone": "312-555-0111",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-07T18:25:38.870Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    },
+    "global": false
+   },
+   "at": "2026-12-07T18:25:39.770Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-07T18:25:39.820Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_cancel",
+    "function": "cancel_appointment",
+    "transition_id": "tr_8a751a17",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-07T18:25:46.320Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-07T18:25:46.370Z"
+  },
+  {
+   "seq": 10,
+   "type": "tool_call",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    }
+   },
+   "at": "2026-12-07T18:25:46.970Z"
+  },
+  {
+   "seq": 11,
+   "type": "tool_result",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-1001",
+     "appointment": {
+      "appointment_id": "appt-5001",
+      "date": "2026-12-10",
+      "day": "Thursday",
+      "time": "10:00",
+      "spoken": "Thursday, December 10 at 10 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "follow up on blood pressure",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-07T18:25:47.350Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "from": "find_existing_for_cancel",
+    "to": "cancel_reason",
+    "function": "appointment_found_to_cancel",
+    "transition_id": "tr_350501c9",
+    "fields": {
+     "current_appointment": "Thursday, December 10 at 10 AM with Dr. Sarah Chen"
+    },
+    "global": false
+   },
+   "at": "2026-12-07T18:25:58.150Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "cancel_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-07T18:25:58.200Z"
+  },
+  {
+   "seq": 14,
+   "type": "tool_call",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "args": {
+     "appointment_id": "appt-5001",
+     "reason": "work shift changed"
+    }
+   },
+   "at": "2026-12-07T18:26:25.700Z"
+  },
+  {
+   "seq": 15,
+   "type": "tool_result",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "result": {
+     "cancelled": true,
+     "appointment": {
+      "appointment_id": "appt-5001",
+      "date": "2026-12-10",
+      "day": "Thursday",
+      "time": "10:00",
+      "spoken": "Thursday, December 10 at 10 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "follow up on blood pressure",
+      "status": "cancelled"
+     }
+    }
+   },
+   "at": "2026-12-07T18:26:26.110Z"
+  },
+  {
+   "seq": 16,
+   "type": "side_effect",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "kind": "appointment_cancelled",
+    "appointment_id": "appt-5001",
+    "patient_id": "pat-1001",
+    "provider_id": "prov-chen",
+    "date": "2026-12-10",
+    "time": "10:00",
+    "reason": "work shift changed"
+   },
+   "at": "2026-12-07T18:26:26.120Z"
+  },
+  {
+   "seq": 17,
+   "type": "call_ended",
+   "step": "cancel_reason",
+   "data": {
+    "outcome": "hung_up",
+    "end_step": "cancel_reason",
+    "duration_s": 84.62,
+    "collected": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12",
+     "current_appointment": "Thursday, December 10 at 10 AM with Dr. Sarah Chen"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "cancel_reason"
+    ],
+    "reason": "caller_hangup"
+   },
+   "at": "2026-12-07T18:26:28.620Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-015",
+   "variant": {
+    "id": "cancel_happy",
+    "description": "Verified, finds the appointment, gives (or declines) a cancel reason, cancelled, confirm.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "cancel_reason",
+     "confirm"
+    ],
+    "weight": 0.1
+   },
+   "defects": [
+    {
+     "type": "caller_complaint_dropoff",
+     "description": "Caller voices frustration ('I just want a person', 'you already asked that') and hangs up after a repeated question; surfaces as client flag and abandonment.",
+     "process_signal": "client flag",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "irritated",
+    "age_group": "elderly caller with hearing difficulty",
+    "speech_style": "concise",
+    "english_proficiency": "limited, needs repetition",
+    "environment": "quiet home",
+    "intent_clarity": "vague ('about my appointment')",
+    "caller_relationship": "the patient"
+   },
+   "record_hint": "patient-dana-reyes",
+   "started_at": "2026-12-07T18:25:04Z"
+  },
+  "defects": [
+   {
+    "type": "caller_complaint_dropoff",
+    "where": "cancel_reason: agent turns 15 and 17 repeat questions, caller complains at turns 16 and 18, hangs up during agent turn 19",
+    "description": "The caller gave a clear cancel reason at turn 14 ('Work. They change my shift'). Instead of recording it and cancelling, the agent re-asked the reason (turn 15), then re-confirmed the appointment she had already confirmed in find_existing_for_cancel (turn 17). The caller complained ('You already ask me that', 'every question two times', 'next time I call, I talk to a person') and hung up. The agent did call cancel_appointment after her 'Yes!', so appt-5001 is really cancelled, but she hung up mid-sentence while the agent was reading it back: the cancel_reason_recorded transition never fired, confirm was never reached and no confirmation was heard. Signals: outcome hung_up with end_step cancel_reason, a cancel side effect without a confirm step, two repeated agent questions in one step, caller frustration language suited to a client flag (the front desk likely gets a 'did my cancellation go through' callback)."
+   }
+  ]
+ }
+}

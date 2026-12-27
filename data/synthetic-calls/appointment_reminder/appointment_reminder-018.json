@@ -1,0 +1,259 @@
+{
+ "call": {
+  "id": "appointment_reminder-018",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Dolores Fitch",
+   "date_of_birth": "1950-06-14",
+   "appointment_date": "Monday, November 23",
+   "appointment_time": "9 AM",
+   "clinician": "Emily Park, NP",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, November 24 at 9 AM",
+   "alt_slot_2": "Wednesday, November 25 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-21T14:22:53Z",
+  "ended_at": "2026-11-21T14:24:59.5Z",
+  "duration_s": 126.5,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1950-06-14",
+   "outcome": "confirmed"
+  },
+  "persona": "Dolores Fitch, 76, retired school secretary, warm and chatty, trails off mid-sentence; driving on the car's speakerphone while her housemate Marjorie answers and then stays in on the call; unsure about Monday until Marjorie reminds her water aerobics is at eleven",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Dolores Fitch. Am I speaking with Dolores?",
+   "step": "right_party_check",
+   "at": "2026-11-21T14:22:54.6Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Oh, hi, um, this is Dolores's phone, but this is Marjorie, I live with her. She's driving right now. Hang on. Dee? Dee, it's the clinic. You're on the speaker, just talk, it's fine.",
+   "step": "right_party_check",
+   "at": "2026-11-21T14:23:00.7Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Of course, no rush. I'll hold.",
+   "step": "right_party_check",
+   "at": "2026-11-21T14:23:10.9Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Hello? Hi, yes, this is Dolores. Sorry, honey, I've got you on the, uh, the dashboard thing. Can you hear me alright?",
+   "step": "right_party_check",
+   "at": "2026-11-21T14:23:16.3Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "I can hear you, thank you, Dolores. Before I go any further, I just need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-11-21T14:23:25.2Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "My birthday? Oh sure, it's June the fourteenth, nineteen... oh for heaven's sake, Marj, he's gonna sit right in that lane, look at him... sorry, sweetheart.",
+   "step": "verify_birthdate",
+   "at": "2026-11-21T14:23:33.4Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "That's alright, take your time. I didn't quite catch the whole date. Could you give me the month, the day and the year?",
+   "step": "verify_birthdate",
+   "at": "2026-11-21T14:23:44.1Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Mm-hm. June fourteenth... fifty. Nineteen fifty. I'm seventy-six, can you believe it, I don't feel a day over sixty, well, maybe some days...",
+   "step": "verify_birthdate",
+   "at": "2026-11-21T14:23:52.2Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, that matches. I'm calling to remind you of your appointment on Monday, November 23 at 9 AM with Emily Park, NP. Would you like to keep that time, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-21T14:24:02.1Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Monday the... oh, that's this Monday. Nine in the morning. Hmm. Well, I've got my water aerobics Monday, that's at the Y, and I don't... Marj, what time is that, is that ten or is that...",
+   "step": "remind_appointment",
+   "at": "2026-11-21T14:24:13.3Z"
+  },
+  {
+   "seq": 11,
+   "role": "caller",
+   "text": "Eleven. It's eleven, Dee. Same as always.",
+   "step": "remind_appointment",
+   "at": "2026-11-21T14:24:24.7Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Oh, eleven, that's right. So that's... well, I suppose that works then, doesn't it. Unless... no, I suppose it does.",
+   "step": "remind_appointment",
+   "at": "2026-11-21T14:24:28.6Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Okay. So would you like to keep the appointment on Monday at 9 AM?",
+   "step": "remind_appointment",
+   "at": "2026-11-21T14:24:36.2Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Yes, let's keep it. Keep it. I'll be there, I'm always early anyhow.",
+   "step": "remind_appointment",
+   "at": "2026-11-21T14:24:41.6Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Wonderful, you're all set for Monday, November 23 at 9 AM. Thank you for your time, Dolores, and drive safely. Goodbye.",
+   "step": "closing",
+   "at": "2026-11-21T14:24:47.3Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Okay, thank you, dear, bye-bye now. Marj, how do I hang this up, is it the red...",
+   "step": "closing",
+   "at": "2026-11-21T14:24:54.5Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T14:22:53.0Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-21T14:23:24.4Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T14:23:24.4Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1950-06-14"
+    },
+    "global": false
+   },
+   "at": "2026-11-21T14:24:01.4Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T14:24:01.4Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-11-21T14:24:46.6Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-21T14:24:46.6Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-018",
+   "variant": {
+    "id": "dob_retry_then_verified",
+    "description": "First DOB attempt garbled or partially given (month/day only, two-digit year, mishearing in noise); agent re-asks within verify_birthdate, then verified and confirmed. Shows in-step rework and longer time-in-step.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.04
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "friendly and chatty",
+    "age_group": "70s+ retiree",
+    "speech_style": "mumbles or trails off",
+    "english_proficiency": "native",
+    "environment": "driving on speakerphone",
+    "who_answers": "roommate or wrong number",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-11-21T14:22:53Z"
+  },
+  "defects": []
+ }
+}

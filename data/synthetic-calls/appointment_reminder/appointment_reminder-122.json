@@ -1,0 +1,201 @@
+{
+ "call": {
+  "id": "appointment_reminder-122",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Pat Donnelly",
+   "date_of_birth": "1947-02-22",
+   "appointment_date": "Monday, November 23",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, November 24 at 9 AM",
+   "alt_slot_2": "Wednesday, November 25 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-18T13:11:53Z",
+  "ended_at": "2026-11-18T13:12:46.3Z",
+  "duration_s": 53.3,
+  "outcome": "completed",
+  "end_step": "wrong_person",
+  "collected": {},
+  "persona": "Patricia 'Pat' Donnelly, 74, retired bank teller and wife of the patient Patrick 'Pat' Donnelly; driving home from the grocery store on the car speakerphone, short with anyone who asks her something twice, opens by asking whether it's about her flu shot, says yes she is Pat and gives her own birthday as 'June of forty-nine', then 'June ninth'",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5001"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Pat Donnelly. Am I speaking with Pat Donnelly?",
+   "step": "right_party_check",
+   "at": "2026-11-18T13:11:54.3Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah, hello? You're on the speaker, I'm driving. Lakeside, is this about the flu shot? 'Cause I already got that at the Walgreens, I told the girl that last week.",
+   "step": "right_party_check",
+   "at": "2026-11-18T13:12:00.5Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thanks for picking up, and no rush while you're driving. I just need to check first that I'm speaking with Pat Donnelly. Is this Pat?",
+   "step": "right_party_check",
+   "at": "2026-11-18T13:12:03.6Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "I just said hello. Yes, this is Pat. Pat Donnelly. It's our phone, who else would it be.",
+   "step": "right_party_check",
+   "at": "2026-11-18T13:12:08Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Pat. Before I go on, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-11-18T13:12:10.6Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Oh, for heaven's sake. Every single time with you people. June of forty-nine.",
+   "step": "verify_birthdate",
+   "at": "2026-11-18T13:12:16.4Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you. Could I also get the day of the month, please?",
+   "step": "verify_birthdate",
+   "at": "2026-11-18T13:12:19.8Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "The ninth. June ninth. Forty-nine, nineteen forty-nine. Hang on, there's a truck... June ninth. How many times do I gotta say it.",
+   "step": "verify_birthdate",
+   "at": "2026-11-18T13:12:26.7Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, and sorry for the trouble. I'm calling from Lakeside Family Clinic for someone else, so I'll try again later. Could you pass along a request to call the clinic back at 312-555-0148? Thanks so much, goodbye.",
+   "step": "wrong_person",
+   "at": "2026-11-18T13:12:30.9Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Someone else? Oh. Oh, you want Patrick. My husband, he's a Pat too. Well, why didn't you say so. Fine. What's that number again, three one two what?",
+   "step": "wrong_person",
+   "at": "2026-11-18T13:12:37.5Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Of course. It's 312, 555, 0148. Thank you, and goodbye.",
+   "step": "wrong_person",
+   "at": "2026-11-18T13:12:40.5Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Three one two, five five five, oh one four eight. Yeah, yeah, I'll tell him. Bye.",
+   "step": "wrong_person",
+   "at": "2026-11-18T13:12:44.6Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-18T13:11:53Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-18T13:12:09.7Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-18T13:12:09.7Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "wrong_person",
+    "function": "birthdate_mismatch",
+    "transition_id": "tr_beb12575",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-18T13:12:30Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "wrong_person",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-18T13:12:30Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-122",
+   "variant": {
+    "id": "dob_mismatch_or_declined",
+    "description": "Person claims to be patient but gives a non-matching DOB or refuses to give DOB over the phone (scam-wary); routed to wrong_person with callback number.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "wrong_person"
+    ],
+    "weight": 0.04
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "irritated by repeated questions",
+    "age_group": "70s+ retiree",
+    "speech_style": "gives DOB in odd format (two-digit year, month name only)",
+    "english_proficiency": "native",
+    "environment": "driving on speakerphone",
+    "who_answers": "spouse or partner",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-11-18T13:11:53Z"
+  },
+  "defects": []
+ }
+}

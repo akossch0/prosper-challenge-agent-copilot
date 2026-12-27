@@ -1,0 +1,118 @@
+{
+ "call": {
+  "id": "claim_status_caller-167",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Northfield Health Plan",
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "member_id": "NFH482913307",
+   "claim_number": "NF2026-118804",
+   "date_of_service": "2026-10-08",
+   "billed_amount": "185.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-18T13:13:07Z",
+  "ended_at": "2026-11-18T13:14:31.600Z",
+  "duration_s": 84.6,
+  "outcome": "hung_up",
+  "end_step": "introduce",
+  "collected": {},
+  "persona": "Marisol, a friendly, chatty Northfield member-services rep (wrong queue for providers), fluent second-language English with a Filipino lilt, spells her name in the phonetic alphabet, checks only the NPI with an instant lookup, then sends the caller to the provider portal and hangs up; headset static.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, good morning. I'm a billing assistant calling from Lakeside Family Clinic about a claim. Our billing N P I is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-11-18T13:13:08.100Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Good morning, good morning! Thank you for calling Northfield Health Plan, member services, my name is Marisol, that is M as in Mike, A as in Alpha, R as in Romeo, I, S as in Sierra, O, L as in Lima. Sorry, I have a little bit static on my headset today, you can hear me okay?",
+   "step": "introduce",
+   "at": "2026-11-18T13:13:20.400Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Yes, I can hear you fine, Marisol, thank you. The claim I'm calling about is for a patient seen at our clinic. Would you like the N P I again before we start?",
+   "step": "introduce",
+   "at": "2026-11-18T13:13:34.900Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "No, no, I got it already, let me just put it... one two three four five six seven eight nine three. Okay, yes, it comes up right away, Lakeside Family Clinic, that's a provider. Ahh, okay. So, um, this is the thing, sweetie, you are in the member line. Member services. I only can help the members, the patients, you know, with their benefits, their ID card, those things.",
+   "step": "introduce",
+   "at": "2026-11-18T13:13:42.600Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "I see, thank you for checking. Is there a way you could transfer me to the provider claims department, or is there a different number I should call?",
+   "step": "introduce",
+   "at": "2026-11-18T13:14:01.200Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "I wish I could transfer you, really, but from this queue the transfer for providers is not open, they changed it in the summer. Providers have to check the claim status on the Northfield provider portal, it's very fast there, you put the claim number and you see everything. That's the way now. Okay? So you go on the portal, alright? Have a good day, bye-bye now!",
+   "step": "introduce",
+   "at": "2026-11-18T13:14:08.000Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Okay, thank you, Marisol. Just to confirm, the clinic should check this claim on the Northfield provider portal, and...",
+   "step": "introduce",
+   "at": "2026-11-18T13:14:26.800Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-18T13:13:07.200Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-167",
+   "variant": {
+    "id": "early_hangup_intro",
+    "description": "Rep disconnects at the intro (wrong queue, IVR-like greeting, says providers must use the portal and hangs up); ends hung_up in introduce.",
+    "path_hint": [
+     "introduce"
+    ],
+    "weight": 0.03
+   },
+   "defects": [],
+   "persona": {
+    "rep_temperament": "friendly and chatty",
+    "rep_experience": "general member services (wrong queue)",
+    "speech_style": "phonetic alphabet user",
+    "english_accent": "second-language fluent",
+    "line_quality": "headset static",
+    "verification_strictness": "minimal, NPI only",
+    "system_latency": "instant lookup"
+   },
+   "record_hint": "claim-nf2026-118804",
+   "started_at": "2026-11-18T13:13:07Z"
+  },
+  "defects": []
+ }
+}

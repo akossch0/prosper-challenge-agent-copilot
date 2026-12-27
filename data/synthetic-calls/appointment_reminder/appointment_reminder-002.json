@@ -1,0 +1,312 @@
+{
+ "call": {
+  "id": "appointment_reminder-002",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "appointment_date": "Thursday, December 17",
+   "appointment_time": "11 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Friday, December 18 at 9 AM",
+   "alt_slot_2": "Monday, December 21 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-09T11:31:47Z",
+  "ended_at": "2026-12-09T11:34:01.200Z",
+  "duration_s": 134.2,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1954-07-08",
+   "join_waitlist": "no"
+  },
+  "persona": "Linda Alvarez, 72, Spanish-dominant and anxious about her blood pressure medication; her husband Hector answers on a cell with poor signal while they pack to move to San Antonio, and she cancels and declines the waitlist.",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5004"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Linda Alvarez. Am I speaking with her?",
+   "step": "right_party_check",
+   "at": "2026-12-09T11:31:47.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "¿Bueno? Sorry, the phone is, uh... who you want? Linda?",
+   "step": "right_party_check",
+   "at": "2026-12-09T11:31:54.400Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Yes, I'm calling for Linda Alvarez. Is she available?",
+   "step": "right_party_check",
+   "at": "2026-12-09T11:31:58.200Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Ah, sí, sí, she's my wife. Un momento, hold on. ¡Linda! Es de la clínica... she's coming, she's coming.",
+   "step": "right_party_check",
+   "at": "2026-12-09T11:32:02.900Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Of course, I'll hold.",
+   "step": "right_party_check",
+   "at": "2026-12-09T11:32:09.400Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Hello? Yes, this is Linda. Is, um... is something wrong? Did they get the, los resultados from the...",
+   "step": "right_party_check",
+   "at": "2026-12-09T11:32:18.800Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, Linda. I'll explain why I'm calling in just a moment. Before I continue, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-12-09T11:32:24.900Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Sí, it's July... julio ocho, nineteen fif...",
+   "step": "verify_birthdate",
+   "at": "2026-12-09T11:32:33.300Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Sorry, you cut out a little at the end. Could you say the year again?",
+   "step": "verify_birthdate",
+   "at": "2026-12-09T11:32:38.000Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Fifty-four. Nineteen fifty-four. July eight.",
+   "step": "verify_birthdate",
+   "at": "2026-12-09T11:32:42.600Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Thank you. I'm calling to remind you of your appointment on Thursday, December 17 at 11 AM with Dr. Sarah Chen. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-12-09T11:32:46.200Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Ay, okay. Is that the one for my pills? Because Dr. Chen said she wanted to check the, the pressure one, and I don't know if I should keep taking it or...",
+   "step": "remind_appointment",
+   "at": "2026-12-09T11:32:56.800Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I'm sorry, I don't have the details of the visit in front of me. The clinic can help with that question at 312-555-0148. For the appointment on December 17, would you like to keep it, move it, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-12-09T11:33:07.100Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Okay. Pues, that's the thing. We're moving, a San Antonio, con mi hija. We leave the fourteenth, so I won't be here the seventeenth. I have to cancel it, I think. I'll find a doctor over there.",
+   "step": "remind_appointment",
+   "at": "2026-12-09T11:33:19.400Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Understood, I'll note that you'd like to cancel the December 17 appointment. Would you like to join our waitlist in case an earlier or different time opens up?",
+   "step": "ask_waitlist",
+   "at": "2026-12-09T11:33:30.400Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Hm? The... sorry, it's breaking. The what?",
+   "step": "ask_waitlist",
+   "at": "2026-12-09T11:33:38.500Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "The waitlist, in case an earlier time opens up. Would you like to join it?",
+   "step": "ask_waitlist",
+   "at": "2026-12-09T11:33:41.300Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "No, no, no gracias. We're packing everything, it's... no. Just cancel, please.",
+   "step": "ask_waitlist",
+   "at": "2026-12-09T11:33:46.400Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "All set, your appointment on Thursday, December 17 is cancelled and you won't be added to the waitlist. Thank you for your time, Linda, goodbye.",
+   "step": "closing",
+   "at": "2026-12-09T11:33:50.700Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Okay. Thank you, mija. Bye bye.",
+   "step": "closing",
+   "at": "2026-12-09T11:33:58.600Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-09T11:31:47.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-09T11:32:24.100Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-09T11:32:24.200Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1954-07-08"
+    },
+    "global": false
+   },
+   "at": "2026-12-09T11:32:45.400Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-09T11:32:45.500Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "ask_waitlist",
+    "function": "cancel_appointment",
+    "transition_id": "tr_c8c57fa2",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-09T11:33:29.600Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_waitlist",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-09T11:33:29.700Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_waitlist",
+   "data": {
+    "from": "ask_waitlist",
+    "to": "closing",
+    "function": "waitlist_answered",
+    "transition_id": "tr_fa7c7c98",
+    "fields": {
+     "join_waitlist": "no"
+    },
+    "global": false
+   },
+   "at": "2026-12-09T11:33:49.900Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-09T11:33:50.000Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-002",
+   "variant": {
+    "id": "cancel_no_waitlist",
+    "description": "Patient cancels and declines waitlist (moving away, switching clinics, will book themselves).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "ask_waitlist",
+     "closing"
+    ],
+    "weight": 0.035
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "anxious about health",
+    "age_group": "20s student or young worker",
+    "speech_style": "mumbles or trails off",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "poor cell signal",
+    "who_answers": "spouse or partner",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-12-09T11:31:47Z"
+  },
+  "defects": []
+ }
+}

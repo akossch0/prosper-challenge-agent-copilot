@@ -1,0 +1,121 @@
+{
+ "call": {
+  "id": "appointment_reminder-169",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "appointment_date": "Monday, December 7",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 8 at 9 AM",
+   "alt_slot_2": "Wednesday, December 9 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-03T18:50:55Z",
+  "ended_at": "2026-12-03T18:51:41Z",
+  "duration_s": 46.0,
+  "outcome": "completed",
+  "end_step": "voicemail",
+  "collected": {},
+  "persona": "Cell voicemail greeting recorded by Ignacio Ferreira, 74, Dana's stepfather and a retired Brazilian-born machinist, speaking for himself and his wife Lucia; chatty, wanders off into the grandkids and his tomatoes, can't decide whether callers should leave a message or text, and the recording breaks up because he made it out in the yard with one bar of signal",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5001"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Dana Reyes. Am I speaking with Dana?",
+   "step": "right_party_check",
+   "at": "2026-12-03T18:50:56Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Oi, hello, hello, you got Ignacio and Lucia, eh, Ferreira. We are not here right now, or maybe we are here but in the garden, the phone, it doesn't... the signal out here is, uh... [breaks up] ...so if this is about Sunday with the grandkids, yes, we are coming, Lucia is making the pudim. Leave a message. Or, you know what, send a text, it's easier. No, no, leave the message, Lucia she listens to them. Okay. Either one. Tchau, bye bye.",
+   "step": "right_party_check",
+   "at": "2026-12-03T18:50:59Z"
+  },
+  {
+   "seq": 3,
+   "role": "caller",
+   "text": "[carrier] The mailbox you have reached... is... [static] ...record your message after the tone. [beep]",
+   "step": "right_party_check",
+   "at": "2026-12-03T18:51:20Z"
+  },
+  {
+   "seq": 4,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic with a message for Dana Reyes. Please call us back at three, one, two... five, five, five... zero, one, four, eight. Thank you, goodbye.",
+   "step": "voicemail",
+   "at": "2026-12-03T18:51:29Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T18:50:55Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "voicemail",
+    "function": "voicemail_detected",
+    "transition_id": "tr_6080996b",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-03T18:51:27Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "voicemail",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-03T18:51:27Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-169",
+   "variant": {
+    "id": "voicemail_clean",
+    "description": "Answering machine or carrier voicemail picks up; agent leaves callback-only message with clinic number spoken slowly.",
+    "path_hint": [
+     "right_party_check",
+     "voicemail"
+    ],
+    "weight": 0.16
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "friendly and chatty",
+    "age_group": "70s+ retiree",
+    "speech_style": "rambling with tangents",
+    "english_proficiency": "fluent non-native",
+    "environment": "poor cell signal",
+    "who_answers": "spouse or partner",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-12-03T18:50:55Z"
+  },
+  "defects": []
+ }
+}

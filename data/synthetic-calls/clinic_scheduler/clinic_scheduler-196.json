@@ -1,0 +1,313 @@
+{
+ "call": {
+  "id": "clinic_scheduler-196",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-17T22:23:28.000Z",
+  "ended_at": "2026-11-17T22:24:49.100Z",
+  "duration_s": 81.1,
+  "outcome": "hung_up",
+  "end_step": "ask_intent",
+  "collected": {
+   "full_name": "Robert Kim",
+   "date_of_birth": "1960-11-22"
+  },
+  "persona": "Hannah Kim-Delgado, 34, native English speaker calling at 4:23 PM Chicago time for her 66-year-old father Robert Kim, with a toddler and a baby crying in the background; rushed, corrects herself mid-sentence, mentions a bill her dad got in the mail and never gets back to it.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_cancel",
+    "ask_intent"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Thanks for calling Lakeside Family Clinic, this is the scheduling assistant. I'll need to confirm who I'm speaking with first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-11-17T22:23:33.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, yeah, hi. I'm calling for my dad, he's got an appointment Thursday I need to cancel. Or Friday, sorry, I think it's Thursday. And there's also a bill thing he got in the mail but, Mateo, give it back to her, give it, sorry. The appointment first.",
+   "step": "greeting",
+   "at": "2026-11-17T22:23:45.400Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem, I can help with the appointment. What is the patient's full name?",
+   "step": "verify_identity",
+   "at": "2026-11-17T22:23:49.250Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Robert Kim. K I M.",
+   "step": "verify_identity",
+   "at": "2026-11-17T22:23:52.350Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. And what is Robert's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-17T22:23:55.250Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "November twenty second, nineteen fif, no, sixty. Nineteen sixty. Eleven twenty two sixty.",
+   "step": "verify_identity",
+   "at": "2026-11-17T22:24:01.450Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thanks, I found Robert's record. Would you like to book a new appointment for him, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-17T22:24:08.300Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Cancel. The one this week. His knee's acting up, he can't drive, and I can't take him, not with these two. No, honey, not now.",
+   "step": "ask_intent",
+   "at": "2026-11-17T22:24:16.700Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I'm not seeing any upcoming appointment for Robert with us. What would you like to do instead?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-11-17T22:24:22.950Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "What? No, he has one, it's on the fridge, hold on. Okay, it says, oh. Oh, it says Lakeview. Lakeview Heart and, um, Vascular. That's not you guys, is it.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-11-17T22:24:32.950Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "That sounds like a different office, since this is Lakeside Family Clinic. Is there anything I can do for Robert with us today, like booking, rescheduling, or cancelling an appointment?",
+   "step": "ask_intent",
+   "at": "2026-11-17T22:24:40.300Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "No, I mean, he does need his, no. Not right now. And the bill's probably from them too, honestly, ugh. Okay, I'm sorry, I gotta go, she's crying, okay, bye.",
+   "step": "ask_intent",
+   "at": "2026-11-17T22:24:47.900Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-17T22:23:28.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-17T22:23:45.800Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-17T22:23:45.850Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    }
+   },
+   "at": "2026-11-17T22:24:02.350Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1004",
+      "full_name": "Robert Kim",
+      "first_name": "Robert",
+      "date_of_birth": "1960-11-22",
+      "phone": "312-555-0144",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-11-17T22:24:03.050Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    },
+    "global": false
+   },
+   "at": "2026-11-17T22:24:03.450Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-17T22:24:03.500Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_cancel",
+    "function": "cancel_appointment",
+    "transition_id": "tr_8a751a17",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-17T22:24:17.100Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-17T22:24:17.150Z"
+  },
+  {
+   "seq": 10,
+   "type": "tool_call",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    }
+   },
+   "at": "2026-11-17T22:24:17.550Z"
+  },
+  {
+   "seq": 11,
+   "type": "tool_result",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": false,
+     "patient_id": "pat-1004",
+     "message": "The patient has no upcoming appointment."
+    }
+   },
+   "at": "2026-11-17T22:24:18.350Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "from": "find_existing_for_cancel",
+    "to": "ask_intent",
+    "function": "no_appointment_to_cancel",
+    "transition_id": "tr_d84d57ac",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-17T22:24:33.350Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-17T22:24:33.400Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-196",
+   "variant": {
+    "id": "no_appt_cancel_loop",
+    "description": "Patient wants to cancel but nothing upcoming (already cancelled online or wrong clinic); back to ask_intent, then hangs up or books.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "ask_intent"
+    ],
+    "weight": 0.03
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "rushed",
+    "age_group": "senior",
+    "speech_style": "corrects self mid-sentence",
+    "english_proficiency": "native",
+    "environment": "crying kids in background",
+    "intent_clarity": "mixed with billing question",
+    "caller_relationship": "adult child calling for elderly parent"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-11-17T22:23:28Z"
+  },
+  "defects": []
+ }
+}

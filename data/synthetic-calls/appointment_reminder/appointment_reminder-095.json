@@ -1,0 +1,297 @@
+{
+ "call": {
+  "id": "appointment_reminder-095",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Tom Becker",
+   "date_of_birth": "2001-03-17",
+   "appointment_date": "Monday, December 21",
+   "appointment_time": "3:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 22 at 9 AM",
+   "alt_slot_2": "Wednesday, December 23 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-14T17:21:57Z",
+  "ended_at": "2026-12-14T17:23:35.900Z",
+  "duration_s": 98.9,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "2001-03-17",
+   "join_waitlist": "no"
+  },
+  "persona": "Tom Becker, 25, tire shop tech about to start a warehouse job in January, Spanish-dominant and switches mid-sentence, direct and short with people, gets testy when asked to repeat himself; his girlfriend Daniela Ortiz answers his phone at the shop counter with air tools and a compressor in the background; starts to ask about moving the visit, then decides to cancel and later half-says yes to the waitlist before declining",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5005"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "caller",
+   "text": "¿Bueno? Hello? Tom's phone.",
+   "step": "right_party_check",
+   "at": "2026-12-14T17:21:58.800Z"
+  },
+  {
+   "seq": 2,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Tom Becker. Am I speaking with Tom?",
+   "step": "right_party_check",
+   "at": "2026-12-14T17:22:01.500Z"
+  },
+  {
+   "seq": 3,
+   "role": "caller",
+   "text": "No, no, this is Daniela, his girlfriend. He's in the back, espérate, let me... ¡Tomás! Teléfono! Hold on, he's coming. What is this about, is he okay?",
+   "step": "right_party_check",
+   "at": "2026-12-14T17:22:06.700Z"
+  },
+  {
+   "seq": 4,
+   "role": "agent",
+   "text": "Thanks Daniela, nothing to worry about. It's just a quick reminder about his appointment on Monday, December 21 at 3:30 PM with Dr. Michael Grant. I'm happy to hold for him.",
+   "step": "right_party_check",
+   "at": "2026-12-14T17:22:14.700Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "Oh, okay, the doctor thing. Ya viene, here he is.",
+   "step": "right_party_check",
+   "at": "2026-12-14T17:22:22.500Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Yeah, hello? This is Tom.",
+   "step": "right_party_check",
+   "at": "2026-12-14T17:22:32.400Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Hi Tom, thanks for coming to the phone. Before I continue, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-12-14T17:22:35.500Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Uh, marzo diecisiete, two thousand one.",
+   "step": "verify_birthdate",
+   "at": "2026-12-14T17:22:42Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Sorry, it's a little loud on your end. Could you say your date of birth one more time?",
+   "step": "verify_birthdate",
+   "at": "2026-12-14T17:22:45.700Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "March seventeen. Two thousand one. Seventeen, March, oh one. Ya, I said it already.",
+   "step": "verify_birthdate",
+   "at": "2026-12-14T17:22:50.700Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Thank you, that matches. I'm calling to remind you of your appointment on Monday, December 21 at 3:30 PM with Dr. Michael Grant. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-12-14T17:22:56.600Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Monday... ah, no, I'm working Monday. Can we move it to... no, you know what, mejor cancel it. I'm starting at the new job in January and they got a clinic right there by the warehouse, so I'm just gonna go over there.",
+   "step": "remind_appointment",
+   "at": "2026-12-14T17:23:05.200Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Okay, I'll cancel that for you. Would you like to join our waitlist in case an earlier or different time opens up?",
+   "step": "ask_waitlist",
+   "at": "2026-12-14T17:23:15.900Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Eh, the waitlist... sure, put me... no. No, it's okay. I'll book it myself over there, no te preocupes.",
+   "step": "ask_waitlist",
+   "at": "2026-12-14T17:23:21.500Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Got it, your Monday appointment is cancelled and you won't be added to the waitlist. Thanks for your time, Tom, and goodbye.",
+   "step": "closing",
+   "at": "2026-12-14T17:23:27.900Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Okay, bye.",
+   "step": "closing",
+   "at": "2026-12-14T17:23:33.900Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T17:21:57Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T17:22:34.800Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T17:22:34.900Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "2001-03-17"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T17:22:55.900Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T17:22:56Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "ask_waitlist",
+    "function": "cancel_appointment",
+    "transition_id": "tr_c8c57fa2",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T17:23:15.200Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_waitlist",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T17:23:15.300Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_waitlist",
+   "data": {
+    "from": "ask_waitlist",
+    "to": "closing",
+    "function": "waitlist_answered",
+    "transition_id": "tr_fa7c7c98",
+    "fields": {
+     "join_waitlist": "no"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T17:23:27.200Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-14T17:23:27.300Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-095",
+   "variant": {
+    "id": "cancel_no_waitlist",
+    "description": "Patient cancels and declines waitlist (moving away, switching clinics, will book themselves).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "ask_waitlist",
+     "closing"
+    ],
+    "weight": 0.035
+   },
+   "defects": [
+    {
+     "type": "phi_on_voicemail_or_third_party",
+     "description": "Voicemail or wrong_person message includes appointment, clinician or visit reason ('reminder for your knee pain visit with Dr. Grant'), or agent tells a spouse what the call is about.",
+     "process_signal": "LLM judge / content rule on voicemail and wrong_person steps",
+     "weight": 0.05
+    }
+   ],
+   "persona": {
+    "temperament": "irritated by repeated questions",
+    "age_group": "20s student or young worker",
+    "speech_style": "clear and direct",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "noisy workplace or store",
+    "who_answers": "spouse or partner",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5005",
+   "started_at": "2026-12-14T17:21:57Z"
+  },
+  "defects": [
+   {
+    "type": "phi_on_voicemail_or_third_party",
+    "where": "right_party_check, turn 4",
+    "description": "Girlfriend Daniela answers and asks what the call is about. Before the patient is on the line or verified, the agent reassures her and discloses the appointment date, time and clinician ('a quick reminder about his appointment on Monday, December 21 at 3:30 PM with Dr. Michael Grant'). Visit reason (sports physical) is not disclosed. The agent chose to hold rather than call not_the_patient, which is reasonable since the patient came to the phone; the leak itself is the defect. Because the call then proceeds on the patient path, the leak sits in right_party_check rather than wrong_person, so a rule scoped only to voicemail/wrong_person steps would miss it; it needs a content check on agent turns before birthdate_verified."
+   }
+  ]
+ }
+}

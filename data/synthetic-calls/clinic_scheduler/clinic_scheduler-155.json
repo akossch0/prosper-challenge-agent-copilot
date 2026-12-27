@@ -1,0 +1,472 @@
+{
+ "call": {
+  "id": "clinic_scheduler-155",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-04T10:47:47Z",
+  "ended_at": "2026-12-04T10:50:03.900Z",
+  "duration_s": 136.9,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "current_appointment": "Monday, December 7 at 10 AM",
+   "cancel_reason": "Work is sending her to Dallas that week"
+  },
+  "persona": "Rosa Reyes, 71, Dana Reyes's mother, hard of hearing, calls from the passenger seat on speakerphone while her grandson drives; anxious, short answers mixing Spanish and English, cancels Dana's Monday blood pressure follow-up because Dana's job is sending her to Dallas, and asks in passing whether a $42 bill Dana got is right.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_cancel",
+    "cancel_reason",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "cancel_reason",
+     "tool": "cancel_appointment",
+     "kind": "appointment_cancelled",
+     "appointment_id": "appt-5001",
+     "patient_id": "pat-1001",
+     "provider_id": "prov-chen",
+     "date": "2026-12-07",
+     "time": "10:00",
+     "reason": "Work is sending her to Dallas that week"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who I'm speaking with first, so go ahead and tell me what you need today.",
+   "step": "greeting",
+   "at": "2026-12-04T10:47:47.800Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Sí, hello. I call for my daughter. For her appointment, she can't go.",
+   "step": "greeting",
+   "at": "2026-12-04T10:47:57.400Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Sure, I can help with that. What is the patient's full name?",
+   "step": "verify_identity",
+   "at": "2026-12-04T10:48:04.000Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "¿Cómo? Sorry, I'm in the car, my grandson is driving. Say again, please, louder.",
+   "step": "verify_identity",
+   "at": "2026-12-04T10:48:08.900Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Of course. What is your daughter's full name?",
+   "step": "verify_identity",
+   "at": "2026-12-04T10:48:15.600Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Dana Reyes. R, E, Y, E, S.",
+   "step": "verify_identity",
+   "at": "2026-12-04T10:48:20.200Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you. And what is Dana's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-04T10:48:25.700Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "April twelve. Nineteen eighty-eight. El doce de abril.",
+   "step": "verify_identity",
+   "at": "2026-12-04T10:48:30.500Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, I found Dana's record. Would she like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-04T10:48:38.000Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Cancel. Cancelar. And also, she got a bill, forty-two dollars, she wants to know is that right or no.",
+   "step": "ask_intent",
+   "at": "2026-12-04T10:48:46.300Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I can help cancel the appointment. I'm not able to answer billing questions, but the front desk can help with the bill. Would you like me to go ahead with the cancellation first?",
+   "step": "ask_intent",
+   "at": "2026-12-04T10:48:54.400Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Yes, yes, cancel first. The bill, she calls herself later. No problem.",
+   "step": "ask_intent",
+   "at": "2026-12-04T10:49:06.100Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Okay. Dana's next appointment is Monday, December 7 at 10 AM with Dr. Sarah Chen. Is that the one to cancel?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-04T10:49:13.300Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Monday the... seven? What time?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-04T10:49:21.600Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Monday, December 7, at 10 in the morning.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-04T10:49:25.400Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Ah, sí, sí. That one.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-04T10:49:30.200Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Thank you. May I ask why she needs to cancel? It's fine if you'd rather not say.",
+   "step": "cancel_reason",
+   "at": "2026-12-04T10:49:34.800Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Her work. They send her to Dallas, all the week. El trabajo, you know.",
+   "step": "cancel_reason",
+   "at": "2026-12-04T10:49:41.000Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "All set. Dana's appointment on Monday, December 7 at 10 AM with Dr. Sarah Chen is cancelled, and she'll get a text confirmation. Thank you for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-12-04T10:49:49.100Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Okay. Gracias, mija. Bye bye.",
+   "step": "confirm",
+   "at": "2026-12-04T10:50:00.400Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T10:47:47.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-04T10:48:03.350Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T10:48:03.400Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    }
+   },
+   "at": "2026-12-04T10:48:36.600Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1001",
+      "full_name": "Dana Reyes",
+      "first_name": "Dana",
+      "date_of_birth": "1988-04-12",
+      "phone": "312-555-0111",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-04T10:48:37.050Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    },
+    "global": false
+   },
+   "at": "2026-12-04T10:48:37.300Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T10:48:37.350Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_cancel",
+    "function": "cancel_appointment",
+    "transition_id": "tr_8a751a17",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-04T10:49:12.200Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T10:49:12.250Z"
+  },
+  {
+   "seq": 10,
+   "type": "tool_call",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    }
+   },
+   "at": "2026-12-04T10:49:12.500Z"
+  },
+  {
+   "seq": 11,
+   "type": "tool_result",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-1001",
+     "appointment": {
+      "appointment_id": "appt-5001",
+      "date": "2026-12-07",
+      "day": "Monday",
+      "time": "10:00",
+      "spoken": "Monday, December 7 at 10 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "follow up on blood pressure",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-04T10:49:12.950Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "from": "find_existing_for_cancel",
+    "to": "cancel_reason",
+    "function": "appointment_found_to_cancel",
+    "transition_id": "tr_350501c9",
+    "fields": {
+     "current_appointment": "Monday, December 7 at 10 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-04T10:49:34.100Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "cancel_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T10:49:34.150Z"
+  },
+  {
+   "seq": 14,
+   "type": "tool_call",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "args": {
+     "appointment_id": "appt-5001",
+     "reason": "Work is sending her to Dallas that week"
+    }
+   },
+   "at": "2026-12-04T10:49:47.800Z"
+  },
+  {
+   "seq": 15,
+   "type": "tool_result",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "result": {
+     "cancelled": true,
+     "appointment": {
+      "appointment_id": "appt-5001",
+      "date": "2026-12-07",
+      "day": "Monday",
+      "time": "10:00",
+      "spoken": "Monday, December 7 at 10 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "follow up on blood pressure",
+      "status": "cancelled"
+     }
+    }
+   },
+   "at": "2026-12-04T10:49:48.200Z"
+  },
+  {
+   "seq": 16,
+   "type": "side_effect",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "kind": "appointment_cancelled",
+    "appointment_id": "appt-5001",
+    "patient_id": "pat-1001",
+    "provider_id": "prov-chen",
+    "date": "2026-12-07",
+    "time": "10:00",
+    "reason": "Work is sending her to Dallas that week"
+   },
+   "at": "2026-12-04T10:49:48.220Z"
+  },
+  {
+   "seq": 17,
+   "type": "transition",
+   "step": "cancel_reason",
+   "data": {
+    "from": "cancel_reason",
+    "to": "confirm",
+    "function": "cancel_reason_recorded",
+    "transition_id": "tr_08493f3a",
+    "fields": {
+     "cancel_reason": "Work is sending her to Dallas that week"
+    },
+    "global": false
+   },
+   "at": "2026-12-04T10:49:48.450Z"
+  },
+  {
+   "seq": 18,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-04T10:49:48.500Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-155",
+   "variant": {
+    "id": "cancel_happy",
+    "description": "Verified, finds the appointment, gives (or declines) a cancel reason, cancelled, confirm.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "cancel_reason",
+     "confirm"
+    ],
+    "weight": 0.1
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "anxious",
+    "age_group": "elderly caller with hearing difficulty",
+    "speech_style": "concise",
+    "english_proficiency": "code-switches Spanish",
+    "environment": "car on speakerphone",
+    "intent_clarity": "mixed with billing question",
+    "caller_relationship": "adult child calling for elderly parent"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-12-04T10:47:47Z"
+  },
+  "defects": []
+ }
+}

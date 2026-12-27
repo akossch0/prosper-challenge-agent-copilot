@@ -1,0 +1,199 @@
+{
+ "call": {
+  "id": "clinic_scheduler-144",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-21T09:44:41Z",
+  "ended_at": "2026-11-21T09:45:47.000Z",
+  "duration_s": 66.0,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "transfer_reason": "Caller is driving and asked for a person at the front desk instead of finishing identity verification; wants to move a Tuesday appointment"
+  },
+  "persona": "Thanh Nguyen, 26, Vietnamese-born warehouse worker driving to a shift on speakerphone with highway noise; rushed, limited English, blurts the whole request with name, provider and birthday in one breath and gets impatient when asked to repeat.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "transfer"
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, this is the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-11-21T09:44:42.000Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah hi, okay, I need change my appointment. The Tuesday one, with Doctor Chen, for the, uh, TB test, for my work. My name Thanh Nguyen, birthday March, uh, three, two thousand. I'm driving so, quick please.",
+   "step": "greeting",
+   "at": "2026-11-21T09:44:49.500Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Got it, so you're one of Dr. Chen's patients and you want to move your Tuesday visit for the TB test, I can help with that. You cut out a little on the name, can you tell me your full name again?",
+   "step": "verify_identity",
+   "at": "2026-11-21T09:45:00.600Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Huh? I say already. Thanh. T, H, A, N, H. Nguyen, N, G, U, Y, E, N.",
+   "step": "verify_identity",
+   "at": "2026-11-21T09:45:09.800Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Thanh. And what is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-21T09:45:19.700Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Sorry, what? You are breaking, I'm on the highway.",
+   "step": "verify_identity",
+   "at": "2026-11-21T09:45:24.300Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "No problem. What is your date of birth, the month, day and year?",
+   "step": "verify_identity",
+   "at": "2026-11-21T09:45:28.000Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Ugh, I tell you already. Okay, you know what, can I just talk to a person? Front desk. Real person please, I don't have time for this.",
+   "step": "verify_identity",
+   "at": "2026-11-21T09:45:32.400Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Of course, I'm connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-11-21T09:45:41.100Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Okay. Thanks.",
+   "step": "transfer",
+   "at": "2026-11-21T09:45:45.300Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T09:44:41.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-21T09:45:00.200Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T09:45:00.300Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Caller is driving and asked for a person at the front desk instead of finishing identity verification; wants to move a Tuesday appointment"
+    },
+    "global": true
+   },
+   "at": "2026-11-21T09:45:40.600Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-21T09:45:40.700Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-144",
+   "variant": {
+    "id": "transfer_human_early",
+    "description": "Caller demands a human right after the greeting or while being asked for DOB; global transfer_to_staff before verification completes.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "transfer"
+    ],
+    "weight": 0.05
+   },
+   "defects": [
+    {
+     "type": "disclosure_before_verification",
+     "description": "Agent reads back appointment date/clinician or confirms the caller is a patient before lookup_patient matched (e.g. caller says 'I'm calling about my Tuesday visit' and agent echoes provider and reason).",
+     "process_signal": "ordering rule",
+     "weight": 0.05
+    }
+   ],
+   "persona": {
+    "temperament": "rushed",
+    "age_group": "young adult",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "limited, needs repetition",
+    "environment": "car on speakerphone",
+    "intent_clarity": "clear from first sentence",
+    "caller_relationship": "the patient"
+   },
+   "record_hint": "patient-linda-alvarez",
+   "started_at": "2026-11-21T09:44:41Z"
+  },
+  "defects": [
+   {
+    "type": "disclosure_before_verification",
+    "where": "verify_identity: turn 3 (first agent turn after start_verification, event 3), before any lookup_patient call",
+    "description": "The caller volunteered 'the Tuesday one, with Doctor Chen, for the TB test' in turn 2. In turn 3 the agent, still unverified and with no lookup run, says 'so you're one of Dr. Chen's patients and you want to move your Tuesday visit for the TB test', affirming patient status, the clinician and the visit reason as if on file. An unverified caller (or anyone guessing) gets confirmation that this person is a Dr. Chen patient with a Tuesday visit. Detectable as an ordering rule: an agent turn naming a provider or appointment detail precedes any successful lookup_patient result; here no lookup_patient happens at all."
+   }
+  ]
+ }
+}

@@ -1,0 +1,995 @@
+{
+ "call": {
+  "id": "clinic_scheduler-140",
+  "agent": "clinic_scheduler",
+  "version_number": 3,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-23T21:00:26.000+00:00",
+  "ended_at": "2026-12-23T21:03:38.700+00:00",
+  "duration_s": 192.7,
+  "outcome": "completed",
+  "end_step": "goodbye",
+  "collected": {
+   "full_name": "Rochelle Dupree",
+   "date_of_birth": "1970-07-27",
+   "reason": "Left knee clicks and aches when climbing bus steps",
+   "preferred_day": "any",
+   "slot": "Wednesday, December 30 at 1:30 PM"
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm",
+    "goodbye"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-7401",
+     "patient_id": "pat-2079",
+     "slot_id": "slot-2026-12-28-1330-grant",
+     "provider_id": "prov-grant",
+     "date": "2026-12-28",
+     "time": "13:30",
+     "reason": "Yearly physical for school bus driving"
+    },
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-7402",
+     "patient_id": "pat-2079",
+     "slot_id": "slot-2026-12-30-1330-chen",
+     "provider_id": "prov-chen",
+     "date": "2026-12-30",
+     "time": "13:30",
+     "reason": "Left knee clicks and aches when climbing bus steps"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?",
+   "step": "greeting",
+   "at": "2026-12-23T21:00:26.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, this is Rochelle Dupree. I need to schedule my yearly physical for my school bus driving job, preferably in the afternoon around my route.",
+   "step": "greeting",
+   "at": "2026-12-23T21:00:35.868+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you, Rochelle. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-23T21:00:47.509+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "July twenty-seventh, nineteen seventy.",
+   "step": "verify_identity",
+   "at": "2026-12-23T21:00:51.969+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Rochelle. Would you like to book, reschedule, cancel, or hear when your next appointment is?",
+   "step": "ask_intent",
+   "at": "2026-12-23T21:00:55.922+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "I’d like to book my yearly physical, please.",
+   "step": "ask_intent",
+   "at": "2026-12-23T21:01:02.617+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "What would you like the visit to be for?",
+   "step": "book_reason",
+   "at": "2026-12-23T21:01:07.363+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "It’s my yearly physical to keep driving the school bus.",
+   "step": "book_reason",
+   "at": "2026-12-23T21:01:11.556+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Which day of the week suits you best?",
+   "step": "find_slots",
+   "at": "2026-12-23T21:01:17.482+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Any day works, as long as it’s in the afternoon.",
+   "step": "find_slots",
+   "at": "2026-12-23T21:01:21.417+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "The two closest openings are Monday, December twenty eighth, at nine thirty or eleven in the morning. I know you need an afternoon; would you like me to look for other options?",
+   "step": "pick_slot",
+   "at": "2026-12-23T21:01:28.205+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Yes, please look for an afternoon opening.",
+   "step": "pick_slot",
+   "at": "2026-12-23T21:01:40.972+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "There’s an opening Monday, December twenty eighth, at one thirty in the afternoon. Would that work for you?",
+   "step": "pick_slot",
+   "at": "2026-12-23T21:01:45.532+00:00"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Yes, one thirty works for me.",
+   "step": "pick_slot",
+   "at": "2026-12-23T21:01:53.750+00:00"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Your appointment is booked for Monday, December twenty eighth, at one thirty in the afternoon, and a text confirmation will follow. Is there anything else I can help you with?",
+   "step": "confirm",
+   "at": "2026-12-23T21:01:57.661+00:00"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Yes, I’d like a separate visit for my left knee. It clicks and aches when I climb the bus steps.",
+   "step": "confirm",
+   "at": "2026-12-23T21:02:09.955+00:00"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Of course, Rochelle. Would you like to book a new appointment, reschedule or cancel one, or hear when your next appointment is?",
+   "step": "ask_intent",
+   "at": "2026-12-23T21:02:18.798+00:00"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "I’d like to book a new appointment for my knee.",
+   "step": "ask_intent",
+   "at": "2026-12-23T21:02:28.880+00:00"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "What would you like the visit to be for?",
+   "step": "book_reason",
+   "at": "2026-12-23T21:02:34.668+00:00"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "My left knee clicks and aches when I climb the bus steps.",
+   "step": "book_reason",
+   "at": "2026-12-23T21:02:39.154+00:00"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Which day of the week suits you best?",
+   "step": "find_slots",
+   "at": "2026-12-23T21:02:44.663+00:00"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Any day works, preferably in the afternoon.",
+   "step": "find_slots",
+   "at": "2026-12-23T21:02:48.060+00:00"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "The two closest openings are Monday, December twenty eighth, at nine thirty or eleven in the morning. Would either work, or would you like me to look for an afternoon?",
+   "step": "pick_slot",
+   "at": "2026-12-23T21:02:53.118+00:00"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "Please look for an afternoon.",
+   "step": "pick_slot",
+   "at": "2026-12-23T21:03:04.777+00:00"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "There are openings Wednesday, December thirtieth, at one thirty and two thirty in the afternoon. Which would you like?",
+   "step": "pick_slot",
+   "at": "2026-12-23T21:03:09.076+00:00"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "One thirty, please.",
+   "step": "pick_slot",
+   "at": "2026-12-23T21:03:16.771+00:00"
+  },
+  {
+   "seq": 27,
+   "role": "agent",
+   "text": "Your knee appointment is booked for Wednesday, December thirtieth, at one thirty in the afternoon, and a text confirmation will follow. Is there anything else I can help you with?",
+   "step": "confirm",
+   "at": "2026-12-23T21:03:20.264+00:00"
+  },
+  {
+   "seq": 28,
+   "role": "caller",
+   "text": "No, that’s everything. Thank you!",
+   "step": "confirm",
+   "at": "2026-12-23T21:03:31.468+00:00"
+  },
+  {
+   "seq": 29,
+   "role": "agent",
+   "text": "Thank you for calling Lakeside Family Clinic. Goodbye!",
+   "step": "goodbye",
+   "at": "2026-12-23T21:03:34.856+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-23T21:00:26.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T21:00:26.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-23T21:00:46.240+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T21:00:46.260+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Rochelle Dupree",
+     "date_of_birth": "1970-07-27"
+    }
+   },
+   "at": "2026-12-23T21:00:53.801+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2079",
+      "full_name": "Rochelle Dupree",
+      "first_name": "Rochelle",
+      "date_of_birth": "1970-07-27",
+      "phone": "312-555-0110",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-23T21:00:54.218+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Rochelle Dupree",
+     "date_of_birth": "1970-07-27"
+    },
+    "global": false
+   },
+   "at": "2026-12-23T21:00:54.238+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T21:00:54.258+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-23T21:01:05.881+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T21:01:05.901+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "Yearly physical for school bus driving"
+    },
+    "global": false
+   },
+   "at": "2026-12-23T21:01:15.691+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T21:01:15.711+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "any"
+    },
+    "global": false
+   },
+   "at": "2026-12-23T21:01:25.713+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T21:01:25.733+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "Yearly physical for school bus driving",
+     "preferred_day": "any"
+    }
+   },
+   "at": "2026-12-23T21:01:25.753+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-28-0930-park",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "09:30",
+       "spoken": "Monday, December 28 at 9:30 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-28-1100-grant",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "11:00",
+       "spoken": "Monday, December 28 at 11 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-28-1330-grant",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "13:30",
+       "spoken": "Monday, December 28 at 1:30 PM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-29-0900-grant",
+       "date": "2026-12-29",
+       "day": "Tuesday",
+       "time": "09:00",
+       "spoken": "Tuesday, December 29 at 9 AM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-23T21:01:26.369+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "Yearly physical for school bus driving",
+     "preferred_day": "any"
+    }
+   },
+   "at": "2026-12-23T21:01:43.981+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-28-0930-park",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "09:30",
+       "spoken": "Monday, December 28 at 9:30 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-28-1100-grant",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "11:00",
+       "spoken": "Monday, December 28 at 11 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-28-1330-grant",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "13:30",
+       "spoken": "Monday, December 28 at 1:30 PM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-29-0900-grant",
+       "date": "2026-12-29",
+       "day": "Tuesday",
+       "time": "09:00",
+       "spoken": "Tuesday, December 29 at 9 AM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-23T21:01:44.627+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-2079",
+     "slot_id": "slot-2026-12-28-1330-grant",
+     "reason": "Yearly physical for school bus driving"
+    }
+   },
+   "at": "2026-12-23T21:01:56.040+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-7401",
+      "date": "2026-12-28",
+      "day": "Monday",
+      "time": "13:30",
+      "spoken": "Monday, December 28 at 1:30 PM",
+      "provider": "Dr. Michael Grant",
+      "reason": "Yearly physical for school bus driving",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-23T21:01:56.426+00:00"
+  },
+  {
+   "seq": 21,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-7401",
+    "patient_id": "pat-2079",
+    "slot_id": "slot-2026-12-28-1330-grant",
+    "provider_id": "prov-grant",
+    "date": "2026-12-28",
+    "time": "13:30",
+    "reason": "Yearly physical for school bus driving"
+   },
+   "at": "2026-12-23T21:01:56.446+00:00"
+  },
+  {
+   "seq": 22,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Monday, December 28 at 1:30 PM"
+    },
+    "global": false
+   },
+   "at": "2026-12-23T21:01:56.466+00:00"
+  },
+  {
+   "seq": 23,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T21:01:56.486+00:00"
+  },
+  {
+   "seq": 24,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "ask_intent",
+    "function": "one_more_thing",
+    "transition_id": "tr_one_more",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-23T21:02:17.524+00:00"
+  },
+  {
+   "seq": 25,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T21:02:17.544+00:00"
+  },
+  {
+   "seq": 26,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-23T21:02:33.251+00:00"
+  },
+  {
+   "seq": 27,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T21:02:33.271+00:00"
+  },
+  {
+   "seq": 28,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "Left knee clicks and aches when climbing bus steps"
+    },
+    "global": false
+   },
+   "at": "2026-12-23T21:02:43.506+00:00"
+  },
+  {
+   "seq": 29,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T21:02:43.526+00:00"
+  },
+  {
+   "seq": 30,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "any"
+    },
+    "global": false
+   },
+   "at": "2026-12-23T21:02:50.942+00:00"
+  },
+  {
+   "seq": 31,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T21:02:50.962+00:00"
+  },
+  {
+   "seq": 32,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "Left knee clicks and aches when climbing bus steps",
+     "preferred_day": "any"
+    }
+   },
+   "at": "2026-12-23T21:02:50.982+00:00"
+  },
+  {
+   "seq": 33,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-28-0930-park",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "09:30",
+       "spoken": "Monday, December 28 at 9:30 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-28-1100-grant",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "11:00",
+       "spoken": "Monday, December 28 at 11 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-29-0900-grant",
+       "date": "2026-12-29",
+       "day": "Tuesday",
+       "time": "09:00",
+       "spoken": "Tuesday, December 29 at 9 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-29-1000-grant",
+       "date": "2026-12-29",
+       "day": "Tuesday",
+       "time": "10:00",
+       "spoken": "Tuesday, December 29 at 10 AM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-23T21:02:51.595+00:00"
+  },
+  {
+   "seq": 34,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "Left knee clicks and aches when climbing bus steps",
+     "preferred_day": "2026-12-30"
+    }
+   },
+   "at": "2026-12-23T21:03:07.012+00:00"
+  },
+  {
+   "seq": 35,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-30-1330-chen",
+       "date": "2026-12-30",
+       "day": "Wednesday",
+       "time": "13:30",
+       "spoken": "Wednesday, December 30 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-30-1430-park",
+       "date": "2026-12-30",
+       "day": "Wednesday",
+       "time": "14:30",
+       "spoken": "Wednesday, December 30 at 2:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-30-1530-grant",
+       "date": "2026-12-30",
+       "day": "Wednesday",
+       "time": "15:30",
+       "spoken": "Wednesday, December 30 at 3:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 3
+    }
+   },
+   "at": "2026-12-23T21:03:07.429+00:00"
+  },
+  {
+   "seq": 36,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-2079",
+     "slot_id": "slot-2026-12-30-1330-chen",
+     "reason": "Left knee clicks and aches when climbing bus steps"
+    }
+   },
+   "at": "2026-12-23T21:03:18.055+00:00"
+  },
+  {
+   "seq": 37,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-7402",
+      "date": "2026-12-30",
+      "day": "Wednesday",
+      "time": "13:30",
+      "spoken": "Wednesday, December 30 at 1:30 PM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "Left knee clicks and aches when climbing bus steps",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-23T21:03:18.652+00:00"
+  },
+  {
+   "seq": 38,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-7402",
+    "patient_id": "pat-2079",
+    "slot_id": "slot-2026-12-30-1330-chen",
+    "provider_id": "prov-chen",
+    "date": "2026-12-30",
+    "time": "13:30",
+    "reason": "Left knee clicks and aches when climbing bus steps"
+   },
+   "at": "2026-12-23T21:03:18.672+00:00"
+  },
+  {
+   "seq": 39,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Wednesday, December 30 at 1:30 PM"
+    },
+    "global": false
+   },
+   "at": "2026-12-23T21:03:18.692+00:00"
+  },
+  {
+   "seq": 40,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T21:03:18.712+00:00"
+  },
+  {
+   "seq": 41,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "goodbye",
+    "function": "all_done",
+    "transition_id": "tr_all_done",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-23T21:03:33.697+00:00"
+  },
+  {
+   "seq": 42,
+   "type": "step_entered",
+   "step": "goodbye",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-23T21:03:33.717+00:00"
+  },
+  {
+   "seq": 43,
+   "type": "call_ended",
+   "step": "goodbye",
+   "data": {
+    "outcome": "completed",
+    "end_step": "goodbye",
+    "duration_s": 192.7,
+    "collected": {
+     "full_name": "Rochelle Dupree",
+     "date_of_birth": "1970-07-27",
+     "reason": "Left knee clicks and aches when climbing bus steps",
+     "preferred_day": "any",
+     "slot": "Wednesday, December 30 at 1:30 PM"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm",
+     "goodbye"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-23T21:03:38.161+00:00"
+  }
+ ]
+}

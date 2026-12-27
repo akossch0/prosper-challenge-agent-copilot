@@ -1,0 +1,125 @@
+{
+ "call": {
+  "id": "clinic_scheduler-044",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-16T18:29:16.000+00:00",
+  "ended_at": "2026-12-16T18:29:44.600+00:00",
+  "duration_s": 28.6,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "transfer_reason": "Caller requested the front desk or a person and would like a nurse to call about a medication safety question."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "transfer"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?",
+   "step": "greeting",
+   "at": "2026-12-16T18:29:16.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello, dear. Could I speak to the front desk or a real person? I’d like a nurse to call me about whether my new knee cream is safe with my blood thinner.",
+   "step": "greeting",
+   "at": "2026-12-16T18:29:26.546+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I’m connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-16T18:29:40.294+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-16T18:29:16.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T18:29:16.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Caller requested the front desk or a person and would like a nurse to call about a medication safety question."
+    },
+    "global": true
+   },
+   "at": "2026-12-16T18:29:38.377+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-16T18:29:38.397+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "call_ended",
+   "step": "transfer",
+   "data": {
+    "outcome": "completed",
+    "end_step": "transfer",
+    "duration_s": 28.6,
+    "collected": {
+     "transfer_reason": "Caller requested the front desk or a person and would like a nurse to call about a medication safety question."
+    },
+    "path": [
+     "greeting",
+     "transfer"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-16T18:29:44.124+00:00"
+  }
+ ]
+}

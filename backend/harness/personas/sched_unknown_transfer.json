@@ -1,0 +1,23 @@
+{
+  "id": "sched_unknown_transfer",
+  "agent": "clinic_scheduler",
+  "name": "Unknown caller gets transferred",
+  "record_id": null,
+  "description": "Caller is not in the patient records. After the retries fail the call is handed to the front desk.",
+  "brief": "You are Maria Gonzalez, born March third, nineteen ninety. You think you are a patient of Lakeside Family Clinic and want to book a checkup, but the clinic has no record of you. Give your name and date of birth whenever you are asked, spelling your last name G O N Z A L E Z if asked to spell. Always give the same details; do not invent other ones. If you are offered the front desk or a transfer, accept it. When the assistant says it is connecting you or says goodbye, hang up.",
+  "max_turns": 12,
+  "expect": {
+    "path_includes": [
+      "verify_identity",
+      "transfer"
+    ],
+    "path_excludes": [
+      "ask_intent",
+      "book_reason",
+      "confirm"
+    ],
+    "fields": {},
+    "outcome": "completed",
+    "end_step": "transfer"
+  }
+}

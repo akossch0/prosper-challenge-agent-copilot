@@ -1,0 +1,155 @@
+{
+ "call": {
+  "id": "appointment_reminder-120",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Tom Becker",
+   "date_of_birth": "2001-03-17",
+   "appointment_date": "Wednesday, December 9",
+   "appointment_time": "3:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Thursday, December 10 at 10 AM",
+   "alt_slot_2": "Friday, December 11 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-03T15:07:03Z",
+  "ended_at": "2026-12-03T15:08:31.000Z",
+  "duration_s": 88.0,
+  "outcome": "completed",
+  "end_step": "voicemail",
+  "collected": {},
+  "persona": "Tom Becker's phone: a carrier call-screening assistant answers, asks what the call is about, then hands off to Tom's own rambling, curt voicemail greeting recorded in slightly non-native English (busy dad, mentions work, school runs and a truck he sold)",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Tom Becker. Am I speaking with Tom?",
+   "step": "right_party_check",
+   "at": "2026-12-03T15:07:03.900Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi. The person you're calling is using a screening service and will get a copy of this conversation. Go ahead and say your name and why you're calling.",
+   "step": "right_party_check",
+   "at": "2026-12-03T15:07:09.600Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hi there, this is Lakeside Family Clinic, calling for Tom Becker. Is Tom available to come to the phone?",
+   "step": "right_party_check",
+   "at": "2026-12-03T15:07:19.400Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Thanks. Stay on the line while I see if this person is available.",
+   "step": "right_party_check",
+   "at": "2026-12-03T15:07:26.800Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "Can you tell me more about what this is regarding?",
+   "step": "right_party_check",
+   "at": "2026-12-03T15:07:42.100Z"
+  },
+  {
+   "seq": 6,
+   "role": "agent",
+   "text": "I'm sorry, I can only share that with Tom himself. Could you let him know Lakeside Family Clinic is trying to reach him?",
+   "step": "right_party_check",
+   "at": "2026-12-03T15:07:46.300Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "Okay. Please hold.",
+   "step": "right_party_check",
+   "at": "2026-12-03T15:07:54.900Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Yeah hi, it's Tom. You got my phone but not me, I'm, uh, probably at work or I'm driving the kids somewhere, one of the two, it's always one of the two. If it's about the truck, it's sold already, sorry. Otherwise leave name and number, I call you back. Okay. Ciao.",
+   "step": "right_party_check",
+   "at": "2026-12-03T15:08:03.200Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic with a message for Tom Becker. Please call us back at three one two, five five five, zero one four eight. Thank you, goodbye.",
+   "step": "voicemail",
+   "at": "2026-12-03T15:08:20.900Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T15:07:03.200Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "voicemail",
+    "function": "voicemail_detected",
+    "transition_id": "tr_6080996b",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-03T15:08:19.700Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "voicemail",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-03T15:08:19.750Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-120",
+   "variant": {
+    "id": "call_screening_to_voicemail",
+    "description": "Call screening assistant or IVR-like greeting ('the person you are calling is using a screening service, state your name') answers; agent eventually treats it as voicemail. Longer right_party_check with odd caller turns.",
+    "path_hint": [
+     "right_party_check",
+     "voicemail"
+    ],
+    "weight": 0.02
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "busy and curt",
+    "age_group": "30s-40s working parent",
+    "speech_style": "rambling with tangents",
+    "english_proficiency": "fluent non-native",
+    "environment": "quiet home",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5005",
+   "started_at": "2026-12-03T15:07:03Z"
+  },
+  "defects": []
+ }
+}

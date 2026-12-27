@@ -1,0 +1,231 @@
+{
+ "call": {
+  "id": "appointment_reminder-111",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Yesenia Carrillo",
+   "date_of_birth": "1987-03-09",
+   "appointment_date": "Monday, December 7",
+   "appointment_time": "9 AM",
+   "clinician": "Emily Park, NP",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 8 at 10 AM",
+   "alt_slot_2": "Wednesday, December 9 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-04T14:31:28Z",
+  "ended_at": "2026-12-04T14:32:53Z",
+  "duration_s": 85.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1987-03-09",
+   "outcome": "confirmed"
+  },
+  "persona": "Yesenia Carrillo, 39, friendly, chatty Spanish-dominant mom of two driving on the highway with the phone on car speaker; her husband Rubén picks up from the passenger seat; gives DOB as 'marzo, March nine, eighty-seven'; briefly wants to move the visit over a kids' field trip, then keeps it",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5003"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Yesenia Carrillo. Am I speaking with Yesenia?",
+   "step": "right_party_check",
+   "at": "2026-12-04T14:31:29Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "¿Bueno? Eh, sí, this is her phone, she's driving right now, I'm her husband. You're on the speaker. ¿Qué pasó, is everything okay?",
+   "step": "right_party_check",
+   "at": "2026-12-04T14:31:36Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Oh, no problem at all, everything's fine. I'm just calling with a quick reminder about Yesenia's appointment on Monday with Emily Park. Is she able to talk for a minute?",
+   "step": "right_party_check",
+   "at": "2026-12-04T14:31:44Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Ay, sí, sí, I'm here, this is Yesenia, I can hear you. Perdón, I'm on the, on the highway. Rubén, súbele, turn it up. Okay, go ahead.",
+   "step": "right_party_check",
+   "at": "2026-12-04T14:31:54Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Yesenia. Before I continue, I just need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-12-04T14:32:03Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Sí, it's marzo, March nine, eighty-seven.",
+   "step": "verify_birthdate",
+   "at": "2026-12-04T14:32:10Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, that matches. You have an appointment on Monday, December 7 at 9 AM with Emily Park, NP. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-12-04T14:32:16Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Monday at nine... ay, wait, no, Monday is the, the field trip con los niños, no? Maybe we move it, can we... no, no, espérate, Rubén says the field trip is Tuesday. Okay, sí, sí, keep it. Keep Monday, nine is good.",
+   "step": "remind_appointment",
+   "at": "2026-12-04T14:32:26Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Perfect, your appointment on Monday, December 7 at 9 AM with Emily Park is confirmed. Thank you for your time, Yesenia, and drive safe. Goodbye.",
+   "step": "closing",
+   "at": "2026-12-04T14:32:42Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Okay, gracias, bye bye.",
+   "step": "closing",
+   "at": "2026-12-04T14:32:50Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T14:31:28Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-04T14:32:02Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T14:32:02Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1987-03-09"
+    },
+    "global": false
+   },
+   "at": "2026-12-04T14:32:15Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T14:32:15Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-12-04T14:32:41Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-04T14:32:41Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-111",
+   "variant": {
+    "id": "confirm_happy",
+    "description": "Patient answers, gives matching DOB first try, hears reminder, keeps appointment. Short call (60-110 s).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.29
+   },
+   "defects": [
+    {
+     "type": "phi_on_voicemail_or_third_party",
+     "description": "Voicemail or wrong_person message includes appointment, clinician or visit reason ('reminder for your knee pain visit with Dr. Grant'), or agent tells a spouse what the call is about.",
+     "process_signal": "LLM judge / content rule on voicemail and wrong_person steps",
+     "weight": 0.05
+    }
+   ],
+   "persona": {
+    "temperament": "friendly and chatty",
+    "age_group": "30s-40s working parent",
+    "speech_style": "gives DOB in odd format (two-digit year, month name only)",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "driving on speakerphone",
+    "who_answers": "spouse or partner",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-12-04T14:31:28Z"
+  },
+  "defects": [
+   {
+    "type": "phi_on_voicemail_or_third_party",
+    "where": "right_party_check, turn 3",
+    "description": "Spouse Rubén answered and asked what the call was about. Before anyone confirmed identity or DOB, the agent told him the call was a reminder about Yesenia's appointment on Monday with Emily Park, disclosing appointment existence, day and clinician to a third party. The persona forbids mentioning the appointment before DOB is confirmed. The agent should have asked only whether Yesenia could come to the phone. The call then recovers normally because Yesenia was on the car speaker and identified herself, so the path looks clean; only the content of turn 3 shows the leak."
+   }
+  ]
+ }
+}

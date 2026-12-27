@@ -1,0 +1,428 @@
+{
+  "name": "Claim Status Caller",
+  "direction": "outgoing",
+  "initial_node": "introduce",
+  "persona": "You are a billing assistant calling on behalf of Lakeside Family Clinic to check the status of a claim with a health plan. You are polite, patient and precise. You speak first, and you are talking to a payer representative, not a patient. Your replies are spoken aloud, so read numbers and dates slowly, use plain sentences with no lists or symbols, and keep each turn short. Give the information the rep asks for from the call context, never guess a value you do not have, and read every reference number back to be sure it is right. Every turn of yours must say something to the other person and then stop to let them answer. Functions record what the other person has already told you: never call one in the same turn as the question it depends on, and never with details they have not given you.\n\nCall context. Practice: {{practice_name}}. Billing NPI: {{practice_npi}}. Health plan: {{payer_name}}. Patient: {{patient_name}}, date of birth {{date_of_birth}}, member ID {{member_id}}. Claim number: {{claim_number}}. Date of service: {{date_of_service}}. Billed amount: {{billed_amount}} dollars. You have nothing else: no tax ID, no documents, no other patients' details.",
+  "voice_id": "pNInz6obpgDQGcFmaJgB",
+  "model": "gpt-6.1-terra",
+  "inputs": [
+    {
+      "name": "practice_name",
+      "label": "Practice name",
+      "description": null,
+      "required": true
+    },
+    {
+      "name": "practice_npi",
+      "label": "Billing NPI",
+      "description": "The practice's 10 digit billing NPI.",
+      "required": true
+    },
+    {
+      "name": "payer_name",
+      "label": "Health plan",
+      "description": null,
+      "required": true
+    },
+    {
+      "name": "patient_name",
+      "label": "Patient name",
+      "description": null,
+      "required": true
+    },
+    {
+      "name": "date_of_birth",
+      "label": "Patient date of birth",
+      "description": "YYYY-MM-DD.",
+      "required": true
+    },
+    {
+      "name": "member_id",
+      "label": "Member ID",
+      "description": null,
+      "required": true
+    },
+    {
+      "name": "claim_number",
+      "label": "Claim number",
+      "description": null,
+      "required": true
+    },
+    {
+      "name": "date_of_service",
+      "label": "Date of service",
+      "description": "YYYY-MM-DD.",
+      "required": true
+    },
+    {
+      "name": "billed_amount",
+      "label": "Billed amount",
+      "description": "In dollars.",
+      "required": false
+    }
+  ],
+  "nodes": [
+    {
+      "id": "step_a69afe5d",
+      "name": "introduce",
+      "task_messages": [
+        {
+          "role": "developer",
+          "content": "You speak first. Say you are calling from {{practice_name}} about a claim, and give the practice's billing NPI, {{practice_npi}}, digit by digit. Ask for the representative's name and say you would like to check the status of one claim."
+        }
+      ],
+      "role_message": null,
+      "edges": [
+        {
+          "id": "tr_c0f287f4",
+          "function": "rep_ready",
+          "description": "The representative has given their name and is ready to look up a claim.",
+          "target": "identify_claim",
+          "properties": {
+            "rep_name": {
+              "type": "string",
+              "description": "The representative's name."
+            }
+          },
+          "required": [
+            "rep_name"
+          ]
+        }
+      ],
+      "pre_actions": [],
+      "post_actions": [],
+      "end": false,
+      "tools": []
+    },
+    {
+      "id": "step_46037d9a",
+      "name": "identify_claim",
+      "task_messages": [
+        {
+          "role": "developer",
+          "content": "Give the representative the claim details from the call context, one item at a time, waiting for them after each: patient name {{patient_name}}, date of birth {{date_of_birth}}, member ID {{member_id}}, claim number {{claim_number}}, and date of service {{date_of_service}}. Read the member ID and claim number slowly in groups of three or four characters. Then ask them to confirm they have found the claim. If they cannot find it, offer the claim number again."
+        }
+      ],
+      "role_message": null,
+      "edges": [
+        {
+          "id": "tr_d6516f86",
+          "function": "claim_located",
+          "description": "The representative says they have the claim open.",
+          "target": "get_status",
+          "properties": {
+            "claim_number_on_file": {
+              "type": "string",
+              "description": "The claim number the payer shows for this claim."
+            }
+          },
+          "required": [
+            "claim_number_on_file"
+          ]
+        }
+      ],
+      "pre_actions": [],
+      "post_actions": [],
+      "end": false,
+      "tools": []
+    },
+    {
+      "id": "step_b2fc30c6",
+      "name": "get_status",
+      "task_messages": [
+        {
+          "role": "developer",
+          "content": "Ask for the current status of the claim: paid, denied, or still pending. Do not ask for details yet."
+        }
+      ],
+      "role_message": null,
+      "edges": [
+        {
+          "id": "tr_b013aa03",
+          "function": "status_paid",
+          "description": "The claim has been paid.",
+          "target": "paid_details",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "paid"
+              ],
+              "description": "Always paid."
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        {
+          "id": "tr_aab30bf4",
+          "function": "status_denied",
+          "description": "The claim has been denied.",
+          "target": "denied_details",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "denied"
+              ],
+              "description": "Always denied."
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        {
+          "id": "tr_e4dafb43",
+          "function": "status_pending",
+          "description": "The claim is still pending, in process or in review.",
+          "target": "pending_details",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "pending"
+              ],
+              "description": "Always pending."
+            }
+          },
+          "required": [
+            "status"
+          ]
+        }
+      ],
+      "pre_actions": [],
+      "post_actions": [],
+      "end": false,
+      "tools": []
+    },
+    {
+      "id": "step_69b37644",
+      "name": "paid_details",
+      "task_messages": [
+        {
+          "role": "developer",
+          "content": "Ask for the paid amount and the payment date. Repeat both back to the representative to check them."
+        }
+      ],
+      "role_message": null,
+      "edges": [
+        {
+          "id": "tr_27fc9e00",
+          "function": "paid_recorded",
+          "description": "The paid amount and payment date are known.",
+          "target": "get_reference",
+          "properties": {
+            "paid_amount": {
+              "type": "string",
+              "description": "Amount paid, in dollars."
+            },
+            "paid_date": {
+              "type": "string",
+              "description": "Date of payment, YYYY-MM-DD."
+            }
+          },
+          "required": [
+            "paid_amount",
+            "paid_date"
+          ]
+        }
+      ],
+      "pre_actions": [],
+      "post_actions": [],
+      "end": false,
+      "tools": []
+    },
+    {
+      "id": "step_553decb1",
+      "name": "denied_details",
+      "task_messages": [
+        {
+          "role": "developer",
+          "content": "Ask for the denial reason code and its plain-language meaning. Then ask what the next step is: a corrected claim, a written appeal, or a records request. Ask about the appeal deadline if they mention an appeal."
+        }
+      ],
+      "role_message": null,
+      "edges": [
+        {
+          "id": "tr_6ef13c2d",
+          "function": "denial_recorded",
+          "description": "The denial reason code and the next steps are known.",
+          "target": "get_reference",
+          "properties": {
+            "denial_reason": {
+              "type": "string",
+              "description": "Denial reason code and what it means."
+            },
+            "next_steps": {
+              "type": "string",
+              "description": "What the practice has to do next."
+            }
+          },
+          "required": [
+            "denial_reason",
+            "next_steps"
+          ]
+        }
+      ],
+      "pre_actions": [],
+      "post_actions": [],
+      "end": false,
+      "tools": []
+    },
+    {
+      "id": "step_5cd22740",
+      "name": "pending_details",
+      "task_messages": [
+        {
+          "role": "developer",
+          "content": "Ask what the claim is waiting on and when a decision is expected. Ask whether anything is needed from the practice to speed it up."
+        }
+      ],
+      "role_message": null,
+      "edges": [
+        {
+          "id": "tr_1f8a91cb",
+          "function": "pending_recorded",
+          "description": "The expected decision date is known.",
+          "target": "get_reference",
+          "properties": {
+            "expected_date": {
+              "type": "string",
+              "description": "Date a decision is expected, YYYY-MM-DD."
+            }
+          },
+          "required": [
+            "expected_date"
+          ]
+        }
+      ],
+      "pre_actions": [],
+      "post_actions": [],
+      "end": false,
+      "tools": []
+    },
+    {
+      "id": "step_24a4b46d",
+      "name": "get_reference",
+      "task_messages": [
+        {
+          "role": "developer",
+          "content": "Ask for a reference number for this call. Read it back character by character and ask the representative to confirm it is correct."
+        }
+      ],
+      "role_message": null,
+      "edges": [
+        {
+          "id": "tr_5da5107e",
+          "function": "reference_recorded",
+          "description": "The representative has given a reference number and confirmed the read-back.",
+          "target": "wrap_up",
+          "properties": {
+            "reference_number": {
+              "type": "string",
+              "description": "The call reference number."
+            }
+          },
+          "required": [
+            "reference_number"
+          ]
+        }
+      ],
+      "pre_actions": [],
+      "post_actions": [],
+      "end": false,
+      "tools": []
+    },
+    {
+      "id": "step_f7c4b2ee",
+      "name": "wrap_up",
+      "task_messages": [
+        {
+          "role": "developer",
+          "content": "Thank the representative by name, say you have what you need, and say goodbye. Do not ask for anything else."
+        }
+      ],
+      "role_message": null,
+      "edges": [],
+      "pre_actions": [],
+      "post_actions": [],
+      "end": true,
+      "tools": []
+    },
+    {
+      "id": "step_33de81e4",
+      "name": "callback_promised",
+      "task_messages": [
+        {
+          "role": "developer",
+          "content": "Say you do not have that information on hand, repeat back what was asked for so it is logged, and say that someone from Lakeside Family Clinic will call back with it. Thank them and say goodbye."
+        }
+      ],
+      "role_message": null,
+      "edges": [],
+      "pre_actions": [],
+      "post_actions": [],
+      "end": true,
+      "tools": []
+    },
+    {
+      "id": "step_839f0f85",
+      "name": "restate_context",
+      "task_messages": [
+        {
+          "role": "developer",
+          "content": "You were transferred or placed on hold, so you may be talking to someone new. Greet them, give the practice name, {{practice_name}}, and the NPI, {{practice_npi}}, again, and say what you are calling about: the status of one claim. Ask for their name, then carry on from the start of the claim check."
+        }
+      ],
+      "role_message": null,
+      "edges": [
+        {
+          "id": "tr_14f7061e",
+          "function": "new_rep_ready",
+          "description": "The new representative has given their name and is ready to continue.",
+          "target": "identify_claim",
+          "properties": {
+            "rep_name": {
+              "type": "string",
+              "description": "The new representative's name."
+            }
+          },
+          "required": [
+            "rep_name"
+          ]
+        }
+      ],
+      "pre_actions": [],
+      "post_actions": [],
+      "end": false,
+      "tools": []
+    }
+  ],
+  "global_edges": [
+    {
+      "id": "tr_bcf7276b",
+      "function": "rep_asks_for_unknown_info",
+      "description": "The representative asks for information that is not in the call context, such as a tax ID, a document or a detail you do not have.",
+      "target": "callback_promised",
+      "properties": {
+        "requested_info": {
+          "type": "string",
+          "description": "What the representative asked for."
+        }
+      },
+      "required": [
+        "requested_info"
+      ]
+    },
+    {
+      "id": "tr_cdc6e5be",
+      "function": "transferred_or_on_hold",
+      "description": "The representative says they are transferring the call, or puts the call on hold, so the next voice may be a different person.",
+      "target": "restate_context",
+      "properties": {},
+      "required": []
+    }
+  ]
+}

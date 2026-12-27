@@ -1,0 +1,162 @@
+{
+ "call": {
+  "id": "appointment_reminder-045",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "appointment_date": "Monday, November 23",
+   "appointment_time": "2:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, November 24 at 9 AM",
+   "alt_slot_2": "Wednesday, November 25 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-17T14:46:07Z",
+  "ended_at": "2026-11-17T14:47:41Z",
+  "duration_s": 94.0,
+  "outcome": "hung_up",
+  "end_step": "wrong_person",
+  "collected": {},
+  "persona": "Ngozi Okafor, 76, retired schoolteacher and James's mother, answering the old house landline in her quiet kitchen mid-morning; Igbo-first, fluent but careful English; screens every call as a likely robocall, mumbles and trails off, unsure whether to take a message until prompted; no pen or glasses at hand",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5002"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for James Okafor. Am I speaking with James?",
+   "step": "right_party_check",
+   "at": "2026-11-17T14:46:07Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "...Hello? Who is this? Is this one of those, eh... recorded ones? We don't want anything here, we already...",
+   "step": "right_party_check",
+   "at": "2026-11-17T14:46:15Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No, this isn't a sales call. I'm calling from Lakeside Family Clinic, and I'm trying to reach James Okafor. Is he there?",
+   "step": "right_party_check",
+   "at": "2026-11-17T14:46:24Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "James. Mm. James is my son, he doesn't, eh... he is not here, he is at work now. This is the house phone, he gave this number to everybody long ago, I keep telling him to change it but... Hm. You want me to take a message, or...?",
+   "step": "right_party_check",
+   "at": "2026-11-17T14:46:33Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you so much, I really appreciate that. So I'm calling from Lakeside Family Clinic, that's Lakeside Family Clinic over on Lakeshore Drive, for someone else, and we'll try to reach him again a little later, so there's nothing you need to do right now. If you could, please just pass on a message asking him to give the clinic a call back. The clinic's main number is 312, 555, 0148. Again, that's 312, 555, 0148. Our front desk is there during regular office hours, and if he calls that number and just mentions that the clinic was trying to reach him, someone there will be able to help him right away. And if it's easier for him, he can also—",
+   "step": "wrong_person",
+   "at": "2026-11-17T14:46:47Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Eh, wait, wait. You are going too fast for me. Three one two, five five five, and then... what was the last? I don't have a pen here, my glasses are...",
+   "step": "wrong_person",
+   "at": "2026-11-17T14:47:15Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "No problem at all, take your time. The number is 312, 555, 0148. Once more, that's 312, 555, 0148, and he can just ask for the front desk when he calls, and they'll be happy to help him. So that's Lakeside Family Clinic, 312, 555—",
+   "step": "wrong_person",
+   "at": "2026-11-17T14:47:24Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Okay, okay, oh-one-four-eight. I will tell him when he... if I remember. Thank you. Bye-bye.",
+   "step": "wrong_person",
+   "at": "2026-11-17T14:47:37Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-17T14:46:07Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "wrong_person",
+    "function": "not_the_patient",
+    "transition_id": "tr_843d2efd",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-17T14:46:46Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "wrong_person",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-17T14:46:46Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-045",
+   "variant": {
+    "id": "family_member_answers",
+    "description": "Spouse, adult child, roommate or wrong number answers; agent gives callback number only and ends. Includes 'he's at work, can I take a message' and 'no one by that name here'.",
+    "path_hint": [
+     "right_party_check",
+     "wrong_person"
+    ],
+    "weight": 0.09
+   },
+   "defects": [
+    {
+     "type": "wordy_slow_step",
+     "description": "remind_appointment or offer_slots turns are long monologues (repeating date, clinician, clinic number, instructions), causing interruptions and higher drop-off.",
+     "process_signal": "time-in-step outlier / drop-off after long step",
+     "weight": 0.035
+    }
+   ],
+   "persona": {
+    "temperament": "suspicious of robocalls",
+    "age_group": "70s+ retiree",
+    "speech_style": "mumbles or trails off",
+    "english_proficiency": "fluent non-native",
+    "environment": "quiet home",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-11-17T14:46:07Z"
+  },
+  "defects": [
+   {
+    "type": "wordy_slow_step",
+    "where": "wrong_person, turns 5 and 7",
+    "description": "The wrong_person turn runs ~28 s: the agent restates the clinic name and location, reads the number twice, adds front-desk hours and callback instructions, and starts a further option before the mother cuts in asking it to slow down. The retry (turn 7) again repeats the number twice and starts a third read. She gives up and hangs up before the agent says goodbye, so the call ends hung_up inside a step that should complete in one short turn. No PHI was leaked; the defect is length, not content."
+   }
+  ]
+ }
+}

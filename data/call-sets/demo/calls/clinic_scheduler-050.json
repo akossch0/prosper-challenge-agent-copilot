@@ -1,0 +1,448 @@
+{
+ "call": {
+  "id": "clinic_scheduler-050",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-16T20:16:12.000+00:00",
+  "ended_at": "2026-12-16T20:17:44.900+00:00",
+  "duration_s": 92.9,
+  "outcome": "hung_up",
+  "end_step": "pick_slot",
+  "collected": {
+   "full_name": "Elias Vang",
+   "date_of_birth": "2018-05-30",
+   "current_appointment": "Thursday, December 31, 2026 at 9:30 AM",
+   "preferred_day": "Tuesday"
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_reschedule",
+    "find_slots",
+    "pick_slot"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first; how can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-16T20:16:12.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, I'm calling about my son, Elias Vang. I was hoping to move his asthma follow-up to a Tuesday or Thursday because I thought it clashes with his school field trip.",
+   "step": "greeting",
+   "at": "2026-12-16T20:16:22.662+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "What is Elias’s date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-16T20:16:34.993+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "May thirtieth, twenty eighteen.",
+   "step": "verify_identity",
+   "at": "2026-12-16T20:16:38.463+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Hello, Elias. Would you like to book, reschedule, or cancel an appointment?",
+   "step": "ask_intent",
+   "at": "2026-12-16T20:16:41.674+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "I'd like to reschedule his appointment, please.",
+   "step": "ask_intent",
+   "at": "2026-12-16T20:16:47.135+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Elias’s next appointment is Thursday, December thirty first, at nine thirty in the morning. Is that the one you’d like to move?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-16T20:16:52.271+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Yes, that's the one.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-16T20:17:00.446+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Would Tuesday or Thursday suit Elias best?",
+   "step": "find_slots",
+   "at": "2026-12-16T20:17:03.282+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Either Tuesday or Thursday would work.",
+   "step": "find_slots",
+   "at": "2026-12-16T20:17:06.708+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "We have Tuesday, December twenty second, at one in the afternoon, or Tuesday, December twenty ninth, at eight thirty in the morning. Which would you prefer?",
+   "step": "pick_slot",
+   "at": "2026-12-16T20:17:10.736+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Sorry, one sec. I just checked the school note, and the trip is actually a different day, so I'd rather keep his original appointment.",
+   "step": "pick_slot",
+   "at": "2026-12-16T20:17:20.496+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Of course, we’ll leave his original appointment unchanged. Is there anything else I can help you with?",
+   "step": "pick_slot",
+   "at": "2026-12-16T20:17:31.845+00:00"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "No, thank you. That's all.",
+   "step": "pick_slot",
+   "at": "2026-12-16T20:17:39.102+00:00"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "You’re welcome. Goodbye.",
+   "step": "pick_slot",
+   "at": "2026-12-16T20:17:42.930+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-16T20:16:12.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T20:16:12.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-16T20:16:33.548+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T20:16:33.568+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Elias Vang",
+     "date_of_birth": "2018-05-30"
+    }
+   },
+   "at": "2026-12-16T20:16:40.089+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2080",
+      "full_name": "Elias Vang",
+      "first_name": "Elias",
+      "date_of_birth": "2018-05-30",
+      "phone": "773-555-0141",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-16T20:16:40.625+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Elias Vang",
+     "date_of_birth": "2018-05-30"
+    },
+    "global": false
+   },
+   "at": "2026-12-16T20:16:40.645+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T20:16:40.665+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_reschedule",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_e7d2a9f6",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-16T20:16:49.845+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T20:16:49.865+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "tool_call",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Elias Vang",
+     "date_of_birth": "2018-05-30"
+    }
+   },
+   "at": "2026-12-16T20:16:49.885+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "tool_result",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-2080",
+     "appointment": {
+      "appointment_id": "appt-7080",
+      "date": "2026-12-31",
+      "day": "Thursday",
+      "time": "09:30",
+      "spoken": "Thursday, December 31 at 9:30 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "asthma follow up",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-16T20:16:50.405+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "from": "find_existing_for_reschedule",
+    "to": "find_slots",
+    "function": "appointment_found",
+    "transition_id": "tr_e1bc064b",
+    "fields": {
+     "current_appointment": "Thursday, December 31, 2026 at 9:30 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-16T20:17:02.105+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T20:17:02.125+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Tuesday"
+    },
+    "global": false
+   },
+   "at": "2026-12-16T20:17:09.182+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T20:17:09.202+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Tuesday",
+     "reason": "asthma follow up"
+    }
+   },
+   "at": "2026-12-16T20:17:09.222+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-22-1300-grant",
+       "date": "2026-12-22",
+       "day": "Tuesday",
+       "time": "13:00",
+       "spoken": "Tuesday, December 22 at 1 PM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-29-0830-park",
+       "date": "2026-12-29",
+       "day": "Tuesday",
+       "time": "08:30",
+       "spoken": "Tuesday, December 29 at 8:30 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-29-0930-park",
+       "date": "2026-12-29",
+       "day": "Tuesday",
+       "time": "09:30",
+       "spoken": "Tuesday, December 29 at 9:30 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-29-1000-park",
+       "date": "2026-12-29",
+       "day": "Tuesday",
+       "time": "10:00",
+       "spoken": "Tuesday, December 29 at 10 AM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-16T20:17:09.791+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "call_ended",
+   "step": "pick_slot",
+   "data": {
+    "outcome": "hung_up",
+    "end_step": "pick_slot",
+    "duration_s": 92.9,
+    "collected": {
+     "full_name": "Elias Vang",
+     "date_of_birth": "2018-05-30",
+     "current_appointment": "Thursday, December 31, 2026 at 9:30 AM",
+     "preferred_day": "Tuesday"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "find_slots",
+     "pick_slot"
+    ],
+    "reason": "caller_hung_up"
+   },
+   "at": "2026-12-16T20:17:44.362+00:00"
+  }
+ ]
+}

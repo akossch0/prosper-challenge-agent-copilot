@@ -1,0 +1,328 @@
+{
+ "call": {
+  "id": "clinic_scheduler-122",
+  "agent": "clinic_scheduler",
+  "version_number": 3,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-22T18:18:29.000+00:00",
+  "ended_at": "2026-12-22T18:19:39.700+00:00",
+  "duration_s": 70.7,
+  "outcome": "completed",
+  "end_step": "goodbye",
+  "collected": {
+   "full_name": "Ruthanne Pilarski",
+   "date_of_birth": "1938-11-25"
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "tell_appointment",
+    "goodbye"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is the scheduling assistant at Lakeside Family Clinic. I’ll need to confirm who you are first, but how can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-22T18:18:29.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello, I forgot what day and time my appointment is. My daughter needs to know so she can drive me.",
+   "step": "greeting",
+   "at": "2026-12-22T18:18:39.477+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help with that. What is your full name?",
+   "step": "verify_identity",
+   "at": "2026-12-22T18:18:49.019+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Ruthanne Pilarski.",
+   "step": "verify_identity",
+   "at": "2026-12-22T18:18:53.363+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Ruthanne. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-22T18:18:55.532+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "November twenty-fifth, nineteen thirty-eight.",
+   "step": "verify_identity",
+   "at": "2026-12-22T18:19:00.071+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Hello, Ruthanne. Would you like to book, reschedule, cancel, or hear when your next appointment is?",
+   "step": "ask_intent",
+   "at": "2026-12-22T18:19:04.046+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "I want to hear when my next appointment is, please.",
+   "step": "ask_intent",
+   "at": "2026-12-22T18:19:11.063+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Your next appointment is Thursday, December thirty-first, at nine thirty in the morning with Emily Park, a nurse practitioner. Is there anything else I can help you with?",
+   "step": "tell_appointment",
+   "at": "2026-12-22T18:19:16.812+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Thursday, December thirty-first, at nine thirty in the morning. Thank you, that is all.",
+   "step": "tell_appointment",
+   "at": "2026-12-22T18:19:27.901+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "You’re welcome, Ruthanne. Thank you for calling Lakeside Family Clinic, and goodbye.",
+   "step": "goodbye",
+   "at": "2026-12-22T18:19:34.835+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-22T18:18:29.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T18:18:29.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-22T18:18:47.395+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T18:18:47.415+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Ruthanne Pilarski",
+     "date_of_birth": "1938-11-25"
+    }
+   },
+   "at": "2026-12-22T18:19:01.922+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2091",
+      "full_name": "Ruthanne Pilarski",
+      "first_name": "Ruthanne",
+      "date_of_birth": "1938-11-25",
+      "phone": "630-555-0154",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-22T18:19:02.205+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Ruthanne Pilarski",
+     "date_of_birth": "1938-11-25"
+    },
+    "global": false
+   },
+   "at": "2026-12-22T18:19:02.225+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T18:19:02.245+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "tell_appointment",
+    "function": "hear_appointment",
+    "transition_id": "tr_when_is_it",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-22T18:19:15.144+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "tell_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T18:19:15.164+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "tool_call",
+   "step": "tell_appointment",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Ruthanne Pilarski",
+     "date_of_birth": "1938-11-25"
+    }
+   },
+   "at": "2026-12-22T18:19:15.184+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "tool_result",
+   "step": "tell_appointment",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-2091",
+     "appointment": {
+      "appointment_id": "appt-7091",
+      "date": "2026-12-31",
+      "day": "Thursday",
+      "time": "09:30",
+      "spoken": "Thursday, December 31 at 9:30 AM",
+      "provider": "Emily Park, NP",
+      "reason": "swollen ankles check",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-22T18:19:15.610+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "tell_appointment",
+   "data": {
+    "from": "tell_appointment",
+    "to": "goodbye",
+    "function": "told_and_done",
+    "transition_id": "tr_told",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-22T18:19:33.067+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "goodbye",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-22T18:19:33.087+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "call_ended",
+   "step": "goodbye",
+   "data": {
+    "outcome": "completed",
+    "end_step": "goodbye",
+    "duration_s": 70.7,
+    "collected": {
+     "full_name": "Ruthanne Pilarski",
+     "date_of_birth": "1938-11-25"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "tell_appointment",
+     "goodbye"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-22T18:19:39.195+00:00"
+  }
+ ]
+}

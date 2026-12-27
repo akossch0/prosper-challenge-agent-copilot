@@ -1,0 +1,324 @@
+{
+ "call": {
+  "id": "clinic_scheduler-135",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-20T10:04:21Z",
+  "ended_at": "2026-11-20T10:05:37.300Z",
+  "duration_s": 76.3,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {},
+  "persona": "Halina Wrobel, 77, retired, Polish accent but fluent English; anxious, short sentences; minding her grandchildren, one crying in the background. Wants a check-up for herself but was never actually registered (her daughter's October registration call never produced a chart).",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first. How can I help you today?",
+   "step": "greeting",
+   "at": "2026-11-20T10:04:21.800Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello, yes. I want to make an appointment for a check-up, for me. Sorry for the noise, I have the grandchildren today.",
+   "step": "greeting",
+   "at": "2026-11-20T10:04:30.200Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "That's quite alright. Could I have your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-11-20T10:04:33.600Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Halina Wrobel.",
+   "step": "verify_identity",
+   "at": "2026-11-20T10:04:38.900Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Halina. And what is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-20T10:04:41.700Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Third of March, nineteen forty-nine. Kuba, quiet please, Babcia is on the phone. Sorry.",
+   "step": "verify_identity",
+   "at": "2026-11-20T10:04:47.400Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I'm sorry, I couldn't find a match with those details. Could you say your full name and date of birth again, and spell your last name for me?",
+   "step": "verify_identity",
+   "at": "2026-11-20T10:04:52.100Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Okay. Halina, H, A, L, I, N, A. Wrobel, W, R, O, B, E, L. March third, nineteen forty-nine.",
+   "step": "verify_identity",
+   "at": "2026-11-20T10:05:03.500Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you for spelling that. I'm still not finding a match. Could you give me your full name and date of birth one more time, the way the clinic might have it on file?",
+   "step": "verify_identity",
+   "at": "2026-11-20T10:05:08.900Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Oh. Maybe it is the long name, from the passport. Wrobel dash Nowak. N, O, W, A, K. Same birthday. My daughter called in October to register me with Doctor Park, I think.",
+   "step": "verify_identity",
+   "at": "2026-11-20T10:05:19.400Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Thank you. I'm sorry, I wasn't able to find a match with those details either. I can connect you to our front desk so they can help you with this. Would that be okay?",
+   "step": "verify_identity",
+   "at": "2026-11-20T10:05:25.000Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Yes. Yes, please, thank you.",
+   "step": "verify_identity",
+   "at": "2026-11-20T10:05:30.800Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I'm connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-11-20T10:05:33.900Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T10:04:21.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-20T10:04:31.000Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T10:04:31.200Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Halina Wrobel",
+     "date_of_birth": "1949-03-03"
+    }
+   },
+   "at": "2026-11-20T10:04:48.300Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-11-20T10:04:49.000Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-20T10:05:04.300Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T10:05:04.500Z"
+  },
+  {
+   "seq": 8,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Halina Wrobel",
+     "date_of_birth": "1949-03-03"
+    }
+   },
+   "at": "2026-11-20T10:05:04.900Z"
+  },
+  {
+   "seq": 9,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-11-20T10:05:05.600Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-20T10:05:20.200Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T10:05:20.400Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Halina Wrobel-Nowak",
+     "date_of_birth": "1949-03-03"
+    }
+   },
+   "at": "2026-11-20T10:05:20.800Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-11-20T10:05:21.500Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "transfer",
+    "function": "verification_failed",
+    "transition_id": "tr_1358a357",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-20T10:05:31.500Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-20T10:05:31.700Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-135",
+   "variant": {
+    "id": "verify_fail_transfer",
+    "description": "Two retries used, still no match (caller not a patient, or calling for a relative under own name), handed to front desk.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "verify_identity",
+     "verify_identity",
+     "transfer"
+    ],
+    "weight": 0.05
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "anxious",
+    "age_group": "senior",
+    "speech_style": "concise",
+    "english_proficiency": "fluent non-native accent",
+    "environment": "crying kids in background",
+    "intent_clarity": "clear from first sentence",
+    "caller_relationship": "the patient"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-11-20T10:04:21Z"
+  },
+  "defects": []
+ }
+}

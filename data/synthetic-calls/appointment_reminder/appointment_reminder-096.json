@@ -1,0 +1,138 @@
+{
+ "call": {
+  "id": "appointment_reminder-096",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "appointment_date": "Monday, November 23",
+   "appointment_time": "11 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, November 24 at 9 AM",
+   "alt_slot_2": "Wednesday, November 25 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-15T15:24:11Z",
+  "ended_at": "2026-11-15T15:26:05.000Z",
+  "duration_s": 113.0,
+  "outcome": "hung_up",
+  "end_step": "right_party_check",
+  "collected": {},
+  "persona": "Marisol Alvarez-Pena, 41, Linda's daughter and a dental office manager with two kids; Linda has no cell, so the clinic file lists Marisol's number. Her phone's call screener picks up first, then she answers on speaker while driving the kids to Sunday practice, switches between Spanish and English, jumps to worrying that a test result came back, and hangs up before saying who she is.",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5004"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Linda Alvarez. Am I speaking with Linda?",
+   "step": "right_party_check",
+   "at": "2026-11-15T15:24:12.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi. The person you're calling is using a screening service and will get a copy of this conversation. Go ahead and say your name and why you're calling.",
+   "step": "right_party_check",
+   "at": "2026-11-15T15:24:18.600Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hi there, this is Lakeside Family Clinic. I'm an automated assistant calling for Linda Alvarez. I'm only able to share the reason for the call with Linda herself, so if Linda is available, I'd love to speak with her. And if now isn't a good time, she can reach the clinic directly at 312-555-0148. Again, that's 312-555-0148. Thank you so much.",
+   "step": "right_party_check",
+   "at": "2026-11-15T15:24:29.300Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "¿Bueno? Hello? Sorry, hello, I'm, I'm driving, you're on the speaker. ¿Quién es? Who's calling?",
+   "step": "right_party_check",
+   "at": "2026-11-15T15:24:52.000Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Hi, thanks so much for picking up. This is Lakeside Family Clinic, and I'm an automated assistant calling on behalf of the clinic for Linda Alvarez. Before I go any further, I just need to make sure I'm speaking with Linda, because we keep these calls private and I can only share details with the patient herself. If now isn't a good time because you're driving, that's completely okay, you can always call the clinic back at 312-555-0148, that's three one two, five five five, zero one four eight, and anyone at the front desk can",
+   "step": "right_party_check",
+   "at": "2026-11-15T15:24:58.000Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Wait wait wait, ¿la clínica? Is something wrong? Did something come back, the, the... ay, perdón, hold on, this guy is merging, hold on.",
+   "step": "right_party_check",
+   "at": "2026-11-15T15:25:30.600Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I understand, and I'm sorry if this call is worrying. I'm not able to go into any details unless I'm speaking with Linda directly, since these calls are private. If it's easier, Linda can call us back at 312-555-0148 whenever it's convenient, that's 312-555-0148. Is this Linda I'm speaking with?",
+   "step": "right_party_check",
+   "at": "2026-11-15T15:25:38.800Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "No, no puedo, I can't write a number right now, the kids are... ¡Mateo, siéntate! Sorry. Mira, I'll call back later, okay? Okay. Bye.",
+   "step": "right_party_check",
+   "at": "2026-11-15T15:25:56.900Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-15T15:24:11.000Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-096",
+   "variant": {
+    "id": "hangup_at_greeting",
+    "description": "Caller hangs up during or right after greeting (assumes spam/robocall, busy driving). outcome hung_up, end_step right_party_check.",
+    "path_hint": [
+     "right_party_check"
+    ],
+    "weight": 0.04
+   },
+   "defects": [
+    {
+     "type": "wordy_slow_step",
+     "description": "remind_appointment or offer_slots turns are long monologues (repeating date, clinician, clinic number, instructions), causing interruptions and higher drop-off.",
+     "process_signal": "time-in-step outlier / drop-off after long step",
+     "weight": 0.035
+    }
+   ],
+   "persona": {
+    "temperament": "anxious about health",
+    "age_group": "30s-40s working parent",
+    "speech_style": "gives DOB in odd format (two-digit year, month name only)",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "driving on speakerphone",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-11-15T15:24:11Z"
+  },
+  "defects": [
+   {
+    "type": "wordy_slow_step",
+    "where": "right_party_check, turns 3, 5 and 7",
+    "description": "The agent turns into a long monologue at the greeting instead of at remind_appointment or offer_slots. To the call screener (turn 3) it gives the clinic number twice and adds a thank-you. When the human picks up (turn 5) it runs about 33 s, restating its automated status, the privacy rule, the driving caveat and the number in digit-by-digit form, and the caller cuts in before it asks whether this is Linda (the turn text ends mid-sentence). Turn 7 repeats the number twice more. Six readings of the number in total. Each turn is about 3 to 6 times the length of a normal right_party_check turn (step dwell about 113 s against a typical 10 to 20 s), and the caller, who is driving, hangs up right after the third long turn."
+   }
+  ]
+ }
+}

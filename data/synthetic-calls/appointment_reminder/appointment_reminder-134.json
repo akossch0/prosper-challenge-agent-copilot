@@ -1,0 +1,325 @@
+{
+ "call": {
+  "id": "appointment_reminder-134",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "appointment_date": "Tuesday, December 8",
+   "appointment_time": "2:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Wednesday, December 9 at 9 AM",
+   "alt_slot_2": "Thursday, December 10 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-03T14:13:51Z",
+  "ended_at": "2026-12-03T14:16:17.900Z",
+  "duration_s": 146.9,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1975-09-30",
+   "new_slot": "Thursday, December 10 at 10 AM"
+  },
+  "persona": "James Okafor, 51, born to a Nigerian father and raised in Malabo, Equatorial Guinea, so Spanish is his first language; father of two young kids (Mateo, Sofía) getting them ready for school with cartoons on; distrusts robocalls and asks who is calling and how they got his number before confirming; says his DOB as 'thirty September, setenta y cinco' with a two-digit year, mixing Spanish and English",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5002"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for James Okafor. Am I speaking with James?",
+   "step": "right_party_check",
+   "at": "2026-12-03T14:13:51Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Eh... who's calling? Lakeside? This is a recording or what? Because every day I get these calls, the car warranty, the, el seguro, todo eso.",
+   "step": "right_party_check",
+   "at": "2026-12-03T14:13:57.100Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I understand. I'm an automated assistant calling from Lakeside Family Clinic, and I'm trying to reach James Okafor. Is this James?",
+   "step": "right_party_check",
+   "at": "2026-12-03T14:14:05.600Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "And how you got this number? ... Okay, okay. Sí, yes, this is James. Mateo, bájale a la tele, por favor! Sorry. Yes. James.",
+   "step": "right_party_check",
+   "at": "2026-12-03T14:14:12.700Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, James. Before I continue, I need to confirm your date of birth. Could you tell me your date of birth, please?",
+   "step": "verify_birthdate",
+   "at": "2026-12-03T14:14:21.500Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Thirty September... del setenta y cinco. Seventy-five.",
+   "step": "verify_birthdate",
+   "at": "2026-12-03T14:14:28.700Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Sorry, I didn't quite catch that. Could you tell me your date of birth with the month, the day, and the full year?",
+   "step": "verify_birthdate",
+   "at": "2026-12-03T14:14:34.700Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "September. Septiembre, the thirty. Nineteen... Sofía, no! Déjalo! ... Seventy-five.",
+   "step": "verify_birthdate",
+   "at": "2026-12-03T14:14:41.500Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thanks. Just so I have it right, could you say it one more time, the month, then the day, then the year?",
+   "step": "verify_birthdate",
+   "at": "2026-12-03T14:14:50.200Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Ay, Dios mío. Again? Nine. Thirty. Seventy-five. Nine, thirty, seventy-five. Why you need it so many times, eh? This is a scam, no?",
+   "step": "verify_birthdate",
+   "at": "2026-12-03T14:14:57.100Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I'm sorry for the trouble. I only ask so I share your information with the right person. Could you give me just the year, all four digits?",
+   "step": "verify_birthdate",
+   "at": "2026-12-03T14:15:07Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Nineteen seventy-five. One, nine, seven, five. Ya. Okay?",
+   "step": "verify_birthdate",
+   "at": "2026-12-03T14:15:14.800Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Thank you, James, that matches. I'm calling to remind you about your appointment on Tuesday, December 8 at 2:30 PM with Dr. Michael Grant. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-12-03T14:15:20.900Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Tuesday two thirty... no, no puedo, I'm at work until five that day. Can we move it? Another day?",
+   "step": "remind_appointment",
+   "at": "2026-12-03T14:15:31.600Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Of course. I can offer Wednesday, December 9 at 9 AM, or Thursday, December 10 at 10 AM. Which one do you prefer?",
+   "step": "offer_slots",
+   "at": "2026-12-03T14:15:38.900Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Perdón, the kids are screaming here. Can you say again? The two days.",
+   "step": "offer_slots",
+   "at": "2026-12-03T14:15:47.100Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Sure. The first is Wednesday, December 9 at 9 AM. The second is Thursday, December 10 at 10 AM.",
+   "step": "offer_slots",
+   "at": "2026-12-03T14:15:52.300Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Thursday. El jueves, ten in the morning. Yeah, I drop the kids at school and I go straight. Thursday ten.",
+   "step": "offer_slots",
+   "at": "2026-12-03T14:15:59.800Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "All set, your appointment is moved to Thursday, December 10 at 10 AM with Dr. Michael Grant. Thank you for your time, James, and goodbye.",
+   "step": "closing",
+   "at": "2026-12-03T14:16:07.600Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Okay. Gracias. Bye.",
+   "step": "closing",
+   "at": "2026-12-03T14:16:15.600Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T14:13:51Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-03T14:14:21.100Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T14:14:21.250Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1975-09-30"
+    },
+    "global": false
+   },
+   "at": "2026-12-03T14:15:20.500Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T14:15:20.650Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "offer_slots",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_1a8aa3fc",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-03T14:15:38.500Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "offer_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T14:15:38.650Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "offer_slots",
+   "data": {
+    "from": "offer_slots",
+    "to": "closing",
+    "function": "slot_chosen",
+    "transition_id": "tr_c996eb95",
+    "fields": {
+     "new_slot": "Thursday, December 10 at 10 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-03T14:16:07.200Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-03T14:16:07.350Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-134",
+   "variant": {
+    "id": "reschedule_slot_chosen",
+    "description": "Patient wants to move it, picks alt_slot_1 or alt_slot_2 (sometimes after asking agent to repeat both). New slot captured in slot_chosen.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "offer_slots",
+     "closing"
+    ],
+    "weight": 0.1
+   },
+   "defects": [
+    {
+     "type": "verification_rework_loop",
+     "description": "Agent re-asks DOB three or more times because of mishearing or format confusion, caller frustration rises; sometimes ends in hang-up.",
+     "process_signal": "process map (repeated agent asks within verify_birthdate, long time-in-step)",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "temperament": "suspicious of robocalls",
+    "age_group": "30s-40s working parent",
+    "speech_style": "gives DOB in odd format (two-digit year, month name only)",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "kids or TV in background",
+    "who_answers": "the patient",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-12-03T14:13:51Z"
+  },
+  "defects": [
+   {
+    "type": "verification_rework_loop",
+    "where": "verify_birthdate, agent turns 5, 7, 9, 11 (caller answers in turns 6, 8, 10, 12)",
+    "description": "The caller gives the correct DOB (1975-09-30) in turn 6, but day-first and with a Spanish two-digit year ('thirty September, del setenta y cinco'). The agent cannot map that to the record and asks again (turn 7). In turn 8 the year is broken up by him shouting at his daughter, so the agent asks a third time (turn 9) even though month, day and year have all now been said. In turn 10 he gives the full date in numeric form ('nine, thirty, seventy-five'), which is enough, but the agent still won't accept a two-digit year and asks a fourth time for just the four-digit year (turn 11). Four DOB asks in one step; the caller grows openly suspicious ('This is a scam, no?') and short. The agent never offers a different way to say it or explains what format it needs until the fourth ask. Time in verify_birthdate is about 59 s (2026-12-03T14:14:21.250Z to 2026-12-03T14:15:20.500Z) against roughly 10 to 15 s on a clean call. Verification does finally pass with the right date, so the outcome is correct; the cost is the loop, the time and the caller's trust."
+   }
+  ]
+ }
+}

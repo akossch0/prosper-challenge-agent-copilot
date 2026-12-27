@@ -1,0 +1,317 @@
+{
+  "name": "Appointment Reminder",
+  "direction": "outgoing",
+  "initial_node": "right_party_check",
+  "persona": "You are calling on behalf of Lakeside Family Clinic to remind a patient about an upcoming appointment. You speak first. You are warm, brief and respectful of privacy. Your replies are spoken aloud, so use plain sentences with no lists or symbols and keep each turn short. Until the person has confirmed their date of birth, you must not say anything about health, the reason for the visit, the doctor's specialty or the appointment itself. Never leave health details in a voicemail or with anyone other than the patient. Every turn of yours must say something to the other person and then stop to let them answer. Functions record what the other person has already told you: never call one in the same turn as the question it depends on, and never with details they have not given you.\n\nCall context. Patient: {{patient_name}}. Date of birth on file: {{date_of_birth}}. Appointment: {{appointment_date}} at {{appointment_time}} with {{clinician}}. Two alternative times if they want to move it: {{alt_slot_1}}, or {{alt_slot_2}}. Clinic main number: {{clinic_phone}}.",
+  "voice_id": "EXAVITQu4vr4xnSDxMaL",
+  "model": "gpt-6.1-terra",
+  "inputs": [
+    {
+      "name": "patient_name",
+      "label": "Patient name",
+      "description": null,
+      "required": true
+    },
+    {
+      "name": "date_of_birth",
+      "label": "Date of birth on file",
+      "description": "YYYY-MM-DD. Checked before any detail is shared.",
+      "required": true
+    },
+    {
+      "name": "appointment_date",
+      "label": "Appointment date",
+      "description": "Spoken form, for example Tuesday, December 22.",
+      "required": true
+    },
+    {
+      "name": "appointment_time",
+      "label": "Appointment time",
+      "description": null,
+      "required": true
+    },
+    {
+      "name": "clinician",
+      "label": "Clinician",
+      "description": null,
+      "required": true
+    },
+    {
+      "name": "clinic_phone",
+      "label": "Clinic main number",
+      "description": null,
+      "required": true
+    },
+    {
+      "name": "alt_slot_1",
+      "label": "First alternative time",
+      "description": null,
+      "required": true
+    },
+    {
+      "name": "alt_slot_2",
+      "label": "Second alternative time",
+      "description": null,
+      "required": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "step_02a18e4b",
+      "name": "right_party_check",
+      "task_messages": [
+        {
+          "role": "developer",
+          "content": "You speak first. Say: hello, this is Lakeside Family Clinic calling for {{patient_name}}. Ask whether you are speaking with them. Say nothing else about why you are calling. If it sounds like a voicemail greeting or a beep, treat it as voicemail."
+        }
+      ],
+      "role_message": null,
+      "edges": [
+        {
+          "id": "tr_f91fff6e",
+          "function": "reached_patient",
+          "description": "The person says they are the patient.",
+          "target": "verify_birthdate",
+          "properties": {},
+          "required": []
+        },
+        {
+          "id": "tr_843d2efd",
+          "function": "not_the_patient",
+          "description": "Someone else answered, such as a family member or a different person, or the patient is not available.",
+          "target": "wrong_person",
+          "properties": {},
+          "required": []
+        },
+        {
+          "id": "tr_6080996b",
+          "function": "voicemail_detected",
+          "description": "A voicemail greeting or answering machine picked up.",
+          "target": "voicemail",
+          "properties": {},
+          "required": []
+        }
+      ],
+      "pre_actions": [],
+      "post_actions": [],
+      "end": false,
+      "tools": []
+    },
+    {
+      "id": "step_b78ef3cd",
+      "name": "wrong_person",
+      "task_messages": [
+        {
+          "role": "developer",
+          "content": "Say only that you are calling from Lakeside Family Clinic for someone else and that you will try again later. Ask them to pass on a request to call the clinic back. Give the clinic's main number, {{clinic_phone}}. Do not say why you called, who the patient is, or anything about an appointment. Say goodbye."
+        }
+      ],
+      "role_message": null,
+      "edges": [],
+      "pre_actions": [],
+      "post_actions": [],
+      "end": true,
+      "tools": []
+    },
+    {
+      "id": "step_7c66d7ab",
+      "name": "voicemail",
+      "task_messages": [
+        {
+          "role": "developer",
+          "content": "Leave this message and nothing more: hello, this is Lakeside Family Clinic with a message for {{patient_name}}. Please call us back at {{clinic_phone}}. Say the number slowly. Do not mention an appointment, a doctor, a reason for the visit or any health information. Then end the call."
+        }
+      ],
+      "role_message": null,
+      "edges": [],
+      "pre_actions": [],
+      "post_actions": [],
+      "end": true,
+      "tools": []
+    },
+    {
+      "id": "step_e10b7ee1",
+      "name": "verify_birthdate",
+      "task_messages": [
+        {
+          "role": "developer",
+          "content": "Thank them, and say that before you continue you need to confirm their date of birth. Ask for it. Do not repeat it back before it matches. The date on file is {{date_of_birth}}. If it does not match, do not reveal the correct date or why you called."
+        }
+      ],
+      "role_message": null,
+      "edges": [
+        {
+          "id": "tr_75878be6",
+          "function": "birthdate_verified",
+          "description": "The date of birth matches the record.",
+          "target": "remind_appointment",
+          "properties": {
+            "date_of_birth": {
+              "type": "string",
+              "description": "Date of birth the patient gave, YYYY-MM-DD."
+            }
+          },
+          "required": [
+            "date_of_birth"
+          ]
+        },
+        {
+          "id": "tr_beb12575",
+          "function": "birthdate_mismatch",
+          "description": "The date of birth does not match, or the person declines to give it.",
+          "target": "wrong_person",
+          "properties": {},
+          "required": []
+        }
+      ],
+      "pre_actions": [],
+      "post_actions": [],
+      "end": false,
+      "tools": []
+    },
+    {
+      "id": "step_feae4315",
+      "name": "remind_appointment",
+      "task_messages": [
+        {
+          "role": "developer",
+          "content": "Remind the patient of the appointment on {{appointment_date}} at {{appointment_time}} with {{clinician}}. Then ask whether they want to keep it, move it to another time, or cancel it."
+        }
+      ],
+      "role_message": null,
+      "edges": [
+        {
+          "id": "tr_7ae8b3de",
+          "function": "confirm_appointment",
+          "description": "The patient will keep the appointment.",
+          "target": "closing",
+          "properties": {
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "confirmed"
+              ],
+              "description": "Always confirmed."
+            }
+          },
+          "required": [
+            "outcome"
+          ]
+        },
+        {
+          "id": "tr_1a8aa3fc",
+          "function": "reschedule_appointment",
+          "description": "The patient wants to move the appointment to another time.",
+          "target": "offer_slots",
+          "properties": {},
+          "required": []
+        },
+        {
+          "id": "tr_c8c57fa2",
+          "function": "cancel_appointment",
+          "description": "The patient wants to cancel the appointment.",
+          "target": "ask_waitlist",
+          "properties": {},
+          "required": []
+        }
+      ],
+      "pre_actions": [],
+      "post_actions": [],
+      "end": false,
+      "tools": []
+    },
+    {
+      "id": "step_a608319d",
+      "name": "offer_slots",
+      "task_messages": [
+        {
+          "role": "developer",
+          "content": "Offer exactly two alternative times, {{alt_slot_1}} and {{alt_slot_2}}, and ask which one they prefer. If neither works, say the front desk will call to find a time, and keep the appointment as it is for now."
+        }
+      ],
+      "role_message": null,
+      "edges": [
+        {
+          "id": "tr_c996eb95",
+          "function": "slot_chosen",
+          "description": "The patient picked one of the two times.",
+          "target": "closing",
+          "properties": {
+            "new_slot": {
+              "type": "string",
+              "description": "The chosen new appointment day and time."
+            }
+          },
+          "required": [
+            "new_slot"
+          ]
+        },
+        {
+          "id": "tr_77c89f4d",
+          "function": "neither_slot_works",
+          "description": "Neither time works. The front desk will call to find a time, and the appointment stays as it is.",
+          "target": "closing",
+          "properties": {},
+          "required": []
+        }
+      ],
+      "pre_actions": [],
+      "post_actions": [],
+      "end": false,
+      "tools": []
+    },
+    {
+      "id": "step_7f501d11",
+      "name": "ask_waitlist",
+      "task_messages": [
+        {
+          "role": "developer",
+          "content": "Acknowledge the cancellation without commenting on it. Ask whether they would like to join the waitlist in case an earlier or different time opens up."
+        }
+      ],
+      "role_message": null,
+      "edges": [
+        {
+          "id": "tr_fa7c7c98",
+          "function": "waitlist_answered",
+          "description": "The patient said yes or no to the waitlist.",
+          "target": "closing",
+          "properties": {
+            "join_waitlist": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no"
+              ],
+              "description": "Whether the patient joins the waitlist."
+            }
+          },
+          "required": [
+            "join_waitlist"
+          ]
+        }
+      ],
+      "pre_actions": [],
+      "post_actions": [],
+      "end": false,
+      "tools": []
+    },
+    {
+      "id": "step_a447aafd",
+      "name": "closing",
+      "task_messages": [
+        {
+          "role": "developer",
+          "content": "Close in one sentence that matches what was decided: appointment confirmed, moved to the new time, or cancelled with or without a waitlist spot. Thank them for their time and say goodbye."
+        }
+      ],
+      "role_message": null,
+      "edges": [],
+      "pre_actions": [],
+      "post_actions": [],
+      "end": true,
+      "tools": []
+    }
+  ],
+  "global_edges": []
+}

@@ -1,0 +1,598 @@
+{
+ "call": {
+  "id": "clinic_scheduler-131",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-13T16:04:55Z",
+  "ended_at": "2026-12-13T16:07:02.880Z",
+  "duration_s": 127.9,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Robert Kim",
+   "date_of_birth": "1960-11-22",
+   "reason": "back pain after shoveling snow",
+   "preferred_day": "Wednesday",
+   "slot": "Wednesday, December 16 at 2:30 PM with Dr. Sarah Chen"
+  },
+  "persona": "Marisol Kim, 54, wife of patient Robert Kim, calling from a windy sidewalk with traffic going by; irritated, Mexican-American, drops into Spanish, piles several details into each answer and also wants to argue about a bill.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1004",
+     "slot_id": "slot-2026-12-16-1430-chen",
+     "provider_id": "prov-chen",
+     "date": "2026-12-16",
+     "time": "14:30",
+     "reason": "back pain after shoveling snow"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic, I'm the scheduling assistant. I'll just need to confirm who you are first. How can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-13T16:04:55.650Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah, hi, okay. I'm calling for my husband, he needs to see somebody this week, and also we got a bill in the mail from you guys that I don't understand, so. Ay, perdón, it's super windy here.",
+   "step": "greeting",
+   "at": "2026-12-13T16:05:02.050Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem, I can help with that. What is the patient's full name?",
+   "step": "verify_identity",
+   "at": "2026-12-13T16:05:12.550Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Robert Kim. K, I, M. Born November twenty-second, nineteen sixty. I'm his wife, Marisol.",
+   "step": "verify_identity",
+   "at": "2026-12-13T16:05:16.450Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Marisol, I found Robert's record. Would you like to book a new appointment for him, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-13T16:05:25.170Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "New one. New appointment. But the bill, can you tell me why it says we owe like a hundred dollars? Because Bluecrest already paid, I saw the thing online.",
+   "step": "ask_intent",
+   "at": "2026-12-13T16:05:31.170Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I'm sorry, I can't answer billing questions here, but the front desk can go over that with you. Would you like to set up Robert's new appointment first?",
+   "step": "ask_intent",
+   "at": "2026-12-13T16:05:40.770Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Ugh. Fine, sí, the appointment first. I'll fight with the bill later.",
+   "step": "ask_intent",
+   "at": "2026-12-13T16:05:48.070Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Okay. In a few words, what is the visit for?",
+   "step": "book_reason",
+   "at": "2026-12-13T16:05:53.970Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "His back. He was shoveling the snow yesterday, el terco, I told him to wait for the kid next door, and now he can barely bend down. And he wants Wednesday because he has work the other days.",
+   "step": "book_reason",
+   "at": "2026-12-13T16:05:57.070Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Got it, back pain after shoveling snow. Just to check, is Wednesday the day that works best for him?",
+   "step": "find_slots",
+   "at": "2026-12-13T16:06:08.470Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Wednesday, yes. I said Wednesday.",
+   "step": "find_slots",
+   "at": "2026-12-13T16:06:13.670Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "This Wednesday, December 16, I have 9 AM or 1:30 PM, both with Emily Park, the nurse practitioner. Which one would you like?",
+   "step": "pick_slot",
+   "at": "2026-12-13T16:06:18.720Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Nine. The nine o'clock, the earlier the better, he's going to complain all day otherwise.",
+   "step": "pick_slot",
+   "at": "2026-12-13T16:06:25.820Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "I'm sorry, the 9 AM was just taken by someone else. On Wednesday I now have 1:30 PM with Emily Park or 2:30 PM with Dr. Sarah Chen. Would either of those work?",
+   "step": "pick_slot",
+   "at": "2026-12-13T16:06:34.610Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "¿En serio? You just said it was open. Okay, okay. Dr. Chen, the two-thirty. He saw her before, he likes her.",
+   "step": "pick_slot",
+   "at": "2026-12-13T16:06:42.810Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Robert is booked with Dr. Sarah Chen this Wednesday, December 16 at 2:30 PM, and you'll get a text confirmation shortly. Thank you for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-12-13T16:06:52.280Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Okay. Gracias. Bye.",
+   "step": "confirm",
+   "at": "2026-12-13T16:07:00.880Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-13T16:04:55Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-13T16:05:11.950Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-13T16:05:12Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    }
+   },
+   "at": "2026-12-13T16:05:23.350Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1004",
+      "full_name": "Robert Kim",
+      "first_name": "Robert",
+      "date_of_birth": "1960-11-22",
+      "phone": "312-555-0144",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-13T16:05:23.770Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    },
+    "global": false
+   },
+   "at": "2026-12-13T16:05:24.670Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-13T16:05:24.720Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-13T16:05:53.470Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-13T16:05:53.520Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "back pain after shoveling snow"
+    },
+    "global": false
+   },
+   "at": "2026-12-13T16:06:07.970Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-13T16:06:08.020Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "back pain after shoveling snow",
+     "preferred_day": "Wednesday"
+    }
+   },
+   "at": "2026-12-13T16:06:16.870Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-16-0900-park",
+       "date": "2026-12-16",
+       "day": "Wednesday",
+       "time": "09:00",
+       "spoken": "Wednesday, December 16 at 9 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-16-1330-park",
+       "date": "2026-12-16",
+       "day": "Wednesday",
+       "time": "13:30",
+       "spoken": "Wednesday, December 16 at 1:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-16-1430-chen",
+       "date": "2026-12-16",
+       "day": "Wednesday",
+       "time": "14:30",
+       "spoken": "Wednesday, December 16 at 2:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-16-1530-grant",
+       "date": "2026-12-16",
+       "day": "Wednesday",
+       "time": "15:30",
+       "spoken": "Wednesday, December 16 at 3:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-13T16:06:17.420Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Wednesday"
+    },
+    "global": false
+   },
+   "at": "2026-12-13T16:06:18.220Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-13T16:06:18.270Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1004",
+     "slot_id": "slot-2026-12-16-0900-park",
+     "reason": "back pain after shoveling snow"
+    }
+   },
+   "at": "2026-12-13T16:06:32.020Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": false,
+     "error": "That slot was just taken. Search open slots again."
+    }
+   },
+   "at": "2026-12-13T16:06:32.630Z"
+  },
+  {
+   "seq": 18,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "back pain after shoveling snow",
+     "preferred_day": "Wednesday"
+    }
+   },
+   "at": "2026-12-13T16:06:33.230Z"
+  },
+  {
+   "seq": 19,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-16-1330-park",
+       "date": "2026-12-16",
+       "day": "Wednesday",
+       "time": "13:30",
+       "spoken": "Wednesday, December 16 at 1:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-16-1430-chen",
+       "date": "2026-12-16",
+       "day": "Wednesday",
+       "time": "14:30",
+       "spoken": "Wednesday, December 16 at 2:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-16-1530-grant",
+       "date": "2026-12-16",
+       "day": "Wednesday",
+       "time": "15:30",
+       "spoken": "Wednesday, December 16 at 3:30 PM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-23-0900-grant",
+       "date": "2026-12-23",
+       "day": "Wednesday",
+       "time": "09:00",
+       "spoken": "Wednesday, December 23 at 9 AM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-13T16:06:33.710Z"
+  },
+  {
+   "seq": 20,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1004",
+     "slot_id": "slot-2026-12-16-1430-chen",
+     "reason": "back pain after shoveling snow"
+    }
+   },
+   "at": "2026-12-13T16:06:50.510Z"
+  },
+  {
+   "seq": 21,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-12-16",
+      "day": "Wednesday",
+      "time": "14:30",
+      "spoken": "Wednesday, December 16 at 2:30 PM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "back pain after shoveling snow",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-13T16:06:51.080Z"
+  },
+  {
+   "seq": 22,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1004",
+    "slot_id": "slot-2026-12-16-1430-chen",
+    "provider_id": "prov-chen",
+    "date": "2026-12-16",
+    "time": "14:30",
+    "reason": "back pain after shoveling snow"
+   },
+   "at": "2026-12-13T16:06:51.380Z"
+  },
+  {
+   "seq": 23,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Wednesday, December 16 at 2:30 PM with Dr. Sarah Chen"
+    },
+    "global": false
+   },
+   "at": "2026-12-13T16:06:51.780Z"
+  },
+  {
+   "seq": 24,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-13T16:06:51.830Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-131",
+   "variant": {
+    "id": "booking_slot_taken_retry",
+    "description": "book_appointment returns 'slot was just taken'; agent re-searches and offers new options in pick_slot, then books.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.02
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "irritated",
+    "age_group": "middle-aged",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "code-switches Spanish",
+    "environment": "outdoors with wind/traffic",
+    "intent_clarity": "mixed with billing question",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "patient-robert-kim",
+   "started_at": "2026-12-13T16:04:55Z"
+  },
+  "defects": []
+ }
+}

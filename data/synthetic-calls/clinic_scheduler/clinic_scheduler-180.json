@@ -1,0 +1,347 @@
+{
+ "call": {
+  "id": "clinic_scheduler-180",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-29T13:33:45Z",
+  "ended_at": "2026-11-29T13:35:25.600Z",
+  "duration_s": 100.6,
+  "outcome": "hung_up",
+  "end_step": "ask_intent",
+  "collected": {
+   "full_name": "Priya Natarajan",
+   "date_of_birth": "1992-01-05"
+  },
+  "persona": "Meena Natarajan, 58, mother of patient Priya Natarajan and not a patient herself, walking along a busy street in the wind; anxious, short answers, opens vaguely with 'about my daughter's appointment' and is unsure she has the right office.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_cancel",
+    "ask_intent"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-11-29T13:33:46.200Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, sorry, it's really windy here. Is this, uh, Dr. Park's office? I'm calling about my daughter's appointment.",
+   "step": "greeting",
+   "at": "2026-11-29T13:33:54.800Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "This is Lakeside Family Clinic, and I can help with that. What is the patient's full name?",
+   "step": "verify_identity",
+   "at": "2026-11-29T13:34:03.300Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Priya Natarajan. N A T A R A J A N.",
+   "step": "verify_identity",
+   "at": "2026-11-29T13:34:07.900Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. And what is Priya's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-29T13:34:14.400Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "January fifth, ninety-two.",
+   "step": "verify_identity",
+   "at": "2026-11-29T13:34:18.000Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thanks. Just to confirm, that's January fifteenth, nineteen ninety-two?",
+   "step": "verify_identity",
+   "at": "2026-11-29T13:34:21.600Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "No, no, the fifth. Five. January five.",
+   "step": "verify_identity",
+   "at": "2026-11-29T13:34:26.900Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Sorry about that, the fifth. Thanks, I found Priya's record. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-29T13:34:30.600Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Cancel. She has the physical Tuesday, she can't make it, she's traveling for work.",
+   "step": "ask_intent",
+   "at": "2026-11-29T13:34:38.200Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I'm not seeing any upcoming appointment for Priya, so there's nothing to cancel right now. What would you like to do instead?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-11-29T13:34:47.000Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Nothing? Are you sure? It's Tuesday morning, nine o'clock. With, um, Park, I think. Emily Park.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-11-29T13:34:54.800Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I checked, and Priya's record doesn't show anything coming up, so it may have already been cancelled. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-29T13:35:04.500Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Oh. She probably did it on the app already. Okay. No, that's, that's fine, I'll just call her. Thank you.",
+   "step": "ask_intent",
+   "at": "2026-11-29T13:35:14.200Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "You're welcome. If she'd like to book something later, just give us a call and",
+   "step": "ask_intent",
+   "at": "2026-11-29T13:35:22.400Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T13:33:45.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-29T13:34:02.100Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T13:34:02.150Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    }
+   },
+   "at": "2026-11-29T13:34:28.400Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1003",
+      "full_name": "Priya Natarajan",
+      "first_name": "Priya",
+      "date_of_birth": "1992-01-05",
+      "phone": "312-555-0133",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-11-29T13:34:28.900Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    },
+    "global": false
+   },
+   "at": "2026-11-29T13:34:29.700Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T13:34:29.750Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_cancel",
+    "function": "cancel_appointment",
+    "transition_id": "tr_8a751a17",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-29T13:34:45.400Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T13:34:45.450Z"
+  },
+  {
+   "seq": 10,
+   "type": "tool_call",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    }
+   },
+   "at": "2026-11-29T13:34:45.900Z"
+  },
+  {
+   "seq": 11,
+   "type": "tool_result",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": false,
+     "patient_id": "pat-1003",
+     "message": "The patient has no upcoming appointment."
+    }
+   },
+   "at": "2026-11-29T13:34:46.300Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "from": "find_existing_for_cancel",
+    "to": "ask_intent",
+    "function": "no_appointment_to_cancel",
+    "transition_id": "tr_d84d57ac",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-29T13:35:03.600Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T13:35:03.650Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-180",
+   "variant": {
+    "id": "no_appt_cancel_loop",
+    "description": "Patient wants to cancel but nothing upcoming (already cancelled online or wrong clinic); back to ask_intent, then hangs up or books.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "ask_intent"
+    ],
+    "weight": 0.03
+   },
+   "defects": [
+    {
+     "type": "wrong_name_readback",
+     "description": "Agent greets by the wrong first name or reads back a misheard name/date (Dana vs Diana, May vs March) that the caller corrects or misses.",
+     "process_signal": "LLM judge",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "temperament": "anxious",
+    "age_group": "middle-aged",
+    "speech_style": "concise",
+    "english_proficiency": "native",
+    "environment": "outdoors with wind/traffic",
+    "intent_clarity": "vague ('about my appointment')",
+    "caller_relationship": "wrong number / not a patient"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-11-29T13:33:45Z"
+  },
+  "defects": [
+   {
+    "type": "wrong_name_readback",
+    "where": "verify_identity, turn 7 (caller corrects it in turn 8)",
+    "description": "Over wind noise the caller said 'January fifth, ninety-two'; the agent read it back as 'January fifteenth, nineteen ninety-two'. The caller caught it and corrected to the fifth, and the lookup then ran with the correct 1992-01-05. The spoken readback was not asked for by the step instructions; it is a mishearing that cost one correction turn, not a data error."
+   }
+  ]
+ }
+}

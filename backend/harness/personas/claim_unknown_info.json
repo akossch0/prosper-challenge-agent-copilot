@@ -1,0 +1,27 @@
+{
+  "id": "claim_unknown_info",
+  "agent": "claim_status_caller",
+  "name": "Rep needs info the agent lacks",
+  "record_id": "claim-nf2026-120377",
+  "description": "Rep asks for the practice's tax ID, which the agent does not have, so it promises a callback.",
+  "brief": "You are Devon, a claims representative at {{record.fields.payer_name}}. A clinic is calling you about a claim. Give your first name when asked. Let them read you the claim details. Once they have given the claim number, say that before you can share anything about the claim you need the practice's tax ID number. Insist on the tax ID; do not give the claim status without it. If they cannot give it, say that is fine and give callback reference {{record.facts.reference_number}} if they ask for one. When they say goodbye, say goodbye and hang up.",
+  "max_turns": 12,
+  "expect": {
+    "path_includes": [
+      "introduce",
+      "identify_claim",
+      "callback_promised"
+    ],
+    "path_excludes": [
+      "paid_details",
+      "denied_details",
+      "pending_details",
+      "wrap_up"
+    ],
+    "fields": {
+      "requested_info": "tax"
+    },
+    "outcome": "completed",
+    "end_step": "callback_promised"
+  }
+}

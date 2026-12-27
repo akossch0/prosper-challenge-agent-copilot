@@ -19,11 +19,12 @@ dist/
 venv/
 env/
 
-# ---- Node / frontend (Phase 1 UI later) ----
+# ---- Node / frontend ----
 node_modules/
-.next/
-dist/
+*.tsbuildinfo
 *.log
+frontend/test-results/
+frontend/playwright-report/
 
 # ---- OS / editor ----
 .DS_Store
@@ -31,3 +32,11 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# ---- Backend runtime data (SQLite, harness evidence) ----
+backend/data/
+backend/evidence/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm

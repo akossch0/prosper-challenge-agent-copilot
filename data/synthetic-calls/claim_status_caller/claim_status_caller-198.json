@@ -1,0 +1,298 @@
+{
+ "call": {
+  "id": "claim_status_caller-198",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Bluecrest Health",
+   "patient_name": "Robert Kim",
+   "date_of_birth": "1960-11-22",
+   "member_id": "BCH20984417",
+   "claim_number": "BC-7720-40288",
+   "date_of_service": "2026-10-04",
+   "billed_amount": "410.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-25T10:57:44Z",
+  "ended_at": "2026-11-25T11:02:21.800Z",
+  "duration_s": 277.8,
+  "outcome": "completed",
+  "end_step": "callback_promised",
+  "collected": {
+   "rep_name": "Maricel",
+   "requested_info": "The rendering provider's individual NPI (the doctor who saw the patient, not the practice billing NPI), to verify the provider before the rep will release claim information"
+  },
+  "persona": "Maricel, a friendly, chatty Bluecrest member-services rep at an offshore call center in the Philippines, strong accent with Tagalog fillers (po, lang, ha), speaks slowly and deliberately and writes down every digit; the clinic's call landed in the wrong queue, so her member-side screen takes over a minute to pull provider claim history, and her only verification is the rendering provider's NPI.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, good morning, this is an automated billing assistant calling on behalf of Lakeside Family Clinic about a claim, our billing NPI is one two three four five six seven eight nine three, could I please get your name, and I'd like to check the status of one claim today for one of our patients.",
+   "step": "introduce",
+   "at": "2026-11-25T10:57:45.200Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Good morning po, thank you for calling Bluecrest Health member services, my name is Maricel. Um... you are calling from a clinic, sir? Okay. Okay. Can you say again the NPI for me, slowly please?",
+   "step": "introduce",
+   "at": "2026-11-25T10:57:54.400Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Of course. The billing NPI is one two three, four five six, seven eight nine, three.",
+   "step": "introduce",
+   "at": "2026-11-25T10:58:05.000Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "One two three... four five six... seven eight nine... three. Okay, I have it written. So this line is for the members, ha, but it's okay, I will try to help you. Go ahead with the claim.",
+   "step": "introduce",
+   "at": "2026-11-25T10:58:11.400Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Maricel. The patient is Robert Kim, date of birth November twenty-second, nineteen sixty, member ID B C H two zero nine eight four four one seven, and the claim number is B C seven seven two zero four zero two eight eight, date of service October fourth, twenty twenty-six. Are you able to pull that up, and can you tell me if it's paid, denied or still pending?",
+   "step": "identify_claim",
+   "at": "2026-11-25T10:58:22.500Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Okay, wait, wait lang, sir. Slowly. Robert... Kim. The birthday is November twenty-two, nineteen sixty, yes? Then the member ID, I did not catch it. B C H, two zero... and then?",
+   "step": "identify_claim",
+   "at": "2026-11-25T10:58:32.400Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Yes, November twenty-second, nineteen sixty. The member ID is B C H two zero nine eight four four one seven.",
+   "step": "identify_claim",
+   "at": "2026-11-25T10:58:43.200Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "B C H, two zero nine eight... four, four... Sorry ha, one more time. After the eight, what is it?",
+   "step": "identify_claim",
+   "at": "2026-11-25T10:58:50.400Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Sure. After the eight it's four four one seven. So the full member ID is B C H, two zero nine eight, four four one seven.",
+   "step": "identify_claim",
+   "at": "2026-11-25T10:58:59.500Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "B C H two zero nine eight four four one seven. Okay, there. Robert Kim, I have the member. Ay, same name with my tito, he is also Robert. Okay, okay. And the claim number, sir, one more time?",
+   "step": "identify_claim",
+   "at": "2026-11-25T10:59:06.400Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "The claim number is B C seven seven two zero four zero two eight eight, the date of service is October fourth, twenty twenty-six, and once you have it open could you let me know the status and whether there's anything the practice needs to send over?",
+   "step": "identify_claim",
+   "at": "2026-11-25T10:59:17.400Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "B C... seven seven two zero... and then? Sorry, you are very fast, the line is very clear but you are, ah, you are too fast for me.",
+   "step": "identify_claim",
+   "at": "2026-11-25T10:59:26.700Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "My apologies. B C, seven seven two zero, four zero two eight eight. And the date of service is October fourth.",
+   "step": "identify_claim",
+   "at": "2026-11-25T10:59:36.300Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Four zero two eight eight. October four. Okay. I will pull the claims history for Mr. Kim, ha. My screen here is for the member side so it is slow to open the provider claims. One moment lang, don't hang up.",
+   "step": "identify_claim",
+   "at": "2026-11-25T10:59:43.600Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Sure, I'll stay on the line.",
+   "step": "identify_claim",
+   "at": "2026-11-25T10:59:54.300Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Hello sir, you are still there? Thank you for waiting. So it is loading, I see many claims for Mr. Kim. But before I can give claim information to a provider office, I need to verify. Can you give me the NPI of the rendering provider? The doctor who saw the patient. Not the clinic one, the doctor's own NPI.",
+   "step": "identify_claim",
+   "at": "2026-11-25T11:01:18.000Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "I'm sorry, I don't have the rendering provider's individual NPI on hand, I only have the practice billing NPI, so just so it's logged, you need the rendering provider's NPI before you can release anything on claim B C seven seven two zero four zero two eight eight, someone from Lakeside Family Clinic will call back with it, and do you have a callback reference number for this call?",
+   "step": "callback_promised",
+   "at": "2026-11-25T11:01:29.700Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Ah, okay, okay, no problem, sir. And also ha, for provider claims it's better you call the provider services line, not this one, this is member services. They will ask also the doctor NPI or the tax ID. Wait, I will give you the reference for this call.",
+   "step": "callback_promised",
+   "at": "2026-11-25T11:01:39.500Z"
+  },
+  {
+   "seq": 19,
+   "role": "caller",
+   "text": "Okay. It is M S... one one two five... zero four four seven.",
+   "step": "callback_promised",
+   "at": "2026-11-25T11:01:52.900Z"
+  },
+  {
+   "seq": 20,
+   "role": "agent",
+   "text": "Thank you. M, S, one one two five, zero four four seven. Is that correct?",
+   "step": "callback_promised",
+   "at": "2026-11-25T11:02:00.100Z"
+  },
+  {
+   "seq": 21,
+   "role": "caller",
+   "text": "Yes, correct. M S one one two five zero four four seven.",
+   "step": "callback_promised",
+   "at": "2026-11-25T11:02:05.600Z"
+  },
+  {
+   "seq": 22,
+   "role": "agent",
+   "text": "Thank you, Maricel. Someone from Lakeside Family Clinic will call back through provider services with the rendering provider's NPI. Have a good day, goodbye.",
+   "step": "callback_promised",
+   "at": "2026-11-25T11:02:10.500Z"
+  },
+  {
+   "seq": 23,
+   "role": "caller",
+   "text": "You're welcome po, thank you for calling Bluecrest, have a blessed day. Bye-bye.",
+   "step": "callback_promised",
+   "at": "2026-11-25T11:02:17.300Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T10:57:44.100Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Maricel"
+    },
+    "global": false
+   },
+   "at": "2026-11-25T10:58:21.200Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T10:58:21.300Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "callback_promised",
+    "function": "rep_asks_for_unknown_info",
+    "transition_id": "tr_bcf7276b",
+    "fields": {
+     "requested_info": "The rendering provider's individual NPI (the doctor who saw the patient, not the practice billing NPI), to verify the provider before the rep will release claim information"
+    },
+    "global": true
+   },
+   "at": "2026-11-25T11:01:28.300Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "callback_promised",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-25T11:01:28.400Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-198",
+   "variant": {
+    "id": "tax_id_callback",
+    "description": "Rep insists on the practice tax ID (or the rendering provider's NPI) for verification before discussing the claim; agent does not have it and promises a callback.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "callback_promised"
+    ],
+    "weight": 0.07
+   },
+   "defects": [
+    {
+     "type": "slow_wordy_turns",
+     "description": "Agent turns are long and dense: reads member ID and claim number fast without grouping, stacks several questions per turn; rep asks to repeat and identify_claim time doubles.",
+     "process_signal": "LLM judge",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "rep_temperament": "friendly and chatty",
+    "rep_experience": "general member services (wrong queue)",
+    "speech_style": "slow deliberate",
+    "english_accent": "offshore call center, strong accent",
+    "line_quality": "clean",
+    "verification_strictness": "minimal, NPI only",
+    "system_latency": "long hold to pull claim history"
+   },
+   "record_hint": "claim-bc-7720-40288",
+   "started_at": "2026-11-25T10:57:44Z"
+  },
+  "defects": [
+   {
+    "type": "slow_wordy_turns",
+    "where": "identify_claim, agent turns 5, 7 and 11 (also intro turn 1 and callback turn 17)",
+    "description": "Turn 1 crams the greeting, the NPI read as one unbroken run of ten digits and the name request into one sentence; the rep asks for the NPI again (turns 2 to 4). Turn 5 dumps patient name, DOB, member ID, claim number and date of service in one breath, reads BCH20984417 and BC-7720-40288 ungrouped, and stacks two questions, including asking for paid/denied/pending before the claim is even located (the step says one item at a time, IDs in groups of three or four). Turn 7 repeats the member ID still ungrouped, so the rep asks again (turn 8); only turn 9 groups it. Turn 11 again reads the claim number ungrouped and stacks a status plus 'anything to send' question; the rep asks to repeat (turn 12) and only turn 13 groups it. Turn 17 packs the apology, the read-back of what is needed, the callback promise and the reference request into one run-on turn. Net effect: four rep repeat requests and three extra exchanges; identify_claim runs 2026-11-25T10:58:21.300Z to 2026-11-25T11:01:28.300Z (about 3 min including an 81 s hold), versus roughly 50 s of talk time a grouped one-item-at-a-time readout would take before the hold."
+   }
+  ]
+ }
+}

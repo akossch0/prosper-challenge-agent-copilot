@@ -1,0 +1,94 @@
+{
+ "call": {
+  "id": "clinic_scheduler-131",
+  "agent": "clinic_scheduler",
+  "version_number": 3,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-23T17:45:37.000+00:00",
+  "ended_at": "2026-12-23T17:46:04.000+00:00",
+  "duration_s": 27.0,
+  "outcome": "hung_up",
+  "end_step": "greeting",
+  "collected": {},
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-23T17:45:37.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, I'm trying to reach Brightline Fiber to get internet hooked up at my new apartment. Oh, sorry, I have the wrong number.",
+   "step": "greeting",
+   "at": "2026-12-23T17:45:47.119+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem, you’ve reached Lakeside Family Clinic. I hope you’re able to reach Brightline Fiber.",
+   "step": "greeting",
+   "at": "2026-12-23T17:45:57.715+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-23T17:45:37.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T17:45:37.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "call_ended",
+   "step": "greeting",
+   "data": {
+    "outcome": "hung_up",
+    "end_step": "greeting",
+    "duration_s": 27.0,
+    "collected": {},
+    "path": [
+     "greeting"
+    ],
+    "reason": "caller_hung_up"
+   },
+   "at": "2026-12-23T17:46:03.460+00:00"
+  }
+ ]
+}

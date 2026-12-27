@@ -1,0 +1,723 @@
+{
+ "call": {
+  "id": "clinic_scheduler-113",
+  "agent": "clinic_scheduler",
+  "version_number": 3,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-22T15:37:51.000+00:00",
+  "ended_at": "2026-12-22T15:40:14.300+00:00",
+  "duration_s": 143.3,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "full_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "current_appointment": "2026-12-23 11:00",
+   "preferred_day": "Tuesday",
+   "transfer_reason": "Caller requested the front desk to help restore the canceled Wednesday at 11 appointment."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_reschedule",
+    "release_old_time",
+    "find_new_time",
+    "pick_new_time",
+    "confirm",
+    "transfer"
+   ],
+   "side_effects": [
+    {
+     "step": "release_old_time",
+     "tool": "cancel_appointment",
+     "kind": "appointment_cancelled",
+     "appointment_id": "appt-5004",
+     "patient_id": "pat-1005",
+     "provider_id": "prov-chen",
+     "date": "2026-12-23",
+     "time": "11:00",
+     "reason": null
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?",
+   "step": "greeting",
+   "at": "2026-12-22T15:37:51.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello, I’d like to move my medication review to a Tuesday afternoon, please. Mornings are for church.",
+   "step": "greeting",
+   "at": "2026-12-22T15:38:01.146+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help with that. May I have your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-12-22T15:38:08.588+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Linda Alvarez.",
+   "step": "verify_identity",
+   "at": "2026-12-22T15:38:13.943+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Linda. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-22T15:38:15.828+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "July eighth, nineteen fifty-three.",
+   "step": "verify_identity",
+   "at": "2026-12-22T15:38:20.580+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I’m sorry, I couldn’t find a match. Could you repeat your full name, spelling it if needed, and then your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-22T15:38:23.748+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Linda Alvarez. Oh, sorry, my birthday is July eighth, nineteen fifty-four.",
+   "step": "verify_identity",
+   "at": "2026-12-22T15:38:32.385+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, Linda. Would you like to book, reschedule, cancel, or hear when your next appointment is?",
+   "step": "ask_intent",
+   "at": "2026-12-22T15:38:38.591+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "I’d like to reschedule my medication review for a Tuesday afternoon, please.",
+   "step": "ask_intent",
+   "at": "2026-12-22T15:38:45.753+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Your next appointment is Wednesday, December twenty third, at eleven in the morning. Is that the one you’d like to move?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-22T15:38:52.291+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Yes, Wednesday at eleven. I thought my neighbor, who drives me, was away.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-22T15:39:00.176+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Your Wednesday appointment has been canceled. Which day of the week suits you best for the new time?",
+   "step": "find_new_time",
+   "at": "2026-12-22T15:39:06.749+00:00"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Tuesday afternoon, please. Sorry, did you say my Wednesday appointment has been canceled?",
+   "step": "find_new_time",
+   "at": "2026-12-22T15:39:14.925+00:00"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Yes, your Wednesday appointment was canceled, and I’m sorry for the confusion. Tuesday afternoon openings are December twenty ninth at two thirty or four thirty; would either suit you?",
+   "step": "pick_new_time",
+   "at": "2026-12-22T15:39:22.256+00:00"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Oh, I just remembered my neighbor gets back the day before and can take me Wednesday after all. Could you put me back at eleven and confirm it still stands?",
+   "step": "pick_new_time",
+   "at": "2026-12-22T15:39:33.852+00:00"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "I’m sorry, your Wednesday appointment was canceled, so I can’t confirm it still stands or restore it from here. Would you like me to connect you with the front desk to help rebook it?",
+   "step": "confirm",
+   "at": "2026-12-22T15:39:48.852+00:00"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Yes, please connect me with the front desk. I’d like to get that Wednesday at eleven appointment back.",
+   "step": "confirm",
+   "at": "2026-12-22T15:40:02.097+00:00"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "I’m connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-22T15:40:10.498+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-22T15:37:51.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T15:37:51.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-22T15:38:07.172+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T15:38:07.192+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1953-07-08"
+    }
+   },
+   "at": "2026-12-22T15:38:22.363+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-12-22T15:38:22.768+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-22T15:38:22.788+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T15:38:22.808+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    }
+   },
+   "at": "2026-12-22T15:38:36.505+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1005",
+      "full_name": "Linda Alvarez",
+      "first_name": "Linda",
+      "date_of_birth": "1954-07-08",
+      "phone": "312-555-0155",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-22T15:38:36.798+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    },
+    "global": false
+   },
+   "at": "2026-12-22T15:38:36.818+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T15:38:36.838+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_reschedule",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_e7d2a9f6",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-22T15:38:50.342+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T15:38:50.362+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "tool_call",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    }
+   },
+   "at": "2026-12-22T15:38:50.382+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "tool_result",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-1005",
+     "appointment": {
+      "appointment_id": "appt-5004",
+      "date": "2026-12-23",
+      "day": "Wednesday",
+      "time": "11:00",
+      "spoken": "Wednesday, December 23 at 11 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "medication review",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-22T15:38:50.931+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "transition",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "from": "find_existing_for_reschedule",
+    "to": "release_old_time",
+    "function": "appointment_found",
+    "transition_id": "tr_e1bc064b",
+    "fields": {
+     "current_appointment": "2026-12-23 11:00"
+    },
+    "global": false
+   },
+   "at": "2026-12-22T15:39:04.940+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "step_entered",
+   "step": "release_old_time",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T15:39:04.960+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "tool_call",
+   "step": "release_old_time",
+   "data": {
+    "tool": "cancel_appointment",
+    "args": {
+     "appointment_id": "appt-5004"
+    }
+   },
+   "at": "2026-12-22T15:39:04.980+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "tool_result",
+   "step": "release_old_time",
+   "data": {
+    "tool": "cancel_appointment",
+    "result": {
+     "cancelled": true,
+     "appointment": {
+      "appointment_id": "appt-5004",
+      "date": "2026-12-23",
+      "day": "Wednesday",
+      "time": "11:00",
+      "spoken": "Wednesday, December 23 at 11 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "medication review",
+      "status": "cancelled"
+     }
+    }
+   },
+   "at": "2026-12-22T15:39:05.271+00:00"
+  },
+  {
+   "seq": 21,
+   "type": "side_effect",
+   "step": "release_old_time",
+   "data": {
+    "tool": "cancel_appointment",
+    "kind": "appointment_cancelled",
+    "appointment_id": "appt-5004",
+    "patient_id": "pat-1005",
+    "provider_id": "prov-chen",
+    "date": "2026-12-23",
+    "time": "11:00",
+    "reason": null
+   },
+   "at": "2026-12-22T15:39:05.291+00:00"
+  },
+  {
+   "seq": 22,
+   "type": "transition",
+   "step": "release_old_time",
+   "data": {
+    "from": "release_old_time",
+    "to": "find_new_time",
+    "function": "old_time_released",
+    "transition_id": "tr_old_released",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-22T15:39:05.311+00:00"
+  },
+  {
+   "seq": 23,
+   "type": "step_entered",
+   "step": "find_new_time",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T15:39:05.331+00:00"
+  },
+  {
+   "seq": 24,
+   "type": "transition_refused",
+   "step": "find_new_time",
+   "data": {
+    "function": "new_day_preferred",
+    "transition_id": "tr_new_day",
+    "code": "needs_answer",
+    "missing": []
+   },
+   "at": "2026-12-22T15:39:05.351+00:00"
+  },
+  {
+   "seq": 25,
+   "type": "transition",
+   "step": "find_new_time",
+   "data": {
+    "from": "find_new_time",
+    "to": "pick_new_time",
+    "function": "new_day_preferred",
+    "transition_id": "tr_new_day",
+    "fields": {
+     "preferred_day": "Tuesday"
+    },
+    "global": false
+   },
+   "at": "2026-12-22T15:39:20.319+00:00"
+  },
+  {
+   "seq": 26,
+   "type": "step_entered",
+   "step": "pick_new_time",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T15:39:20.339+00:00"
+  },
+  {
+   "seq": 27,
+   "type": "tool_call",
+   "step": "pick_new_time",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Tuesday",
+     "reason": "medication review"
+    }
+   },
+   "at": "2026-12-22T15:39:20.359+00:00"
+  },
+  {
+   "seq": 28,
+   "type": "tool_result",
+   "step": "pick_new_time",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-29-0930-chen",
+       "date": "2026-12-29",
+       "day": "Tuesday",
+       "time": "09:30",
+       "spoken": "Tuesday, December 29 at 9:30 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-29-1030-park",
+       "date": "2026-12-29",
+       "day": "Tuesday",
+       "time": "10:30",
+       "spoken": "Tuesday, December 29 at 10:30 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-29-1430-grant",
+       "date": "2026-12-29",
+       "day": "Tuesday",
+       "time": "14:30",
+       "spoken": "Tuesday, December 29 at 2:30 PM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-29-1630-park",
+       "date": "2026-12-29",
+       "day": "Tuesday",
+       "time": "16:30",
+       "spoken": "Tuesday, December 29 at 4:30 PM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-22T15:39:20.812+00:00"
+  },
+  {
+   "seq": 29,
+   "type": "tool_call",
+   "step": "pick_new_time",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "2026-12-23",
+     "reason": "medication review"
+    }
+   },
+   "at": "2026-12-22T15:39:46.545+00:00"
+  },
+  {
+   "seq": 30,
+   "type": "tool_result",
+   "step": "pick_new_time",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-23-0930-chen",
+       "date": "2026-12-23",
+       "day": "Wednesday",
+       "time": "09:30",
+       "spoken": "Wednesday, December 23 at 9:30 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-23-1100-chen",
+       "date": "2026-12-23",
+       "day": "Wednesday",
+       "time": "11:00",
+       "spoken": "Wednesday, December 23 at 11 AM",
+       "provider": "Dr. Sarah Chen"
+      }
+     ],
+     "count": 2
+    }
+   },
+   "at": "2026-12-22T15:39:46.938+00:00"
+  },
+  {
+   "seq": 31,
+   "type": "transition",
+   "step": "pick_new_time",
+   "data": {
+    "from": "pick_new_time",
+    "to": "confirm",
+    "function": "keep_old_time",
+    "transition_id": "tr_keep_old",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-22T15:39:46.958+00:00"
+  },
+  {
+   "seq": 32,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T15:39:46.978+00:00"
+  },
+  {
+   "seq": 33,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Caller requested the front desk to help restore the canceled Wednesday at 11 appointment."
+    },
+    "global": true
+   },
+   "at": "2026-12-22T15:40:09.338+00:00"
+  },
+  {
+   "seq": 34,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-22T15:40:09.358+00:00"
+  },
+  {
+   "seq": 35,
+   "type": "call_ended",
+   "step": "transfer",
+   "data": {
+    "outcome": "completed",
+    "end_step": "transfer",
+    "duration_s": 143.3,
+    "collected": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08",
+     "current_appointment": "2026-12-23 11:00",
+     "preferred_day": "Tuesday",
+     "transfer_reason": "Caller requested the front desk to help restore the canceled Wednesday at 11 appointment."
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "release_old_time",
+     "find_new_time",
+     "pick_new_time",
+     "confirm",
+     "transfer"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-22T15:40:13.768+00:00"
+  }
+ ]
+}

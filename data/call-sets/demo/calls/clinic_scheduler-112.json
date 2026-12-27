@@ -1,0 +1,125 @@
+{
+ "call": {
+  "id": "clinic_scheduler-112",
+  "agent": "clinic_scheduler",
+  "version_number": 3,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-22T15:33:43.000+00:00",
+  "ended_at": "2026-12-22T15:34:11.800+00:00",
+  "duration_s": 28.8,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "transfer_reason": "Caller requested the front desk to discuss a $140 bill and what insurance left unpaid."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "transfer"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?",
+   "step": "greeting",
+   "at": "2026-12-22T15:33:43.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello, I have a bill here for a hundred and forty dollars, and I thought my insurance covered it. Could I speak to someone at the front desk about what insurance left unpaid?",
+   "step": "greeting",
+   "at": "2026-12-22T15:33:53.588+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I’m connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-22T15:34:07.534+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-22T15:33:43.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T15:33:43.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Caller requested the front desk to discuss a $140 bill and what insurance left unpaid."
+    },
+    "global": true
+   },
+   "at": "2026-12-22T15:34:06.353+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-22T15:34:06.373+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "call_ended",
+   "step": "transfer",
+   "data": {
+    "outcome": "completed",
+    "end_step": "transfer",
+    "duration_s": 28.8,
+    "collected": {
+     "transfer_reason": "Caller requested the front desk to discuss a $140 bill and what insurance left unpaid."
+    },
+    "path": [
+     "greeting",
+     "transfer"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-22T15:34:11.332+00:00"
+  }
+ ]
+}

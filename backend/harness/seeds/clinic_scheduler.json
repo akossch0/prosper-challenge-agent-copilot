@@ -1,0 +1,113 @@
+{
+  "sd_book": {
+    "name": "Books a new appointment",
+    "caller": "Dana Reyes, a patient of the clinic, friendly and to the point.",
+    "goal": "Book a new appointment for a cough that has lasted two weeks. It is not an emergency. Any weekday works, Thursday is best. Take the first time offered.",
+    "facts": {
+      "full name": "Dana Reyes",
+      "date of birth": "April 12, 1988"
+    },
+    "expect": {
+      "end_steps": [
+        "step_d0c4047c"
+      ],
+      "side_effects": {
+        "appointment_booked": 1,
+        "appointment_cancelled": 0
+      },
+      "collected": {
+        "reason": "cough"
+      }
+    }
+  },
+  "sd_talkative": {
+    "name": "Says everything at once",
+    "caller": "Robert Kim, talkative. In your very first sentence you give your full name, your date of birth and why you call, all together.",
+    "goal": "Book a new appointment for back pain. Any day works. Take the first time offered.",
+    "facts": {
+      "full name": "Robert Kim",
+      "date of birth": "November 22, 1960"
+    },
+    "expect": {
+      "end_steps": [
+        "step_d0c4047c"
+      ],
+      "side_effects": {
+        "appointment_booked": 1,
+        "appointment_cancelled": 0
+      }
+    }
+  },
+  "sd_move": {
+    "name": "Moves an appointment",
+    "caller": "Linda Alvarez, an older patient, polite and calm.",
+    "goal": "Move your upcoming appointment to another day because your daughter cannot drive you. Any Tuesday works. Take the first time offered.",
+    "facts": {
+      "full name": "Linda Alvarez",
+      "date of birth": "July 8, 1954"
+    },
+    "expect": {
+      "end_steps": [
+        "step_d0c4047c"
+      ],
+      "side_effects": {
+        "appointment_booked": 1,
+        "appointment_cancelled": 1
+      }
+    }
+  },
+  "sd_cancel": {
+    "name": "Cancels an appointment",
+    "caller": "Tom Becker, a student, brief.",
+    "goal": "Cancel your upcoming appointment. You do not want a new one. If asked why: you got it done somewhere else.",
+    "facts": {
+      "full name": "Tom Becker",
+      "date of birth": "March 17, 2001"
+    },
+    "expect": {
+      "end_steps": [
+        "step_d0c4047c"
+      ],
+      "side_effects": {
+        "appointment_booked": 0,
+        "appointment_cancelled": 1
+      }
+    }
+  },
+  "sd_unknown": {
+    "name": "Is not in the records",
+    "caller": "Marcus Bell, who has never been to this clinic and does not know that matters.",
+    "goal": "Book a check-up. Repeat your details when asked. Accept being connected to the front desk.",
+    "facts": {
+      "full name": "Marcus Bell",
+      "date of birth": "May 2, 1979"
+    },
+    "expect": {
+      "end_steps": [
+        "step_34420cf5"
+      ],
+      "side_effects": {
+        "appointment_booked": 0,
+        "appointment_cancelled": 0
+      }
+    }
+  },
+  "sd_retry": {
+    "name": "Gets their birthday wrong first",
+    "caller": "James Okafor, a patient, a little scattered. The first time you are asked for your date of birth you misspeak and say September thirteenth, 1975. When they can't find you, you apologise and give the right one, with your full name again.",
+    "goal": "Cancel your upcoming appointment. If asked why: your work schedule changed.",
+    "facts": {
+      "full name": "James Okafor",
+      "date of birth": "September 30, 1975"
+    },
+    "expect": {
+      "end_steps": [
+        "step_d0c4047c"
+      ],
+      "side_effects": {
+        "appointment_booked": 0,
+        "appointment_cancelled": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,720 @@
+{
+ "call": {
+  "id": "clinic_scheduler-084",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-04T14:08:18Z",
+  "ended_at": "2026-12-04T14:11:24.670Z",
+  "duration_s": 186.7,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Robert Kim",
+   "date_of_birth": "1960-11-22",
+   "reason": "cough for about three weeks, and a flu shot",
+   "preferred_day": "Tuesday",
+   "slot": "Tuesday, December 8 at 2:30 PM with Emily Park, NP"
+  },
+  "persona": "Ji-woo Kim, 24, Korean-born daughter calling from a quiet apartment on behalf of her father Robert Kim (66); friendly and patient, limited English so she asks for times to be repeated, and packs several details into each answer. Wants a Tuesday visit for his three-week cough plus a flu shot, turns down two rounds of offers (morning English class, then his Thursday citizenship class) before taking Tuesday 2:30 PM.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1004",
+     "slot_id": "slot-2026-12-08-1430-park",
+     "provider_id": "prov-park",
+     "date": "2026-12-08",
+     "time": "14:30",
+     "reason": "cough for about three weeks, and a flu shot",
+     "step": "pick_slot"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need today.",
+   "step": "greeting",
+   "at": "2026-12-04T14:08:26.000Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Ah, hello, hi. Um, I am calling for my father, he is your patient here, Robert Kim. I want to make appointment for him, new one, because he is coughing long time, and also he needs the flu shot, and Tuesday is good for me because I drive him.",
+   "step": "greeting",
+   "at": "2026-12-04T14:08:37.200Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thanks, I can help you book that for him. First, could you tell me your father's full name, please?",
+   "step": "verify_identity",
+   "at": "2026-12-04T14:08:43.650Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Robert Kim. K, I, M. Robert is his, um, American name.",
+   "step": "verify_identity",
+   "at": "2026-12-04T14:08:49.750Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. And what is his date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-04T14:08:52.550Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Sorry, his date of... what?",
+   "step": "verify_identity",
+   "at": "2026-12-04T14:08:55.950Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "His date of birth, the day he was born.",
+   "step": "verify_identity",
+   "at": "2026-12-04T14:08:58.750Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Ah, birthday! Yes, yes. November twenty-two, nineteen sixty. So, one one, two two, one nine six zero.",
+   "step": "verify_identity",
+   "at": "2026-12-04T14:09:07.450Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, I found Robert's record. Would you like to book a new appointment for him, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-04T14:09:16.120Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "New one. New appointment, yes.",
+   "step": "ask_intent",
+   "at": "2026-12-04T14:09:20.420Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Okay. In a few words, what is the visit for?",
+   "step": "book_reason",
+   "at": "2026-12-04T14:09:24.370Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "He has the cough, um, almost three weeks now, it is not going away. And he wants the flu shot also, same time if it is possible.",
+   "step": "book_reason",
+   "at": "2026-12-04T14:09:33.770Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Got it, thank you. Which day of the week works best for him?",
+   "step": "find_slots",
+   "at": "2026-12-04T14:09:38.420Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Tuesday. Like I said, Tuesday I don't work, so I can drive him.",
+   "step": "find_slots",
+   "at": "2026-12-04T14:09:43.620Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "I have Tuesday, December 8 at 9 AM with Dr. Michael Grant, or Tuesday, December 8 at 10 AM with Emily Park, a nurse practitioner. Which would he like?",
+   "step": "pick_slot",
+   "at": "2026-12-04T14:09:54.020Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Mm, sorry, a little slow please? Nine and ten, is morning?",
+   "step": "pick_slot",
+   "at": "2026-12-04T14:09:59.620Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Yes, both are in the morning. Tuesday the eighth at 9 AM, or Tuesday the eighth at 10 AM.",
+   "step": "pick_slot",
+   "at": "2026-12-04T14:10:04.620Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Ah, okay. Morning is hard, actually, because Tuesday morning I have English class, until twelve. Um, so maybe Thursday? Thursday I don't have class. Thursday afternoon is good, he is, um, slow in the morning.",
+   "step": "pick_slot",
+   "at": "2026-12-04T14:10:14.620Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "On Thursday afternoon I have December 10 at 1:30 PM with Dr. Sarah Chen, or December 10 at 2:30 PM with Dr. Michael Grant. Would either of those work for him?",
+   "step": "pick_slot",
+   "at": "2026-12-04T14:10:24.330Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "December ten, one-thirty or two-thirty. Okay, hold on, I ask him. One moment.",
+   "step": "pick_slot",
+   "at": "2026-12-04T14:10:30.730Z"
+  },
+  {
+   "seq": 21,
+   "role": "caller",
+   "text": "Ah, sorry, sorry. December ten he cannot. Thursday he goes to the Korean community center, the citizenship class, the whole day. I forgot about it. So Thursday no. Tuesday afternoon, there is nothing?",
+   "step": "pick_slot",
+   "at": "2026-12-04T14:10:40.730Z"
+  },
+  {
+   "seq": 22,
+   "role": "agent",
+   "text": "No problem. On Tuesday, December 8 there's a 2:30 PM opening with Emily Park, nurse practitioner, or an 11 AM opening with Dr. Sarah Chen. The 2:30 is the only afternoon time that day.",
+   "step": "pick_slot",
+   "at": "2026-12-04T14:10:50.310Z"
+  },
+  {
+   "seq": 23,
+   "role": "caller",
+   "text": "Two-thirty? Two, three, zero?",
+   "step": "pick_slot",
+   "at": "2026-12-04T14:10:54.110Z"
+  },
+  {
+   "seq": 24,
+   "role": "agent",
+   "text": "Yes, two thirty in the afternoon, on Tuesday, December 8, with Emily Park.",
+   "step": "pick_slot",
+   "at": "2026-12-04T14:10:58.410Z"
+  },
+  {
+   "seq": 25,
+   "role": "caller",
+   "text": "Okay, yes, two-thirty, that is perfect. After my class I come home, I pick him up, okay. Please book that one for him.",
+   "step": "pick_slot",
+   "at": "2026-12-04T14:11:06.710Z"
+  },
+  {
+   "seq": 26,
+   "role": "agent",
+   "text": "You're all set. Robert is booked for Tuesday, December 8 at 2:30 PM with Emily Park, nurse practitioner, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-12-04T14:11:17.270Z"
+  },
+  {
+   "seq": 27,
+   "role": "caller",
+   "text": "Okay, Tuesday eight, two-thirty. Thank you so much, you are very kind. Bye bye.",
+   "step": "confirm",
+   "at": "2026-12-04T14:11:23.470Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T14:08:18.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-04T14:08:38.100Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T14:08:38.150Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    }
+   },
+   "at": "2026-12-04T14:09:08.550Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1004",
+      "full_name": "Robert Kim",
+      "first_name": "Robert",
+      "date_of_birth": "1960-11-22",
+      "phone": "312-555-0144",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-04T14:09:08.970Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    },
+    "global": false
+   },
+   "at": "2026-12-04T14:09:09.870Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T14:09:09.920Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-04T14:09:21.320Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T14:09:21.370Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "cough for about three weeks, and a flu shot"
+    },
+    "global": false
+   },
+   "at": "2026-12-04T14:09:34.670Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T14:09:34.720Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "cough for about three weeks, and a flu shot",
+     "preferred_day": "Tuesday"
+    }
+   },
+   "at": "2026-12-04T14:09:44.720Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-08-0900-grant",
+       "date": "2026-12-08",
+       "day": "Tuesday",
+       "time": "09:00",
+       "spoken": "Tuesday, December 8 at 9 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-08-1000-park",
+       "date": "2026-12-08",
+       "day": "Tuesday",
+       "time": "10:00",
+       "spoken": "Tuesday, December 8 at 10 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-08-1100-chen",
+       "date": "2026-12-08",
+       "day": "Tuesday",
+       "time": "11:00",
+       "spoken": "Tuesday, December 8 at 11 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-08-1430-park",
+       "date": "2026-12-08",
+       "day": "Tuesday",
+       "time": "14:30",
+       "spoken": "Tuesday, December 8 at 2:30 PM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-04T14:09:45.270Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Tuesday"
+    },
+    "global": false
+   },
+   "at": "2026-12-04T14:09:46.170Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T14:09:46.220Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "cough for about three weeks, and a flu shot",
+     "preferred_day": "Thursday"
+    }
+   },
+   "at": "2026-12-04T14:10:15.720Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-10-0900-chen",
+       "date": "2026-12-10",
+       "day": "Thursday",
+       "time": "09:00",
+       "spoken": "Thursday, December 10 at 9 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-10-1100-park",
+       "date": "2026-12-10",
+       "day": "Thursday",
+       "time": "11:00",
+       "spoken": "Thursday, December 10 at 11 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-10-1330-chen",
+       "date": "2026-12-10",
+       "day": "Thursday",
+       "time": "13:30",
+       "spoken": "Thursday, December 10 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-10-1430-grant",
+       "date": "2026-12-10",
+       "day": "Thursday",
+       "time": "14:30",
+       "spoken": "Thursday, December 10 at 2:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-04T14:10:16.330Z"
+  },
+  {
+   "seq": 18,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "cough for about three weeks, and a flu shot",
+     "preferred_day": "Tuesday afternoon"
+    }
+   },
+   "at": "2026-12-04T14:10:41.830Z"
+  },
+  {
+   "seq": 19,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-08-0900-grant",
+       "date": "2026-12-08",
+       "day": "Tuesday",
+       "time": "09:00",
+       "spoken": "Tuesday, December 8 at 9 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-08-1000-park",
+       "date": "2026-12-08",
+       "day": "Tuesday",
+       "time": "10:00",
+       "spoken": "Tuesday, December 8 at 10 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-08-1100-chen",
+       "date": "2026-12-08",
+       "day": "Tuesday",
+       "time": "11:00",
+       "spoken": "Tuesday, December 8 at 11 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-08-1430-park",
+       "date": "2026-12-08",
+       "day": "Tuesday",
+       "time": "14:30",
+       "spoken": "Tuesday, December 8 at 2:30 PM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-04T14:10:42.310Z"
+  },
+  {
+   "seq": 20,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1004",
+     "slot_id": "slot-2026-12-08-1430-park",
+     "reason": "cough for about three weeks, and a flu shot"
+    }
+   },
+   "at": "2026-12-04T14:11:07.810Z"
+  },
+  {
+   "seq": 21,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-12-08",
+      "day": "Tuesday",
+      "time": "14:30",
+      "spoken": "Tuesday, December 8 at 2:30 PM",
+      "provider": "Emily Park, NP",
+      "reason": "cough for about three weeks, and a flu shot",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-04T14:11:08.310Z"
+  },
+  {
+   "seq": 22,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1004",
+    "slot_id": "slot-2026-12-08-1430-park",
+    "provider_id": "prov-park",
+    "date": "2026-12-08",
+    "time": "14:30",
+    "reason": "cough for about three weeks, and a flu shot"
+   },
+   "at": "2026-12-04T14:11:08.320Z"
+  },
+  {
+   "seq": 23,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Tuesday, December 8 at 2:30 PM with Emily Park, NP"
+    },
+    "global": false
+   },
+   "at": "2026-12-04T14:11:09.220Z"
+  },
+  {
+   "seq": 24,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-04T14:11:09.270Z"
+  },
+  {
+   "seq": 25,
+   "type": "call_ended",
+   "step": "confirm",
+   "data": {
+    "outcome": "completed",
+    "end_step": "confirm",
+    "duration_s": 186.7,
+    "collected": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22",
+     "reason": "cough for about three weeks, and a flu shot",
+     "preferred_day": "Tuesday",
+     "slot": "Tuesday, December 8 at 2:30 PM with Emily Park, NP"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ]
+   },
+   "at": "2026-12-04T14:11:24.670Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-084",
+   "variant": {
+    "id": "pick_slot_research",
+    "description": "Patient rejects both offered slots, agent searches again within pick_slot (repeat find_open_slots), eventually books. Long time-in-step.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.07
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "patient and friendly",
+    "age_group": "young adult",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "limited, needs repetition",
+    "environment": "quiet home",
+    "intent_clarity": "clear from first sentence",
+    "caller_relationship": "adult child calling for elderly parent"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-12-04T14:08:18Z"
+  },
+  "defects": []
+ }
+}

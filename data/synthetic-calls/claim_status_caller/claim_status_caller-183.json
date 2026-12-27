@@ -1,0 +1,267 @@
+{
+ "call": {
+  "id": "claim_status_caller-183",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Bluecrest Health",
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "member_id": "BCH77310452",
+   "claim_number": "BC-7720-33914",
+   "date_of_service": "2026-10-27",
+   "billed_amount": "320.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-01T15:58:33.000Z",
+  "ended_at": "2026-12-01T16:07:37.150Z",
+  "duration_s": 544.15,
+  "outcome": "hung_up",
+  "end_step": "restate_context",
+  "collected": {
+   "rep_name": "Sameer",
+   "claim_number_on_file": "BC-7720-33914"
+  },
+  "persona": "Sameer at Bluecrest Health provider services, an offshore call center: a new hire near the end of his shift who reads from his screen, cuts in mid-sentence, speaks with a strong accent over a choppy VoIP line, verifies only the NPI, and puts the caller on a long hold to pull the claim history.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, this is the billing assistant calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-12-01T15:58:34.150Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yes, yes, hello, you are... sorry, the line is breaking. NPI you said one two three four five six seven, eight, nine...?",
+   "step": "introduce",
+   "at": "2026-12-01T15:58:42.850Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Sorry about that. The NPI is one, two, three, four, five, six, seven, eight, nine, three. And may I have your name?",
+   "step": "introduce",
+   "at": "2026-12-01T15:58:49.950Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Eight nine three, okay. Okay it is showing Lakeside Family Clinic, Chicago. My name is Sameer. Kindly give me the claim details.",
+   "step": "introduce",
+   "at": "2026-12-01T15:58:58.450Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Sameer. The patient's name is James Okafor.",
+   "step": "identify_claim",
+   "at": "2026-12-01T15:59:07.050Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Sir, sir, only claim number is needed, I will pull from the claim number.",
+   "step": "identify_claim",
+   "at": "2026-12-01T15:59:10.850Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Of course. The claim number is B C, seven seven two zero, three three nine one four.",
+   "step": "identify_claim",
+   "at": "2026-12-01T15:59:15.950Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "B C seven seven two zero, three three... hello? Sorry, after three three, again?",
+   "step": "identify_claim",
+   "at": "2026-12-01T15:59:22.350Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "After three three, it's nine one four. So the full number is B C, seven seven two zero, three three nine one four.",
+   "step": "identify_claim",
+   "at": "2026-12-01T15:59:29.550Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Okay. B C seven seven two zero three three nine one four. Okafor, James. Date of service October twenty-seven. Yes, I am having it here.",
+   "step": "identify_claim",
+   "at": "2026-12-01T15:59:42.350Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Thank you. Could you tell me the current status of that claim? Is it paid, denied, or still pending?",
+   "step": "get_status",
+   "at": "2026-12-01T15:59:52.450Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "One minute sir. System is very slow today. Status is not updated on this screen, I have to pull the full claim history, it will take some time. Kindly hold the line, I am placing you on hold.",
+   "step": "get_status",
+   "at": "2026-12-01T16:00:01.450Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Sure, I can hold. Thank you.",
+   "step": "get_status",
+   "at": "2026-12-01T16:00:11.750Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Hello sir, thank you for holding, I am... the history is... [audio drops]",
+   "step": "restate_context",
+   "at": "2026-12-01T16:07:06.350Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Hello, thanks for coming back. This is the billing assistant from Lakeside Family Clinic, billing NPI one, two, three, four, five, six, seven, eight, nine, three. I'm calling about the status of one claim. May I have your name, please?",
+   "step": "restate_context",
+   "at": "2026-12-01T16:07:11.850Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "...hello? Sir, are you... I cannot hear...",
+   "step": "restate_context",
+   "at": "2026-12-01T16:07:22.250Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "I'm still here. Can you hear me now?",
+   "step": "restate_context",
+   "at": "2026-12-01T16:07:26.150Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-01T15:58:33.050Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Sameer"
+    },
+    "global": false
+   },
+   "at": "2026-12-01T15:59:06.200Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-01T15:59:06.250Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "BC-7720-33914"
+    },
+    "global": false
+   },
+   "at": "2026-12-01T15:59:51.600Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-01T15:59:51.650Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "restate_context",
+    "function": "transferred_or_on_hold",
+    "transition_id": "tr_cdc6e5be",
+    "fields": {},
+    "global": true
+   },
+   "at": "2026-12-01T16:00:14.300Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "restate_context",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-01T16:00:14.350Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-183",
+   "variant": {
+    "id": "dropped_after_transfer",
+    "description": "Rep transfers or places on hold after the status question; the line goes dead or the hold times out, call ends hung_up in restate_context with no status collected.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "restate_context"
+    ],
+    "weight": 0.04
+   },
+   "defects": [],
+   "persona": {
+    "rep_temperament": "impatient end-of-shift",
+    "rep_experience": "new hire reading from screen",
+    "speech_style": "interrupts mid-sentence",
+    "english_accent": "offshore call center, strong accent",
+    "line_quality": "choppy VoIP with dropouts",
+    "verification_strictness": "minimal, NPI only",
+    "system_latency": "long hold to pull claim history"
+   },
+   "record_hint": "claim-bc-7720-33914",
+   "started_at": "2026-12-01T15:58:33Z"
+  },
+  "defects": []
+ }
+}

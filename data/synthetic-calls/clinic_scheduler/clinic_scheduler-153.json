@@ -1,0 +1,388 @@
+{
+ "call": {
+  "id": "clinic_scheduler-153",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-07T10:54:18Z",
+  "ended_at": "2026-12-07T10:56:44.400Z",
+  "duration_s": 146.4,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {},
+  "persona": "Linda Alvarez Duarte, 72, irritated, works the early shift at her family's bakery in Pilsen with ovens, timers and coworkers around her; vague about 'my appointment', corrects herself mid-sentence; remarried and now gives her new name, which the clinic never updated on her chart.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "verify_identity",
+    "verify_identity",
+    "transfer"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Good morning, thank you for calling Lakeside Family Clinic, I'm the scheduling assistant. Before we get started I'll need to confirm who I'm speaking with.",
+   "step": "greeting",
+   "at": "2026-12-07T10:54:18.800Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah, hi. I'm calling about my appointment. The one that's coming up, I think it's this month, or, no, I got a card, it said... Hold on. Beto! Beto, the conchas, take them out, they're gonna burn! Sorry. About my appointment.",
+   "step": "greeting",
+   "at": "2026-12-07T10:54:26.900Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem, I can help with that. Can I have your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-12-07T10:54:40.400Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Linda Duarte. It's D-U... it's Duarte. Linda Duarte.",
+   "step": "verify_identity",
+   "at": "2026-12-07T10:54:45.900Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Linda. And what's your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-07T10:54:51.600Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "July ninth, nineteen fif... no, eighth. July eighth. Nineteen fifty-four. I always say the ninth, that's my sister's.",
+   "step": "verify_identity",
+   "at": "2026-12-07T10:54:55.300Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you. One moment while I look that up.",
+   "step": "verify_identity",
+   "at": "2026-12-07T10:55:03.800Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "I'm sorry, I wasn't able to find a match. Could you tell me your full name again, and spell it out for me if you can?",
+   "step": "verify_identity",
+   "at": "2026-12-07T10:55:08.900Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "What do you mean you can't find it? I've been going there since... since before Dr. Chen, okay? Linda. L-I-N-D-A. Duarte, D-U-A-R-T-E.",
+   "step": "verify_identity",
+   "at": "2026-12-07T10:55:15.600Z"
+  },
+  {
+   "seq": 10,
+   "role": "agent",
+   "text": "Thank you for spelling that. And your date of birth once more?",
+   "step": "verify_identity",
+   "at": "2026-12-07T10:55:26.900Z"
+  },
+  {
+   "seq": 11,
+   "role": "caller",
+   "text": "Seven, nine... seven, eight. Seven eight fifty-four. July eighth, nineteen fifty-four. Ay, the timer, hold on. ... Okay. Go ahead.",
+   "step": "verify_identity",
+   "at": "2026-12-07T10:55:31.200Z"
+  },
+  {
+   "seq": 12,
+   "role": "agent",
+   "text": "Thanks, Linda. Let me check that again.",
+   "step": "verify_identity",
+   "at": "2026-12-07T10:55:44.700Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I'm sorry, I still couldn't find a match. Could you give me your full name one more time, exactly as it would appear on your insurance card?",
+   "step": "verify_identity",
+   "at": "2026-12-07T10:55:49.400Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "My insurance card. It still says my old... no. No, I changed that, I brought the new card in at my last visit. It's Linda Alvarez Duarte. Both names, with the dash. Alvarez, A-L-V-A-R-E-Z, dash, Duarte.",
+   "step": "verify_identity",
+   "at": "2026-12-07T10:55:57.100Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Thank you. And your date of birth, please?",
+   "step": "verify_identity",
+   "at": "2026-12-07T10:56:13.300Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Same as before, honey, it doesn't change. July eighth, nineteen fifty-four.",
+   "step": "verify_identity",
+   "at": "2026-12-07T10:56:16.800Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Got it. One moment.",
+   "step": "verify_identity",
+   "at": "2026-12-07T10:56:22.900Z"
+  },
+  {
+   "seq": 18,
+   "role": "agent",
+   "text": "I'm sorry, I'm still not able to find a match. I can connect you to the front desk so someone there can help you. Would you like me to do that?",
+   "step": "verify_identity",
+   "at": "2026-12-07T10:56:26.400Z"
+  },
+  {
+   "seq": 19,
+   "role": "caller",
+   "text": "Yes. A person. Please. That's what I wanted in the first place.",
+   "step": "verify_identity",
+   "at": "2026-12-07T10:56:33.700Z"
+  },
+  {
+   "seq": 20,
+   "role": "agent",
+   "text": "Okay, I'm connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-07T10:56:39.300Z"
+  },
+  {
+   "seq": 21,
+   "role": "caller",
+   "text": "Mm-hm.",
+   "step": "transfer",
+   "at": "2026-12-07T10:56:43.200Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-07T10:54:18.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-07T10:54:39.600Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-07T10:54:39.800Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Linda Duarte",
+     "date_of_birth": "1954-07-08"
+    }
+   },
+   "at": "2026-12-07T10:55:07.100Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-12-07T10:55:07.700Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-07T10:55:08.400Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-07T10:55:08.600Z"
+  },
+  {
+   "seq": 8,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Linda Duarte",
+     "date_of_birth": "1954-07-08"
+    }
+   },
+   "at": "2026-12-07T10:55:47.600Z"
+  },
+  {
+   "seq": 9,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-12-07T10:55:48.200Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-07T10:55:48.900Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-07T10:55:49.100Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Linda Alvarez-Duarte",
+     "date_of_birth": "1954-07-08"
+    }
+   },
+   "at": "2026-12-07T10:56:25.000Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-12-07T10:56:25.600Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "transfer",
+    "function": "verification_failed",
+    "transition_id": "tr_1358a357",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-07T10:56:38.600Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-07T10:56:38.800Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-153",
+   "variant": {
+    "id": "verify_fail_transfer",
+    "description": "Two retries used, still no match (caller not a patient, or calling for a relative under own name), handed to front desk.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "verify_identity",
+     "verify_identity",
+     "transfer"
+    ],
+    "weight": 0.05
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "irritated",
+    "age_group": "senior",
+    "speech_style": "corrects self mid-sentence",
+    "english_proficiency": "native",
+    "environment": "busy workplace",
+    "intent_clarity": "vague ('about my appointment')",
+    "caller_relationship": "the patient"
+   },
+   "record_hint": "patient-linda-alvarez",
+   "started_at": "2026-12-07T10:54:18Z"
+  },
+  "defects": []
+ }
+}

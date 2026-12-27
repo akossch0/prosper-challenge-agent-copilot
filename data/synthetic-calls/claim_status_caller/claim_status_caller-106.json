@@ -1,0 +1,401 @@
+{
+ "call": {
+  "id": "claim_status_caller-106",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Bluecrest Health",
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "member_id": "BCH77310452",
+   "claim_number": "BC-7720-33914",
+   "date_of_service": "2026-11-05",
+   "billed_amount": "320.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-10T11:55:41.000Z",
+  "ended_at": "2026-12-10T11:59:40.300Z",
+  "duration_s": 239.3,
+  "outcome": "completed",
+  "end_step": "callback_promised",
+  "collected": {
+   "rep_name": "Rajeshwari",
+   "claim_number_on_file": "BC-7720-33914",
+   "status": "denied",
+   "requested_info": "Referring provider NPI and the visit notes (diagnosis and reason for visit) so the rep can open a retro-authorization request on the call for claim BC-7720-33914, denied CO-197 precertification/authorization absent; otherwise submit retro-auth with visit notes, then corrected claim, written appeal if retro-auth not approved"
+  },
+  "persona": "Bluecrest Health: Rajeshwari, an escalation-desk supervisor at an offshore provider-services center with a strong Indian English accent, who speaks slowly and deliberately, insists on extra verification (asks for the rendering provider NPI, then falls back to member details and billed amount), works a slow claims system with short waits, and is on a headset with steady static.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, good morning. I'm a billing assistant calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-12-10T11:55:42.200Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Good morning, sir. Thank you for calling Bluecrest Health provider services. My name is Rajeshwari, I am the supervisor on the escalation desk today. Before I proceed, for the verification... I will also need the rendering provider NPI. Not the billing one. The rendering provider.",
+   "step": "introduce",
+   "at": "2026-12-10T11:55:51.300Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you, Rajeshwari. I'm sorry, I only have the practice's billing NPI, which is one, two, three, four, five, six, seven, eight, nine, three. I don't have the rendering provider's NPI with me.",
+   "step": "introduce",
+   "at": "2026-12-10T11:56:01.300Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Okay. Okay, no problem. Then... I will do the verification with the member details and the date of service, and the billed amount. Kindly go ahead with the patient name.",
+   "step": "introduce",
+   "at": "2026-12-10T11:56:09.900Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. The patient's name is James Okafor.",
+   "step": "identify_claim",
+   "at": "2026-12-10T11:56:18.950Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "James... Okafor. That is O, K, A, F, O, R?",
+   "step": "identify_claim",
+   "at": "2026-12-10T11:56:22.750Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Yes, that's right. O, K, A, F, O, R. His date of birth is September thirtieth, nineteen seventy-five.",
+   "step": "identify_claim",
+   "at": "2026-12-10T11:56:27.650Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "September thirty, nineteen seventy-five. Yes. And the member ID, please?",
+   "step": "identify_claim",
+   "at": "2026-12-10T11:56:34.550Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "The member ID is B, C, H... seven, seven, three... one, zero, four... five, two.",
+   "step": "identify_claim",
+   "at": "2026-12-10T11:56:39.750Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "B C H, seven seven three, one zero four... sorry, my headset is giving some static. The last was five two, or five three?",
+   "step": "identify_claim",
+   "at": "2026-12-10T11:56:47.650Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Five, two. The full member ID is B, C, H, seven, seven, three, one, zero, four, five, two.",
+   "step": "identify_claim",
+   "at": "2026-12-10T11:56:55.250Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Okay. I am getting the member now. Please bear with me, the system is a little bit slow today... okay. Yes, member is showing. Now the claim number, please.",
+   "step": "identify_claim",
+   "at": "2026-12-10T11:57:03.350Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "The claim number is B, C, dash, seven, seven, two, zero, dash, three, three, nine, one, four.",
+   "step": "identify_claim",
+   "at": "2026-12-10T11:57:13.750Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "B C, seven seven two zero, three three nine one four. And the date of service?",
+   "step": "identify_claim",
+   "at": "2026-12-10T11:57:21.650Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "The date of service is November fifth, twenty twenty-six.",
+   "step": "identify_claim",
+   "at": "2026-12-10T11:57:27.650Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "November five... one moment, the claim screen is loading. ... Okay. Yes, I have the claim open. Claim B C seven seven two zero, three three nine one four, date of service eleven five, billed amount three hundred twenty dollars.",
+   "step": "identify_claim",
+   "at": "2026-12-10T11:57:36.550Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Thank you, that matches. Can you tell me the current status of this claim? Is it paid, denied, or still pending?",
+   "step": "get_status",
+   "at": "2026-12-10T11:57:47.400Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Let me see the adjudication... This claim is denied, sir. It is showing as denied.",
+   "step": "get_status",
+   "at": "2026-12-10T11:57:54.900Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "I see. What is the denial reason code, and what does it mean in plain language?",
+   "step": "denied_details",
+   "at": "2026-12-10T11:58:01.450Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "The reason code is C O, one nine seven. C O one nine seven. Meaning, precertification or authorization was absent. So there was no authorization on file for this service when it was billed.",
+   "step": "denied_details",
+   "at": "2026-12-10T11:58:07.150Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "C O one nine seven, precertification or authorization was absent. Thank you. What is the next step for us: a corrected claim, a written appeal, or a records request?",
+   "step": "denied_details",
+   "at": "2026-12-10T11:58:17.450Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "So the process is like this. First you submit the retro authorization request, with the visit notes. Once that is approved, you send a corrected claim. If the retro auth is not approved, then you have the appeal rights, you can file a written appeal.",
+   "step": "denied_details",
+   "at": "2026-12-10T11:58:26.550Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "Okay. So first a retro authorization request with the visit notes, then a corrected claim once it's approved, and a written appeal only if the retro authorization is not approved. Did I get that right?",
+   "step": "denied_details",
+   "at": "2026-12-10T11:58:37.150Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "Yes, correct. But actually I can save you some time. Since I am on the escalation desk, I can open the retro authorization request on this call itself. For that I need the referring provider NPI, and from the visit notes, the diagnosis and the reason for the visit. Do you have that with you?",
+   "step": "denied_details",
+   "at": "2026-12-10T11:58:46.250Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "I'm sorry, I don't have that information on hand. So it's logged: you need the referring provider's NPI and the visit notes, with the diagnosis and the reason for the visit, to open a retro authorization request for claim B C dash seven seven two zero dash three three nine one four. Someone from Lakeside Family Clinic will call back with it. Do you have a callback reference number for this call?",
+   "step": "callback_promised",
+   "at": "2026-12-10T11:58:57.300Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "Yes, I am noting it on the claim. Your reference number is R E F... zero three three, nine one four... dash, three five.",
+   "step": "callback_promised",
+   "at": "2026-12-10T11:59:07.700Z"
+  },
+  {
+   "seq": 27,
+   "role": "agent",
+   "text": "Let me read that back. R, E, F, zero, three, three, nine, one, four, dash, three, five. Is that correct?",
+   "step": "callback_promised",
+   "at": "2026-12-10T11:59:15.900Z"
+  },
+  {
+   "seq": 28,
+   "role": "caller",
+   "text": "That is correct. When your team calls back, ask for the escalation desk and give this reference, it will come to my queue.",
+   "step": "callback_promised",
+   "at": "2026-12-10T11:59:23.900Z"
+  },
+  {
+   "seq": 29,
+   "role": "agent",
+   "text": "Thank you very much, Rajeshwari, that's very helpful. Have a good day. Goodbye.",
+   "step": "callback_promised",
+   "at": "2026-12-10T11:59:31.400Z"
+  },
+  {
+   "seq": 30,
+   "role": "caller",
+   "text": "You're welcome, sir. Thank you for calling Bluecrest Health. Bye bye.",
+   "step": "callback_promised",
+   "at": "2026-12-10T11:59:36.400Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-10T11:55:41.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Rajeshwari"
+    },
+    "global": false
+   },
+   "at": "2026-12-10T11:56:18.400Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-10T11:56:18.450Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "BC-7720-33914"
+    },
+    "global": false
+   },
+   "at": "2026-12-10T11:57:46.850Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-10T11:57:46.900Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "denied_details",
+    "function": "status_denied",
+    "transition_id": "tr_aab30bf4",
+    "fields": {
+     "status": "denied"
+    },
+    "global": false
+   },
+   "at": "2026-12-10T11:58:00.900Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "denied_details",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-10T11:58:00.950Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "denied_details",
+   "data": {
+    "from": "denied_details",
+    "to": "callback_promised",
+    "function": "rep_asks_for_unknown_info",
+    "transition_id": "tr_bcf7276b",
+    "fields": {
+     "requested_info": "Referring provider NPI and the visit notes (diagnosis and reason for visit) so the rep can open a retro-authorization request on the call for claim BC-7720-33914, denied CO-197 precertification/authorization absent; otherwise submit retro-auth with visit notes, then corrected claim, written appeal if retro-auth not approved"
+    },
+    "global": true
+   },
+   "at": "2026-12-10T11:58:56.650Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "callback_promised",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-10T11:58:56.700Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-106",
+   "variant": {
+    "id": "denied_records_callback",
+    "description": "After giving the denial, rep asks for the referring provider NPI or visit notes to open a reconsideration on the call; agent logs the request and promises a callback.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "denied_details",
+     "callback_promised"
+    ],
+    "weight": 0.04
+   },
+   "defects": [
+    {
+     "type": "missed_appeal_deadline",
+     "description": "Rep mentions an appeal but the agent never asks for the appeal deadline; denial_recorded next_steps lacks a deadline.",
+     "process_signal": "outcome check",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "rep_temperament": "patient and thorough",
+    "rep_experience": "supervisor or escalation desk",
+    "speech_style": "slow deliberate",
+    "english_accent": "offshore call center, strong accent",
+    "line_quality": "headset static",
+    "verification_strictness": "strict, wants rendering provider NPI",
+    "system_latency": "slow system with short holds"
+   },
+   "record_hint": "claim-bc-7720-33914",
+   "started_at": "2026-12-10T11:55:41Z"
+  },
+  "defects": [
+   {
+    "type": "missed_appeal_deadline",
+    "where": "denied_details, turns 22-23 (rep mentions written appeal rights in turn 22, agent reads back next steps in turn 23 without asking the deadline); carried into the requested_info of the rep_asks_for_unknown_info transition (event 8) and collected",
+    "description": "Rajeshwari lays out the path: retro-authorization with visit notes, then a corrected claim, and a written appeal if the retro-auth is not approved. She does not volunteer a deadline. The step instruction says to ask about the appeal deadline when an appeal is mentioned, but the agent only reads the three steps back and asks 'Did I get that right?'. The conversation then moves to the on-call retro-auth offer and the callback, so the appeal deadline (180 days from the denial, per the payer record) is never captured. The next steps the clinic logs have no deadline at all."
+   }
+  ]
+ }
+}

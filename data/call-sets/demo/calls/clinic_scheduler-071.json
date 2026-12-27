@@ -1,0 +1,271 @@
+{
+ "call": {
+  "id": "clinic_scheduler-071",
+  "agent": "clinic_scheduler",
+  "version_number": 2,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-17T22:21:12.000+00:00",
+  "ended_at": "2026-12-17T22:22:08.000+00:00",
+  "duration_s": 56.0,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "full_name": "Kaylee Dunleavy",
+   "date_of_birth": "2008-05-25",
+   "transfer_reason": "The patient requests front desk assistance with an inhaler refill."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "transfer"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?",
+   "step": "greeting",
+   "at": "2026-12-17T22:21:12.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, I need a refill for my inhaler.",
+   "step": "greeting",
+   "at": "2026-12-17T22:21:21.210+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help with your refill request. What is your full name?",
+   "step": "verify_identity",
+   "at": "2026-12-17T22:21:25.159+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Kaylee Dunleavy.",
+   "step": "verify_identity",
+   "at": "2026-12-17T22:21:31.044+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-17T22:21:33.056+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "May twenty-fifth, two thousand eight.",
+   "step": "verify_identity",
+   "at": "2026-12-17T22:21:36.449+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Hi, Kaylee. Would you like to book, reschedule, or cancel an appointment, or hear when your next one is?",
+   "step": "ask_intent",
+   "at": "2026-12-17T22:21:40.542+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "I just need my inhaler refilled.",
+   "step": "ask_intent",
+   "at": "2026-12-17T22:21:48.903+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I understand you need an inhaler refill. Would you like me to connect you with the front desk for help?",
+   "step": "ask_intent",
+   "at": "2026-12-17T22:21:52.811+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yeah, please.",
+   "step": "ask_intent",
+   "at": "2026-12-17T22:22:01.203+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I’m connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-17T22:22:04.049+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-17T22:21:12.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T22:21:12.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-17T22:21:24.189+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T22:21:24.209+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Kaylee Dunleavy",
+     "date_of_birth": "2008-05-25"
+    }
+   },
+   "at": "2026-12-17T22:21:38.533+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2087",
+      "full_name": "Kaylee Dunleavy",
+      "first_name": "Kaylee",
+      "date_of_birth": "2008-05-25",
+      "phone": "773-555-0186",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-17T22:21:38.988+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Kaylee Dunleavy",
+     "date_of_birth": "2008-05-25"
+    },
+    "global": false
+   },
+   "at": "2026-12-17T22:21:39.008+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T22:21:39.028+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "The patient requests front desk assistance with an inhaler refill."
+    },
+    "global": true
+   },
+   "at": "2026-12-17T22:22:02.243+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-17T22:22:02.263+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "call_ended",
+   "step": "transfer",
+   "data": {
+    "outcome": "completed",
+    "end_step": "transfer",
+    "duration_s": 56.0,
+    "collected": {
+     "full_name": "Kaylee Dunleavy",
+     "date_of_birth": "2008-05-25",
+     "transfer_reason": "The patient requests front desk assistance with an inhaler refill."
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "transfer"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-17T22:22:07.468+00:00"
+  }
+ ]
+}

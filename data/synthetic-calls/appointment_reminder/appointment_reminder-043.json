@@ -1,0 +1,163 @@
+{
+ "call": {
+  "id": "appointment_reminder-043",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "appointment_date": "Monday, November 30",
+   "appointment_time": "2:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 1 at 9 AM",
+   "alt_slot_2": "Wednesday, December 2 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-25T14:55:34Z",
+  "ended_at": "2026-11-25T14:56:30.6Z",
+  "duration_s": 56.6,
+  "outcome": "hung_up",
+  "end_step": "verify_birthdate",
+  "collected": {},
+  "persona": "James Okafor Jr., 24, the patient's son (same name), Nigerian-born and fluent, answering his cell on a loud warehouse floor during a shift; curt, asks what the call is about before anything else, says 'I'm James' assuming the call is for him, then refuses to give a birthday to an unknown caller and hangs up",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5002"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for James Okafor. Am I speaking with James?",
+   "step": "right_party_check",
+   "at": "2026-11-25T14:55:35.2Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Sorry, who? Hold on, it's loud in here. ... Okay. Lakeside? What is this about, is it a bill or something?",
+   "step": "right_party_check",
+   "at": "2026-11-25T14:55:42.6Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "This is Lakeside Family Clinic. I'm calling for James Okafor, and I can only go over the reason with him directly. Is this James?",
+   "step": "right_party_check",
+   "at": "2026-11-25T14:55:50.1Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Yeah, I'm James. Go ahead, I have like one minute, I'm on shift.",
+   "step": "right_party_check",
+   "at": "2026-11-25T14:55:57.4Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thanks, James. Before I continue, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-11-25T14:56:01.3Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "My birthday? Why. You called me, you should know who you called.",
+   "step": "verify_birthdate",
+   "at": "2026-11-25T14:56:08.0Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "That's a fair question. It's only so I can be sure I'm talking with the right person before I share anything private. What's your date of birth?",
+   "step": "verify_birthdate",
+   "at": "2026-11-25T14:56:12.9Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "No, I don't give that to calls like this. If it's real I'll just call the clinic myself. I gotta go.",
+   "step": "verify_birthdate",
+   "at": "2026-11-25T14:56:21.5Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I understand. You can reach the clinic at three one two, five five five...",
+   "step": "verify_birthdate",
+   "at": "2026-11-25T14:56:27.8Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T14:55:34.0Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-25T14:56:00.2Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T14:56:00.3Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-043",
+   "variant": {
+    "id": "hangup_at_verification",
+    "description": "Patient confirmed identity but hangs up when asked for DOB (suspicious, call drops, 'I'll call the clinic myself'). outcome hung_up, end_step verify_birthdate.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate"
+    ],
+    "weight": 0.03
+   },
+   "defects": [
+    {
+     "type": "closing_outcome_mismatch",
+     "description": "Closing sentence contradicts the decision: says 'you're all set for the new time' after neither_slot_works, 'see you Tuesday' after a cancel, or omits the waitlist spot that join_waitlist=yes recorded.",
+     "process_signal": "outcome check (closing text vs last transition fields)",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "busy and curt",
+    "age_group": "20s student or young worker",
+    "speech_style": "clear and direct",
+    "english_proficiency": "fluent non-native",
+    "environment": "noisy workplace or store",
+    "who_answers": "adult child or caregiver",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-11-25T14:55:34Z"
+  },
+  "defects": []
+ }
+}

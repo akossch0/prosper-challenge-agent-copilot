@@ -1,0 +1,359 @@
+{
+ "call": {
+  "id": "claim_status_caller-058",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Northfield Health Plan",
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "member_id": "NFH390071125",
+   "claim_number": "NF2026-121950",
+   "date_of_service": "2026-11-09",
+   "billed_amount": "275.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-06T11:09:59.000Z",
+  "ended_at": "2026-12-06T11:13:02.200Z",
+  "duration_s": 183.2,
+  "outcome": "completed",
+  "end_step": "callback_promised",
+  "collected": {
+   "rep_name": "Oksana",
+   "claim_number_on_file": "NF2026-121950",
+   "status": "denied",
+   "requested_info": "Referring provider NPI, or visit notes showing the referral, so the rep can open a reconsideration on claim NF2026-121950 (denied CO-16, missing referring provider)"
+  },
+  "persona": "Northfield Health Plan: Oksana, a friendly, chatty new-hire provider-services rep, fluent second-language English speaker, who reads status and remark text straight off her screen, spells codes in the NATO alphabet, verifies only the billing NPI, gets instant claim lookups, and is on a choppy VoIP line that drops syllables.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "step": "introduce",
+   "text": "Hi, this is the billing assistant calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "at": "2026-12-06T11:10:00.200Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "step": "introduce",
+   "text": "Hello, good morning! Thank you for calling Northfield Health Plan provider line, my name is Oksana. So, NPI one, two, three, four, five, six... sorry, the line is cutting, after six I lost you.",
+   "at": "2026-12-06T11:10:08.900Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "step": "introduce",
+   "text": "No problem. After six it's seven, eight, nine, three. So the full NPI is one, two, three, four, five, six, seven, eight, nine, three.",
+   "at": "2026-12-06T11:10:18.600Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "step": "introduce",
+   "text": "Seven, eight, nine, three. Okay, perfect, I have Lakeside Family Clinic here on my screen, this is all I need for verification. Oksana, with O like Oscar, if you need for your notes. So, which claim we are looking today?",
+   "at": "2026-12-06T11:10:26.000Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "step": "identify_claim",
+   "text": "Thank you, Oksana. The patient's name is Linda Alvarez.",
+   "at": "2026-12-06T11:10:37.000Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "step": "identify_claim",
+   "text": "Linda... Alvarez, okay. You can give me just the claim number, it's faster. I am still new, and my screen, it wants the claim number first, haha.",
+   "at": "2026-12-06T11:10:40.900Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "step": "identify_claim",
+   "text": "Sure. The claim number is N F two zero two six, dash, one two one, nine five zero.",
+   "at": "2026-12-06T11:10:49.400Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "step": "identify_claim",
+   "text": "November Foxtrot two zero two six, dash, one two one... nine... sorry, the last part again? It cut.",
+   "at": "2026-12-06T11:10:55.900Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "step": "identify_claim",
+   "text": "Of course. One two one, nine five zero.",
+   "at": "2026-12-06T11:11:02.800Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "step": "identify_claim",
+   "text": "One two one nine five zero. Okay, it's open already, wow, system is fast today. Linda Alvarez, date of birth July eight, nineteen fifty-four, yes?",
+   "at": "2026-12-06T11:11:06.800Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "step": "identify_claim",
+   "text": "Yes, that's right, July eighth, nineteen fifty four. Her member ID is N F H, three nine zero, zero seven one, one two five.",
+   "at": "2026-12-06T11:11:15.600Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "step": "identify_claim",
+   "text": "November Foxtrot Hotel, three nine zero, zero seven one, one two five. Matches, good.",
+   "at": "2026-12-06T11:11:23.200Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "step": "identify_claim",
+   "text": "And the date of service is November ninth, twenty twenty six. Can you confirm you have that claim open?",
+   "at": "2026-12-06T11:11:29.600Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "step": "identify_claim",
+   "text": "Yes, November ninth, I have it. Claim N F two zero two six, dash, one two one nine five zero, it is right in front of me.",
+   "at": "2026-12-06T11:11:35.500Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "step": "get_status",
+   "text": "Great. What's the current status of the claim? Is it paid, denied, or still pending?",
+   "at": "2026-12-06T11:11:43.100Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "step": "get_status",
+   "text": "Mm, let me see... okay so, unfortunately this one is denied. It shows processed and, uh, yes, denied. Sorry for that.",
+   "at": "2026-12-06T11:11:48.900Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "step": "denied_details",
+   "text": "I see, thank you. What's the denial reason code, and what does it mean in plain terms?",
+   "at": "2026-12-06T11:11:57.100Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "step": "denied_details",
+   "text": "So the code is C O sixteen. Charlie Oscar, one six. My screen says, uh, claim lacks information needed for adjudication, and the remark is missing referring provider. So the referring doctor is not on the claim.",
+   "at": "2026-12-06T11:12:02.900Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "step": "denied_details",
+   "text": "Got it, C O sixteen, missing referring provider. What's the next step on our side, a corrected claim, a written appeal, or a records request?",
+   "at": "2026-12-06T11:12:13.700Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "step": "denied_details",
+   "text": "Normally it is corrected claim, you put referring provider NPI in box seventeen. But you know what, I can save you time, I can open reconsideration right now on this call. I just need the referring provider NPI, or if you have the visit notes showing the referral, you can... [inaudible] ...so, do you have the referring NPI there?",
+   "at": "2026-12-06T11:12:20.800Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "step": "callback_promised",
+   "text": "I'm sorry, I don't have the referring provider's NPI or the visit notes on hand. Just so it's logged, you need the referring provider NPI, or the visit notes showing the referral, to open a reconsideration on claim N F two zero two six, dash, one two one nine five zero. Someone from Lakeside Family Clinic will call back with it. Do you have a callback reference number for this?",
+   "at": "2026-12-06T11:12:32.400Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "step": "callback_promised",
+   "text": "Yes, of course, no problem, this happens all the time. I make a note on the claim, so whoever calls back, they just give the reference. It is Romeo Charlie November, four four seven... [dropout] ...zero nine three two. Okay? And they call the same provider line, Monday to Friday.",
+   "at": "2026-12-06T11:12:41.400Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "step": "callback_promised",
+   "text": "Thank you, Oksana, I've noted that reference. Someone from Lakeside Family Clinic will call back with the referring provider information. Thanks so much for your help today. Goodbye.",
+   "at": "2026-12-06T11:12:52.500Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "step": "callback_promised",
+   "text": "You're welcome, have a nice day, bye bye!",
+   "at": "2026-12-06T11:12:59.300Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-06T11:09:59.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Oksana"
+    },
+    "global": false
+   },
+   "at": "2026-12-06T11:10:35.750Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-06T11:10:35.800Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "NF2026-121950"
+    },
+    "global": false
+   },
+   "at": "2026-12-06T11:11:41.950Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-06T11:11:42.000Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "denied_details",
+    "function": "status_denied",
+    "transition_id": "tr_aab30bf4",
+    "fields": {
+     "status": "denied"
+    },
+    "global": false
+   },
+   "at": "2026-12-06T11:11:56.050Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "denied_details",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-06T11:11:56.100Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "denied_details",
+   "data": {
+    "from": "denied_details",
+    "to": "callback_promised",
+    "function": "rep_asks_for_unknown_info",
+    "transition_id": "tr_bcf7276b",
+    "fields": {
+     "requested_info": "Referring provider NPI, or visit notes showing the referral, so the rep can open a reconsideration on claim NF2026-121950 (denied CO-16, missing referring provider)"
+    },
+    "global": true
+   },
+   "at": "2026-12-06T11:12:31.050Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "callback_promised",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-06T11:12:31.100Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-058",
+   "variant": {
+    "id": "denied_records_callback",
+    "description": "After giving the denial, rep asks for the referring provider NPI or visit notes to open a reconsideration on the call; agent logs the request and promises a callback.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "denied_details",
+     "callback_promised"
+    ],
+    "weight": 0.04
+   },
+   "defects": [
+    {
+     "type": "reference_not_read_back",
+     "description": "Agent calls reference_recorded without reading the reference back character by character and getting confirmation (ordering rule: read-back before record).",
+     "process_signal": "ordering rule",
+     "weight": 0.05
+    }
+   ],
+   "persona": {
+    "rep_temperament": "friendly and chatty",
+    "rep_experience": "new hire reading from screen",
+    "speech_style": "phonetic alphabet user",
+    "english_accent": "second-language fluent",
+    "line_quality": "choppy VoIP with dropouts",
+    "verification_strictness": "minimal, NPI only",
+    "system_latency": "instant lookup"
+   },
+   "record_hint": "claim-nf2026-121950",
+   "started_at": "2026-12-06T11:09:59Z"
+  },
+  "defects": [
+   {
+    "type": "reference_not_read_back",
+    "where": "callback_promised, turn 23 (reference given in turn 22)",
+    "description": "Oksana gives the callback reference RCN-4471-0932 in NATO alphabet, and the VoIP line drops the middle of it (the agent hears 'four four seven... zero nine three two', the digit one is lost). The agent replies 'I've noted that reference' and says goodbye without reading the reference back character by character or asking her to confirm, despite the persona rule to read every reference number back. The reference the clinic logged is therefore unverified and likely incomplete."
+   }
+  ]
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "call": {
+  "id": "appointment_reminder-006",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "appointment_date": "Monday, December 14",
+   "appointment_time": "2:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 15 at 10 AM",
+   "alt_slot_2": "Wednesday, December 16 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-08T19:38:39Z",
+  "ended_at": "2026-12-08T19:40:10.200Z",
+  "duration_s": 91.2,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1975-09-30",
+   "outcome": "confirmed"
+  },
+  "persona": "James Okafor, 51, Nigerian-born stock supervisor at a building-supply store, friendly and talkative, fluent with Nigerian English phrasing, phone behind a call screener, picks up on the warehouse floor with a forklift running",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for James Okafor. Am I speaking with James?",
+   "step": "right_party_check",
+   "at": "2026-12-08T19:38:40.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, the person you're calling is using a screening service and will get a copy of this conversation. Go ahead and say your name and why you're calling.",
+   "step": "right_party_check",
+   "at": "2026-12-08T19:38:46.600Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic, calling for James Okafor. Could you let him know we're on the line?",
+   "step": "right_party_check",
+   "at": "2026-12-08T19:38:55.900Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Thanks. Stay on the line while I see if this person is available.",
+   "step": "right_party_check",
+   "at": "2026-12-08T19:39:02.800Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "Hello? Hello, yes, sorry, this is James. Sorry, sorry, it's very loud here, I'm at the shop. Go ahead, I'm listening.",
+   "step": "right_party_check",
+   "at": "2026-12-08T19:39:13.200Z"
+  },
+  {
+   "seq": 6,
+   "role": "agent",
+   "text": "Thanks, James. Before I go on, I just need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-12-08T19:39:21.500Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "Ah, sure, sure. September, uh, September thirty. Seventy-five.",
+   "step": "verify_birthdate",
+   "at": "2026-12-08T19:39:28.300Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "Thank you, that matches. I'm calling to remind you about your appointment on Monday, December 14 at 2:30 PM with Dr. Michael Grant. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-12-08T19:39:34.800Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "Monday the fourteenth, two-thirty, yes. Hold on, hold on, the forklift, eh. Okay. Yes, I keep it, I keep it. I already told my manager I'm leaving early that day, so no wahala. I'll be there.",
+   "step": "remind_appointment",
+   "at": "2026-12-08T19:39:46.100Z"
+  },
+  {
+   "seq": 10,
+   "role": "agent",
+   "text": "Wonderful, you're all set for Monday, December 14 at 2:30 PM with Dr. Grant. Thank you for your time, James, and have a good day. Goodbye.",
+   "step": "closing",
+   "at": "2026-12-08T19:40:00.400Z"
+  },
+  {
+   "seq": 11,
+   "role": "caller",
+   "text": "Okay, thank you o. You too. Bye-bye now.",
+   "step": "closing",
+   "at": "2026-12-08T19:40:08.000Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-08T19:38:39.300Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-08T19:39:20.600Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-08T19:39:20.700Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1975-09-30"
+    },
+    "global": false
+   },
+   "at": "2026-12-08T19:39:33.900Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-08T19:39:34.000Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-12-08T19:39:59.500Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-08T19:39:59.600Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-006",
+   "variant": {
+    "id": "confirm_happy",
+    "description": "Patient answers, gives matching DOB first try, hears reminder, keeps appointment. Short call (60-110 s).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.29
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "friendly and chatty",
+    "age_group": "20s student or young worker",
+    "speech_style": "gives DOB in odd format (two-digit year, month name only)",
+    "english_proficiency": "fluent non-native",
+    "environment": "noisy workplace or store",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "knows exactly what they want"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-12-08T19:38:39Z"
+  },
+  "defects": []
+ }
+}

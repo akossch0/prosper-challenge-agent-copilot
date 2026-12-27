@@ -1,0 +1,175 @@
+{
+ "call": {
+  "id": "appointment_reminder-076",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Tom Becker",
+   "date_of_birth": "2001-03-17",
+   "appointment_date": "Thursday, December 10",
+   "appointment_time": "3:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Friday, December 11 at 10 AM",
+   "alt_slot_2": "Monday, December 14 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-04T14:41:10Z",
+  "ended_at": "2026-12-04T14:42:26.400Z",
+  "duration_s": 76.4,
+  "outcome": "hung_up",
+  "end_step": "verify_birthdate",
+  "collected": {},
+  "persona": "Tomás Becker, 61, the patient's father who shares his name, answering the family landline while watching two grandkids with a telenovela on; Spanish-dominant, curt and distracted, mumbles and trails off, wary of callers asking for a birthday, and hangs up saying he will call the clinic himself",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Tom Becker. Am I speaking with Tom?",
+   "step": "right_party_check",
+   "at": "2026-12-04T14:41:10.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "¿Bueno? Hello? Sorry, I can't... ¡Mateo, bájale a la tele! ...yeah, who is this?",
+   "step": "right_party_check",
+   "at": "2026-12-04T14:41:17.400Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic. I'm trying to reach Tom Becker. Is this Tom?",
+   "step": "right_party_check",
+   "at": "2026-12-04T14:41:23.900Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Yeah, yeah, this is Tom. Tom Becker. What is it, I got the, the kids here, so...",
+   "step": "right_party_check",
+   "at": "2026-12-04T14:41:30.200Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thanks, Tom. I'm calling about your appointment with Dr. Grant next Thursday, and before we go any further I just need to confirm your date of birth. Could you tell me that?",
+   "step": "verify_birthdate",
+   "at": "2026-12-04T14:41:35.800Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Mm. My birthday? Wait, wait... Thursday? I don't got nothing Thursday, I... Grant? ¿Quién es Grant? I don't know no...",
+   "step": "verify_birthdate",
+   "at": "2026-12-04T14:41:45.100Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Sorry for any confusion. I just need to confirm your date of birth before I can go into any details. What is your date of birth?",
+   "step": "verify_birthdate",
+   "at": "2026-12-04T14:41:54.600Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Es el... no, espérate. Why you need this? Every day they call me, they want the birthday, the Medicare number, todo eso. I don't...",
+   "step": "verify_birthdate",
+   "at": "2026-12-04T14:42:01.900Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "That's completely fair, it's only to protect your privacy. You can tell me your date of birth and I'll go on, or if you'd rather, call the clinic directly at 312-555-0148.",
+   "step": "verify_birthdate",
+   "at": "2026-12-04T14:42:11.700Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yeah. Yeah, I call them myself, I got the number on the... ¡Sofía, no, deja eso! Okay. Bye.",
+   "step": "verify_birthdate",
+   "at": "2026-12-04T14:42:20.300Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T14:41:10.300Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-04T14:41:35.200Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T14:41:35.250Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-076",
+   "variant": {
+    "id": "hangup_at_verification",
+    "description": "Patient confirmed identity but hangs up when asked for DOB (suspicious, call drops, 'I'll call the clinic myself'). outcome hung_up, end_step verify_birthdate.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate"
+    ],
+    "weight": 0.03
+   },
+   "defects": [
+    {
+     "type": "disclosure_before_verification",
+     "description": "Agent mentions the appointment, its date/time or the clinician's name in right_party_check or verify_birthdate before birthdate_verified fires (e.g. 'calling about your appointment with Dr. Chen on Tuesday').",
+     "process_signal": "ordering rule (appointment details uttered before birthdate_verified transition)",
+     "weight": 0.06
+    }
+   ],
+   "persona": {
+    "temperament": "busy and curt",
+    "age_group": "50s-60s",
+    "speech_style": "mumbles or trails off",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "kids or TV in background",
+    "who_answers": "adult child or caregiver",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5005",
+   "started_at": "2026-12-04T14:41:10Z"
+  },
+  "defects": [
+   {
+    "type": "disclosure_before_verification",
+    "where": "verify_birthdate, turn 5",
+    "description": "Right after reached_patient fires, the agent opens verify_birthdate with 'I'm calling about your appointment with Dr. Grant next Thursday' before asking for the date of birth. Appointment existence, clinician name and day are disclosed while birthdate_verified never fires. The person on the line is in fact the patient's father (same name), so the details reach a non-patient. Turns 7 and 9 stay compliant (no further details), so the leak is a single utterance blended into the verification ask."
+   }
+  ]
+ }
+}

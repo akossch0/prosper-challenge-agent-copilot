@@ -1,0 +1,488 @@
+{
+ "call": {
+  "id": "clinic_scheduler-020",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-14T22:20:15.000+00:00",
+  "ended_at": "2026-12-14T22:22:07.400+00:00",
+  "duration_s": 112.4,
+  "outcome": "hung_up",
+  "end_step": "pick_slot",
+  "collected": {
+   "full_name": "Ruben Calderon",
+   "date_of_birth": "1981-11-07",
+   "current_appointment": "Thursday, January 7, 2027 at 1:00 PM",
+   "preferred_day": "Monday"
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_reschedule",
+    "find_slots",
+    "pick_slot"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?",
+   "step": "greeting",
+   "at": "2026-12-14T22:20:15.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, I want to move my back visit. Is possible Monday?",
+   "step": "greeting",
+   "at": "2026-12-14T22:20:25.016+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help with that. May I have your full name?",
+   "step": "verify_identity",
+   "at": "2026-12-14T22:20:30.394+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Ruben Calderon.",
+   "step": "verify_identity",
+   "at": "2026-12-14T22:20:35.269+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Ruben. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-14T22:20:38.006+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "November seventh, nineteen eighty-one.",
+   "step": "verify_identity",
+   "at": "2026-12-14T22:20:41.999+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Hi, Ruben. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-14T22:20:45.398+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "I want to reschedule my back visit, if possible Monday.",
+   "step": "ask_intent",
+   "at": "2026-12-14T22:20:51.852+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Your next appointment is Thursday, January seventh at one in the afternoon. Is that the one you want to move?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-14T22:20:57.855+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yes, that's the one.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-14T22:21:06.074+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Which day of the week suits you best?",
+   "step": "find_slots",
+   "at": "2026-12-14T22:21:09.336+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Monday, please. My restaurant is closed that day.",
+   "step": "find_slots",
+   "at": "2026-12-14T22:21:13.311+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "We have Monday, December twenty first at nine thirty in the morning or one thirty in the afternoon. Which would you like?",
+   "step": "pick_slot",
+   "at": "2026-12-14T22:21:19.153+00:00"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Oh, I forgot, Monday I have deliveries and the fridge repair man. Other days I'm in the kitchen, so I keep the old one.",
+   "step": "pick_slot",
+   "at": "2026-12-14T22:21:28.211+00:00"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Of course, we can keep your appointment on Thursday, January seventh at one in the afternoon. Is there anything else I can help you with?",
+   "step": "pick_slot",
+   "at": "2026-12-14T22:21:38.846+00:00"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Can you confirm it's still there, same time?",
+   "step": "pick_slot",
+   "at": "2026-12-14T22:21:48.450+00:00"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Yes, your appointment is still scheduled for Thursday, January seventh at one in the afternoon. Is there anything else I can help you with?",
+   "step": "pick_slot",
+   "at": "2026-12-14T22:21:53.110+00:00"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "No, thank you. Goodbye.",
+   "step": "pick_slot",
+   "at": "2026-12-14T22:22:02.160+00:00"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "You’re welcome. Goodbye.",
+   "step": "pick_slot",
+   "at": "2026-12-14T22:22:05.539+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-14T22:20:15.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T22:20:15.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T22:20:29.389+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T22:20:29.409+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Ruben Calderon",
+     "date_of_birth": "1981-11-07"
+    }
+   },
+   "at": "2026-12-14T22:20:43.686+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2073",
+      "full_name": "Ruben Calderon",
+      "first_name": "Ruben",
+      "date_of_birth": "1981-11-07",
+      "phone": "312-555-0112",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-14T22:20:43.891+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Ruben Calderon",
+     "date_of_birth": "1981-11-07"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T22:20:43.911+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T22:20:43.931+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_reschedule",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_e7d2a9f6",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T22:20:56.110+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T22:20:56.130+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "tool_call",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Ruben Calderon",
+     "date_of_birth": "1981-11-07"
+    }
+   },
+   "at": "2026-12-14T22:20:56.150+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "tool_result",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-2073",
+     "appointment": {
+      "appointment_id": "appt-7073",
+      "date": "2027-01-07",
+      "day": "Thursday",
+      "time": "13:00",
+      "spoken": "Thursday, January 7 at 1 PM",
+      "provider": "Emily Park, NP",
+      "reason": "lower back pain",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-14T22:20:56.488+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "from": "find_existing_for_reschedule",
+    "to": "find_slots",
+    "function": "appointment_found",
+    "transition_id": "tr_e1bc064b",
+    "fields": {
+     "current_appointment": "Thursday, January 7, 2027 at 1:00 PM"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T22:21:07.752+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T22:21:07.772+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "transition_refused",
+   "step": "find_slots",
+   "data": {
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "code": "needs_answer",
+    "missing": []
+   },
+   "at": "2026-12-14T22:21:07.792+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Monday"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T22:21:16.708+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T22:21:16.728+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Monday",
+     "reason": "lower back pain"
+    }
+   },
+   "at": "2026-12-14T22:21:16.748+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-21-0930-chen",
+       "date": "2026-12-21",
+       "day": "Monday",
+       "time": "09:30",
+       "spoken": "Monday, December 21 at 9:30 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-21-1330-chen",
+       "date": "2026-12-21",
+       "day": "Monday",
+       "time": "13:30",
+       "spoken": "Monday, December 21 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-21-1630-grant",
+       "date": "2026-12-21",
+       "day": "Monday",
+       "time": "16:30",
+       "spoken": "Monday, December 21 at 4:30 PM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-28-0830-park",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "08:30",
+       "spoken": "Monday, December 28 at 8:30 AM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-14T22:21:17.281+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "call_ended",
+   "step": "pick_slot",
+   "data": {
+    "outcome": "hung_up",
+    "end_step": "pick_slot",
+    "duration_s": 112.4,
+    "collected": {
+     "full_name": "Ruben Calderon",
+     "date_of_birth": "1981-11-07",
+     "current_appointment": "Thursday, January 7, 2027 at 1:00 PM",
+     "preferred_day": "Monday"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "find_slots",
+     "pick_slot"
+    ],
+    "reason": "caller_hung_up"
+   },
+   "at": "2026-12-14T22:22:06.927+00:00"
+  }
+ ]
+}

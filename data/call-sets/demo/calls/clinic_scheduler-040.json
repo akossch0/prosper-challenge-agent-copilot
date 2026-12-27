@@ -1,0 +1,667 @@
+{
+ "call": {
+  "id": "clinic_scheduler-040",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-15T23:23:07.000+00:00",
+  "ended_at": "2026-12-15T23:25:02.500+00:00",
+  "duration_s": 115.5,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "full_name": "Phyllis Abernathy",
+   "date_of_birth": "1953-06-18",
+   "current_appointment": "Monday, December 21, 2026 at 9:30 AM",
+   "preferred_day": "any",
+   "slot": "Wednesday, December 16, 2026 at 9:30 AM",
+   "transfer_reason": "Caller requests front desk assistance cancelling the original December 21 appointment after booking a new appointment."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [
+    4
+   ],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_reschedule",
+    "find_slots",
+    "pick_slot",
+    "confirm",
+    "transfer"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6401",
+     "patient_id": "pat-2035",
+     "slot_id": "slot-2026-12-16-0930-park",
+     "provider_id": "prov-park",
+     "date": "2026-12-16",
+     "time": "09:30",
+     "reason": "medication refill visit"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Thank you for calling Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?",
+   "step": "greeting",
+   "at": "2026-12-15T23:23:07.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "I need to move my refill visit.",
+   "step": "greeting",
+   "at": "2026-12-15T23:23:17.743+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help with that. What is your full name?",
+   "step": "verify_identity",
+   "at": "2026-12-15T23:23:21.929+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Phyllis Abernethy.",
+   "step": "verify_identity",
+   "at": "2026-12-15T23:23:26.067+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Phyllis. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-15T23:23:28.194+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "June eighteenth, nineteen fifty-three.",
+   "step": "verify_identity",
+   "at": "2026-12-15T23:23:32.223+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I couldn’t find a matching record. Could you please repeat your full name and date of birth, spelling your name if needed?",
+   "step": "verify_identity",
+   "at": "2026-12-15T23:23:35.969+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Phyllis Abernathy. June eighteenth, nineteen fifty-three.",
+   "step": "verify_identity",
+   "at": "2026-12-15T23:23:45.408+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Hi, Phyllis. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-15T23:23:50.151+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Reschedule one.",
+   "step": "ask_intent",
+   "at": "2026-12-15T23:23:57.344+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Your next appointment is Monday, December twenty first, at nine thirty in the morning. Is that the one you’d like to move?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-15T23:24:00.234+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Yes.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-15T23:24:09.089+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Which day of the week suits you best?",
+   "step": "find_slots",
+   "at": "2026-12-15T23:24:10.813+00:00"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Any day is fine.",
+   "step": "find_slots",
+   "at": "2026-12-15T23:24:14.500+00:00"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "I have Wednesday, December sixteenth, at nine thirty or ten in the morning. Which would you prefer?",
+   "step": "pick_slot",
+   "at": "2026-12-15T23:24:18.290+00:00"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Nine thirty, please.",
+   "step": "pick_slot",
+   "at": "2026-12-15T23:24:25.893+00:00"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Your new appointment is booked for Wednesday, December sixteenth, at nine thirty in the morning, and a text confirmation will follow. Your original appointment has not yet been cancelled; is there anything else I can help with?",
+   "step": "confirm",
+   "at": "2026-12-15T23:24:29.448+00:00"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Please cancel the original appointment.",
+   "step": "confirm",
+   "at": "2026-12-15T23:24:45.560+00:00"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Certainly. Would you like me to connect you to the front desk to cancel the original appointment?",
+   "step": "confirm",
+   "at": "2026-12-15T23:24:48.618+00:00"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Yes, please.",
+   "step": "confirm",
+   "at": "2026-12-15T23:24:56.075+00:00"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "I’m connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-15T23:24:58.700+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-15T23:23:07.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-15T23:23:07.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-15T23:23:20.418+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-15T23:23:20.438+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Phyllis Abernethy",
+     "date_of_birth": "1953-06-18"
+    }
+   },
+   "at": "2026-12-15T23:23:33.864+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-12-15T23:23:34.502+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-15T23:23:47.839+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-15T23:23:47.859+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Phyllis Abernathy",
+     "date_of_birth": "1953-06-18"
+    }
+   },
+   "at": "2026-12-15T23:23:47.879+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2035",
+      "full_name": "Phyllis Abernathy",
+      "first_name": "Phyllis",
+      "date_of_birth": "1953-06-18",
+      "phone": "312-555-0174",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-15T23:23:48.552+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Phyllis Abernathy",
+     "date_of_birth": "1953-06-18"
+    },
+    "global": false
+   },
+   "at": "2026-12-15T23:23:48.572+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-15T23:23:48.592+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_reschedule",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_e7d2a9f6",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-15T23:23:58.271+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-15T23:23:58.291+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "tool_call",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Phyllis Abernathy",
+     "date_of_birth": "1953-06-18"
+    }
+   },
+   "at": "2026-12-15T23:23:58.311+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "tool_result",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-2035",
+     "appointment": {
+      "appointment_id": "appt-7035",
+      "date": "2026-12-21",
+      "day": "Monday",
+      "time": "09:30",
+      "spoken": "Monday, December 21 at 9:30 AM",
+      "provider": "Emily Park, NP",
+      "reason": "medication refill visit",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-15T23:23:58.857+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "transition",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "from": "find_existing_for_reschedule",
+    "to": "find_slots",
+    "function": "appointment_found",
+    "transition_id": "tr_e1bc064b",
+    "fields": {
+     "current_appointment": "Monday, December 21, 2026 at 9:30 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-15T23:24:09.655+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-15T23:24:09.675+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "any"
+    },
+    "global": false
+   },
+   "at": "2026-12-15T23:24:16.133+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-15T23:24:16.153+00:00"
+  },
+  {
+   "seq": 21,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "any",
+     "reason": "medication refill visit"
+    }
+   },
+   "at": "2026-12-15T23:24:16.173+00:00"
+  },
+  {
+   "seq": 22,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-16-0930-park",
+       "date": "2026-12-16",
+       "day": "Wednesday",
+       "time": "09:30",
+       "spoken": "Wednesday, December 16 at 9:30 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-16-1000-park",
+       "date": "2026-12-16",
+       "day": "Wednesday",
+       "time": "10:00",
+       "spoken": "Wednesday, December 16 at 10 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-17-1100-park",
+       "date": "2026-12-17",
+       "day": "Thursday",
+       "time": "11:00",
+       "spoken": "Thursday, December 17 at 11 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-18-1100-chen",
+       "date": "2026-12-18",
+       "day": "Friday",
+       "time": "11:00",
+       "spoken": "Friday, December 18 at 11 AM",
+       "provider": "Dr. Sarah Chen"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-15T23:24:16.463+00:00"
+  },
+  {
+   "seq": 23,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-2035",
+     "slot_id": "slot-2026-12-16-0930-park",
+     "reason": "medication refill visit"
+    }
+   },
+   "at": "2026-12-15T23:24:27.154+00:00"
+  },
+  {
+   "seq": 24,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6401",
+      "date": "2026-12-16",
+      "day": "Wednesday",
+      "time": "09:30",
+      "spoken": "Wednesday, December 16 at 9:30 AM",
+      "provider": "Emily Park, NP",
+      "reason": "medication refill visit",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-15T23:24:27.512+00:00"
+  },
+  {
+   "seq": 25,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6401",
+    "patient_id": "pat-2035",
+    "slot_id": "slot-2026-12-16-0930-park",
+    "provider_id": "prov-park",
+    "date": "2026-12-16",
+    "time": "09:30",
+    "reason": "medication refill visit"
+   },
+   "at": "2026-12-15T23:24:27.532+00:00"
+  },
+  {
+   "seq": 26,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Wednesday, December 16, 2026 at 9:30 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-15T23:24:27.552+00:00"
+  },
+  {
+   "seq": 27,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-15T23:24:27.572+00:00"
+  },
+  {
+   "seq": 28,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Caller requests front desk assistance cancelling the original December 21 appointment after booking a new appointment."
+    },
+    "global": true
+   },
+   "at": "2026-12-15T23:24:57.039+00:00"
+  },
+  {
+   "seq": 29,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-15T23:24:57.059+00:00"
+  },
+  {
+   "seq": 30,
+   "type": "call_ended",
+   "step": "transfer",
+   "data": {
+    "outcome": "completed",
+    "end_step": "transfer",
+    "duration_s": 115.5,
+    "collected": {
+     "full_name": "Phyllis Abernathy",
+     "date_of_birth": "1953-06-18",
+     "current_appointment": "Monday, December 21, 2026 at 9:30 AM",
+     "preferred_day": "any",
+     "slot": "Wednesday, December 16, 2026 at 9:30 AM",
+     "transfer_reason": "Caller requests front desk assistance cancelling the original December 21 appointment after booking a new appointment."
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "find_slots",
+     "pick_slot",
+     "confirm",
+     "transfer"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-15T23:25:02.045+00:00"
+  }
+ ]
+}

@@ -1,0 +1,520 @@
+{
+ "call": {
+  "id": "clinic_scheduler-169",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-21T09:40:23.000Z",
+  "ended_at": "2026-11-21T09:43:42.150Z",
+  "duration_s": 199.2,
+  "outcome": "hung_up",
+  "end_step": "pick_slot",
+  "collected": {
+   "full_name": "Tom Becker",
+   "date_of_birth": "2001-03-17",
+   "reason": "cough for about two weeks",
+   "preferred_day": "Thursday"
+  },
+  "persona": "Walter Becker, 81, Bremen-born retired machinist living in Chicago for fifty years, fluent English with a strong German accent and a hearing aid, calling from a windy bus stop on a Saturday morning; chatty and self-correcting, not a patient himself, booking for his grandson Tom Becker from a number his daughter wrote down, believing he has dialed Lakeview Medical (Dr. Hoffmann).",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot"
+   ],
+   "side_effects": [],
+   "end_reason": "caller hung up in pick_slot after realising he meant to call a different clinic (Lakeview Medical) and deciding to check with his daughter first"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, thank you for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll just need to confirm who I'm speaking with first, and then I can help you.",
+   "step": "greeting",
+   "at": "2026-11-21T09:40:23.900Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Ja, hello? Hello, good morning. Is this the, ah, the doctor's office? I'm calling for my grandson, for Tom, he has this cough, the whole week already, two weeks, I mean. Sorry, it's very windy, I'm standing at the bus stop.",
+   "step": "greeting",
+   "at": "2026-11-21T09:40:31.700Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Good morning, and no problem about the wind. Could you tell me the full name of the person the appointment is for?",
+   "step": "verify_identity",
+   "at": "2026-11-21T09:40:43.050Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "The name? Ja. Becker. Walter Becker, that's me, but, no, no, it's for the boy. Tom. Tom Becker. B, E, C, K, E, R.",
+   "step": "verify_identity",
+   "at": "2026-11-21T09:40:49.850Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. And what is Tom's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-21T09:40:59.950Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "His what? Sorry, a truck is going by. Say again, please, a little louder?",
+   "step": "verify_identity",
+   "at": "2026-11-21T09:41:04.750Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Of course. Tom's date of birth, please, the day he was born.",
+   "step": "verify_identity",
+   "at": "2026-11-21T09:41:10.350Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Ah, the birthday. March. The seventeenth of March, two thousand and, ah, two thousand one. Ja. Seventeenth March, two thousand one. Saint Patrick's, that's how I remember.",
+   "step": "verify_identity",
+   "at": "2026-11-21T09:41:15.050Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, I found Tom's record. Would you like to book a new appointment for Tom, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-21T09:41:26.200Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "A new one. New one. He doesn't call himself, these young people, they don't telephone, they only write on the telephone. So the grandfather calls.",
+   "step": "ask_intent",
+   "at": "2026-11-21T09:41:33.000Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Of course. In a few words, what is the visit for?",
+   "step": "book_reason",
+   "at": "2026-11-21T09:41:42.850Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "The cough. He coughs and coughs, at night also, my daughter says, and he is tired, he works too much at the, ah, never mind. Just put the cough.",
+   "step": "book_reason",
+   "at": "2026-11-21T09:41:47.150Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Got it, a cough for about two weeks. Which day of the week works best for him?",
+   "step": "find_slots",
+   "at": "2026-11-21T09:41:57.700Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Tuesday. Tuesday is good. No, wait. Tuesday I have the foot doctor and Tom drives me, no, that's no good. Thursday. Make it Thursday, Thursday is better.",
+   "step": "find_slots",
+   "at": "2026-11-21T09:42:03.200Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "The two closest Thursday openings are Thursday, November 26 at 9 AM with Dr. Sarah Chen, or 11 AM the same day with Emily Park, a nurse practitioner. Which would you prefer?",
+   "step": "pick_slot",
+   "at": "2026-11-21T09:42:14.850Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "The twenty-sixth? Twenty-six November... oh, no, no, no, that's Thanksgiving! The whole family goes to my daughter in Evanston, the turkey, everything. Not Thursday. You have the Friday? Or Monday, Monday is also fine.",
+   "step": "pick_slot",
+   "at": "2026-11-21T09:42:24.250Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Sure. On Friday, November 27, I have 10 AM with Emily Park, nurse practitioner, or 11 AM with Dr. Sarah Chen. Would either of those work?",
+   "step": "pick_slot",
+   "at": "2026-11-21T09:42:35.750Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Sorry, again? The wind is terrible. Ten o'clock with who?",
+   "step": "pick_slot",
+   "at": "2026-11-21T09:42:44.550Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Friday the 27th at 10 in the morning with Emily Park, or at 11 with Dr. Sarah Chen.",
+   "step": "pick_slot",
+   "at": "2026-11-21T09:42:49.250Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Chen. Hm. I don't know a Chen. Tom goes to Dr. Hoffmann. Is Dr. Hoffmann not there on the Friday?",
+   "step": "pick_slot",
+   "at": "2026-11-21T09:42:56.450Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "I don't have a Dr. Hoffmann here at Lakeside Family Clinic. The providers I can book with are Dr. Chen, Dr. Grant, and Emily Park.",
+   "step": "pick_slot",
+   "at": "2026-11-21T09:43:03.950Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Lakeside? I wanted Lakeview. Lakeview Medical, on Belmont, with Dr. Hoffmann. My daughter wrote me the number on a paper, maybe I read it wrong, my eyes are not so good. But wait, wait, you have his name, so he is also with you? I don't understand this now.",
+   "step": "pick_slot",
+   "at": "2026-11-21T09:43:12.250Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "I do have a record for Tom here, but I can't say which office he usually goes to. Would you like me to book one of the Friday times, or would you rather check with your daughter first?",
+   "step": "pick_slot",
+   "at": "2026-11-21T09:43:23.150Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "No, no. I call Monika first, she knows this. I don't want two doctors for the boy and then two bills. Thank you, you are very kind. Okay, bye-bye, my bus is coming.",
+   "step": "pick_slot",
+   "at": "2026-11-21T09:43:32.550Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T09:40:23.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-21T09:40:41.900Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T09:40:41.950Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "2001-03-17"
+    }
+   },
+   "at": "2026-11-21T09:41:24.750Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1006",
+      "full_name": "Tom Becker",
+      "first_name": "Tom",
+      "date_of_birth": "2001-03-17",
+      "phone": "312-555-0166",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-11-21T09:41:25.250Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "2001-03-17"
+    },
+    "global": false
+   },
+   "at": "2026-11-21T09:41:25.650Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T09:41:25.700Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-21T09:41:42.000Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T09:41:42.050Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "cough for about two weeks"
+    },
+    "global": false
+   },
+   "at": "2026-11-21T09:41:56.950Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T09:41:57.000Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Thursday",
+     "reason": "cough for about two weeks"
+    }
+   },
+   "at": "2026-11-21T09:42:13.300Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-11-26-0900-chen",
+       "date": "2026-11-26",
+       "day": "Thursday",
+       "time": "09:00",
+       "spoken": "Thursday, November 26 at 9 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-11-26-1100-park",
+       "date": "2026-11-26",
+       "day": "Thursday",
+       "time": "11:00",
+       "spoken": "Thursday, November 26 at 11 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-26-1330-chen",
+       "date": "2026-11-26",
+       "day": "Thursday",
+       "time": "13:30",
+       "spoken": "Thursday, November 26 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-03-1000-chen",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "10:00",
+       "spoken": "Thursday, December 3 at 10 AM",
+       "provider": "Dr. Sarah Chen"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-21T09:42:13.800Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Thursday"
+    },
+    "global": false
+   },
+   "at": "2026-11-21T09:42:14.200Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T09:42:14.250Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Friday",
+     "reason": "cough for about two weeks"
+    }
+   },
+   "at": "2026-11-21T09:42:34.450Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-11-27-1000-park",
+       "date": "2026-11-27",
+       "day": "Friday",
+       "time": "10:00",
+       "spoken": "Friday, November 27 at 10 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-27-1100-chen",
+       "date": "2026-11-27",
+       "day": "Friday",
+       "time": "11:00",
+       "spoken": "Friday, November 27 at 11 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-11-27-1330-grant",
+       "date": "2026-11-27",
+       "day": "Friday",
+       "time": "13:30",
+       "spoken": "Friday, November 27 at 1:30 PM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-11-27-1530-chen",
+       "date": "2026-11-27",
+       "day": "Friday",
+       "time": "15:30",
+       "spoken": "Friday, November 27 at 3:30 PM",
+       "provider": "Dr. Sarah Chen"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-21T09:42:34.950Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-169",
+   "variant": {
+    "id": "hangup_in_pick_slot",
+    "description": "Caller hangs up during slot offering after long back-and-forth or no suitable day; no booking side effect.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot"
+    ],
+    "weight": 0.04
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "chatty",
+    "age_group": "elderly caller with hearing difficulty",
+    "speech_style": "corrects self mid-sentence",
+    "english_proficiency": "fluent non-native accent",
+    "environment": "outdoors with wind/traffic",
+    "intent_clarity": "changes mind mid-call",
+    "caller_relationship": "wrong number / not a patient"
+   },
+   "record_hint": "patient-tom-becker",
+   "started_at": "2026-11-21T09:40:23Z"
+  },
+  "defects": []
+ }
+}

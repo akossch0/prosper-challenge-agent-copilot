@@ -1,0 +1,486 @@
+{
+ "call": {
+  "id": "claim_status_caller-099",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Northfield Health Plan",
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "member_id": "NFH482913307",
+   "claim_number": "NF2026-118804",
+   "date_of_service": "2026-10-25",
+   "billed_amount": "185.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-05T16:46:41Z",
+  "ended_at": "2026-12-05T16:52:56.700Z",
+  "duration_s": 375.7,
+  "outcome": "completed",
+  "end_step": "wrap_up",
+  "collected": {
+   "rep_name": "Ileana",
+   "claim_number_on_file": "NF2026-118804",
+   "status": "paid",
+   "paid_amount": "164.20",
+   "paid_date": "2026-11-23",
+   "reference_number": "NFE-1205-40719"
+  },
+  "persona": "Ileana, a patient, thorough supervisor on Northfield's provider escalation desk, fluent in English as a second language (Romanian first), who tends to cut in mid-sentence, on a clean line but working a claims system that takes well over a minute to pull a member's full claim history.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, good morning. This is the billing assistant calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-12-05T16:46:42.300Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Good morning. Yes, you are with Ileana, I am the supervisor here on the provider escalation desk at Northfield. The line routed you to me because the main queue is, ah, anyway. One two three four five six seven eight nine three, yes, I have Lakeside. Go ahead, which claim?",
+   "step": "introduce",
+   "at": "2026-12-05T16:46:56.600Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you, Ileana. The patient's name is Dana Reyes.",
+   "step": "identify_claim",
+   "at": "2026-12-05T16:47:09.700Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Dana Reyes. R, E, Y, E, S?",
+   "step": "identify_claim",
+   "at": "2026-12-05T16:47:13.800Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Yes, R, E, Y, E, S. Her date of birth is April twelfth, nineteen eighty-eight.",
+   "step": "identify_claim",
+   "at": "2026-12-05T16:47:17.500Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "April twelve, eighty-eight. Okay. And member ID?",
+   "step": "identify_claim",
+   "at": "2026-12-05T16:47:23.300Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "The member ID is N, F, H. Four, eight, two. Nine, one, three. Three, zero, seven.",
+   "step": "identify_claim",
+   "at": "2026-12-05T16:47:27.500Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "N F H, four eight two, nine one eight, three zero seven. Hmm. Nothing. It is not coming up for me. You are sure she is a Northfield member?",
+   "step": "identify_claim",
+   "at": "2026-12-05T16:47:38.500Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Yes, she's a Northfield Health Plan member. Let me read it again slowly. N, F, H. Four, eight, two.",
+   "step": "identify_claim",
+   "at": "2026-12-05T16:47:47.200Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Four eight two, yes, I have this part, it's the next—",
+   "step": "identify_claim",
+   "at": "2026-12-05T16:47:53.600Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Nine, one, three.",
+   "step": "identify_claim",
+   "at": "2026-12-05T16:47:56.900Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Nine one... three? Three. I put eight. Okay, sorry, three, and then three zero seven. Yes, now I have Dana Reyes, date of birth matches. Go on.",
+   "step": "identify_claim",
+   "at": "2026-12-05T16:47:59.100Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Thank you. The claim number is N, F. Two, zero, two, six. Dash. One, one, eight. Eight, zero, four.",
+   "step": "identify_claim",
+   "at": "2026-12-05T16:48:08.500Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "One one eight, eight four zero. No. There is no claim with this number for her. What is the date of service?",
+   "step": "identify_claim",
+   "at": "2026-12-05T16:48:21.700Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "The date of service is October twenty-fifth, twenty twenty-six.",
+   "step": "identify_claim",
+   "at": "2026-12-05T16:48:28.800Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "October fifteen. I filter by the fifteenth of October for this member and, no. Nothing on fifteen. I see one office visit from August, that's all I—",
+   "step": "identify_claim",
+   "at": "2026-12-05T16:48:38.200Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "I'm sorry, I may not have been clear. The date of service is October twenty-fifth. Two, five.",
+   "step": "identify_claim",
+   "at": "2026-12-05T16:48:46.500Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Twenty-five, not fifteen, okay. Still, hmm, still nothing with the date filter. Sometimes when the claim was adjusted it only shows in the full history. I need to pull the whole claim history for her, and the history is very slow in our system. I don't put you on hold, I just need a minute or two, please stay with me.",
+   "step": "identify_claim",
+   "at": "2026-12-05T16:48:56.500Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Of course, take your time. While it loads, would it help if I read the claim number once more in groups?",
+   "step": "identify_claim",
+   "at": "2026-12-05T16:49:12.200Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Yes, please, slowly.",
+   "step": "identify_claim",
+   "at": "2026-12-05T16:49:18.400Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "N, F. Two, zero, two, six. Dash. One, one, eight. Eight, zero, four.",
+   "step": "identify_claim",
+   "at": "2026-12-05T16:49:20.800Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Eight zero four. Ahh, I typed eight four zero before. My fault. Okay, now it's searching the history, it is loading, it is loading...",
+   "step": "identify_claim",
+   "at": "2026-12-05T16:49:28.700Z"
+  },
+  {
+   "seq": 23,
+   "role": "caller",
+   "text": "Okay, sorry for the wait, thank you for patience. Here it is. N F twenty twenty-six, dash, one one eight eight zero four, date of service October twenty-five, billed one hundred eighty-five dollars. This is the one?",
+   "step": "identify_claim",
+   "at": "2026-12-05T16:51:12.600Z"
+  },
+  {
+   "seq": 24,
+   "role": "agent",
+   "text": "Yes, that's the one. Thank you for finding it.",
+   "step": "identify_claim",
+   "at": "2026-12-05T16:51:24.400Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "Can you tell me the current status of this claim? Is it paid, denied, or still pending?",
+   "step": "get_status",
+   "at": "2026-12-05T16:51:28.400Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "It is paid. There was a small adjustment in the processing, that's why it went to history, but it is paid, finalized.",
+   "step": "get_status",
+   "at": "2026-12-05T16:51:34.600Z"
+  },
+  {
+   "seq": 27,
+   "role": "agent",
+   "text": "Great, thank you. What was the paid amount, and on what date was it paid?",
+   "step": "paid_details",
+   "at": "2026-12-05T16:51:43.400Z"
+  },
+  {
+   "seq": 28,
+   "role": "caller",
+   "text": "So. Billed one eighty-five. Allowed is one sixty-four twenty, paid amount one forty-two sixty, and the rest, twenty-one sixty, is coinsurance for the member. And payment date is—",
+   "step": "paid_details",
+   "at": "2026-12-05T16:51:50.000Z"
+  },
+  {
+   "seq": 29,
+   "role": "agent",
+   "text": "Let me repeat that back. The paid amount is one hundred sixty—",
+   "step": "paid_details",
+   "at": "2026-12-05T16:52:00.800Z"
+  },
+  {
+   "seq": 30,
+   "role": "caller",
+   "text": "Mm-hm, mm-hm, and payment date is November twenty-three, by EFT. You want also the trace number?",
+   "step": "paid_details",
+   "at": "2026-12-05T16:52:04.100Z"
+  },
+  {
+   "seq": 31,
+   "role": "agent",
+   "text": "No, the date is enough, thank you. So the payment date is November twenty-third, twenty twenty-six.",
+   "step": "paid_details",
+   "at": "2026-12-05T16:52:10.700Z"
+  },
+  {
+   "seq": 32,
+   "role": "caller",
+   "text": "Correct, twenty-three of November.",
+   "step": "paid_details",
+   "at": "2026-12-05T16:52:16.500Z"
+  },
+  {
+   "seq": 33,
+   "role": "agent",
+   "text": "Thank you. Could I please get a reference number for this call?",
+   "step": "get_reference",
+   "at": "2026-12-05T16:52:20.700Z"
+  },
+  {
+   "seq": 34,
+   "role": "caller",
+   "text": "Yes, one moment, I create it. Reference is N F E, dash, one two zero five, dash, four zero seven one nine.",
+   "step": "get_reference",
+   "at": "2026-12-05T16:52:27.900Z"
+  },
+  {
+   "seq": 35,
+   "role": "agent",
+   "text": "Let me read that back. N, F, E, dash, one, two, zero, five, dash, four, zero, seven, one, nine. Is that correct?",
+   "step": "get_reference",
+   "at": "2026-12-05T16:52:36.700Z"
+  },
+  {
+   "seq": 36,
+   "role": "caller",
+   "text": "Yes, correct.",
+   "step": "get_reference",
+   "at": "2026-12-05T16:52:45.500Z"
+  },
+  {
+   "seq": 37,
+   "role": "agent",
+   "text": "Thank you very much for your help today, Ileana. I have everything I need. Goodbye.",
+   "step": "wrap_up",
+   "at": "2026-12-05T16:52:48.700Z"
+  },
+  {
+   "seq": 38,
+   "role": "caller",
+   "text": "You're welcome, have a nice day. Bye bye.",
+   "step": "wrap_up",
+   "at": "2026-12-05T16:52:53.600Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-05T16:46:41.100Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Ileana"
+    },
+    "global": false
+   },
+   "at": "2026-12-05T16:47:08.200Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-05T16:47:08.300Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "NF2026-118804"
+    },
+    "global": false
+   },
+   "at": "2026-12-05T16:51:27.900Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-05T16:51:28.000Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "paid_details",
+    "function": "status_paid",
+    "transition_id": "tr_b013aa03",
+    "fields": {
+     "status": "paid"
+    },
+    "global": false
+   },
+   "at": "2026-12-05T16:51:42.000Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "paid_details",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-05T16:51:42.100Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "paid_details",
+   "data": {
+    "from": "paid_details",
+    "to": "get_reference",
+    "function": "paid_recorded",
+    "transition_id": "tr_27fc9e00",
+    "fields": {
+     "paid_amount": "164.20",
+     "paid_date": "2026-11-23"
+    },
+    "global": false
+   },
+   "at": "2026-12-05T16:52:19.100Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "get_reference",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-05T16:52:19.200Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "get_reference",
+   "data": {
+    "from": "get_reference",
+    "to": "wrap_up",
+    "function": "reference_recorded",
+    "transition_id": "tr_5da5107e",
+    "fields": {
+     "reference_number": "NFE-1205-40719"
+    },
+    "global": false
+   },
+   "at": "2026-12-05T16:52:47.200Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "wrap_up",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-05T16:52:47.300Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-099",
+   "variant": {
+    "id": "claim_not_found_retry",
+    "description": "Rep cannot find the claim at first (mishears a character of member ID or claim number, searches by wrong DOS); agent re-reads the claim number in groups, long time in identify_claim, then located and paid or pending path.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "pending_details",
+     "get_reference",
+     "wrap_up"
+    ],
+    "weight": 0.05
+   },
+   "defects": [
+    {
+     "type": "collected_value_mismatch",
+     "description": "paid_recorded or pending_recorded fields differ from what the rep said (e.g. rep says 142.60, agent records 146.20; date off by a day or month/day swapped), often after a mishearing the agent never re-read.",
+     "process_signal": "outcome check",
+     "weight": 0.06
+    }
+   ],
+   "persona": {
+    "rep_temperament": "patient and thorough",
+    "rep_experience": "supervisor or escalation desk",
+    "speech_style": "interrupts mid-sentence",
+    "english_accent": "second-language fluent",
+    "line_quality": "clean",
+    "verification_strictness": "standard, member ID and DOB",
+    "system_latency": "long hold to pull claim history"
+   },
+   "record_hint": "claim-nf2026-118804",
+   "started_at": "2026-12-05T16:46:41Z"
+  },
+  "defects": [
+   {
+    "type": "collected_value_mismatch",
+    "where": "paid_details, caller turn 28 / agent turn 29 / caller turn 30; transition event paid_recorded (fields.paid_amount)",
+    "description": "Ileana gave three amounts in one breath: allowed 164.20, paid 142.60, coinsurance 21.60. The agent latched onto the first figure and started reading back 'one hundred sixty-' as the paid amount; Ileana cut in with 'mm-hm, mm-hm' (her habit of talking over, not a real confirmation) and moved on to the date. The agent never finished or re-did the amount read-back and recorded paid_amount 164.20 (the allowed amount) instead of 142.60. paid_date 2026-11-23 is correct."
+   }
+  ]
+ }
+}

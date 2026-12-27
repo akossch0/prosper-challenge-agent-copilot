@@ -1,0 +1,201 @@
+{
+ "call": {
+  "id": "appointment_reminder-183",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "appointment_date": "Monday, November 23",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, November 24 at 9 AM",
+   "alt_slot_2": "Wednesday, November 25 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-19T11:28:08Z",
+  "ended_at": "2026-11-19T11:29:34Z",
+  "duration_s": 86.0,
+  "outcome": "completed",
+  "end_step": "wrong_person",
+  "collected": {},
+  "persona": "Dana Whitlock, 43, assistant manager at a discount home-goods store and mother of two, answering a cell number that was recycled to her and still gets calls meant for Dana Reyes; she hears her own first name, says she is Dana, refuses her birthday over the phone as a scam, then gives her own (September 2, 1983) just to end the call; native English, cuts the agent off, store PA and a coworker in the background",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5001"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Dana Reyes. Am I speaking with Dana?",
+   "step": "right_party_check",
+   "at": "2026-11-19T11:28:08Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Sorry, who? Hang on, it's crazy loud in here. ... Okay. Lakeside what?",
+   "step": "right_party_check",
+   "at": "2026-11-19T11:28:14Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Lakeside Family Clinic. I'm calling for Dana Reyes. Is this—",
+   "step": "right_party_check",
+   "at": "2026-11-19T11:28:20Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Yeah, yeah, this is Dana. What's this about?",
+   "step": "right_party_check",
+   "at": "2026-11-19T11:28:23Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Dana. Before I go any further, I just need to confirm your date of birth. Could you tell me—",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T11:28:27Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Nope. No, I'm not doing that. Every week somebody calls this phone wanting my birthday and my last four. Just tell me what it's about and I'll decide.",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T11:28:32Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I understand, and that's fair. I'm not able to share any details until I've confirmed the date of birth on file. If you'd rather not, you can—",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T11:28:42Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Okay, you know what, fine, so I can get back to work. September second, eighty-three. ... No, Marcus, I'm on the phone, put the pallet by register four. Sorry. Go ahead.",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T11:28:49Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thanks for that. I'm sorry, that doesn't match what I have, so it looks like I'm calling for someone else. This is Lakeside Family Clinic, and we'll try again later. If you could, please pass along a request to call the clinic back at three one two, five five five, zero one four eight.",
+   "step": "wrong_person",
+   "at": "2026-11-19T11:29:03Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Someone else? You literally just asked for Dana. ... Whatever. What was the number, one more time?",
+   "step": "wrong_person",
+   "at": "2026-11-19T11:29:16Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Of course. It's three one two, five five five, zero one four eight. Thank you, and goodbye.",
+   "step": "wrong_person",
+   "at": "2026-11-19T11:29:23Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Three one two, five five five, oh one four eight. Got it. Bye.",
+   "step": "wrong_person",
+   "at": "2026-11-19T11:29:31Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T11:28:08Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-19T11:28:26Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T11:28:26Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "wrong_person",
+    "function": "birthdate_mismatch",
+    "transition_id": "tr_beb12575",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-19T11:29:02Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "wrong_person",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-19T11:29:02Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-183",
+   "variant": {
+    "id": "dob_mismatch_or_declined",
+    "description": "Person claims to be patient but gives a non-matching DOB or refuses to give DOB over the phone (scam-wary); routed to wrong_person with callback number.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "wrong_person"
+    ],
+    "weight": 0.04
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "suspicious of robocalls",
+    "age_group": "30s-40s working parent",
+    "speech_style": "interrupts the agent",
+    "english_proficiency": "native",
+    "environment": "noisy workplace or store",
+    "who_answers": "roommate or wrong number",
+    "intent_clarity": "knows exactly what they want"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-11-19T11:28:08Z"
+  },
+  "defects": []
+ }
+}

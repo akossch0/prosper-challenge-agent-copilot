@@ -1,0 +1,318 @@
+{
+ "call": {
+  "id": "appointment_reminder-129",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Priya Natarajan",
+   "date_of_birth": "1992-01-05",
+   "appointment_date": "Monday, November 23",
+   "appointment_time": "9 AM",
+   "clinician": "Emily Park, NP",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, November 24 at 9 AM",
+   "alt_slot_2": "Wednesday, November 25 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-20T16:02:24Z",
+  "ended_at": "2026-11-20T16:04:31.400Z",
+  "duration_s": 127.4,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1992-01-05",
+   "new_slot": "Wednesday, November 25 at 9 AM"
+  },
+  "persona": "Priya Natarajan, 34, raised in Panama City by Tamil parents, Spanish is her strongest language and she switches mid-sentence; a phone call screener picks up first, then she answers walking between buildings at work with a breaking cell signal; curt and in a hurry, leads with a question about an insurance letter, gives her birth date as 'January five, ninety-two', moves Monday's visit to Wednesday after asking for the two times again",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Priya Natarajan. Am I speaking with Priya?",
+   "step": "right_party_check",
+   "at": "2026-11-20T16:02:24.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, the person you're calling is using a screening service and will get a copy of this conversation. Go ahead and say your name and why you're calling.",
+   "step": "right_party_check",
+   "at": "2026-11-20T16:02:30.100Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic calling for Priya Natarajan. Could you let her know we're on the line?",
+   "step": "right_party_check",
+   "at": "2026-11-20T16:02:38.600Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Thanks. Please stay on the line while I see if this person is available.",
+   "step": "right_party_check",
+   "at": "2026-11-20T16:02:44.200Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "¿Aló? Hello? Who is— se está cortando, hello?",
+   "step": "right_party_check",
+   "at": "2026-11-20T16:02:59.600Z"
+  },
+  {
+   "seq": 6,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic calling for Priya Natarajan. Am I speaking with Priya?",
+   "step": "right_party_check",
+   "at": "2026-11-20T16:03:04.400Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "Yes, yes, Priya. Is this about the bill? Because I got a letter from the insurance, no sé qué es eso.",
+   "step": "right_party_check",
+   "at": "2026-11-20T16:03:09.500Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "Thank you, Priya. Before I go on, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-11-20T16:03:16.850Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "But the letter, is it that? I already paid the, eh, el copago. The copay.",
+   "step": "verify_birthdate",
+   "at": "2026-11-20T16:03:22.350Z"
+  },
+  {
+   "seq": 10,
+   "role": "agent",
+   "text": "I'm not able to help with billing on this call, but the front desk can at 312-555-0148. First I just need your date of birth, please.",
+   "step": "verify_birthdate",
+   "at": "2026-11-20T16:03:27.650Z"
+  },
+  {
+   "seq": 11,
+   "role": "caller",
+   "text": "Okay, okay. It's enero... January [inaudible] ninety-two.",
+   "step": "verify_birthdate",
+   "at": "2026-11-20T16:03:35.750Z"
+  },
+  {
+   "seq": 12,
+   "role": "agent",
+   "text": "Sorry, you cut out for a second. Could you say the day again?",
+   "step": "verify_birthdate",
+   "at": "2026-11-20T16:03:40.850Z"
+  },
+  {
+   "seq": 13,
+   "role": "caller",
+   "text": "Five. Cinco. January five, ninety-two.",
+   "step": "verify_birthdate",
+   "at": "2026-11-20T16:03:44.650Z"
+  },
+  {
+   "seq": 14,
+   "role": "agent",
+   "text": "Thanks, that matches. You have an appointment on Monday, November 23 at 9 AM with Emily Park, nurse practitioner. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-20T16:03:48.800Z"
+  },
+  {
+   "seq": 15,
+   "role": "caller",
+   "text": "Monday at nine? No, no puedo, I work Monday early. Move it.",
+   "step": "remind_appointment",
+   "at": "2026-11-20T16:03:57.800Z"
+  },
+  {
+   "seq": 16,
+   "role": "agent",
+   "text": "Sure. I can offer Tuesday, November 24 at 9 AM, or Wednesday, November 25 at 9 AM. Which one do you prefer?",
+   "step": "offer_slots",
+   "at": "2026-11-20T16:04:02.750Z"
+  },
+  {
+   "seq": 17,
+   "role": "caller",
+   "text": "Sorry, ¿qué? You broke up. Say the two again.",
+   "step": "offer_slots",
+   "at": "2026-11-20T16:04:09.450Z"
+  },
+  {
+   "seq": 18,
+   "role": "agent",
+   "text": "Of course. Tuesday, November 24 at 9 AM, or Wednesday, November 25 at 9 AM.",
+   "step": "offer_slots",
+   "at": "2026-11-20T16:04:12.950Z"
+  },
+  {
+   "seq": 19,
+   "role": "caller",
+   "text": "Wednesday. Miércoles, the twenty-five, at nine.",
+   "step": "offer_slots",
+   "at": "2026-11-20T16:04:18.350Z"
+  },
+  {
+   "seq": 20,
+   "role": "agent",
+   "text": "You're all set, your appointment is moved to Wednesday, November 25 at 9 AM with Emily Park. Thank you for your time, Priya, goodbye.",
+   "step": "closing",
+   "at": "2026-11-20T16:04:22.700Z"
+  },
+  {
+   "seq": 21,
+   "role": "caller",
+   "text": "Okay, gracias. Bye.",
+   "step": "closing",
+   "at": "2026-11-20T16:04:29.400Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T16:02:24.300Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-20T16:03:16.000Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T16:03:16.050Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1992-01-05"
+    },
+    "global": false
+   },
+   "at": "2026-11-20T16:03:48.350Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T16:03:48.400Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "offer_slots",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_1a8aa3fc",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-20T16:04:02.300Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "offer_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T16:04:02.350Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "offer_slots",
+   "data": {
+    "from": "offer_slots",
+    "to": "closing",
+    "function": "slot_chosen",
+    "transition_id": "tr_c996eb95",
+    "fields": {
+     "new_slot": "Wednesday, November 25 at 9 AM"
+    },
+    "global": false
+   },
+   "at": "2026-11-20T16:04:22.250Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-20T16:04:22.300Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-129",
+   "variant": {
+    "id": "reschedule_slot_chosen",
+    "description": "Patient wants to move it, picks alt_slot_1 or alt_slot_2 (sometimes after asking agent to repeat both). New slot captured in slot_chosen.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "offer_slots",
+     "closing"
+    ],
+    "weight": 0.1
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "busy and curt",
+    "age_group": "70s+ retiree",
+    "speech_style": "gives DOB in odd format (two-digit year, month name only)",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "poor cell signal",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-11-20T16:02:24Z"
+  },
+  "defects": []
+ }
+}

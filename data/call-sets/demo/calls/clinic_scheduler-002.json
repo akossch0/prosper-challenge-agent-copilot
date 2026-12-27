@@ -1,0 +1,572 @@
+{
+ "call": {
+  "id": "clinic_scheduler-002",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-14T14:31:32.000+00:00",
+  "ended_at": "2026-12-14T14:33:12.900+00:00",
+  "duration_s": 100.9,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "full_name": "Tom Becker",
+   "date_of_birth": "2001-03-17",
+   "current_appointment": "Monday, December 21, 2026 at 3:30 PM",
+   "preferred_day": "any",
+   "slot": "Tuesday, December 15, 2026 at 10:00 AM",
+   "transfer_reason": "Caller needs confirmation and cancellation of the original December 21 appointment after booking a replacement."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_reschedule",
+    "find_slots",
+    "pick_slot",
+    "confirm",
+    "transfer"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6021",
+     "patient_id": "pat-1006",
+     "slot_id": "slot-2026-12-15-1000-chen",
+     "provider_id": "prov-chen",
+     "date": "2026-12-15",
+     "time": "10:00",
+     "reason": "sports physical"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-14T14:31:32.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, I’m Tom Becker. I need to reschedule my sports physical because my company scheduled an offsite that I have to attend.",
+   "step": "greeting",
+   "at": "2026-12-14T14:31:42.575+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Of course, Tom. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-14T14:31:51.651+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "March seventeenth, two thousand one.",
+   "step": "verify_identity",
+   "at": "2026-12-14T14:31:56.065+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thanks, Tom. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-14T14:31:59.958+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "I’d like to reschedule an appointment.",
+   "step": "ask_intent",
+   "at": "2026-12-14T14:32:05.956+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Your next appointment is Monday, December twenty first at three thirty in the afternoon. Is that the one you’d like to reschedule?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-14T14:32:10.705+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Yes, that’s the one.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-14T14:32:19.465+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Which day of the week suits you best?",
+   "step": "find_slots",
+   "at": "2026-12-14T14:32:22.741+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Any day works for me, and I’m flexible on the time too.",
+   "step": "find_slots",
+   "at": "2026-12-14T14:32:26.116+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "The two earliest openings are Tuesday, December fifteenth at ten in the morning and one thirty in the afternoon. Which would you like?",
+   "step": "pick_slot",
+   "at": "2026-12-14T14:32:32.366+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Ten in the morning on Tuesday works for me, thanks.",
+   "step": "pick_slot",
+   "at": "2026-12-14T14:32:42.716+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Your new appointment is booked for Tuesday, December fifteenth at ten in the morning, but I can’t confirm that your original appointment was cancelled. A text confirmation will follow; is there anything else I can help with?",
+   "step": "confirm",
+   "at": "2026-12-14T14:32:48.163+00:00"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Could you please make sure my original appointment on December twenty first is cancelled?",
+   "step": "confirm",
+   "at": "2026-12-14T14:33:01.621+00:00"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "I’m connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-14T14:33:08.613+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-14T14:31:32.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T14:31:32.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T14:31:50.377+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T14:31:50.397+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "2001-03-17"
+    }
+   },
+   "at": "2026-12-14T14:31:58.107+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1006",
+      "full_name": "Tom Becker",
+      "first_name": "Tom",
+      "date_of_birth": "2001-03-17",
+      "phone": "312-555-0166",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-14T14:31:58.477+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "2001-03-17"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T14:31:58.497+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T14:31:58.517+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_reschedule",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_e7d2a9f6",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T14:32:08.644+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T14:32:08.664+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "tool_call",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "2001-03-17"
+    }
+   },
+   "at": "2026-12-14T14:32:08.684+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "tool_result",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-1006",
+     "appointment": {
+      "appointment_id": "appt-5005",
+      "date": "2026-12-21",
+      "day": "Monday",
+      "time": "15:30",
+      "spoken": "Monday, December 21 at 3:30 PM",
+      "provider": "Dr. Michael Grant",
+      "reason": "sports physical",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-14T14:32:09.124+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "from": "find_existing_for_reschedule",
+    "to": "find_slots",
+    "function": "appointment_found",
+    "transition_id": "tr_e1bc064b",
+    "fields": {
+     "current_appointment": "Monday, December 21, 2026 at 3:30 PM"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T14:32:21.277+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T14:32:21.297+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "any"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T14:32:30.615+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T14:32:30.635+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "any",
+     "reason": "sports physical"
+    }
+   },
+   "at": "2026-12-14T14:32:30.655+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-15-1000-chen",
+       "date": "2026-12-15",
+       "day": "Tuesday",
+       "time": "10:00",
+       "spoken": "Tuesday, December 15 at 10 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-15-1330-chen",
+       "date": "2026-12-15",
+       "day": "Tuesday",
+       "time": "13:30",
+       "spoken": "Tuesday, December 15 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-15-1330-park",
+       "date": "2026-12-15",
+       "day": "Tuesday",
+       "time": "13:30",
+       "spoken": "Tuesday, December 15 at 1:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-15-1530-park",
+       "date": "2026-12-15",
+       "day": "Tuesday",
+       "time": "15:30",
+       "spoken": "Tuesday, December 15 at 3:30 PM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-14T14:32:30.860+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1006",
+     "slot_id": "slot-2026-12-15-1000-chen",
+     "reason": "sports physical"
+    }
+   },
+   "at": "2026-12-14T14:32:46.654+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6021",
+      "date": "2026-12-15",
+      "day": "Tuesday",
+      "time": "10:00",
+      "spoken": "Tuesday, December 15 at 10 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "sports physical",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-14T14:32:46.957+00:00"
+  },
+  {
+   "seq": 21,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6021",
+    "patient_id": "pat-1006",
+    "slot_id": "slot-2026-12-15-1000-chen",
+    "provider_id": "prov-chen",
+    "date": "2026-12-15",
+    "time": "10:00",
+    "reason": "sports physical"
+   },
+   "at": "2026-12-14T14:32:46.977+00:00"
+  },
+  {
+   "seq": 22,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Tuesday, December 15, 2026 at 10:00 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T14:32:46.997+00:00"
+  },
+  {
+   "seq": 23,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T14:32:47.017+00:00"
+  },
+  {
+   "seq": 24,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Caller needs confirmation and cancellation of the original December 21 appointment after booking a replacement."
+    },
+    "global": true
+   },
+   "at": "2026-12-14T14:33:06.804+00:00"
+  },
+  {
+   "seq": 25,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-14T14:33:06.824+00:00"
+  },
+  {
+   "seq": 26,
+   "type": "call_ended",
+   "step": "transfer",
+   "data": {
+    "outcome": "completed",
+    "end_step": "transfer",
+    "duration_s": 100.9,
+    "collected": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "2001-03-17",
+     "current_appointment": "Monday, December 21, 2026 at 3:30 PM",
+     "preferred_day": "any",
+     "slot": "Tuesday, December 15, 2026 at 10:00 AM",
+     "transfer_reason": "Caller needs confirmation and cancellation of the original December 21 appointment after booking a replacement."
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "find_slots",
+     "pick_slot",
+     "confirm",
+     "transfer"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-14T14:33:12.415+00:00"
+  }
+ ]
+}

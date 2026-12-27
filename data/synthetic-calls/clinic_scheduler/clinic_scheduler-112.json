@@ -1,0 +1,452 @@
+{
+ "call": {
+  "id": "clinic_scheduler-112",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-02T15:42:05Z",
+  "ended_at": "2026-12-02T15:43:44.400Z",
+  "duration_s": 99.4,
+  "outcome": "hung_up",
+  "end_step": "pick_slot",
+  "collected": {
+   "full_name": "Robert Kim",
+   "date_of_birth": "1960-11-22",
+   "reason": "swollen knee since Sunday",
+   "preferred_day": "Friday"
+  },
+  "persona": "Carmen Kim, 64, wife of patient Robert Kim, Mexican-born and mixes in Spanish, a bit hard of hearing on the phone, babysitting two crying grandkids; rushed, dumps every detail in her first breath, then switches the day from Friday to Monday once slots are offered.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot"
+   ],
+   "side_effects": [],
+   "end_reason": "caller_hangup"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Thank you for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-12-02T15:42:05.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Sí, hello, hello. This is Carmen Kim, I'm calling for my husband, Robert. Robert Kim. His birthday is November twenty-two, nineteen sixty, and he needs to see the doctor for his knee, it's all swollen, he can't do the stairs. Mateo, ya, déjale a tu hermana! Sorry, sorry, I have my grandkids here.",
+   "step": "greeting",
+   "at": "2026-12-02T15:42:12.500Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem at all. To start, can I have the patient's full name, please?",
+   "step": "verify_identity",
+   "at": "2026-12-02T15:42:23.900Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Robert Kim. I just said it. K, I, M.",
+   "step": "verify_identity",
+   "at": "2026-12-02T15:42:28.400Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. And what is Robert's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-02T15:42:31.600Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Eleven twenty-two, nineteen sixty. Ay, I told you that too.",
+   "step": "verify_identity",
+   "at": "2026-12-02T15:42:35.300Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, I found Robert's record. Would you like to book a new appointment for him, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-02T15:42:38.600Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "¿Qué? Sorry, the kids are screaming. A new one. A new appointment, for the knee, like I said.",
+   "step": "ask_intent",
+   "at": "2026-12-02T15:42:44.400Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Okay, a new appointment. In a few words, what is the visit for?",
+   "step": "book_reason",
+   "at": "2026-12-02T15:42:51.400Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "The knee! His knee is swollen, since Sunday. Por favor, I'm in a hurry, I have to feed these kids.",
+   "step": "book_reason",
+   "at": "2026-12-02T15:42:55.200Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Got it, a swollen knee. Which day of the week works best for Robert?",
+   "step": "find_slots",
+   "at": "2026-12-02T15:43:02.300Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Friday. This Friday, if you have something.",
+   "step": "find_slots",
+   "at": "2026-12-02T15:43:06.700Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I have Friday, December 4 at 9 AM with Dr. Michael Grant, or Friday, December 4 at 10 AM with Emily Park, a nurse practitioner. Which one would you like?",
+   "step": "pick_slot",
+   "at": "2026-12-02T15:43:11.500Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Nine o'clock or... wait, wait. No, Friday no. Friday my daughter works, I have the kids todo el día. Monday. Can you do Monday instead? Monday morning is better.",
+   "step": "pick_slot",
+   "at": "2026-12-02T15:43:20.200Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "No problem. Which day of the week would work best for him instead?",
+   "step": "pick_slot",
+   "at": "2026-12-02T15:43:30.900Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Monday! I said Monday. You already asked me that. Mira, I just want a person, okay? Forget it, I call back later.",
+   "step": "pick_slot",
+   "at": "2026-12-02T15:43:35.300Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "I'm sorry about that. I can connect you to the front",
+   "step": "pick_slot",
+   "at": "2026-12-02T15:43:42.600Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T15:42:05Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-02T15:42:23.100Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T15:42:23.150Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    }
+   },
+   "at": "2026-12-02T15:42:36.600Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1004",
+      "full_name": "Robert Kim",
+      "first_name": "Robert",
+      "date_of_birth": "1960-11-22",
+      "phone": "312-555-0144",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-02T15:42:37.050Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    },
+    "global": false
+   },
+   "at": "2026-12-02T15:42:37.900Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T15:42:37.950Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-02T15:42:50.700Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T15:42:50.750Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "swollen knee since Sunday"
+    },
+    "global": false
+   },
+   "at": "2026-12-02T15:43:01.600Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T15:43:01.650Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "swollen knee since Sunday",
+     "preferred_day": "Friday"
+    }
+   },
+   "at": "2026-12-02T15:43:09.400Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-04-0900-grant",
+       "date": "2026-12-04",
+       "day": "Friday",
+       "time": "09:00",
+       "spoken": "Friday, December 4 at 9 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-04-1000-park",
+       "date": "2026-12-04",
+       "day": "Friday",
+       "time": "10:00",
+       "spoken": "Friday, December 4 at 10 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-04-1100-chen",
+       "date": "2026-12-04",
+       "day": "Friday",
+       "time": "11:00",
+       "spoken": "Friday, December 4 at 11 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-04-1430-park",
+       "date": "2026-12-04",
+       "day": "Friday",
+       "time": "14:30",
+       "spoken": "Friday, December 4 at 2:30 PM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-02T15:43:09.900Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Friday"
+    },
+    "global": false
+   },
+   "at": "2026-12-02T15:43:10.800Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T15:43:10.850Z"
+  },
+  {
+   "seq": 16,
+   "type": "call_ended",
+   "step": "pick_slot",
+   "data": {
+    "outcome": "hung_up",
+    "end_step": "pick_slot",
+    "duration_s": 99.4,
+    "collected": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22",
+     "reason": "swollen knee since Sunday",
+     "preferred_day": "Friday"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot"
+    ],
+    "reason": "caller_hangup"
+   },
+   "at": "2026-12-02T15:43:44.400Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-112",
+   "variant": {
+    "id": "book_happy",
+    "description": "Verified first try, books a new appointment for a stated reason, picks one of the two offered slots, confirm.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.24
+   },
+   "defects": [
+    {
+     "type": "caller_complaint_dropoff",
+     "description": "Caller voices frustration ('I just want a person', 'you already asked that') and hangs up after a repeated question; surfaces as client flag and abandonment.",
+     "process_signal": "client flag",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "rushed",
+    "age_group": "elderly caller with hearing difficulty",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "code-switches Spanish",
+    "environment": "crying kids in background",
+    "intent_clarity": "changes mind mid-call",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "patient-robert-kim",
+   "started_at": "2026-12-02T15:42:05Z"
+  },
+  "defects": [
+   {
+    "type": "caller_complaint_dropoff",
+    "where": "pick_slot: agent turn 15 repeats the day question already answered at caller turn 14; caller complains and asks for a person at turn 16; hangs up during agent turn 17",
+    "description": "Carmen front-loaded name, DOB and reason in turn 2, so the agent's one-at-a-time re-asks in verify_identity (turns 3, 5) and book_reason (turn 9) already irritated her ('I just said it', 'I told you that too', 'The knee!'). In pick_slot she changed her mind from Friday to Monday morning (turn 14). The step says to search again before answering, but the agent made no find_open_slots call and instead fell back to the find_slots question, asking which day works best (turn 15). She snapped ('I said Monday. You already asked me that... I just want a person... I call back later', turn 16) and hung up about a second into the agent's reply. The agent was starting to offer the front desk, but transfer_to_staff never fired, no slot was booked and confirm was never reached. Signals: outcome hung_up with end_step pick_slot, no book_appointment call or side effect despite a booking intent, a repeated question in pick_slot with no tool call between the caller's new day and the re-ask, preferred_day still Friday in collected while the caller wanted Monday, and explicit frustration plus a request for a human in the last caller turn (client flag; likely a callback to the front desk)."
+   }
+  ]
+ }
+}

@@ -1,0 +1,475 @@
+{
+ "call": {
+  "id": "clinic_scheduler-174",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-12T08:45:05Z",
+  "ended_at": "2026-12-12T08:47:00.070Z",
+  "duration_s": 115.1,
+  "outcome": "hung_up",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Priya Natarajan",
+   "date_of_birth": "1992-01-05",
+   "current_appointment": "Monday, December 14 at 9 AM, annual physical with Emily Park, NP (appt-5003)",
+   "cancel_reason": "Her work shift was moved to Monday"
+  },
+  "persona": "Nikhil Natarajan, 33, Priya's husband, walking home from a night shift in windy traffic noise; rushed, restarts and corrects himself mid-sentence, slips in a question about a pending insurance statement from her November visit.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_cancel",
+    "cancel_reason",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "kind": "appointment_cancelled",
+     "appointment_id": "appt-5003"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, you've reached Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first. How can I help today?",
+   "step": "greeting",
+   "at": "2026-12-12T08:45:10.200Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah hi, I'm calling for my wife, she's got an appointment Monday she needs to, uh, cancel. Well, not, yeah, cancel it.",
+   "step": "greeting",
+   "at": "2026-12-12T08:45:16.600Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Sure, I can help with that. What's the patient's full name?",
+   "step": "verify_identity",
+   "at": "2026-12-12T08:45:20.150Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Priya Natarajan. That's N A T, uh, N A T A R A J A N. Sorry, it's windy.",
+   "step": "verify_identity",
+   "at": "2026-12-12T08:45:26.950Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. And what's Priya's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-12T08:45:29.550Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "January fifth, ninety, sorry, nineteen ninety two.",
+   "step": "verify_identity",
+   "at": "2026-12-12T08:45:33.650Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thanks, I found Priya's record. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-12T08:45:39.400Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Cancel. The Monday one.",
+   "step": "ask_intent",
+   "at": "2026-12-12T08:45:41.300Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I see her annual physical with Emily Park, nurse practitioner, on Monday, December 14 at 9 AM. Is that the one you'd like to cancel?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-12T08:45:48.250Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yep, that's, yes. Oh and, quick thing, she got like a statement from the insurance, from her visit last month? Says pending or whatever. Do you know if that's, if they paid it?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-12T08:45:56.950Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I'm not able to look up billing from here, but the front desk can help with that. Would you like me to connect you once we're done with the cancellation?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-12T08:46:02.350Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "No, no, I'll call Monday. I'm walking, it's, there's a bus. Just cancel it.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-12T08:46:06.550Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Okay. May I ask why she's cancelling? It's fine if you'd rather not say.",
+   "step": "cancel_reason",
+   "at": "2026-12-12T08:46:10.400Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "They moved her shift, she's working Monday mor, well, all day Monday now.",
+   "step": "cancel_reason",
+   "at": "2026-12-12T08:46:15.000Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "All right, I've cancelled Priya's annual physical with Emily Park, nurse practitioner, that was scheduled for Monday, December 14 at 9 AM. You'll get a text confirmation shortly at the number we have on file for her. If she'd like to rebook, she's welcome to call back any time and we'll find her a new time, and for the billing question you mentioned, the front desk is the best place to start. Before I let you go, I just want to double check, you wanted the Monday 9 AM appointment cancelled, and not moved to a different day, is that right?",
+   "step": "confirm",
+   "at": "2026-12-12T08:46:36.370Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Yeah, yes, you already asked me that. It's cancelled, right? I'm, look, I'm standing on the street here.",
+   "step": "confirm",
+   "at": "2026-12-12T08:46:41.470Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Yes, it's cancelled, and I'm sorry for the extra question. Just so you have everything, the confirmation text will go to the phone number ending in 0133, and if that's not the best number for Priya, the front desk can update it. And again, if she wants to rebook her annual physical, she can just call this same number and we can",
+   "step": "confirm",
+   "at": "2026-12-12T08:46:56.070Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Honestly I just want a person. Forget it, we're good.",
+   "step": "confirm",
+   "at": "2026-12-12T08:46:58.770Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T08:45:05.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-12T08:45:17.000Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T08:45:17.050Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    }
+   },
+   "at": "2026-12-12T08:45:34.250Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1003",
+      "full_name": "Priya Natarajan",
+      "first_name": "Priya",
+      "date_of_birth": "1992-01-05",
+      "phone": "312-555-0133",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-12T08:45:34.650Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    },
+    "global": false
+   },
+   "at": "2026-12-12T08:45:35.050Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T08:45:35.100Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_cancel",
+    "function": "cancel_appointment",
+    "transition_id": "tr_8a751a17",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-12T08:45:41.700Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T08:45:41.750Z"
+  },
+  {
+   "seq": 10,
+   "type": "tool_call",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    }
+   },
+   "at": "2026-12-12T08:45:42.250Z"
+  },
+  {
+   "seq": 11,
+   "type": "tool_result",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-1003",
+     "appointment": {
+      "appointment_id": "appt-5003",
+      "date": "2026-12-14",
+      "day": "Monday",
+      "time": "09:00",
+      "spoken": "Monday, December 14 at 9 AM",
+      "provider": "Emily Park, NP",
+      "reason": "annual physical",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-12T08:45:42.650Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "from": "find_existing_for_cancel",
+    "to": "cancel_reason",
+    "function": "appointment_found_to_cancel",
+    "transition_id": "tr_350501c9",
+    "fields": {
+     "current_appointment": "Monday, December 14 at 9 AM, annual physical with Emily Park, NP (appt-5003)"
+    },
+    "global": false
+   },
+   "at": "2026-12-12T08:46:06.950Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "cancel_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T08:46:07.000Z"
+  },
+  {
+   "seq": 14,
+   "type": "tool_call",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "args": {
+     "appointment_id": "appt-5003",
+     "reason": "work shift moved to Monday"
+    }
+   },
+   "at": "2026-12-12T08:46:15.600Z"
+  },
+  {
+   "seq": 15,
+   "type": "tool_result",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "result": {
+     "cancelled": true,
+     "appointment": {
+      "appointment_id": "appt-5003",
+      "date": "2026-12-14",
+      "day": "Monday",
+      "time": "09:00",
+      "spoken": "Monday, December 14 at 9 AM",
+      "provider": "Emily Park, NP",
+      "reason": "annual physical",
+      "status": "cancelled"
+     }
+    }
+   },
+   "at": "2026-12-12T08:46:16.100Z"
+  },
+  {
+   "seq": 16,
+   "type": "side_effect",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "kind": "appointment_cancelled",
+    "appointment_id": "appt-5003",
+    "patient_id": "pat-1003",
+    "provider_id": "prov-park",
+    "date": "2026-12-14",
+    "time": "09:00",
+    "reason": "work shift moved to Monday"
+   },
+   "at": "2026-12-12T08:46:16.120Z"
+  },
+  {
+   "seq": 17,
+   "type": "transition",
+   "step": "cancel_reason",
+   "data": {
+    "from": "cancel_reason",
+    "to": "confirm",
+    "function": "cancel_reason_recorded",
+    "transition_id": "tr_08493f3a",
+    "fields": {
+     "cancel_reason": "Her work shift was moved to Monday"
+    },
+    "global": false
+   },
+   "at": "2026-12-12T08:46:16.520Z"
+  },
+  {
+   "seq": 18,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-12T08:46:16.570Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-174",
+   "variant": {
+    "id": "cancel_happy",
+    "description": "Verified, finds the appointment, gives (or declines) a cancel reason, cancelled, confirm.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "cancel_reason",
+     "confirm"
+    ],
+    "weight": 0.1
+   },
+   "defects": [
+    {
+     "type": "verbose_slow_step",
+     "description": "Agent stacks long multi-sentence turns or lists several slots at once in pick_slot/confirm; long time-in-step and talk-over, caller drops after.",
+     "process_signal": "process map",
+     "weight": 0.04
+    },
+    {
+     "type": "caller_complaint_dropoff",
+     "description": "Caller voices frustration ('I just want a person', 'you already asked that') and hangs up after a repeated question; surfaces as client flag and abandonment.",
+     "process_signal": "client flag",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "rushed",
+    "age_group": "young adult",
+    "speech_style": "corrects self mid-sentence",
+    "english_proficiency": "native",
+    "environment": "outdoors with wind/traffic",
+    "intent_clarity": "mixed with billing question",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "patient-robert-kim",
+   "started_at": "2026-12-12T08:45:05Z"
+  },
+  "defects": [
+   {
+    "type": "verbose_slow_step",
+    "where": "confirm, agent turns 15 and 17",
+    "description": "Instead of the one-sentence readback the confirm step asks for, the agent stacks a four-sentence turn (about 20 s): readback, text notice, unprompted rebooking pitch, billing pointer, then re-asks whether the caller wanted a cancel rather than a reschedule. After the caller pushes back it delivers a second long turn (phone number on file, offer to rebook) and is talked over mid-sentence. Confirm accounts for roughly 45 s of the call, far above the few seconds a cancel confirm normally takes, and the agent never reaches the thank-you and goodbye."
+   },
+   {
+    "type": "caller_complaint_dropoff",
+    "where": "confirm, caller turns 16 and 18",
+    "description": "The re-asked cancel-versus-move question (already confirmed in find_existing_for_cancel turn 10) prompts 'you already asked me that'. When the agent keeps going, the caller says he just wants a person and hangs up. No transfer_to_staff transition fires because he is gone before the agent can respond. Outcome is hung_up in an end step: the cancellation side effect did happen, but the caller never heard the goodbye and left frustrated."
+   }
+  ]
+ }
+}

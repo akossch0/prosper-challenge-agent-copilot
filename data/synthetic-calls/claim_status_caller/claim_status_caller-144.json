@@ -1,0 +1,500 @@
+{
+ "call": {
+  "id": "claim_status_caller-144",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Bluecrest Health",
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "member_id": "BCH77310452",
+   "claim_number": "BC-7720-33914",
+   "date_of_service": "2026-11-05",
+   "billed_amount": "320.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-10T15:56:08.000Z",
+  "ended_at": "2026-12-10T16:00:50.600Z",
+  "duration_s": 282.6,
+  "outcome": "completed",
+  "end_step": "callback_promised",
+  "collected": {
+   "rep_name": "Darlene",
+   "claim_number_on_file": "BC-7720-33914",
+   "status": "denied",
+   "denial_reason": "CO-197: precertification or authorization was absent",
+   "next_steps": "Submit a retro-authorization request with the visit notes, then a corrected claim. Appeal deadline is 180 days from the denial.",
+   "requested_info": "Total charge amount for the claim, needed to close out the interaction"
+  },
+  "persona": "Bluecrest Health member services (wrong queue): Darlene, a skeptical rep with a warm Alabama drawl who asks if she is talking to a machine, spells everything back in the NATO alphabet, works a slow claims system with short silent loads, on a choppy VoIP line that clips the ends of words.",
+  "meta": {
+   "channel": "voice",
+   "end_reason": "remote_disconnect"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, good morning. I'm calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-12-10T15:56:18.650Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Bluecrest Health member services, this is... hold on. Is this one of them recorded calls? Am I talkin' to a machine right now?",
+   "step": "introduce",
+   "at": "2026-12-10T15:56:26.850Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I'm an automated billing assistant calling for Lakeside Family Clinic, yes. I'm checking the status of one claim for one of our patients.",
+   "step": "introduce",
+   "at": "2026-12-10T15:56:33.550Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Mm-hm. Well, sugar, this is the member line. Providers are supposed to call the provider line, that's the one on the back of the card that says provider services. Y'all always end up over here.",
+   "step": "introduce",
+   "at": "2026-12-10T15:56:43.750Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "I'm sorry about that. If you're able to see claim status from your side, I only need the status of one claim. If not, I understand.",
+   "step": "introduce",
+   "at": "2026-12-10T15:56:50.950Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "I can see it, I just can't do a whole lot with it. Fine. My name's Darlene. Delta, Alpha, Romeo, Lima, Echo, November, Echo. Go ahead, what've you got.",
+   "step": "introduce",
+   "at": "2026-12-10T15:57:00.750Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, Darlene. The patient's name is James Okafor. That's O, K, A, F, O, R.",
+   "step": "identify_claim",
+   "at": "2026-12-10T15:57:07.400Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Okafor. Oscar Kilo Alpha Foxtrot Oscar Romeo. Date of birth?",
+   "step": "identify_claim",
+   "at": "2026-12-10T15:57:11.900Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Date of birth is September thirtieth, nineteen seventy five.",
+   "step": "identify_claim",
+   "at": "2026-12-10T15:57:16.300Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Nine, thirty, seventy-[inaudible]. You broke up on me there, darlin'. Seventy what?",
+   "step": "identify_claim",
+   "at": "2026-12-10T15:57:21.700Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Nineteen seventy five. Seven, five.",
+   "step": "identify_claim",
+   "at": "2026-12-10T15:57:24.900Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Seventy-five, okay. Member ID.",
+   "step": "identify_claim",
+   "at": "2026-12-10T15:57:27.800Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "The member ID is B, C, H... seven, seven, three... one, zero, four... five, two.",
+   "step": "identify_claim",
+   "at": "2026-12-10T15:57:35.600Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Bravo Charlie Hotel, seven seven three, one zero four, five two. Alright. It's thinkin'. Our system's been draggin' all day, bear with me.",
+   "step": "identify_claim",
+   "at": "2026-12-10T15:57:44.400Z"
+  },
+  {
+   "seq": 15,
+   "role": "caller",
+   "text": "Okay, I got Mister Okafor. Which claim is it you're lookin' at?",
+   "step": "identify_claim",
+   "at": "2026-12-10T15:58:05.900Z"
+  },
+  {
+   "seq": 16,
+   "role": "agent",
+   "text": "The claim number is B, C, dash, seven, seven, two, zero... dash, three, three, nine... one, four.",
+   "step": "identify_claim",
+   "at": "2026-12-10T15:58:14.300Z"
+  },
+  {
+   "seq": 17,
+   "role": "caller",
+   "text": "Bravo Charlie seven seven two zero, three three nine... was that one four? It cut out on the end.",
+   "step": "identify_claim",
+   "at": "2026-12-10T15:58:21.400Z"
+  },
+  {
+   "seq": 18,
+   "role": "agent",
+   "text": "Yes, one, four. And the date of service is November fifth, twenty twenty six.",
+   "step": "identify_claim",
+   "at": "2026-12-10T15:58:26.900Z"
+  },
+  {
+   "seq": 19,
+   "role": "caller",
+   "text": "Hang on, it's loadin' the claim detail. ...Okay. Bravo Charlie dash seven seven two zero dash three three nine one four, date of service eleven five. That's what I've got.",
+   "step": "identify_claim",
+   "at": "2026-12-10T15:58:37.500Z"
+  },
+  {
+   "seq": 20,
+   "role": "agent",
+   "text": "Great. So you have that claim open now?",
+   "step": "identify_claim",
+   "at": "2026-12-10T15:58:40.500Z"
+  },
+  {
+   "seq": 21,
+   "role": "caller",
+   "text": "I've got it up, yes ma'am. Or sir. Whatever you are.",
+   "step": "identify_claim",
+   "at": "2026-12-10T15:58:44.600Z"
+  },
+  {
+   "seq": 22,
+   "role": "agent",
+   "text": "Thank you. Can you tell me the current status of the claim? Is it paid, denied, or still pending?",
+   "step": "get_status",
+   "at": "2026-12-10T15:58:50.950Z"
+  },
+  {
+   "seq": 23,
+   "role": "caller",
+   "text": "Let's see... that one's denied. Processed and denied.",
+   "step": "get_status",
+   "at": "2026-12-10T15:58:56.650Z"
+  },
+  {
+   "seq": 24,
+   "role": "agent",
+   "text": "Okay, denied. What's the denial reason code, and what does it mean in plain terms?",
+   "step": "denied_details",
+   "at": "2026-12-10T15:59:02.400Z"
+  },
+  {
+   "seq": 25,
+   "role": "caller",
+   "text": "Code is Charlie Oscar one nine seven. CO one ninety-seven. Precertification or authorization was absent. Means nobody got the prior auth on it before the visit.",
+   "step": "denied_details",
+   "at": "2026-12-10T15:59:12.600Z"
+  },
+  {
+   "seq": 26,
+   "role": "agent",
+   "text": "Got it, CO one nine seven, precertification or authorization was absent. What's the next step for the practice? A corrected claim, a written appeal, or a records request?",
+   "step": "denied_details",
+   "at": "2026-12-10T15:59:21.300Z"
+  },
+  {
+   "seq": 27,
+   "role": "caller",
+   "text": "Notes say... hang on, it's on another screen. ...Okay. Y'all submit a retro-authorization request with the visit notes, and then once that's approved, send a corrected claim.",
+   "step": "denied_details",
+   "at": "2026-12-10T15:59:32.100Z"
+  },
+  {
+   "seq": 28,
+   "role": "agent",
+   "text": "Thank you. Is there an appeal deadline I should note?",
+   "step": "denied_details",
+   "at": "2026-12-10T15:59:41.700Z"
+  },
+  {
+   "seq": 29,
+   "role": "caller",
+   "text": "Appeal deadline is a hundred eighty days from the denial. But you'd want the retro auth first, honestly, that's the quicker way.",
+   "step": "denied_details",
+   "at": "2026-12-10T15:59:49.500Z"
+  },
+  {
+   "seq": 30,
+   "role": "agent",
+   "text": "Okay. So, a retro-authorization request with the visit notes, then a corrected claim, and the appeal deadline is one hundred eighty days from the denial.",
+   "step": "denied_details",
+   "at": "2026-12-10T15:59:57.700Z"
+  },
+  {
+   "seq": 31,
+   "role": "caller",
+   "text": "That's it.",
+   "step": "denied_details",
+   "at": "2026-12-10T15:59:59.500Z"
+  },
+  {
+   "seq": 32,
+   "role": "agent",
+   "text": "Thank you, Darlene. Could I get a reference number for this call, please?",
+   "step": "get_reference",
+   "at": "2026-12-10T16:00:04.550Z"
+  },
+  {
+   "seq": 33,
+   "role": "caller",
+   "text": "Yeah, I gotta close out the interaction first, it won't give me a ref till I do. ...Okay, it's wantin' the, um. What was the total [inaudible] on that one, the charge amount? It makes me key it in on these provider calls.",
+   "step": "get_reference",
+   "at": "2026-12-10T16:00:16.550Z"
+  },
+  {
+   "seq": 34,
+   "role": "agent",
+   "text": "I'm sorry, I don't have that information on hand. So it's logged, you're asking for the total charge amount on the claim. Someone from Lakeside Family Clinic will call back with it. Do you have a callback reference number?",
+   "step": "callback_promised",
+   "at": "2026-12-10T16:00:24.200Z"
+  },
+  {
+   "seq": 35,
+   "role": "caller",
+   "text": "Well... I mean, I can put a placeholder. Hang on. Okay, your reference is Romeo Echo Foxtrot, seven three three, nine [inaudible]",
+   "step": "callback_promised",
+   "at": "2026-12-10T16:00:37.000Z"
+  },
+  {
+   "seq": 36,
+   "role": "agent",
+   "text": "Sorry, I lost you after seven, three, three, nine. Could you repeat the rest?",
+   "step": "callback_promised",
+   "at": "2026-12-10T16:00:43.000Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-10T15:56:08.050Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Darlene"
+    },
+    "global": false
+   },
+   "at": "2026-12-10T15:57:01.050Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-10T15:57:01.100Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "BC-7720-33914"
+    },
+    "global": false
+   },
+   "at": "2026-12-10T15:58:44.900Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-10T15:58:44.950Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "denied_details",
+    "function": "status_denied",
+    "transition_id": "tr_aab30bf4",
+    "fields": {
+     "status": "denied"
+    },
+    "global": false
+   },
+   "at": "2026-12-10T15:58:56.950Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "denied_details",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-10T15:58:57.000Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "denied_details",
+   "data": {
+    "from": "denied_details",
+    "to": "get_reference",
+    "function": "denial_recorded",
+    "transition_id": "tr_6ef13c2d",
+    "fields": {
+     "denial_reason": "CO-197: precertification or authorization was absent",
+     "next_steps": "Submit a retro-authorization request with the visit notes, then a corrected claim. Appeal deadline is 180 days from the denial."
+    },
+    "global": false
+   },
+   "at": "2026-12-10T15:59:59.800Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "get_reference",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-10T15:59:59.850Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "get_reference",
+   "data": {
+    "from": "get_reference",
+    "to": "callback_promised",
+    "function": "rep_asks_for_unknown_info",
+    "transition_id": "tr_bcf7276b",
+    "fields": {
+     "requested_info": "Total charge amount for the claim, needed to close out the interaction"
+    },
+    "global": true
+   },
+   "at": "2026-12-10T16:00:16.850Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "callback_promised",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-10T16:00:16.900Z"
+  },
+  {
+   "seq": 12,
+   "type": "call_ended",
+   "step": "callback_promised",
+   "data": {
+    "outcome": "completed",
+    "end_step": "callback_promised",
+    "duration_s": 282.6,
+    "collected": {
+     "rep_name": "Darlene",
+     "claim_number_on_file": "BC-7720-33914",
+     "status": "denied",
+     "denial_reason": "CO-197: precertification or authorization was absent",
+     "next_steps": "Submit a retro-authorization request with the visit notes, then a corrected claim. Appeal deadline is 180 days from the denial.",
+     "requested_info": "Total charge amount for the claim, needed to close out the interaction"
+    },
+    "path": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "denied_details",
+     "get_reference",
+     "callback_promised"
+    ],
+    "reason": "remote_disconnect"
+   },
+   "at": "2026-12-10T16:00:50.600Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-144",
+   "variant": {
+    "id": "drop_at_reference",
+    "description": "Status and details collected, but the call disconnects during the reference read-back (rep busy, system timeout); ends hung_up in get_reference with no reference number.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "paid_details",
+     "get_reference"
+    ],
+    "weight": 0.03
+   },
+   "defects": [
+    {
+     "type": "unnecessary_callback",
+     "description": "Rep asks for something that is in the call context (billed amount, date of service, member ID) and the agent takes rep_asks_for_unknown_info to callback_promised anyway, ending the call without a status.",
+     "process_signal": "client flag",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "rep_temperament": "skeptical of automated callers",
+    "rep_experience": "general member services (wrong queue)",
+    "speech_style": "phonetic alphabet user",
+    "english_accent": "native US Southern",
+    "line_quality": "choppy VoIP with dropouts",
+    "verification_strictness": "standard, member ID and DOB",
+    "system_latency": "slow system with short holds"
+   },
+   "record_hint": "claim-bc-7720-33914",
+   "started_at": "2026-12-10T15:56:08Z"
+  },
+  "defects": [
+   {
+    "type": "unnecessary_callback",
+    "where": "get_reference, turn 33 (rep asks for the total charge amount) -> transition seq 10 to callback_promised, turn 34",
+    "description": "While closing out the interaction to issue a reference, Darlene asks for the claim's total charge amount. A VoIP dropout clipped the word 'billed' ('total [inaudible] on that one, the charge amount'), and the agent treated it as information it does not have, taking the global rep_asks_for_unknown_info edge to callback_promised and promising a callback. The billed amount (320.00) is in the call context, so the agent should simply have read it out and stayed in get_reference. Result: no confirmed reference number, a needless callback task for the clinic, and a call that ended on the callback path instead of wrap_up."
+   }
+  ]
+ }
+}

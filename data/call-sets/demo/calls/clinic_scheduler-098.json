@@ -1,0 +1,927 @@
+{
+ "call": {
+  "id": "clinic_scheduler-098",
+  "agent": "clinic_scheduler",
+  "version_number": 2,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-21T17:48:15.000+00:00",
+  "ended_at": "2026-12-21T17:51:13.900+00:00",
+  "duration_s": 178.9,
+  "outcome": "completed",
+  "end_step": "goodbye",
+  "collected": {
+   "full_name": "Ignatius Ferraro",
+   "date_of_birth": "1954-03-13",
+   "reason": "Left big toenail has grown thick and is hard to cut.",
+   "preferred_day": "Thursday",
+   "slot": "Thursday, December 31 at 2 PM"
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm",
+    "goodbye"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6981",
+     "patient_id": "pat-2078",
+     "slot_id": "slot-2026-12-28-1430-park",
+     "provider_id": "prov-park",
+     "date": "2026-12-28",
+     "time": "14:30",
+     "reason": "Right thumb is stiff and hard to bend, making buttons and jar lids awkward."
+    },
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6982",
+     "patient_id": "pat-2078",
+     "slot_id": "slot-2026-12-31-1400-park",
+     "provider_id": "prov-park",
+     "date": "2026-12-31",
+     "time": "14:00",
+     "reason": "Left big toenail has grown thick and is hard to cut."
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first; how can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-21T17:48:15.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello, my name is Ignatius Ferraro. I’d like to arrange a visit because my right thumb has gone stiff.",
+   "step": "greeting",
+   "at": "2026-12-21T17:48:26.124+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you, Ignatius. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-21T17:48:34.257+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "March thirteenth, nineteen fifty-four.",
+   "step": "verify_identity",
+   "at": "2026-12-21T17:48:38.160+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Hello, Ignatius. Would you like to book a new appointment, reschedule or cancel one, or hear when your next appointment is?",
+   "step": "ask_intent",
+   "at": "2026-12-21T17:48:41.899+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "I’d like to book a new appointment for my stiff right thumb.",
+   "step": "ask_intent",
+   "at": "2026-12-21T17:48:50.190+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Could you tell me in your own words what the visit is for? A short phrase is fine.",
+   "step": "book_reason",
+   "at": "2026-12-21T17:48:56.024+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "My right thumb is stiff and hard to bend, which makes buttons and jar lids awkward.",
+   "step": "book_reason",
+   "at": "2026-12-21T17:49:03.456+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Which day of the week suits you best?",
+   "step": "find_slots",
+   "at": "2026-12-21T17:49:11.202+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Thursday or Monday afternoon would suit me, though another afternoon would do.",
+   "step": "find_slots",
+   "at": "2026-12-21T17:49:15.468+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I have Monday, December 28 at two thirty in the afternoon, or Thursday, December 31 at two in the afternoon. Which would you prefer?",
+   "step": "pick_slot",
+   "at": "2026-12-21T17:49:22.877+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Monday, December twenty-eighth at two thirty, please.",
+   "step": "pick_slot",
+   "at": "2026-12-21T17:49:32.863+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Your appointment is booked for Monday, December 28 at two thirty in the afternoon, and a text confirmation will follow. Is there anything else I can help you with?",
+   "step": "confirm",
+   "at": "2026-12-21T17:49:37.126+00:00"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Yes, I’d also like a separate visit about my left big toenail. It has grown thick and is hard to cut, and an afternoon would be nice if possible.",
+   "step": "confirm",
+   "at": "2026-12-21T17:49:47.749+00:00"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Hello, Ignatius. Would you like to book a new appointment, reschedule or cancel one, or hear when your next appointment is?",
+   "step": "ask_intent",
+   "at": "2026-12-21T17:49:59.282+00:00"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "I’d like to book a new appointment for my toenail, please.",
+   "step": "ask_intent",
+   "at": "2026-12-21T17:50:08.030+00:00"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "What is the visit for, in your own words? A short phrase is fine.",
+   "step": "book_reason",
+   "at": "2026-12-21T17:50:14.492+00:00"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "My left big toenail has grown thick and is hard to cut.",
+   "step": "book_reason",
+   "at": "2026-12-21T17:50:21.103+00:00"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Which day of the week suits you best?",
+   "step": "find_slots",
+   "at": "2026-12-21T17:50:27.202+00:00"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Thursday or Monday afternoon would suit me, though another afternoon would do.",
+   "step": "find_slots",
+   "at": "2026-12-21T17:50:31.678+00:00"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "I have Monday, December 28 at ten in the morning, or Thursday, December 31 at two in the afternoon. Which would you prefer?",
+   "step": "pick_slot",
+   "at": "2026-12-21T17:50:38.845+00:00"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Thursday, December thirty-first at two in the afternoon, please.",
+   "step": "pick_slot",
+   "at": "2026-12-21T17:50:48.583+00:00"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "Your appointment is booked for Thursday, December 31 at two in the afternoon, and a text confirmation will follow. Is there anything else I can help you with?",
+   "step": "confirm",
+   "at": "2026-12-21T17:50:54.382+00:00"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "No, that’s everything. Thank you.",
+   "step": "confirm",
+   "at": "2026-12-21T17:51:06.582+00:00"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "Thank you for calling Lakeside Family Clinic. Goodbye.",
+   "step": "goodbye",
+   "at": "2026-12-21T17:51:10.319+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-21T17:48:15.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T17:48:15.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-21T17:48:32.893+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T17:48:32.913+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Ignatius Ferraro",
+     "date_of_birth": "1954-03-13"
+    }
+   },
+   "at": "2026-12-21T17:48:40.031+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2078",
+      "full_name": "Ignatius Ferraro",
+      "first_name": "Ignatius",
+      "date_of_birth": "1954-03-13",
+      "phone": "847-555-0182",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-21T17:48:40.382+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Ignatius Ferraro",
+     "date_of_birth": "1954-03-13"
+    },
+    "global": false
+   },
+   "at": "2026-12-21T17:48:40.402+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T17:48:40.422+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-21T17:48:55.070+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T17:48:55.090+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "Right thumb is stiff and hard to bend, making buttons and jar lids awkward."
+    },
+    "global": false
+   },
+   "at": "2026-12-21T17:49:09.978+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T17:49:09.998+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Thursday"
+    },
+    "global": false
+   },
+   "at": "2026-12-21T17:49:20.546+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T17:49:20.566+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "Right thumb is stiff and hard to bend, making buttons and jar lids awkward.",
+     "preferred_day": "Thursday"
+    }
+   },
+   "at": "2026-12-21T17:49:20.586+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-31-1400-park",
+       "date": "2026-12-31",
+       "day": "Thursday",
+       "time": "14:00",
+       "spoken": "Thursday, December 31 at 2 PM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 1
+    }
+   },
+   "at": "2026-12-21T17:49:20.914+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "Right thumb is stiff and hard to bend, making buttons and jar lids awkward.",
+     "preferred_day": "Monday"
+    }
+   },
+   "at": "2026-12-21T17:49:20.934+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-28-1000-park",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "10:00",
+       "spoken": "Monday, December 28 at 10 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-28-1030-park",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "10:30",
+       "spoken": "Monday, December 28 at 10:30 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-28-1430-park",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "14:30",
+       "spoken": "Monday, December 28 at 2:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2027-01-04-0900-chen",
+       "date": "2027-01-04",
+       "day": "Monday",
+       "time": "09:00",
+       "spoken": "Monday, January 4 at 9 AM",
+       "provider": "Dr. Sarah Chen"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-21T17:49:21.271+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-2078",
+     "slot_id": "slot-2026-12-28-1430-park",
+     "reason": "Right thumb is stiff and hard to bend, making buttons and jar lids awkward."
+    }
+   },
+   "at": "2026-12-21T17:49:35.852+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6981",
+      "date": "2026-12-28",
+      "day": "Monday",
+      "time": "14:30",
+      "spoken": "Monday, December 28 at 2:30 PM",
+      "provider": "Emily Park, NP",
+      "reason": "Right thumb is stiff and hard to bend, making buttons and jar lids awkward.",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-21T17:49:36.098+00:00"
+  },
+  {
+   "seq": 21,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6981",
+    "patient_id": "pat-2078",
+    "slot_id": "slot-2026-12-28-1430-park",
+    "provider_id": "prov-park",
+    "date": "2026-12-28",
+    "time": "14:30",
+    "reason": "Right thumb is stiff and hard to bend, making buttons and jar lids awkward."
+   },
+   "at": "2026-12-21T17:49:36.118+00:00"
+  },
+  {
+   "seq": 22,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Monday, December 28 at 2:30 PM"
+    },
+    "global": false
+   },
+   "at": "2026-12-21T17:49:36.138+00:00"
+  },
+  {
+   "seq": 23,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T17:49:36.158+00:00"
+  },
+  {
+   "seq": 24,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "ask_intent",
+    "function": "one_more_thing",
+    "transition_id": "tr_one_more",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-21T17:49:57.910+00:00"
+  },
+  {
+   "seq": 25,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T17:49:57.930+00:00"
+  },
+  {
+   "seq": 26,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-21T17:50:12.613+00:00"
+  },
+  {
+   "seq": 27,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T17:50:12.633+00:00"
+  },
+  {
+   "seq": 28,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "Left big toenail has grown thick and is hard to cut."
+    },
+    "global": false
+   },
+   "at": "2026-12-21T17:50:26.185+00:00"
+  },
+  {
+   "seq": 29,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T17:50:26.205+00:00"
+  },
+  {
+   "seq": 30,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Thursday"
+    },
+    "global": false
+   },
+   "at": "2026-12-21T17:50:36.894+00:00"
+  },
+  {
+   "seq": 31,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T17:50:36.914+00:00"
+  },
+  {
+   "seq": 32,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "Left big toenail has grown thick and is hard to cut.",
+     "preferred_day": "Thursday"
+    }
+   },
+   "at": "2026-12-21T17:50:36.934+00:00"
+  },
+  {
+   "seq": 33,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-31-1400-park",
+       "date": "2026-12-31",
+       "day": "Thursday",
+       "time": "14:00",
+       "spoken": "Thursday, December 31 at 2 PM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 1
+    }
+   },
+   "at": "2026-12-21T17:50:37.346+00:00"
+  },
+  {
+   "seq": 34,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "Left big toenail has grown thick and is hard to cut.",
+     "preferred_day": "Monday"
+    }
+   },
+   "at": "2026-12-21T17:50:37.366+00:00"
+  },
+  {
+   "seq": 35,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-28-1000-park",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "10:00",
+       "spoken": "Monday, December 28 at 10 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-28-1030-park",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "10:30",
+       "spoken": "Monday, December 28 at 10:30 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2027-01-04-0900-chen",
+       "date": "2027-01-04",
+       "day": "Monday",
+       "time": "09:00",
+       "spoken": "Monday, January 4 at 9 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2027-01-04-1100-chen",
+       "date": "2027-01-04",
+       "day": "Monday",
+       "time": "11:00",
+       "spoken": "Monday, January 4 at 11 AM",
+       "provider": "Dr. Sarah Chen"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-21T17:50:37.747+00:00"
+  },
+  {
+   "seq": 36,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-2078",
+     "slot_id": "slot-2026-12-31-1400-park",
+     "reason": "Left big toenail has grown thick and is hard to cut."
+    }
+   },
+   "at": "2026-12-21T17:50:52.489+00:00"
+  },
+  {
+   "seq": 37,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6982",
+      "date": "2026-12-31",
+      "day": "Thursday",
+      "time": "14:00",
+      "spoken": "Thursday, December 31 at 2 PM",
+      "provider": "Emily Park, NP",
+      "reason": "Left big toenail has grown thick and is hard to cut.",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-21T17:50:52.902+00:00"
+  },
+  {
+   "seq": 38,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6982",
+    "patient_id": "pat-2078",
+    "slot_id": "slot-2026-12-31-1400-park",
+    "provider_id": "prov-park",
+    "date": "2026-12-31",
+    "time": "14:00",
+    "reason": "Left big toenail has grown thick and is hard to cut."
+   },
+   "at": "2026-12-21T17:50:52.922+00:00"
+  },
+  {
+   "seq": 39,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Thursday, December 31 at 2 PM"
+    },
+    "global": false
+   },
+   "at": "2026-12-21T17:50:52.942+00:00"
+  },
+  {
+   "seq": 40,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T17:50:52.962+00:00"
+  },
+  {
+   "seq": 41,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "goodbye",
+    "function": "all_done",
+    "transition_id": "tr_all_done",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-21T17:51:08.874+00:00"
+  },
+  {
+   "seq": 42,
+   "type": "step_entered",
+   "step": "goodbye",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-21T17:51:08.894+00:00"
+  },
+  {
+   "seq": 43,
+   "type": "call_ended",
+   "step": "goodbye",
+   "data": {
+    "outcome": "completed",
+    "end_step": "goodbye",
+    "duration_s": 178.9,
+    "collected": {
+     "full_name": "Ignatius Ferraro",
+     "date_of_birth": "1954-03-13",
+     "reason": "Left big toenail has grown thick and is hard to cut.",
+     "preferred_day": "Thursday",
+     "slot": "Thursday, December 31 at 2 PM"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm",
+     "goodbye"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-21T17:51:13.360+00:00"
+  }
+ ]
+}

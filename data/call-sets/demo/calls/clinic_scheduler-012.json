@@ -1,0 +1,339 @@
+{
+ "call": {
+  "id": "clinic_scheduler-012",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-14T18:43:37.000+00:00",
+  "ended_at": "2026-12-14T18:44:51.900+00:00",
+  "duration_s": 74.9,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "full_name": "Ingrid Solheim",
+   "date_of_birth": "1977-10-16",
+   "transfer_reason": "Caller requests front desk assistance finding his wife's appointment time."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [
+    2,
+    4
+   ],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "verify_identity",
+    "ask_intent",
+    "transfer"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is the scheduling assistant at Lakeside Family Clinic. I’ll need to confirm who you are first; how can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-14T18:43:37.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Solheim, Ingrid’s husband. Could you tell me when her shoulder check is?",
+   "step": "greeting",
+   "at": "2026-12-14T18:43:46.342+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help check on Ingrid’s appointment. What is her full name?",
+   "step": "verify_identity",
+   "at": "2026-12-14T18:43:51.866+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Ingred Solhime.",
+   "step": "verify_identity",
+   "at": "2026-12-14T18:43:57.257+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "What is Ingrid’s date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-14T18:44:00.002+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "October sixteenth, nineteen seventy-eight.",
+   "step": "verify_identity",
+   "at": "2026-12-14T18:44:03.680+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I couldn’t find a match. Could you repeat her full name, spelling it if needed?",
+   "step": "verify_identity",
+   "at": "2026-12-14T18:44:07.047+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "It’s Ingrid Solheim. Oh, I gave you the wrong year—her birthday is October sixteenth, nineteen seventy-seven.",
+   "step": "verify_identity",
+   "at": "2026-12-14T18:44:13.329+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I’ve found Ingrid’s record. Would you like to book, reschedule, or cancel an appointment?",
+   "step": "ask_intent",
+   "at": "2026-12-14T18:44:21.461+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "None of those, thanks. I just need to know when her shoulder check is so I can be home with the dog.",
+   "step": "ask_intent",
+   "at": "2026-12-14T18:44:27.747+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I can help you get that information from our front desk. Would you like me to connect you?",
+   "step": "ask_intent",
+   "at": "2026-12-14T18:44:37.560+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Yes, please.",
+   "step": "ask_intent",
+   "at": "2026-12-14T18:44:45.349+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I’m connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-14T18:44:47.718+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-14T18:43:37.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T18:43:37.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T18:43:50.909+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T18:43:50.929+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Ingred Solhime",
+     "date_of_birth": "1978-10-16"
+    }
+   },
+   "at": "2026-12-14T18:44:05.436+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-12-14T18:44:05.825+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T18:44:20.064+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T18:44:20.084+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Ingrid Solheim",
+     "date_of_birth": "1977-10-16"
+    }
+   },
+   "at": "2026-12-14T18:44:20.104+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2041",
+      "full_name": "Ingrid Solheim",
+      "first_name": "Ingrid",
+      "date_of_birth": "1977-10-16",
+      "phone": "773-555-0132",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-14T18:44:20.331+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Ingrid Solheim",
+     "date_of_birth": "1977-10-16"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T18:44:20.351+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T18:44:20.371+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Caller requests front desk assistance finding his wife's appointment time."
+    },
+    "global": true
+   },
+   "at": "2026-12-14T18:44:46.353+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-14T18:44:46.373+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "call_ended",
+   "step": "transfer",
+   "data": {
+    "outcome": "completed",
+    "end_step": "transfer",
+    "duration_s": 74.9,
+    "collected": {
+     "full_name": "Ingrid Solheim",
+     "date_of_birth": "1977-10-16",
+     "transfer_reason": "Caller requests front desk assistance finding his wife's appointment time."
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "verify_identity",
+     "ask_intent",
+     "transfer"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-14T18:44:51.404+00:00"
+  }
+ ]
+}

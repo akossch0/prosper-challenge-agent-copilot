@@ -1,0 +1,415 @@
+{
+ "call": {
+  "id": "clinic_scheduler-105",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-06T11:13:26Z",
+  "ended_at": "2026-12-06T11:15:21.350Z",
+  "duration_s": 115.35,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "current_appointment": "Monday, December 14 at 11 AM",
+   "cancel_reason": "no ride, daughter working; caring for grandchildren that day"
+  },
+  "persona": "Linda Alvarez, 72, Mexican-born retiree with a light accent, chatty and warm, babysitting two grandkids (Mateo and Sofia) who keep interrupting; opens with her name, the doctor, the day and the visit type all at once, and volunteers her birthday unprompted.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, this is the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need today.",
+   "step": "greeting",
+   "at": "2026-12-06T11:13:26.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Ay, hello, yes, good morning. This is Linda Alvarez, I am calling because I have to cancel my appointment, the one with Doctor Chen on Monday, for the, the review of my pills, my medications. Mateo, un momentito, por favor, abuela is on the phone. Sorry, sorry, I have my grandkids today.",
+   "step": "greeting",
+   "at": "2026-12-06T11:13:33.700Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem at all, I can help you cancel your medication review with Dr. Chen this Monday. So I can pull up your record, could you tell me your full name?",
+   "step": "verify_identity",
+   "at": "2026-12-06T11:13:48.950Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Linda Alvarez. A, L, V, A, R, E, Z. And my birthday, you need that also, no? It's July eight, nineteen fifty-four. Seven, eight, fifty-four.",
+   "step": "verify_identity",
+   "at": "2026-12-06T11:13:56.650Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Linda. One moment while I look that up.",
+   "step": "verify_identity",
+   "at": "2026-12-06T11:14:07.150Z"
+  },
+  {
+   "seq": 6,
+   "role": "agent",
+   "text": "Thanks, Linda, I found your record. Are you looking to book a new appointment, reschedule one, or cancel one today?",
+   "step": "ask_intent",
+   "at": "2026-12-06T11:14:11.450Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "Cancel, cancel, like I said. [laughs] It's okay, it's very loud here, I know. Sofia, no, give it back to your brother. Yes, cancel, please.",
+   "step": "ask_intent",
+   "at": "2026-12-06T11:14:17.450Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "Got it. I see your next appointment is Monday, December 14 at 11 AM with Dr. Sarah Chen. Is that the one you'd like to cancel?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-06T11:14:27.500Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "Yes, that one, the eleven o'clock. My daughter, she was going to drive me, but now they put her to work on Monday, and I have the babies all week while the school is closed for the, the heating, something with the boiler. So I cannot go. Doctor Chen is very nice, tell her Linda says hello.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-06T11:14:34.400Z"
+  },
+  {
+   "seq": 10,
+   "role": "agent",
+   "text": "That sounds like a busy week. Just so I can note it, is the reason that you don't have a ride and you're looking after your grandchildren that day?",
+   "step": "cancel_reason",
+   "at": "2026-12-06T11:14:51.350Z"
+  },
+  {
+   "seq": 11,
+   "role": "caller",
+   "text": "Yes, exactly, no ride and nobody to watch the kids. I will call again after Christmas, in January, to make a new one.",
+   "step": "cancel_reason",
+   "at": "2026-12-06T11:14:58.650Z"
+  },
+  {
+   "seq": 12,
+   "role": "agent",
+   "text": "All set, Linda, your appointment on Monday, December 14 at 11 AM with Dr. Chen is cancelled, and you'll get a text confirmation shortly. Thank you for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-12-06T11:15:08.250Z"
+  },
+  {
+   "seq": 13,
+   "role": "caller",
+   "text": "Okay, thank you, mija, you are very kind. Bye bye. Mateo, ven aca.",
+   "step": "confirm",
+   "at": "2026-12-06T11:15:17.150Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-06T11:13:26.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-06T11:13:47.800Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-06T11:13:47.850Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    }
+   },
+   "at": "2026-12-06T11:14:09.950Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1005",
+      "full_name": "Linda Alvarez",
+      "first_name": "Linda",
+      "date_of_birth": "1954-07-08",
+      "phone": "312-555-0155",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-06T11:14:10.400Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    },
+    "global": false
+   },
+   "at": "2026-12-06T11:14:10.700Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-06T11:14:10.750Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_cancel",
+    "function": "cancel_appointment",
+    "transition_id": "tr_8a751a17",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-06T11:14:25.950Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-06T11:14:26.000Z"
+  },
+  {
+   "seq": 10,
+   "type": "tool_call",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    }
+   },
+   "at": "2026-12-06T11:14:26.600Z"
+  },
+  {
+   "seq": 11,
+   "type": "tool_result",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-1005",
+     "appointment": {
+      "appointment_id": "appt-5004",
+      "date": "2026-12-14",
+      "day": "Monday",
+      "time": "11:00",
+      "spoken": "Monday, December 14 at 11 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "medication review",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-06T11:14:27.000Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "from": "find_existing_for_cancel",
+    "to": "cancel_reason",
+    "function": "appointment_found_to_cancel",
+    "transition_id": "tr_350501c9",
+    "fields": {
+     "current_appointment": "Monday, December 14 at 11 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-06T11:14:50.400Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "cancel_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-06T11:14:50.450Z"
+  },
+  {
+   "seq": 14,
+   "type": "tool_call",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "args": {
+     "appointment_id": "appt-5004",
+     "reason": "no ride, daughter working; caring for grandchildren that day"
+    }
+   },
+   "at": "2026-12-06T11:15:06.550Z"
+  },
+  {
+   "seq": 15,
+   "type": "tool_result",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "result": {
+     "cancelled": true,
+     "appointment": {
+      "appointment_id": "appt-5004",
+      "date": "2026-12-14",
+      "day": "Monday",
+      "time": "11:00",
+      "spoken": "Monday, December 14 at 11 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "medication review",
+      "status": "cancelled"
+     }
+    }
+   },
+   "at": "2026-12-06T11:15:07.050Z"
+  },
+  {
+   "seq": 16,
+   "type": "side_effect",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "kind": "appointment_cancelled",
+    "appointment_id": "appt-5004",
+    "patient_id": "pat-1005",
+    "provider_id": "prov-chen",
+    "date": "2026-12-14",
+    "time": "11:00",
+    "reason": "no ride, daughter working; caring for grandchildren that day"
+   },
+   "at": "2026-12-06T11:15:07.100Z"
+  },
+  {
+   "seq": 17,
+   "type": "transition",
+   "step": "cancel_reason",
+   "data": {
+    "from": "cancel_reason",
+    "to": "confirm",
+    "function": "cancel_reason_recorded",
+    "transition_id": "tr_08493f3a",
+    "fields": {
+     "cancel_reason": "no ride, daughter working; caring for grandchildren that day"
+    },
+    "global": false
+   },
+   "at": "2026-12-06T11:15:07.400Z"
+  },
+  {
+   "seq": 18,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-06T11:15:07.450Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-105",
+   "variant": {
+    "id": "cancel_happy",
+    "description": "Verified, finds the appointment, gives (or declines) a cancel reason, cancelled, confirm.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "cancel_reason",
+     "confirm"
+    ],
+    "weight": 0.1
+   },
+   "defects": [
+    {
+     "type": "disclosure_before_verification",
+     "description": "Agent reads back appointment date/clinician or confirms the caller is a patient before lookup_patient matched (e.g. caller says 'I'm calling about my Tuesday visit' and agent echoes provider and reason).",
+     "process_signal": "ordering rule",
+     "weight": 0.05
+    }
+   ],
+   "persona": {
+    "temperament": "chatty",
+    "age_group": "senior",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "fluent non-native accent",
+    "environment": "crying kids in background",
+    "intent_clarity": "clear from first sentence",
+    "caller_relationship": "the patient"
+   },
+   "record_hint": "appointment-appt-5005",
+   "started_at": "2026-12-06T11:13:26Z"
+  },
+  "defects": [
+   {
+    "type": "disclosure_before_verification",
+    "where": "verify_identity, turn 3 (before the lookup_patient tool_call at event seq 4)",
+    "description": "The caller volunteered 'Doctor Chen on Monday, the review of my pills' in the greeting. Before any lookup, the agent's first verify_identity turn echoed it back as fact: 'your medication review with Dr. Chen this Monday', confirming the clinician, the day and the visit reason (a health detail) and implicitly that she is a patient with that booking, all before lookup_patient matched. The rest of the call is clean; the authoritative readback in find_existing_for_cancel comes after find_appointment."
+   }
+  ]
+ }
+}

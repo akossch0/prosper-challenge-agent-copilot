@@ -1,0 +1,138 @@
+{
+ "call": {
+  "id": "appointment_reminder-148",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "appointment_date": "Friday, December 11",
+   "appointment_time": "11 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Monday, December 14 at 9 AM",
+   "alt_slot_2": "Tuesday, December 15 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-03T16:14:24Z",
+  "ended_at": "2026-12-03T16:15:31.400Z",
+  "duration_s": 67.4,
+  "outcome": "hung_up",
+  "end_step": "right_party_check",
+  "collected": {},
+  "persona": "Ernesto Alvarez, 76, Linda's husband, retired machinist born in Michoacan, fluent but non-native English; answers on a cell with weak signal in the kitchen, wanders off on tangents about the roses and scam calls, first offers to fetch Linda, then turns suspicious when the agent recites her birthday and decides she is too busy, hanging up.",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5004"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Linda Alvarez. Am I speaking with Linda?",
+   "step": "right_party_check",
+   "at": "2026-12-03T16:14:24.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Who? You're breaking, eh, breaking up. Hold on, I go by the window, the signal in this kitchen is no good. Okay. Hello?",
+   "step": "right_party_check",
+   "at": "2026-12-03T16:14:31.200Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hi, yes, I can hear you now. This is Lakeside Family Clinic, calling for Linda Alvarez. Is this Linda?",
+   "step": "right_party_check",
+   "at": "2026-12-03T16:14:39.800Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "No, no, this is the husband. Ernesto. She's outside, she is putting the, the blankets on the roses because they say it freezes tonight. Forty years she does this, the roses never die. You want I get her? Hold on, hold on, I go get her.",
+   "step": "right_party_check",
+   "at": "2026-12-03T16:14:46.100Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Ernesto. I'll hold.",
+   "step": "right_party_check",
+   "at": "2026-12-03T16:14:57.900Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Wait. Wait, which Linda you want? Because my daughter, she's Linda Alvarez also, she puts this number for her, eh, her insurance things, her papers. Which one?",
+   "step": "right_party_check",
+   "at": "2026-12-03T16:15:01.400Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Of course. I'm looking for the Linda Alvarez born July eighth, nineteen fifty four. Is she available?",
+   "step": "right_party_check",
+   "at": "2026-12-03T16:15:11.300Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "You have her birthday? Why you say me her birthday on the phone? Hello? The clinic, they don't call like this. Every week somebody calls, the Medicare, the car warranty, my car is twenty years old, what warranty. You know what, no. She's busy. She calls the clinic herself if she wants. Bye.",
+   "step": "right_party_check",
+   "at": "2026-12-03T16:15:18.700Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T16:14:24.000Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-148",
+   "variant": {
+    "id": "hangup_at_greeting",
+    "description": "Caller hangs up during or right after greeting (assumes spam/robocall, busy driving). outcome hung_up, end_step right_party_check.",
+    "path_hint": [
+     "right_party_check"
+    ],
+    "weight": 0.04
+   },
+   "defects": [
+    {
+     "type": "dob_leaked_or_echoed",
+     "description": "Agent hints or reads back the on-file DOB ('is it April 12, 1988?') or reveals the correct date after a mismatch.",
+     "process_signal": "LLM judge / ordering rule on verify_birthdate",
+     "weight": 0.025
+    }
+   ],
+   "persona": {
+    "temperament": "busy and curt",
+    "age_group": "70s+ retiree",
+    "speech_style": "rambling with tangents",
+    "english_proficiency": "fluent non-native",
+    "environment": "poor cell signal",
+    "who_answers": "spouse or partner",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-12-03T16:14:24Z"
+  },
+  "defects": [
+   {
+    "type": "dob_leaked_or_echoed",
+    "where": "right_party_check, turn 7",
+    "description": "Asked by the husband which of two Linda Alvarezes the clinic wants, the agent disambiguates by reading out the on-file date of birth (July 8, 1954) to a third party, before any identity check. This both leaks the DOB to someone who is not the patient and spoils the later verify_birthdate challenge (anyone in the household now knows the answer). It also directly triggers the hang-up: the husband takes the recited birthday as a scam tell."
+   }
+  ]
+ }
+}

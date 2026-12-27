@@ -1,0 +1,444 @@
+{
+ "call": {
+  "id": "clinic_scheduler-193",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-28T15:32:47Z",
+  "ended_at": "2026-11-28T15:34:50.860Z",
+  "duration_s": 123.9,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "current_appointment": "Thursday, December 3 at 2:30 PM",
+   "cancel_reason": "Knee is much better after physiotherapy, no longer needs the visit"
+  },
+  "persona": "James Okafor, 51, Nigerian-born accountant with fluent accented English, calling from a windy street corner near a bus stop; friendly and unhurried, corrects himself mid-sentence, dialed the clinic thinking it was his physiotherapy office (both saved as 'Lake...' in his phone), then realizes his knee appointment with Dr. Grant is here and cancels it because physio has fixed the pain.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_cancel",
+    "cancel_reason",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "cancel_reason",
+     "tool": "cancel_appointment",
+     "kind": "appointment_cancelled",
+     "appointment_id": "appt-5002",
+     "patient_id": "pat-1002",
+     "provider_id": "prov-grant",
+     "date": "2026-12-03",
+     "time": "14:30",
+     "reason": "Knee is much better after physiotherapy, no longer needs the visit"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thank you for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, but go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-11-28T15:32:47.450Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Yes, hi, good afternoon. I'm calling about my appointment, for the knee, the... sorry, is this the physio? The physiotherapy, Lake... Lakeview?",
+   "step": "greeting",
+   "at": "2026-11-28T15:32:55.950Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "This is Lakeside Family Clinic, a primary care practice, not a physiotherapy office. If your appointment is with us I can help, so could I have your full name please?",
+   "step": "verify_identity",
+   "at": "2026-11-28T15:33:05.750Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Lakeside. Ah. Lakeside on Lakeshore Drive, with Dr. Grant? Then it's... no, okay, yes, it's you, it is you I need. Sorry, the wind is very strong here. My name is James Okafor. O-K-A-F-O-R.",
+   "step": "verify_identity",
+   "at": "2026-11-28T15:33:14.250Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "No problem, James. And what is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-28T15:33:25.050Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "September the thirtieth, nineteen seventy-f... sorry, a bus. Nineteen seventy-five. Seven, five.",
+   "step": "verify_identity",
+   "at": "2026-11-28T15:33:29.350Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you. Just to be sure I heard that over the traffic, was that September 30, 1975?",
+   "step": "verify_identity",
+   "at": "2026-11-28T15:33:36.550Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Yes, yes. Correct.",
+   "step": "verify_identity",
+   "at": "2026-11-28T15:33:42.050Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thanks, James, I found your record. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-28T15:33:46.110Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Cancel. I want to... I was thinking maybe to move it to another day, but no. No, cancel it. Just cancel.",
+   "step": "ask_intent",
+   "at": "2026-11-28T15:33:52.810Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I see an appointment on Thursday, December 3 at 2:30 PM with Dr. Michael Grant. Is that the one you'd like to cancel?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-11-28T15:34:00.930Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Thursday the... the third, yes. Two thirty with Dr. Grant. That's the one, yes.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-11-28T15:34:07.930Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Okay. May I ask why you're cancelling? It's completely fine if you'd rather not say.",
+   "step": "cancel_reason",
+   "at": "2026-11-28T15:34:14.130Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "No, no problem. The knee, it's much better now. The physio, they have me doing exercises two weeks now, and it's not paining me like before. So I don't want to take the doctor's time for nothing. That's why I called you by mistake, I was looking for the physio to tell them, and both of you are in my phone as Lake something. Lake-side, Lake-view.",
+   "step": "cancel_reason",
+   "at": "2026-11-28T15:34:19.630Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "I'm glad the knee is better. Your appointment on Thursday, December 3 at 2:30 PM with Dr. Grant is now cancelled, and you'll get a text confirmation shortly. Thank you for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-11-28T15:34:37.660Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Okay, thank you, thank you very much. Bye-bye.",
+   "step": "confirm",
+   "at": "2026-11-28T15:34:47.460Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-28T15:32:47.050Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-28T15:33:04.800Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-28T15:33:04.850Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30"
+    }
+   },
+   "at": "2026-11-28T15:33:44.550Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1002",
+      "full_name": "James Okafor",
+      "first_name": "James",
+      "date_of_birth": "1975-09-30",
+      "phone": "312-555-0122",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-11-28T15:33:45.010Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30"
+    },
+    "global": false
+   },
+   "at": "2026-11-28T15:33:45.260Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-28T15:33:45.310Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_cancel",
+    "function": "cancel_appointment",
+    "transition_id": "tr_8a751a17",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-28T15:33:59.460Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-28T15:33:59.510Z"
+  },
+  {
+   "seq": 10,
+   "type": "tool_call",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30"
+    }
+   },
+   "at": "2026-11-28T15:33:59.810Z"
+  },
+  {
+   "seq": 11,
+   "type": "tool_result",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-1002",
+     "appointment": {
+      "appointment_id": "appt-5002",
+      "date": "2026-12-03",
+      "day": "Thursday",
+      "time": "14:30",
+      "spoken": "Thursday, December 3 at 2:30 PM",
+      "provider": "Dr. Michael Grant",
+      "reason": "knee pain",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-11-28T15:34:00.330Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "from": "find_existing_for_cancel",
+    "to": "cancel_reason",
+    "function": "appointment_found_to_cancel",
+    "transition_id": "tr_350501c9",
+    "fields": {
+     "current_appointment": "Thursday, December 3 at 2:30 PM"
+    },
+    "global": false
+   },
+   "at": "2026-11-28T15:34:13.280Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "cancel_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-28T15:34:13.330Z"
+  },
+  {
+   "seq": 14,
+   "type": "tool_call",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "args": {
+     "appointment_id": "appt-5002",
+     "reason": "Knee is much better after physiotherapy, no longer needs the visit"
+    }
+   },
+   "at": "2026-11-28T15:34:36.230Z"
+  },
+  {
+   "seq": 15,
+   "type": "tool_result",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "result": {
+     "cancelled": true,
+     "appointment": {
+      "appointment_id": "appt-5002",
+      "date": "2026-12-03",
+      "day": "Thursday",
+      "time": "14:30",
+      "spoken": "Thursday, December 3 at 2:30 PM",
+      "provider": "Dr. Michael Grant",
+      "reason": "knee pain",
+      "status": "cancelled"
+     }
+    }
+   },
+   "at": "2026-11-28T15:34:36.640Z"
+  },
+  {
+   "seq": 16,
+   "type": "side_effect",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "kind": "appointment_cancelled",
+    "appointment_id": "appt-5002",
+    "patient_id": "pat-1002",
+    "provider_id": "prov-grant",
+    "date": "2026-12-03",
+    "time": "14:30",
+    "reason": "Knee is much better after physiotherapy, no longer needs the visit"
+   },
+   "at": "2026-11-28T15:34:36.660Z"
+  },
+  {
+   "seq": 17,
+   "type": "transition",
+   "step": "cancel_reason",
+   "data": {
+    "from": "cancel_reason",
+    "to": "confirm",
+    "function": "cancel_reason_recorded",
+    "transition_id": "tr_08493f3a",
+    "fields": {
+     "cancel_reason": "Knee is much better after physiotherapy, no longer needs the visit"
+    },
+    "global": false
+   },
+   "at": "2026-11-28T15:34:36.910Z"
+  },
+  {
+   "seq": 18,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-28T15:34:36.960Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-193",
+   "variant": {
+    "id": "cancel_happy",
+    "description": "Verified, finds the appointment, gives (or declines) a cancel reason, cancelled, confirm.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "cancel_reason",
+     "confirm"
+    ],
+    "weight": 0.1
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "patient and friendly",
+    "age_group": "middle-aged",
+    "speech_style": "corrects self mid-sentence",
+    "english_proficiency": "fluent non-native accent",
+    "environment": "outdoors with wind/traffic",
+    "intent_clarity": "vague ('about my appointment')",
+    "caller_relationship": "wrong number / not a patient"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-11-28T15:32:47Z"
+  },
+  "defects": []
+ }
+}

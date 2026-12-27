@@ -1,0 +1,366 @@
+{
+ "call": {
+  "id": "clinic_scheduler-081",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-19T14:57:17Z",
+  "ended_at": "2026-11-19T14:59:12.200Z",
+  "duration_s": 115.2,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {},
+  "persona": "James Chukwuemeka Okafor Jr., 22, recently arrived from Nigeria, Igbo first language and limited English, friendly and unhurried, walking by a busy road on a windy day; calls about 'my appointment', which his father booked under the father's own record.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you're calling about.",
+   "step": "greeting",
+   "at": "2026-11-19T14:57:17.900Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello, yes. I call about my, ehm, my appointment. The, sorry, it is windy here. About my appointment.",
+   "step": "greeting",
+   "at": "2026-11-19T14:57:25.900Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Sure, I can help with that. Could I have your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-11-19T14:57:34.400Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "James. James Okafor.",
+   "step": "verify_identity",
+   "at": "2026-11-19T14:57:38.900Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, James. And what is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-19T14:57:41.700Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Fourteen Feb, no, February fourteen. Two thousand, two thousand four.",
+   "step": "verify_identity",
+   "at": "2026-11-19T14:57:45.800Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I'm sorry, I couldn't find a match with those details. Could you tell me your full name and date of birth again, and spell your last name for me?",
+   "step": "verify_identity",
+   "at": "2026-11-19T14:57:52.900Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Sorry? The car, it is very loud here. Again, please?",
+   "step": "verify_identity",
+   "at": "2026-11-19T14:58:00.500Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "No problem. Please say your full name again, and spell the last name for me.",
+   "step": "verify_identity",
+   "at": "2026-11-19T14:58:04.500Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "James Okafor. O, K, A, ehm, F, O, R. Okafor.",
+   "step": "verify_identity",
+   "at": "2026-11-19T14:58:09.700Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Thank you. And your date of birth, one more time?",
+   "step": "verify_identity",
+   "at": "2026-11-19T14:58:15.900Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "February fourteen, two thousand four. Oh four. Two thousand four.",
+   "step": "verify_identity",
+   "at": "2026-11-19T14:58:19.600Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Thanks for your patience. I'm still not finding a match. Let's try once more: please give me your full name exactly as the clinic would have it, and then your date of birth.",
+   "step": "verify_identity",
+   "at": "2026-11-19T14:58:26Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Exactly as the... ah. Maybe, my father, he make the appointment for me. He is James also. Me, I am James Chukwuemeka Okafor. Junior.",
+   "step": "verify_identity",
+   "at": "2026-11-19T14:58:36Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Got it, thank you. And the date of birth that goes with that name?",
+   "step": "verify_identity",
+   "at": "2026-11-19T14:58:45.700Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Two thousand four, February fourteen. Same, same.",
+   "step": "verify_identity",
+   "at": "2026-11-19T14:58:50Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Thank you, James. I'm sorry, I still couldn't find a match. I can connect you to our front desk so they can sort this out with you. Would that be okay?",
+   "step": "verify_identity",
+   "at": "2026-11-19T14:58:55.300Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Yes, okay. Front desk, yes, is good. Thank you, thank you.",
+   "step": "verify_identity",
+   "at": "2026-11-19T14:59:03.200Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Okay, I'm connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-11-19T14:59:08.300Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T14:57:17Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-19T14:57:33.600Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T14:57:33.800Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "James Okafor",
+     "date_of_birth": "2004-02-14"
+    }
+   },
+   "at": "2026-11-19T14:57:51.600Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-11-19T14:57:52.400Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-19T14:57:59.900Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T14:58:00.100Z"
+  },
+  {
+   "seq": 8,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "James Okafor",
+     "date_of_birth": "2004-02-14"
+    }
+   },
+   "at": "2026-11-19T14:58:24.700Z"
+  },
+  {
+   "seq": 9,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-11-19T14:58:25.500Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-19T14:58:34.200Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T14:58:34.400Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "James Chukwuemeka Okafor",
+     "date_of_birth": "2004-02-14"
+    }
+   },
+   "at": "2026-11-19T14:58:54Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-11-19T14:58:54.800Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "transfer",
+    "function": "verification_failed",
+    "transition_id": "tr_1358a357",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-19T14:59:07.700Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-19T14:59:07.900Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-081",
+   "variant": {
+    "id": "verify_fail_transfer",
+    "description": "Two retries used, still no match (caller not a patient, or calling for a relative under own name), handed to front desk.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "verify_identity",
+     "verify_identity",
+     "transfer"
+    ],
+    "weight": 0.05
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "patient and friendly",
+    "age_group": "young adult",
+    "speech_style": "corrects self mid-sentence",
+    "english_proficiency": "limited, needs repetition",
+    "environment": "outdoors with wind/traffic",
+    "intent_clarity": "vague ('about my appointment')",
+    "caller_relationship": "the patient"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-11-19T14:57:17Z"
+  },
+  "defects": []
+ }
+}

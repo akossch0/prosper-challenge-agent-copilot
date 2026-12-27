@@ -1,0 +1,244 @@
+{
+ "call": {
+  "id": "appointment_reminder-007",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "appointment_date": "Thursday, December 3",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Friday, December 4 at 9 AM",
+   "alt_slot_2": "Monday, December 7 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-30T10:21:36Z",
+  "ended_at": "2026-11-30T10:23:20Z",
+  "duration_s": 104.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1988-04-12",
+   "outcome": "confirmed"
+  },
+  "persona": "Dana Reyes, Spanish-dominant retail worker taking the call on the floor of a loud store after a coworker answers her phone; worried the call is about test results, mumbles and trails off, needs a nudge to decide.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Dana Reyes. Am I speaking with Dana?",
+   "step": "right_party_check",
+   "at": "2026-11-30T10:21:37Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Sorry, que? It's very loud here. Dana? Uh, this is Dana's phone, she's in the back, hold on. Dana! Dana, tu telefono! ... One second, okay?",
+   "step": "right_party_check",
+   "at": "2026-11-30T10:21:43Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Of course, I'll hold.",
+   "step": "right_party_check",
+   "at": "2026-11-30T10:21:53Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Hello? Si, this is Dana. Sorry, sorry, I'm at the store, the machines are, um... yes, it's me.",
+   "step": "right_party_check",
+   "at": "2026-11-30T10:22:04Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Dana. Before I continue, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-11-30T10:22:12Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "My birthday? Um, April... April twelve, nineteen eighty-eight. Is, uh, is something wrong? Is it about the, the results or...",
+   "step": "verify_birthdate",
+   "at": "2026-11-30T10:22:19Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, that matches. I'm just calling with a reminder. You have an appointment on Thursday, December 3 at 10:30 AM with Dr. Sarah Chen. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-30T10:22:30Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Ah, okay, a reminder. Thursday... Thursday I work, pero I go in at one, so the morning, maybe it's okay. I don't know, mm, maybe I should...",
+   "step": "remind_appointment",
+   "at": "2026-11-30T10:22:43Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "That's okay. If the morning works for you, we can keep it just as it is. Would you like to keep Thursday?",
+   "step": "remind_appointment",
+   "at": "2026-11-30T10:22:55Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Si, si, keep it. Keep it. I have to go, my manager is, um... yeah.",
+   "step": "remind_appointment",
+   "at": "2026-11-30T10:23:03Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "You're all set for Thursday, December 3 at 10:30 with Dr. Chen. Thank you for your time, Dana, goodbye.",
+   "step": "closing",
+   "at": "2026-11-30T10:23:10Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Okay, gracias. Bye.",
+   "step": "closing",
+   "at": "2026-11-30T10:23:17Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T10:21:36Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-30T10:22:11Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T10:22:11Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1988-04-12"
+    },
+    "global": false
+   },
+   "at": "2026-11-30T10:22:29Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T10:22:29Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-11-30T10:23:09Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-30T10:23:09Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-007",
+   "variant": {
+    "id": "confirm_happy",
+    "description": "Patient answers, gives matching DOB first try, hears reminder, keeps appointment. Short call (60-110 s).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.29
+   },
+   "defects": [
+    {
+     "type": "wrong_detail_read_back",
+     "description": "Agent reads back the wrong time, day or clinician (says 2:30 for a 10:00 visit, Dr. Grant instead of Dr. Sarah Chen) or mispronounces/swaps the patient name.",
+     "process_signal": "outcome check (spoken details vs inputs)",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "temperament": "anxious about health",
+    "age_group": "50s-60s",
+    "speech_style": "mumbles or trails off",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "noisy workplace or store",
+    "who_answers": "roommate or wrong number",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-11-30T10:21:36Z"
+  },
+  "defects": [
+   {
+    "type": "wrong_detail_read_back",
+    "where": "turn 7 (remind_appointment), repeated in turn 11 (closing)",
+    "description": "Input appointment_time is 10 AM but the agent says 10:30 AM in the reminder and repeats 10:30 in the closing. Date and clinician are correct. The caller, distracted by store noise and her manager, confirms without noticing, so the confirmed outcome rests on a wrong time and she may plan to arrive 30 minutes late."
+   }
+  ]
+ }
+}

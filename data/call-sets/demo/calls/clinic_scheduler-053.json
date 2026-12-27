@@ -1,0 +1,767 @@
+{
+ "call": {
+  "id": "clinic_scheduler-053",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-16T21:54:03.000+00:00",
+  "ended_at": "2026-12-16T21:56:20.600+00:00",
+  "duration_s": 137.6,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "full_name": "Brendan Tierney",
+   "date_of_birth": "1978-03-22",
+   "current_appointment": "Tuesday, December 29, 2026 at 9:30 AM",
+   "preferred_day": "Tuesday",
+   "slot": "Tuesday, December 22, 2026 at 8:30 AM",
+   "transfer_reason": "Patient requests front desk assistance cancelling the original December 29 appointment at 9:30 AM; the next-appointment lookup returns the newly booked December 22 appointment instead."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [
+    2
+   ],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_reschedule",
+    "find_slots",
+    "pick_slot",
+    "confirm",
+    "ask_intent",
+    "find_existing_for_cancel",
+    "transfer"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6531",
+     "patient_id": "pat-2093",
+     "slot_id": "slot-2026-12-22-0830-park",
+     "provider_id": "prov-park",
+     "date": "2026-12-22",
+     "time": "08:30",
+     "reason": "cholesterol follow up"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first; how can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-16T21:54:03.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, this is Brenden Teer Knee. I need to reschedule my cholesterol follow-up.",
+   "step": "greeting",
+   "at": "2026-12-16T21:54:13.659+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thanks, Brenden. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-16T21:54:20.177+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "March twenty-second, nineteen seventy-eight.",
+   "step": "verify_identity",
+   "at": "2026-12-16T21:54:24.096+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "I couldn’t find a match. Could you repeat your full name and date of birth, spelling your name if needed?",
+   "step": "verify_identity",
+   "at": "2026-12-16T21:54:27.344+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Brendan Tierney, B-R-E-N-D-A-N, T-I-E-R-N-E-Y. March twenty-second, nineteen seventy-eight.",
+   "step": "verify_identity",
+   "at": "2026-12-16T21:54:35.842+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thanks, Brendan. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-16T21:54:40.886+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Reschedule one, please.",
+   "step": "ask_intent",
+   "at": "2026-12-16T21:54:46.573+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Your next appointment is Tuesday, December twenty ninth at nine thirty in the morning. Is that the one you’d like to reschedule?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-16T21:54:49.852+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yes, that’s the one.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-16T21:54:58.916+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "What day of the week suits you best?",
+   "step": "find_slots",
+   "at": "2026-12-16T21:55:02.320+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Tuesday, any time.",
+   "step": "find_slots",
+   "at": "2026-12-16T21:55:05.650+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I have Tuesday, December twenty second at eight thirty or ten thirty in the morning. Which would you prefer?",
+   "step": "pick_slot",
+   "at": "2026-12-16T21:55:09.261+00:00"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Eight thirty, please.",
+   "step": "pick_slot",
+   "at": "2026-12-16T21:55:16.531+00:00"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Your new appointment is booked for Tuesday, December twenty second at eight thirty in the morning, and a text confirmation will follow; your original appointment has not yet been cancelled. Is there anything else I can help with?",
+   "step": "confirm",
+   "at": "2026-12-16T21:55:20.041+00:00"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Please cancel the original appointment too.",
+   "step": "confirm",
+   "at": "2026-12-16T21:55:35.634+00:00"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Of course, Brendan. Would you like me to cancel your original appointment on December twenty ninth at nine thirty?",
+   "step": "ask_intent",
+   "at": "2026-12-16T21:55:39.659+00:00"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Yes, please.",
+   "step": "ask_intent",
+   "at": "2026-12-16T21:55:47.159+00:00"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Your next appointment is Tuesday, December twenty second at eight thirty in the morning. Is that the one you want to cancel?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-16T21:55:49.947+00:00"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "No, the December twenty-ninth appointment at nine thirty.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-16T21:55:58.501+00:00"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "I can only find your next appointment here, so I can’t cancel the December twenty ninth appointment myself. Would you like me to connect you to the front desk?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-16T21:56:02.627+00:00"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Yes, please.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-16T21:56:14.084+00:00"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "I’m connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-16T21:56:16.628+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-16T21:54:03.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T21:54:03.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-16T21:54:18.450+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T21:54:18.470+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Brenden Teer Knee",
+     "date_of_birth": "1978-03-22"
+    }
+   },
+   "at": "2026-12-16T21:54:25.694+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-12-16T21:54:26.053+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-16T21:54:38.871+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T21:54:38.891+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Brendan Tierney",
+     "date_of_birth": "1978-03-22"
+    }
+   },
+   "at": "2026-12-16T21:54:38.911+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2093",
+      "full_name": "Brendan Tierney",
+      "first_name": "Brendan",
+      "date_of_birth": "1978-03-22",
+      "phone": "312-555-0101",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-16T21:54:39.428+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Brendan Tierney",
+     "date_of_birth": "1978-03-22"
+    },
+    "global": false
+   },
+   "at": "2026-12-16T21:54:39.448+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T21:54:39.468+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_reschedule",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_e7d2a9f6",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-16T21:54:47.964+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T21:54:47.984+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "tool_call",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Brendan Tierney",
+     "date_of_birth": "1978-03-22"
+    }
+   },
+   "at": "2026-12-16T21:54:48.004+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "tool_result",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-2093",
+     "appointment": {
+      "appointment_id": "appt-7093",
+      "date": "2026-12-29",
+      "day": "Tuesday",
+      "time": "09:30",
+      "spoken": "Tuesday, December 29 at 9:30 AM",
+      "provider": "Dr. Michael Grant",
+      "reason": "cholesterol follow up",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-16T21:54:48.398+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "transition",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "from": "find_existing_for_reschedule",
+    "to": "find_slots",
+    "function": "appointment_found",
+    "transition_id": "tr_e1bc064b",
+    "fields": {
+     "current_appointment": "Tuesday, December 29, 2026 at 9:30 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-16T21:55:00.664+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T21:55:00.684+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Tuesday"
+    },
+    "global": false
+   },
+   "at": "2026-12-16T21:55:06.975+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T21:55:06.995+00:00"
+  },
+  {
+   "seq": 21,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "cholesterol follow up",
+     "preferred_day": "Tuesday"
+    }
+   },
+   "at": "2026-12-16T21:55:07.015+00:00"
+  },
+  {
+   "seq": 22,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-22-0830-park",
+       "date": "2026-12-22",
+       "day": "Tuesday",
+       "time": "08:30",
+       "spoken": "Tuesday, December 22 at 8:30 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-22-1030-grant",
+       "date": "2026-12-22",
+       "day": "Tuesday",
+       "time": "10:30",
+       "spoken": "Tuesday, December 22 at 10:30 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-22-1130-grant",
+       "date": "2026-12-22",
+       "day": "Tuesday",
+       "time": "11:30",
+       "spoken": "Tuesday, December 22 at 11:30 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-22-1300-chen",
+       "date": "2026-12-22",
+       "day": "Tuesday",
+       "time": "13:00",
+       "spoken": "Tuesday, December 22 at 1 PM",
+       "provider": "Dr. Sarah Chen"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-16T21:55:07.514+00:00"
+  },
+  {
+   "seq": 23,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-2093",
+     "slot_id": "slot-2026-12-22-0830-park",
+     "reason": "cholesterol follow up"
+    }
+   },
+   "at": "2026-12-16T21:55:17.949+00:00"
+  },
+  {
+   "seq": 24,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6531",
+      "date": "2026-12-22",
+      "day": "Tuesday",
+      "time": "08:30",
+      "spoken": "Tuesday, December 22 at 8:30 AM",
+      "provider": "Emily Park, NP",
+      "reason": "cholesterol follow up",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-16T21:55:18.321+00:00"
+  },
+  {
+   "seq": 25,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6531",
+    "patient_id": "pat-2093",
+    "slot_id": "slot-2026-12-22-0830-park",
+    "provider_id": "prov-park",
+    "date": "2026-12-22",
+    "time": "08:30",
+    "reason": "cholesterol follow up"
+   },
+   "at": "2026-12-16T21:55:18.341+00:00"
+  },
+  {
+   "seq": 26,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Tuesday, December 22, 2026 at 8:30 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-16T21:55:18.361+00:00"
+  },
+  {
+   "seq": 27,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T21:55:18.381+00:00"
+  },
+  {
+   "seq": 28,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "ask_intent",
+    "function": "one_more_thing",
+    "transition_id": "tr_one_more",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-16T21:55:37.914+00:00"
+  },
+  {
+   "seq": 29,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T21:55:37.934+00:00"
+  },
+  {
+   "seq": 30,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_cancel",
+    "function": "cancel_appointment",
+    "transition_id": "tr_8a751a17",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-16T21:55:48.083+00:00"
+  },
+  {
+   "seq": 31,
+   "type": "step_entered",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T21:55:48.103+00:00"
+  },
+  {
+   "seq": 32,
+   "type": "tool_call",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Brendan Tierney",
+     "date_of_birth": "1978-03-22"
+    }
+   },
+   "at": "2026-12-16T21:55:48.123+00:00"
+  },
+  {
+   "seq": 33,
+   "type": "tool_result",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-2093",
+     "appointment": {
+      "appointment_id": "appt-6531",
+      "date": "2026-12-22",
+      "day": "Tuesday",
+      "time": "08:30",
+      "spoken": "Tuesday, December 22 at 8:30 AM",
+      "provider": "Emily Park, NP",
+      "reason": "cholesterol follow up",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-16T21:55:48.488+00:00"
+  },
+  {
+   "seq": 34,
+   "type": "transition",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "from": "find_existing_for_cancel",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Patient requests front desk assistance cancelling the original December 29 appointment at 9:30 AM; the next-appointment lookup returns the newly booked December 22 appointment instead."
+    },
+    "global": true
+   },
+   "at": "2026-12-16T21:56:15.099+00:00"
+  },
+  {
+   "seq": 35,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-16T21:56:15.119+00:00"
+  },
+  {
+   "seq": 36,
+   "type": "call_ended",
+   "step": "transfer",
+   "data": {
+    "outcome": "completed",
+    "end_step": "transfer",
+    "duration_s": 137.6,
+    "collected": {
+     "full_name": "Brendan Tierney",
+     "date_of_birth": "1978-03-22",
+     "current_appointment": "Tuesday, December 29, 2026 at 9:30 AM",
+     "preferred_day": "Tuesday",
+     "slot": "Tuesday, December 22, 2026 at 8:30 AM",
+     "transfer_reason": "Patient requests front desk assistance cancelling the original December 29 appointment at 9:30 AM; the next-appointment lookup returns the newly booked December 22 appointment instead."
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "find_slots",
+     "pick_slot",
+     "confirm",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "transfer"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-16T21:56:20.131+00:00"
+  }
+ ]
+}

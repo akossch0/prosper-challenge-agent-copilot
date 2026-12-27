@@ -1,0 +1,301 @@
+{
+ "call": {
+  "id": "appointment_reminder-071",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Bohdan Petrenko",
+   "date_of_birth": "1947-08-09",
+   "appointment_date": "Wednesday, December 2",
+   "appointment_time": "3:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Thursday, December 3 at 10 AM",
+   "alt_slot_2": "Friday, December 4 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-26T09:01:24Z",
+  "ended_at": "2026-11-26T09:04:20.800Z",
+  "duration_s": 176.8,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1947-08-09",
+   "new_slot": "Friday, December 4 at 9 AM"
+  },
+  "persona": "Bohdan Petrenko, 79, Ukrainian-born retiree who works part-time as a greeter at a hardware store; picks up on the loud sales floor, warm and talkative, limited English, gives his birthday as 'August, ninth, forty-seven' and opens with questions about which clinic and his blood test",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Bohdan Petrenko. Am I speaking with Bohdan?",
+   "step": "right_party_check",
+   "at": "2026-11-26T09:01:25.300Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hallo? Sorry, sorry, is very loud here, they make the announcement on the speaker. Who is this? Clinic?",
+   "step": "right_party_check",
+   "at": "2026-11-26T09:01:31.200Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Yes, this is Lakeside Family Clinic. I'm calling for Bohdan Petrenko. Is this Bohdan?",
+   "step": "right_party_check",
+   "at": "2026-11-26T09:01:38.500Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Yes, yes, Bohdan, is me. Listen, Lakeside, you are the one on Lakeshore, by the water? Because my wife, she go to the other one, on Ashland. Is about my blood test? The nurse lady, she said somebody call me.",
+   "step": "right_party_check",
+   "at": "2026-11-26T09:01:43.700Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Bohdan. I can answer your questions in just a moment. First, I need to confirm your date of birth, and then I can tell you why I'm calling. Could you tell me your date of birth, please?",
+   "step": "verify_birthdate",
+   "at": "2026-11-26T09:01:56.600Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Ah, okay, okay, for the privacy, I understand. Is August. Ninth. Forty-seven. Old man, eh?",
+   "step": "verify_birthdate",
+   "at": "2026-11-26T09:02:06.900Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, Mr. Petrenko, that matches what we have. I'm calling to remind you about your upcoming appointment at Lakeside Family Clinic on Wednesday, December 2 at 3:30 PM with Dr. Michael Grant. Again, that's Wednesday, December 2, at 3:30 in the afternoon with Dr. Grant. Please plan to arrive about fifteen minutes early so you have time to check in, and remember to bring your insurance card, a photo ID, and a list of all the medications you're currently—",
+   "step": "remind_appointment",
+   "at": "2026-11-26T09:02:16.000Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Sorry, sorry, slow, please. Too fast, and here is noise. Wednesday? Which Wednesday?",
+   "step": "remind_appointment",
+   "at": "2026-11-26T09:02:38.000Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Of course. Your appointment is on Wednesday, December 2, at 3:30 in the afternoon, with Dr. Michael Grant here at Lakeside Family Clinic. If you have any questions before then, you can call our front desk at 312-555-0148. Would you like to keep this appointment, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-26T09:02:45.100Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "December two... Wednesday, afternoon? No, no, Wednesday and Saturday I work here, at the hardware store, I am the greeter, you know, I say hello to the people. Three-thirty I am here. Can we change it? Morning is better for me.",
+   "step": "remind_appointment",
+   "at": "2026-11-26T09:03:01.200Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "No problem at all, I can help you with that. I have two other times available. The first option is Thursday, December 3 at 10 AM, and the second option is Friday, December 4 at 9 AM. Both of these would be here at Lakeside Family Clinic, and just like before, please arrive about fifteen minutes early with your insurance card and your medication list. If neither of those works for you, our front desk can call you back to find another time, or you can reach them at 312-555-0148. So again, that's Thursday, December 3 at 10 AM, or Friday, December—",
+   "step": "offer_slots",
+   "at": "2026-11-26T09:03:15.000Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Wait, wait, wait. Too much, I don't catch nothing. Only the days, please. Slow.",
+   "step": "offer_slots",
+   "at": "2026-11-26T09:03:41.500Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Sorry about that. Thursday, December 3, at 10 in the morning. Or Friday, December 4, at 9 in the morning. Which one is better for you?",
+   "step": "offer_slots",
+   "at": "2026-11-26T09:03:47.700Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Thursday... no, Thursday I drive my grandson to the school, the bus is broken. Friday. Friday nine o'clock, is good. Early, then I go home and sleep, ha.",
+   "step": "offer_slots",
+   "at": "2026-11-26T09:03:56.900Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "You're all set, your appointment is moved to Friday, December 4 at 9 AM. Thank you for your time, Mr. Petrenko, and goodbye.",
+   "step": "closing",
+   "at": "2026-11-26T09:04:08.100Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Friday, nine. Okay. Thank you, dear, you are very nice. Bye-bye.",
+   "step": "closing",
+   "at": "2026-11-26T09:04:16.000Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T09:01:24.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-26T09:01:56.300Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T09:01:56.300Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1947-08-09"
+    },
+    "global": false
+   },
+   "at": "2026-11-26T09:02:15.600Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T09:02:15.600Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "offer_slots",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_1a8aa3fc",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-26T09:03:14.700Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "offer_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T09:03:14.700Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "offer_slots",
+   "data": {
+    "from": "offer_slots",
+    "to": "closing",
+    "function": "slot_chosen",
+    "transition_id": "tr_c996eb95",
+    "fields": {
+     "new_slot": "Friday, December 4 at 9 AM"
+    },
+    "global": false
+   },
+   "at": "2026-11-26T09:04:07.800Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-26T09:04:07.800Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-071",
+   "variant": {
+    "id": "reschedule_slot_chosen",
+    "description": "Patient wants to move it, picks alt_slot_1 or alt_slot_2 (sometimes after asking agent to repeat both). New slot captured in slot_chosen.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "offer_slots",
+     "closing"
+    ],
+    "weight": 0.1
+   },
+   "defects": [
+    {
+     "type": "wordy_slow_step",
+     "description": "remind_appointment or offer_slots turns are long monologues (repeating date, clinician, clinic number, instructions), causing interruptions and higher drop-off.",
+     "process_signal": "time-in-step outlier / drop-off after long step",
+     "weight": 0.035
+    }
+   ],
+   "persona": {
+    "temperament": "friendly and chatty",
+    "age_group": "70s+ retiree",
+    "speech_style": "gives DOB in odd format (two-digit year, month name only)",
+    "english_proficiency": "limited, asks for repeats",
+    "environment": "noisy workplace or store",
+    "who_answers": "the patient",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5005",
+   "started_at": "2026-11-26T09:01:24Z"
+  },
+  "defects": [
+   {
+    "type": "wordy_slow_step",
+    "where": "remind_appointment, turn 7 (cut off by caller at turn 8), echoed in turn 9",
+    "description": "Instead of a short reminder plus the keep/move/cancel question, the agent repeats the date and clinician twice and adds arrival and what-to-bring instructions not in the step prompt (about 22 s of speech). The caller, on a noisy floor with limited English, barges in before the question is ever asked and asks which Wednesday. The re-ask in turn 9 is still padded with the clinic phone number. remind_appointment runs about 59 s versus a typical 15-25 s."
+   },
+   {
+    "type": "wordy_slow_step",
+    "where": "offer_slots, turn 11 (cut off by caller at turn 12)",
+    "description": "The two-slot offer becomes a ~26 s monologue: both slots, where the visit is, repeated arrival and insurance-card instructions, the front-desk fallback with the main number, then both slots again. The caller interrupts before the question ('I don't catch nothing') and the agent has to repeat the two slots in a short turn (13) before he can choose. offer_slots runs about 55 s; the patient completes, but this is the pattern that drives drop-off on other calls."
+   }
+  ]
+ }
+}

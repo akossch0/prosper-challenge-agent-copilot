@@ -1,0 +1,94 @@
+{
+ "call": {
+  "id": "clinic_scheduler-058",
+  "agent": "clinic_scheduler",
+  "version_number": 2,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-17T14:40:41.000+00:00",
+  "ended_at": "2026-12-17T14:41:10.700+00:00",
+  "duration_s": 29.7,
+  "outcome": "hung_up",
+  "end_step": "greeting",
+  "collected": {},
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is the scheduling assistant at Lakeside Family Clinic. I’ll need to confirm who you are first, but how can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-17T14:40:41.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hey, I’m looking to get my dog a bath and nail trim this week. Leave it! Wait, did you say family clinic? I meant to call Shaggy Pines Grooming. Sorry about that!",
+   "step": "greeting",
+   "at": "2026-12-17T14:40:51.263+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem, you’ve reached Lakeside Family Clinic. Is there anything else I can help you with?",
+   "step": "greeting",
+   "at": "2026-12-17T14:41:04.247+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-17T14:40:41.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T14:40:41.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "call_ended",
+   "step": "greeting",
+   "data": {
+    "outcome": "hung_up",
+    "end_step": "greeting",
+    "duration_s": 29.7,
+    "collected": {},
+    "path": [
+     "greeting"
+    ],
+    "reason": "caller_hung_up"
+   },
+   "at": "2026-12-17T14:41:10.201+00:00"
+  }
+ ]
+}

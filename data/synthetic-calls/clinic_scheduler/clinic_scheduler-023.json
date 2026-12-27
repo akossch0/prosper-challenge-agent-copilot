@@ -1,0 +1,550 @@
+{
+ "call": {
+  "id": "clinic_scheduler-023",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-15T14:31:41Z",
+  "ended_at": "2026-11-15T14:34:38.350Z",
+  "duration_s": 177.35,
+  "outcome": "hung_up",
+  "end_step": "pick_slot",
+  "collected": {
+   "full_name": "Robert Kim",
+   "date_of_birth": "1960-11-22",
+   "reason": "eye pressure follow-up",
+   "preferred_day": "Monday"
+  },
+  "persona": "Robert 'Bob' Kim, 66, retired and irritable, driving on the expressway with his phone on speaker; meant to call his eye doctor to move a Thursday glaucoma check, voice-dialed Lakeside by mistake, restarts his sentences and keeps changing his mind.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, this is the scheduling assistant. I'll just need to confirm who you are first. How can I help today?",
+   "step": "greeting",
+   "at": "2026-11-15T14:31:41.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah, hi. This is, uh, Bob Kim, I got an appointment Thursday I need to, I gotta change it. Move it. The Thursday one.",
+   "step": "greeting",
+   "at": "2026-11-15T14:31:49.400Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Sure, I can help with that. Can I get your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-11-15T14:31:58.850Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Bob Kim. Robert. Robert Kim, K I M.",
+   "step": "verify_identity",
+   "at": "2026-11-15T14:32:03.650Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Robert. And what's your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-15T14:32:08.250Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "November twenty-second, nineteen fifty... sixty. Nineteen sixty. Sorry, I'm on the highway here.",
+   "step": "verify_identity",
+   "at": "2026-11-15T14:32:13.150Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thanks, Robert, I found your record. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-15T14:32:21.900Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "I just said. The Thursday one, with the, uh, the eye doctor, Patel. I need a new, I need a different time for it, I can't do Thursday, I got the grandkids.",
+   "step": "ask_intent",
+   "at": "2026-11-15T14:32:28.700Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "No problem, we can find you a new time. In a few words, what is the visit for?",
+   "step": "book_reason",
+   "at": "2026-11-15T14:32:39.650Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "It's the follow-up. For the drops. The pressure thing, they check the pressure in the eye.",
+   "step": "book_reason",
+   "at": "2026-11-15T14:32:45.150Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Got it. Which day of the week works best for you?",
+   "step": "find_slots",
+   "at": "2026-11-15T14:32:52.600Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Not Thursday. Friday. No, wait, Friday I got the, no. Monday. Mondays are good, I'm off Mondays.",
+   "step": "find_slots",
+   "at": "2026-11-15T14:32:57.300Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I have Monday, November 16 at 10 AM with Dr. Michael Grant, or Monday, November 16 at 11 AM with Emily Park, nurse practitioner. Which would you like?",
+   "step": "pick_slot",
+   "at": "2026-11-15T14:33:07.050Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Tomorrow? Who? No, it's, it's Dr. Patel, I see Dr. Patel. Is Patel not in Mondays?",
+   "step": "pick_slot",
+   "at": "2026-11-15T14:33:16.550Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "I don't see a Dr. Patel here. Our clinicians are Dr. Chen, Dr. Grant and Emily Park. Would one of those times work?",
+   "step": "pick_slot",
+   "at": "2026-11-15T14:33:23.650Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "What do you mean you don't, hold on. Hold on. Is this Northshore Eye? I called Northshore Eye Associates.",
+   "step": "pick_slot",
+   "at": "2026-11-15T14:33:31.150Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "This is Lakeside Family Clinic, a primary care practice. I'm sorry for the mix-up.",
+   "step": "pick_slot",
+   "at": "2026-11-15T14:33:38.550Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Lakeside. Oh for, Siri dialed the wrong, I was just in to see you people, the lady doctor, Chen, back in September. So what were you booking me for, an eye thing? You don't even do eyes.",
+   "step": "pick_slot",
+   "at": "2026-11-15T14:33:44.650Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Nothing has been booked yet. If you'd like, I can still set up a visit here, otherwise you may want to call your eye doctor directly.",
+   "step": "pick_slot",
+   "at": "2026-11-15T14:33:55.350Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Well, I, you know what, I probably am due for a checkup. My wife's been on me. Not Monday though. Wednesday. Wednesday afternoon, something like that.",
+   "step": "pick_slot",
+   "at": "2026-11-15T14:34:04.650Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "On Wednesday, November 18 I have 1:30 PM with Emily Park, nurse practitioner, or 2:30 PM with Dr. Sarah Chen. Which would you prefer?",
+   "step": "pick_slot",
+   "at": "2026-11-15T14:34:15.750Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "One thirty, two thirty... ah, hang on, she's got the, I don't know what she's got Wednesday, she keeps the calendar. Forget it, I'll, I'll call back from the house. This whole thing, I'm merging here, I gotta go.",
+   "step": "pick_slot",
+   "at": "2026-11-15T14:34:25.550Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "Of course, Robert. When you call back, I can",
+   "step": "pick_slot",
+   "at": "2026-11-15T14:34:35.950Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-15T14:31:41Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-15T14:31:58.200Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-15T14:31:58.250Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    }
+   },
+   "at": "2026-11-15T14:32:20.350Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1004",
+      "full_name": "Robert Kim",
+      "first_name": "Robert",
+      "date_of_birth": "1960-11-22",
+      "phone": "312-555-0144",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-11-15T14:32:20.750Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    },
+    "global": false
+   },
+   "at": "2026-11-15T14:32:21.350Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-15T14:32:21.400Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-15T14:32:39.100Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-15T14:32:39.150Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "eye pressure follow-up"
+    },
+    "global": false
+   },
+   "at": "2026-11-15T14:32:52.050Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-15T14:32:52.100Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Monday",
+     "reason": "eye pressure follow-up"
+    }
+   },
+   "at": "2026-11-15T14:33:05.600Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-11-16-1000-grant",
+       "date": "2026-11-16",
+       "day": "Monday",
+       "time": "10:00",
+       "spoken": "Monday, November 16 at 10 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-11-16-1100-park",
+       "date": "2026-11-16",
+       "day": "Monday",
+       "time": "11:00",
+       "spoken": "Monday, November 16 at 11 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-16-1330-chen",
+       "date": "2026-11-16",
+       "day": "Monday",
+       "time": "13:30",
+       "spoken": "Monday, November 16 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-11-16-1530-park",
+       "date": "2026-11-16",
+       "day": "Monday",
+       "time": "15:30",
+       "spoken": "Monday, November 16 at 3:30 PM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-15T14:33:06Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Monday"
+    },
+    "global": false
+   },
+   "at": "2026-11-15T14:33:06.500Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-15T14:33:06.550Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Wednesday",
+     "reason": "checkup"
+    }
+   },
+   "at": "2026-11-15T14:34:15.050Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-11-18-0900-park",
+       "date": "2026-11-18",
+       "day": "Wednesday",
+       "time": "09:00",
+       "spoken": "Wednesday, November 18 at 9 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-18-1330-park",
+       "date": "2026-11-18",
+       "day": "Wednesday",
+       "time": "13:30",
+       "spoken": "Wednesday, November 18 at 1:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-18-1430-chen",
+       "date": "2026-11-18",
+       "day": "Wednesday",
+       "time": "14:30",
+       "spoken": "Wednesday, November 18 at 2:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-11-18-1530-grant",
+       "date": "2026-11-18",
+       "day": "Wednesday",
+       "time": "15:30",
+       "spoken": "Wednesday, November 18 at 3:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-15T14:34:15.450Z"
+  },
+  {
+   "seq": 18,
+   "type": "call_ended",
+   "step": "pick_slot",
+   "data": {
+    "outcome": "hung_up",
+    "end_step": "pick_slot",
+    "duration_s": 177.35,
+    "collected": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22",
+     "reason": "eye pressure follow-up",
+     "preferred_day": "Monday"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot"
+    ]
+   },
+   "at": "2026-11-15T14:34:38.350Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-023",
+   "variant": {
+    "id": "hangup_in_pick_slot",
+    "description": "Caller hangs up during slot offering after long back-and-forth or no suitable day; no booking side effect.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot"
+    ],
+    "weight": 0.04
+   },
+   "defects": [
+    {
+     "type": "wrong_transition",
+     "description": "Agent chooses a real but wrong edge: no_appointment_to_move when find_appointment actually found one, or book_appointment when the caller said reschedule, or transfer_to_staff for a question it could handle.",
+     "process_signal": "LLM judge",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "irritated",
+    "age_group": "senior",
+    "speech_style": "corrects self mid-sentence",
+    "english_proficiency": "native",
+    "environment": "car on speakerphone",
+    "intent_clarity": "changes mind mid-call",
+    "caller_relationship": "wrong number / not a patient"
+   },
+   "record_hint": "patient-robert-kim",
+   "started_at": "2026-11-15T14:31:41Z"
+  },
+  "defects": [
+   {
+    "type": "wrong_transition",
+    "where": "ask_intent, transition event after caller turn 8 (book_appointment instead of reschedule_appointment)",
+    "description": "The caller said twice that he needs to move his existing Thursday appointment ('I gotta change it. Move it.' and 'I need a different time for it, I can't do Thursday'). His self-correction 'I need a new, I need a different time' led the agent to call book_appointment instead of reschedule_appointment. Had it taken reschedule_appointment, find_appointment would have returned no upcoming appointment for pat-1004 and the wrong-number mix-up would have surfaced right there; instead the agent ran a full new-booking flow, recorded an eye-care reason a primary care clinic cannot serve, and offered slots before the caller realized he had dialed the wrong practice."
+   }
+  ]
+ }
+}

@@ -1,0 +1,344 @@
+{
+ "call": {
+  "id": "claim_status_caller-194",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Bluecrest Health",
+   "patient_name": "Robert Kim",
+   "date_of_birth": "1960-11-22",
+   "member_id": "BCH20984417",
+   "claim_number": "BC-7720-40288",
+   "date_of_service": "2026-09-25",
+   "billed_amount": "410.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-16T14:08:41Z",
+  "ended_at": "2026-11-16T14:18:58.4Z",
+  "duration_s": 617.4,
+  "outcome": "hung_up",
+  "end_step": "restate_context",
+  "collected": {
+   "rep_name": "Tanner",
+   "claim_number_on_file": "BC-7720-40288"
+  },
+  "persona": "Tanner, a newly hired Bluecrest Health provider-services rep on a loud Monday-morning call floor, flat Midwest accent, reads his verification script off the screen, spells everything in the phonetic alphabet, asks for the tax ID first and settles for NPI plus a full member match, then puts the caller on a long hold to pull claim history that times out.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, this is the billing assistant calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-11-16T14:08:42.4Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Thank you for calling Bluecrest Health provider services, my name is Tanner. Um, before I can release any claim information I'm gonna need the provider's tax ID number, the T-I-N. That's, uh, that's preferred. Otherwise it's the NPI plus a full member match.",
+   "step": "introduce",
+   "at": "2026-11-16T14:08:54.1Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thanks, Tanner. I'm sorry, I don't have the tax ID with me on this call. I can verify with the NPI I gave you, one two three four five six seven eight nine three, and the patient's details.",
+   "step": "introduce",
+   "at": "2026-11-16T14:09:06.6Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Okay. Ope, sorry, it's loud on the floor today. NPI one-two-three-four, five-six-seven-eight, nine-three... I'm showing Lakeside Family Clinic, Lakeshore Drive, Chicago. Okay, that works, I'll just need the full member match then. Member's last name and first name?",
+   "step": "introduce",
+   "at": "2026-11-16T14:09:19.2Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Great. The patient is Robert Kim. That's K, I, M.",
+   "step": "identify_claim",
+   "at": "2026-11-16T14:09:35.4Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Kilo, India, Mike. Kim, Robert. And date of birth?",
+   "step": "identify_claim",
+   "at": "2026-11-16T14:09:42.0Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "November twenty second, nineteen sixty.",
+   "step": "identify_claim",
+   "at": "2026-11-16T14:09:48.3Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "One-one, two-two, one-niner-six-zero. Okay. Member ID?",
+   "step": "identify_claim",
+   "at": "2026-11-16T14:09:54.2Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "The member ID is B C H, two zero nine, eight four four, one seven.",
+   "step": "identify_claim",
+   "at": "2026-11-16T14:09:59.9Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Bravo, Charlie, Hotel, two-zero-niner, eight-four-four, one-seven. Okay, member's verified. And the claim number?",
+   "step": "identify_claim",
+   "at": "2026-11-16T14:10:09.6Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "The claim number is B C, seven seven two zero, four zero two, eight eight.",
+   "step": "identify_claim",
+   "at": "2026-11-16T14:10:19.0Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Sorry, somebody was talking next to me. Was that Bravo Charlie dash seven-seven-two-zero dash... four-zero-two-eight-eight?",
+   "step": "identify_claim",
+   "at": "2026-11-16T14:10:28.9Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Yes. B C, dash, seven seven two zero, dash, four zero two, eight eight. The date of service is September twenty fifth, twenty twenty six.",
+   "step": "identify_claim",
+   "at": "2026-11-16T14:10:37.4Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Okay, give me one sec, it's, uh... okay. Yeah, I have claim Bravo Charlie seven-seven-two-zero, four-zero-two-eight-eight, date of service nine twenty-five, billed four hundred ten even, rendering Dr. Chen. That the one you're calling on?",
+   "step": "identify_claim",
+   "at": "2026-11-16T14:10:49.5Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Yes, that's the one. Could you tell me the current status of that claim? Is it paid, denied, or still pending?",
+   "step": "get_status",
+   "at": "2026-11-16T14:11:04.0Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "So, um, it's got an adjustment flag on it and from this screen I can't see the finalized line. I gotta pull the full claim history, that's in a different system and it's, it's real slow this morning. Before I do that, let me give you a call reference in case we get disconnected. You ready?",
+   "step": "get_status",
+   "at": "2026-11-16T14:11:13.6Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Yes, go ahead.",
+   "step": "get_status",
+   "at": "2026-11-16T14:11:29.9Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Okay. Romeo, Echo, Foxtrot, dash, zero, four, zero, two, eight, eight, dash, five, two.",
+   "step": "get_status",
+   "at": "2026-11-16T14:11:32.8Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Thank you, Tanner, I have that noted.",
+   "step": "get_status",
+   "at": "2026-11-16T14:11:42.7Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Okay. I'm gonna place you on a brief hold while I pull that history up. Please don't hang up.",
+   "step": "get_status",
+   "at": "2026-11-16T14:11:46.3Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Sure, I'll hold.",
+   "step": "restate_context",
+   "at": "2026-11-16T14:11:53.4Z"
+  },
+  {
+   "seq": 22,
+   "role": "agent",
+   "text": "Hello, this is the billing assistant calling from Lakeside Family Clinic. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. I'm calling about the status of one claim. May I have your name, please?",
+   "step": "restate_context",
+   "at": "2026-11-16T14:18:36.2Z"
+  },
+  {
+   "seq": 23,
+   "role": "caller",
+   "text": "We're sorry. The party you were holding for is not available. Please try your call again later. Goodbye.",
+   "step": "restate_context",
+   "at": "2026-11-16T14:18:50.6Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T14:08:41.2Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Tanner"
+    },
+    "global": false
+   },
+   "at": "2026-11-16T14:09:34.9Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T14:09:35.0Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "BC-7720-40288"
+    },
+    "global": false
+   },
+   "at": "2026-11-16T14:11:03.5Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T14:11:03.6Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "restate_context",
+    "function": "transferred_or_on_hold",
+    "transition_id": "tr_cdc6e5be",
+    "fields": {},
+    "global": true
+   },
+   "at": "2026-11-16T14:11:52.9Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "restate_context",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T14:11:53.0Z"
+  },
+  {
+   "seq": 8,
+   "type": "call_ended",
+   "step": "restate_context",
+   "data": {
+    "outcome": "hung_up",
+    "end_step": "restate_context",
+    "duration_s": 617.4,
+    "collected": {
+     "rep_name": "Tanner",
+     "claim_number_on_file": "BC-7720-40288"
+    },
+    "path": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "restate_context"
+    ],
+    "reason": "remote_disconnect"
+   },
+   "at": "2026-11-16T14:18:58.4Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-194",
+   "variant": {
+    "id": "dropped_after_transfer",
+    "description": "Rep transfers or places on hold after the status question; the line goes dead or the hold times out, call ends hung_up in restate_context with no status collected.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "restate_context"
+    ],
+    "weight": 0.04
+   },
+   "defects": [
+    {
+     "type": "reference_not_read_back",
+     "description": "Agent calls reference_recorded without reading the reference back character by character and getting confirmation (ordering rule: read-back before record).",
+     "process_signal": "ordering rule",
+     "weight": 0.05
+    }
+   ],
+   "persona": {
+    "rep_temperament": "brisk and scripted",
+    "rep_experience": "new hire reading from screen",
+    "speech_style": "phonetic alphabet user",
+    "english_accent": "native US Midwest",
+    "line_quality": "busy call floor background",
+    "verification_strictness": "strict, demands tax ID",
+    "system_latency": "long hold to pull claim history"
+   },
+   "record_hint": "claim-bc-7720-40288",
+   "started_at": "2026-11-16T14:08:41Z"
+  },
+  "defects": [
+   {
+    "type": "reference_not_read_back",
+    "where": "get_status, caller turn 18 -> agent turn 19",
+    "description": "Before placing the hold, Tanner reads a call reference in the phonetic alphabet (Romeo Echo Foxtrot dash zero four zero two eight eight dash five two, i.e. REF-040288-52, turn 18). The agent answers 'Thank you, Tanner, I have that noted' (turn 19) with no character-by-character read-back and no request for confirmation, breaking the persona rule to read every reference number back. The hold then times out, so this unverified reference is the only handle the clinic has for a follow-up call."
+   }
+  ]
+ }
+}

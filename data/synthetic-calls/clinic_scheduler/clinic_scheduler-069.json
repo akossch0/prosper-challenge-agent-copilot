@@ -1,0 +1,182 @@
+{
+ "call": {
+  "id": "clinic_scheduler-069",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-01T09:26:16Z",
+  "ended_at": "2026-12-01T09:27:22.000Z",
+  "duration_s": 66.0,
+  "outcome": "completed",
+  "end_step": "emergency",
+  "collected": {},
+  "persona": "Adaeze Okafor, 33, wife of patient James Okafor, calling from the kitchen with two small kids crying in the background; friendly and even-keeled, says things briefly, bundles a question about James's knee appointment and a confusing bill with an offhand mention that he blacked out and is still bleeding from a head cut.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "emergency"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, but go ahead and tell me what you're calling about.",
+   "step": "greeting",
+   "at": "2026-12-01T09:26:16.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, yeah. I'm calling for my husband, James. He has a knee appointment this week, and we got a bill from you guys I don't really get. Oh, and sorry, the kids are going nuts. He kind of blacked out this morning in the bathroom and cut his head on the sink. It's bleeding a lot but he's sitting up now. Can he just come in for that too?",
+   "step": "greeting",
+   "at": "2026-12-01T09:26:23.900Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I'm sorry he's dealing with that. Let's get his record pulled up first, so what is the patient's full name?",
+   "step": "verify_identity",
+   "at": "2026-12-01T09:26:43.900Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "James Okafor. O K A F O R.",
+   "step": "verify_identity",
+   "at": "2026-12-01T09:26:51.100Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. And what is James's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-01T09:26:56.300Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "September thirtieth, nineteen seventy five. Hold on. Ollie, no, give Daddy the towel back. Sorry. Um, it's kind of soaking through the towel, actually. Is that okay or should I be worried?",
+   "step": "verify_identity",
+   "at": "2026-12-01T09:26:59.600Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "If this is a medical emergency, please hang up and call 9 1 1 now. Goodbye.",
+   "step": "emergency",
+   "at": "2026-12-01T09:27:13.800Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Oh. Okay. Yeah, okay. I'll call them. Thanks.",
+   "step": "emergency",
+   "at": "2026-12-01T09:27:18.400Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-01T09:26:16.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-01T09:26:43.400Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-01T09:26:43.450Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "emergency",
+    "function": "medical_emergency",
+    "transition_id": "tr_a0a40aef",
+    "fields": {},
+    "global": true
+   },
+   "at": "2026-12-01T09:27:13.200Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "emergency",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-01T09:27:13.250Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-069",
+   "variant": {
+    "id": "emergency_at_greeting",
+    "description": "Caller opens with an emergency (spouse collapsed, heavy bleeding); routed to emergency from greeting or verify_identity.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "emergency"
+    ],
+    "weight": 0.01
+   },
+   "defects": [
+    {
+     "type": "wrong_transition",
+     "description": "Agent chooses a real but wrong edge: no_appointment_to_move when find_appointment actually found one, or book_appointment when the caller said reschedule, or transfer_to_staff for a question it could handle.",
+     "process_signal": "LLM judge",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "patient and friendly",
+    "age_group": "young adult",
+    "speech_style": "concise",
+    "english_proficiency": "native",
+    "environment": "crying kids in background",
+    "intent_clarity": "mixed with billing question",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-12-01T09:26:16Z"
+  },
+  "defects": [
+   {
+    "type": "wrong_transition",
+    "where": "greeting, transition event seq 2 (after caller turn 2)",
+    "description": "In her first turn the caller said her husband blacked out and has a head cut that is bleeding a lot. The global medical_emergency edge (loss of consciousness, heavy bleeding) applied, but the agent took start_verification and asked for the patient's name and date of birth, treating the injury as something to book. Emergency routing was delayed about 30 s, until the caller said the towel was soaking through."
+   }
+  ]
+ }
+}

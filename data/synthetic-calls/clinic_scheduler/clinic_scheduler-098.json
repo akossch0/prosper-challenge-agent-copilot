@@ -1,0 +1,761 @@
+{
+ "call": {
+  "id": "clinic_scheduler-098",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-16T09:55:46Z",
+  "ended_at": "2026-11-16T09:59:32.160Z",
+  "duration_s": 226.2,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Robert Kim",
+   "date_of_birth": "1960-11-22",
+   "reason": "blood pressure check and medication refill",
+   "preferred_day": "Thursday",
+   "slot": "Thursday, November 19 at 2:30 PM with Dr. Sarah Chen"
+  },
+  "persona": "Robert Kim, turning 66 this week, Korean-born retiree with limited English and poor hearing, driving with the phone on speaker; friendly and unhurried, corrects himself mid-sentence. He meant to call Lakeview Eye to move a Wednesday eye appointment, dialed Lakeside by mistake, then books the blood pressure follow-up Dr. Chen asked for.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_reschedule",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1004",
+     "slot_id": "slot-2026-11-19-1430-chen",
+     "provider_id": "prov-chen",
+     "date": "2026-11-19",
+     "time": "14:30",
+     "reason": "blood pressure check and medication refill",
+     "step": "pick_slot"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Good morning, thank you for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need today.",
+   "step": "greeting",
+   "at": "2026-11-16T09:55:46.950Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Yes, hello. Sorry, I am driving, is on the speaker. I call for change my appointment. The eye... uh, the appointment on Wednesday, I want to move.",
+   "step": "greeting",
+   "at": "2026-11-16T09:55:55.750Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Sure, I can help with that. First, could you tell me your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-11-16T09:56:06.600Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Sorry? The car is little loud. Again please?",
+   "step": "verify_identity",
+   "at": "2026-11-16T09:56:12.400Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Of course. What is your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-11-16T09:56:16.200Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Ah, name. Robert. Robert Kim. K... K, I, M. Kim.",
+   "step": "verify_identity",
+   "at": "2026-11-16T09:56:20.200Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, Mr. Kim. And what is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-16T09:56:25.600Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Birthday. Nineteen... no, wait, wait. November, twenty-two. Nineteen sixty. Eleven, twenty-two, sixty.",
+   "step": "verify_identity",
+   "at": "2026-11-16T09:56:30.800Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, Robert, I found your record. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-16T09:56:41.100Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Change. Reschedule, yes. Wednesday I cannot go, my wife, she has her... her own doctor, I drive her. So I want maybe next week.",
+   "step": "ask_intent",
+   "at": "2026-11-16T09:56:48.200Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I checked, and I don't see any upcoming appointment for you here at Lakeside Family Clinic. What would you like to do instead?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-11-16T09:56:59.700Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "No appointment? Wednesday, ten thirty, with Doctor... Doctor Lim. The eye doctor. This is not Lakeview Eye?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-11-16T09:57:08.400Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "No, this is Lakeside Family Clinic, a primary care office, so your eye appointment is probably with a different office. Is there anything you'd like to do with us today?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-11-16T09:57:16.800Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Ohh. Lakeside. Lakeview, Lakeside, I... sorry, sorry, I push the wrong one. My ears also not so good, ha. But wait. Lakeside, this is Doctor Chen? My doctor, Doctor Chen?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-11-16T09:57:26.500Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Yes, Dr. Sarah Chen sees patients here. Would you like to make an appointment with us instead?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-11-16T09:57:37.300Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Yes, actually yes. Doctor Chen say come back, three month, for the blood... for check blood pressure. I forget to call. So okay, since I call already, I make one. New one.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-11-16T09:57:43.500Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Okay, Robert, so you'd like to book a new appointment here with us, is that right?",
+   "step": "ask_intent",
+   "at": "2026-11-16T09:57:55.050Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Yes. New one. Book, yes.",
+   "step": "ask_intent",
+   "at": "2026-11-16T09:58:00.550Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Great. In a few words, what is the visit for?",
+   "step": "book_reason",
+   "at": "2026-11-16T09:58:04.400Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Blood pressure. Check the blood pressure. And the medicine, the refill... uh, she want to see me first before more medicine.",
+   "step": "book_reason",
+   "at": "2026-11-16T09:58:08.800Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Got it, a blood pressure check and a medication refill. Which day of the week works best for you?",
+   "step": "find_slots",
+   "at": "2026-11-16T09:58:18.550Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Sorry, one more time? Which...?",
+   "step": "find_slots",
+   "at": "2026-11-16T09:58:25.550Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "Which day of the week is best for you?",
+   "step": "find_slots",
+   "at": "2026-11-16T09:58:28.450Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "Day. Wednes... no, no, Wednesday is my wife, that's why I call the eye. Thursday. Thursday is good.",
+   "step": "find_slots",
+   "at": "2026-11-16T09:58:32.450Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "The two closest Thursday openings are Thursday, November 19 at 9 AM or at 1:30 PM, both with Emily Park, our nurse practitioner. Which one would you like?",
+   "step": "pick_slot",
+   "at": "2026-11-16T09:58:41.850Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "Nine o'clock or one thirty... hmm. Is not with Doctor Chen? I want Doctor Chen, she knows me long time.",
+   "step": "pick_slot",
+   "at": "2026-11-16T09:58:52.050Z"
+  },
+  {
+   "seq": 27,
+   "role": "agent",
+   "text": "Let me check. Dr. Chen has an opening on Thursday, November 19 at 2:30 PM. Would that work for you?",
+   "step": "pick_slot",
+   "at": "2026-11-16T09:59:00.900Z"
+  },
+  {
+   "seq": 28,
+   "role": "caller",
+   "text": "Two thirty. Two... two thirty, Thursday, Doctor Chen. Yes, good. Two thirty is good.",
+   "step": "pick_slot",
+   "at": "2026-11-16T09:59:07.900Z"
+  },
+  {
+   "seq": 29,
+   "role": "agent",
+   "text": "You're all set, Robert, with Dr. Sarah Chen on Thursday, November 19 at 2:30 PM, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-11-16T09:59:16.160Z"
+  },
+  {
+   "seq": 30,
+   "role": "caller",
+   "text": "Thursday two thirty, Doctor Chen. Okay. Thank you, thank you. Sorry for the wrong number, ha. Bye bye.",
+   "step": "confirm",
+   "at": "2026-11-16T09:59:25.660Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T09:55:46.050Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-16T09:56:05.750Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T09:56:05.800Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    }
+   },
+   "at": "2026-11-16T09:56:39.100Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1004",
+      "full_name": "Robert Kim",
+      "first_name": "Robert",
+      "date_of_birth": "1960-11-22",
+      "phone": "312-555-0144",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-11-16T09:56:39.550Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    },
+    "global": false
+   },
+   "at": "2026-11-16T09:56:40.150Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T09:56:40.200Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_reschedule",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_e7d2a9f6",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-16T09:56:57.900Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T09:56:57.950Z"
+  },
+  {
+   "seq": 10,
+   "type": "tool_call",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    }
+   },
+   "at": "2026-11-16T09:56:58.350Z"
+  },
+  {
+   "seq": 11,
+   "type": "tool_result",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": false,
+     "patient_id": "pat-1004",
+     "message": "The patient has no upcoming appointment."
+    }
+   },
+   "at": "2026-11-16T09:56:58.800Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "from": "find_existing_for_reschedule",
+    "to": "ask_intent",
+    "function": "no_appointment_to_move",
+    "transition_id": "tr_c40efa86",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-16T09:57:54.100Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T09:57:54.150Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-16T09:58:03.550Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T09:58:03.600Z"
+  },
+  {
+   "seq": 16,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "blood pressure check and medication refill"
+    },
+    "global": false
+   },
+   "at": "2026-11-16T09:58:17.600Z"
+  },
+  {
+   "seq": 17,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T09:58:17.650Z"
+  },
+  {
+   "seq": 18,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Thursday",
+     "reason": "blood pressure check and medication refill"
+    }
+   },
+   "at": "2026-11-16T09:58:39.850Z"
+  },
+  {
+   "seq": 19,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-11-19-0900-park",
+       "date": "2026-11-19",
+       "day": "Thursday",
+       "time": "09:00",
+       "spoken": "Thursday, November 19 at 9 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-19-1330-park",
+       "date": "2026-11-19",
+       "day": "Thursday",
+       "time": "13:30",
+       "spoken": "Thursday, November 19 at 1:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-19-1430-chen",
+       "date": "2026-11-19",
+       "day": "Thursday",
+       "time": "14:30",
+       "spoken": "Thursday, November 19 at 2:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-11-19-1530-grant",
+       "date": "2026-11-19",
+       "day": "Thursday",
+       "time": "15:30",
+       "spoken": "Thursday, November 19 at 3:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-16T09:58:40.300Z"
+  },
+  {
+   "seq": 20,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Thursday"
+    },
+    "global": false
+   },
+   "at": "2026-11-16T09:58:40.900Z"
+  },
+  {
+   "seq": 21,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T09:58:40.950Z"
+  },
+  {
+   "seq": 22,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Thursday",
+     "reason": "blood pressure check and medication refill"
+    }
+   },
+   "at": "2026-11-16T09:58:59.650Z"
+  },
+  {
+   "seq": 23,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-11-19-0900-park",
+       "date": "2026-11-19",
+       "day": "Thursday",
+       "time": "09:00",
+       "spoken": "Thursday, November 19 at 9 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-19-1330-park",
+       "date": "2026-11-19",
+       "day": "Thursday",
+       "time": "13:30",
+       "spoken": "Thursday, November 19 at 1:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-19-1430-chen",
+       "date": "2026-11-19",
+       "day": "Thursday",
+       "time": "14:30",
+       "spoken": "Thursday, November 19 at 2:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-11-19-1530-grant",
+       "date": "2026-11-19",
+       "day": "Thursday",
+       "time": "15:30",
+       "spoken": "Thursday, November 19 at 3:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-16T09:59:00.100Z"
+  },
+  {
+   "seq": 24,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1004",
+     "slot_id": "slot-2026-11-19-1430-chen",
+     "reason": "blood pressure check and medication refill"
+    }
+   },
+   "at": "2026-11-16T09:59:14.100Z"
+  },
+  {
+   "seq": 25,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-11-19",
+      "day": "Thursday",
+      "time": "14:30",
+      "spoken": "Thursday, November 19 at 2:30 PM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "blood pressure check and medication refill",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-11-16T09:59:14.600Z"
+  },
+  {
+   "seq": 26,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1004",
+    "slot_id": "slot-2026-11-19-1430-chen",
+    "provider_id": "prov-chen",
+    "date": "2026-11-19",
+    "time": "14:30",
+    "reason": "blood pressure check and medication refill"
+   },
+   "at": "2026-11-16T09:59:14.610Z"
+  },
+  {
+   "seq": 27,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Thursday, November 19 at 2:30 PM with Dr. Sarah Chen"
+    },
+    "global": false
+   },
+   "at": "2026-11-16T09:59:15.210Z"
+  },
+  {
+   "seq": 28,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-16T09:59:15.260Z"
+  },
+  {
+   "seq": 29,
+   "type": "call_ended",
+   "step": "confirm",
+   "data": {
+    "outcome": "completed",
+    "end_step": "confirm",
+    "duration_s": 226.2,
+    "collected": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22",
+     "reason": "blood pressure check and medication refill",
+     "preferred_day": "Thursday",
+     "slot": "Thursday, November 19 at 2:30 PM with Dr. Sarah Chen"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ]
+   },
+   "at": "2026-11-16T09:59:32.160Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-098",
+   "variant": {
+    "id": "no_appt_reschedule_to_book",
+    "description": "Patient (often Robert Kim) asks to reschedule but has no upcoming appointment; loops back to ask_intent and books new instead.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.04
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "patient and friendly",
+    "age_group": "elderly caller with hearing difficulty",
+    "speech_style": "corrects self mid-sentence",
+    "english_proficiency": "limited, needs repetition",
+    "environment": "car on speakerphone",
+    "intent_clarity": "changes mind mid-call",
+    "caller_relationship": "wrong number / not a patient"
+   },
+   "record_hint": "patient-robert-kim",
+   "started_at": "2026-11-16T09:55:46Z"
+  },
+  "defects": []
+ }
+}
