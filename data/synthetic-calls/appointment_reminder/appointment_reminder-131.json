@@ -1,0 +1,163 @@
+{
+ "call": {
+  "id": "appointment_reminder-131",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "appointment_date": "Monday, November 23",
+   "appointment_time": "2:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, November 24 at 10 AM",
+   "alt_slot_2": "Wednesday, November 25 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-17T11:10:41Z",
+  "ended_at": "2026-11-17T11:12:12.300Z",
+  "duration_s": 91.3,
+  "outcome": "hung_up",
+  "end_step": "verify_birthdate",
+  "collected": {},
+  "persona": "James Okafor, 51, home on a weekday morning at his daughter Chioma's house while she watches her two kids with cartoons blaring; Chioma answers his cell and fetches him; Nigerian-born, limited English and asks for repeats, short blunt sentences, gets irritated when the agent re-asks who he is, starts to give his birthday then changes his mind and hangs up saying he will call the clinic himself",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5002"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for James Okafor. Am I speaking with James?",
+   "step": "right_party_check",
+   "at": "2026-11-17T11:10:41.700Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Sorry, who? ... Okay, hold on, the TV is... Kids, turn that down! ... This is his daughter. Lakeside, you said? Okay, one second, let me get him. Daddy! Phone. It's the clinic. ... He's coming, he's coming.",
+   "step": "right_party_check",
+   "at": "2026-11-17T11:10:48.900Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you, I'll hold.",
+   "step": "right_party_check",
+   "at": "2026-11-17T11:11:02.600Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Yes. Hello. This is James Okafor. Who is this?",
+   "step": "right_party_check",
+   "at": "2026-11-17T11:11:19.200Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. Just to be sure, am I speaking with James Okafor?",
+   "step": "right_party_check",
+   "at": "2026-11-17T11:11:25.000Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Yes. I just told you. James Okafor. Speaking.",
+   "step": "right_party_check",
+   "at": "2026-11-17T11:11:31.300Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, James. Before I continue, I need to confirm your date of birth. Could you tell me your date of birth, please?",
+   "step": "verify_birthdate",
+   "at": "2026-11-17T11:11:36.900Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Again? Say it again. The cartoon is very loud here. You want what?",
+   "step": "verify_birthdate",
+   "at": "2026-11-17T11:11:45.400Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Of course. I need your date of birth. Your birthday, with the year, please.",
+   "step": "verify_birthdate",
+   "at": "2026-11-17T11:11:50.800Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "My birthday. Okay. It is September, the thirty, nineteen seventy... no. No, wait. You call me, you ask who I am, two times, now you want my birthday also? Chioma, they want my birthday on the phone. ... No. I am not giving this on the phone. I will call the clinic myself. I have the number on the card. Bye.",
+   "step": "verify_birthdate",
+   "at": "2026-11-17T11:11:57.100Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-17T11:10:41.300Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-17T11:11:35.600Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-17T11:11:35.650Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-131",
+   "variant": {
+    "id": "hangup_at_verification",
+    "description": "Patient confirmed identity but hangs up when asked for DOB (suspicious, call drops, 'I'll call the clinic myself'). outcome hung_up, end_step verify_birthdate.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate"
+    ],
+    "weight": 0.03
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "irritated by repeated questions",
+    "age_group": "70s+ retiree",
+    "speech_style": "clear and direct",
+    "english_proficiency": "limited, asks for repeats",
+    "environment": "kids or TV in background",
+    "who_answers": "adult child or caregiver",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-11-17T11:10:41Z"
+  },
+  "defects": []
+ }
+}

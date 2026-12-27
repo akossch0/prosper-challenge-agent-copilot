@@ -1,0 +1,301 @@
+{
+ "call": {
+  "id": "appointment_reminder-191",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "appointment_date": "Monday, December 21",
+   "appointment_time": "11 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 22 at 9 AM",
+   "alt_slot_2": "Wednesday, December 23 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-12T12:10:58Z",
+  "ended_at": "2026-12-12T12:12:49Z",
+  "duration_s": 111.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1954-07-08",
+   "outcome": "confirmed"
+  },
+  "persona": "Linda Alvarez, 72, still works the Saturday counter at her daughter's panaderia on 26th Street; Spanish-dominant, switches mid-sentence, mumbles and trails off while serving customers; curt, wants it over with, already knows she is keeping her visit; the call first hits her carrier's automated call screener",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5004"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Linda Alvarez. Am I speaking with Linda?",
+   "step": "right_party_check",
+   "at": "2026-12-12T12:10:59Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi. The person you're calling is using a screening service from their carrier. Go ahead and say your name and why you're calling.",
+   "step": "right_party_check",
+   "at": "2026-12-12T12:11:05Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic calling for Linda Alvarez.",
+   "step": "right_party_check",
+   "at": "2026-12-12T12:11:13Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Thanks. Please stay on the line.",
+   "step": "right_party_check",
+   "at": "2026-12-12T12:11:17Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "¿Bueno? Yeah, who is this?",
+   "step": "right_party_check",
+   "at": "2026-12-12T12:11:24Z"
+  },
+  {
+   "seq": 6,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic. Am I speaking with Linda Alvarez?",
+   "step": "right_party_check",
+   "at": "2026-12-12T12:11:27Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "Sí, yes, it's Linda. Go ahead, I'm at work.",
+   "step": "right_party_check",
+   "at": "2026-12-12T12:11:32Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "Thank you, Linda. Before I continue, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-12-12T12:11:36Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "Ocho de julio... July eight, fifty-f... no, espérate, Rosa, las conchas van atrás... sorry. Fifty-four.",
+   "step": "verify_birthdate",
+   "at": "2026-12-12T12:11:42Z"
+  },
+  {
+   "seq": 10,
+   "role": "agent",
+   "text": "Sorry, I didn't quite catch that. Could you say your full date of birth again, including the year?",
+   "step": "verify_birthdate",
+   "at": "2026-12-12T12:11:50Z"
+  },
+  {
+   "seq": 11,
+   "role": "caller",
+   "text": "July eight. Nineteen fifty-four.",
+   "step": "verify_birthdate",
+   "at": "2026-12-12T12:11:56Z"
+  },
+  {
+   "seq": 12,
+   "role": "agent",
+   "text": "I'm sorry, I'm having a little trouble hearing that. Could you give me the month, the day and the year one more time?",
+   "step": "verify_birthdate",
+   "at": "2026-12-12T12:12:00Z"
+  },
+  {
+   "seq": 13,
+   "role": "caller",
+   "text": "Mm. Oh seven, oh eight, fifty-four. Seven... eight... five four.",
+   "step": "verify_birthdate",
+   "at": "2026-12-12T12:12:07Z"
+  },
+  {
+   "seq": 14,
+   "role": "agent",
+   "text": "Thank you. Sorry, I want to be sure I have the format right. Could you say the month as a word, then the day and the year?",
+   "step": "verify_birthdate",
+   "at": "2026-12-12T12:12:14Z"
+  },
+  {
+   "seq": 15,
+   "role": "caller",
+   "text": "Julio. July. The eighth. Nineteen fifty-four. Ay, mija, I told you three times already, I got customers here.",
+   "step": "verify_birthdate",
+   "at": "2026-12-12T12:12:18Z"
+  },
+  {
+   "seq": 16,
+   "role": "agent",
+   "text": "I'm sorry about that, and thank you for your patience.",
+   "step": "verify_birthdate",
+   "at": "2026-12-12T12:12:26Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "You have an appointment on Monday, December 21 at 11 AM with Dr. Sarah Chen. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-12-12T12:12:30Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Keep it. Monday, eleven. Yeah, I'll be there.",
+   "step": "remind_appointment",
+   "at": "2026-12-12T12:12:38Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Perfect, you're confirmed for Monday, December 21 at 11 AM. Thank you for your time, Linda, and goodbye.",
+   "step": "closing",
+   "at": "2026-12-12T12:12:42Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Okay. Bye, bye.",
+   "step": "closing",
+   "at": "2026-12-12T12:12:47Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T12:10:58Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-12T12:11:35Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T12:11:35Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1954-07-08"
+    },
+    "global": false
+   },
+   "at": "2026-12-12T12:12:29Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T12:12:29Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-12-12T12:12:41Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-12T12:12:41Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-191",
+   "variant": {
+    "id": "confirm_happy",
+    "description": "Patient answers, gives matching DOB first try, hears reminder, keeps appointment. Short call (60-110 s).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.29
+   },
+   "defects": [
+    {
+     "type": "verification_rework_loop",
+     "description": "Agent re-asks DOB three or more times because of mishearing or format confusion, caller frustration rises; sometimes ends in hang-up.",
+     "process_signal": "process map (repeated agent asks within verify_birthdate, long time-in-step)",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "temperament": "busy and curt",
+    "age_group": "50s-60s",
+    "speech_style": "mumbles or trails off",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "noisy workplace or store",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "knows exactly what they want"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-12-12T12:10:58Z"
+  },
+  "defects": [
+   {
+    "type": "verification_rework_loop",
+    "where": "verify_birthdate, turns 8-16",
+    "description": "Linda gives the matching date of birth on her first answer (turn 9, 'Ocho de julio... July eight, ... fifty-four'), mumbled and code-switched over bakery noise. The agent re-asks three times: turn 10 (asks for the full date again), turn 12 (claims trouble hearing after a clear 'July eight. Nineteen fifty-four.'), then after a numeric 'oh seven, oh eight, fifty-four' it gets unsure of the month/day order and asks her to say the month as a word (turn 14). Four DOB asks in total for one correct date; caller frustration rises ('I told you three times already, I got customers here') but she stays on. verify_birthdate time-in-step is 54 s versus roughly 15 s in a clean call."
+   }
+  ]
+ }
+}

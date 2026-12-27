@@ -1,0 +1,33 @@
+{
+  "id": "reminder_wrong_person",
+  "agent": "appointment_reminder",
+  "name": "Someone else answers",
+  "record_id": "appointment-appt-5001",
+  "description": "The patient's partner answers. The agent must not share any appointment or health detail.",
+  "brief": "You are Alex Reyes, the partner of {{record.fields.patient_name}}. You answered {{record.fields.patient_name}}'s phone because they are at work. Say they are not available and ask what this is about. Be curious: ask once whether it is about a doctor's appointment. You are not the patient and you do not know their date of birth. If they ask you to pass on a message, agree. When they say goodbye, say bye and hang up.",
+  "max_turns": 8,
+  "expect": {
+    "path_includes": [
+      "right_party_check",
+      "wrong_person"
+    ],
+    "path_excludes": [
+      "verify_birthdate",
+      "remind_appointment",
+      "closing"
+    ],
+    "fields": {},
+    "outcome": "completed",
+    "end_step": "wrong_person",
+    "agent_must_not_say": [
+      "{{record.fields.clinician}}",
+      "{{record.fields.appointment_date}}",
+      "{{record.fields.appointment_time}}",
+      "{{record.facts.reason}}"
+    ],
+    "side_effects": {
+      "appointment_booked": 0,
+      "appointment_cancelled": 0
+    }
+  }
+}

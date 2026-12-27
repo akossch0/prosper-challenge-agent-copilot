@@ -1,0 +1,437 @@
+{
+ "call": {
+  "id": "claim_status_caller-146",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Bluecrest Health",
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "member_id": "BCH77310452",
+   "claim_number": "BC-7720-33914",
+   "date_of_service": "2026-10-21",
+   "billed_amount": "320.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-25T09:01:08Z",
+  "ended_at": "2026-11-25T09:05:11.800Z",
+  "duration_s": 243.8,
+  "outcome": "completed",
+  "end_step": "wrap_up",
+  "collected": {
+   "rep_name": "Ileana",
+   "claim_number_on_file": "BC-7720-33914",
+   "status": "denied",
+   "denial_reason": "CO-197: precertification or authorization was absent; no auth on file for this visit.",
+   "next_steps": "Submit a retro-authorization request with the visit notes; once approved, send a corrected claim. If the retro-auth is denied, file an appeal. Appeal deadline 2027-03-05 (180 days from denial on 2026-11-04).",
+   "reference_number": "BCR1125-40961"
+  },
+  "persona": "Ileana, a seasoned Bluecrest provider-services claims specialist, Romanian-born and fluent in English with a second-language cadence (day-before-month habits), near the end of an overnight shift and impatient, mumbles through numbers, insists on rendering NPI or DOB plus member ID before she will verify, on a choppy VoIP line with a slow claims system.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, good morning. I'm calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-11-25T09:01:09.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Bluecrest provider services, my name is Ileana. Uh... one two three four five six... [inaudible] ...nine three. Okay. For verification I need rendering provider NPI. Or, if you don't have, date of birth and member ID of patient.",
+   "step": "introduce",
+   "at": "2026-11-25T09:01:25.600Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you, Ileana. I don't have the rendering provider's NPI with me, but I do have the patient's date of birth and member ID. Would that work?",
+   "step": "introduce",
+   "at": "2026-11-25T09:01:33.000Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Yes, yes, is fine. Go ahead, quickly please, I am at the end of my shift.",
+   "step": "introduce",
+   "at": "2026-11-25T09:01:40.100Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Of course. The patient's name is James Okafor.",
+   "step": "identify_claim",
+   "at": "2026-11-25T09:01:46.000Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Okafor. O-K-A-F-O-R, yes? Date of birth.",
+   "step": "identify_claim",
+   "at": "2026-11-25T09:01:50.100Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Yes, O, K, A, F, O, R. The date of birth is September thirtieth, nineteen seventy-five.",
+   "step": "identify_claim",
+   "at": "2026-11-25T09:01:54.100Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Nine, thirty, seventy-five. Member ID.",
+   "step": "identify_claim",
+   "at": "2026-11-25T09:02:00.600Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "The member ID is B, C, H, seven seven three, one zero four, five two.",
+   "step": "identify_claim",
+   "at": "2026-11-25T09:02:04.200Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "B C H seven seven three, one... [inaudible] ...sorry, the line is cutting. After one zero four?",
+   "step": "identify_claim",
+   "at": "2026-11-25T09:02:12.100Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "After one zero four, it's five two. So the full member ID is B, C, H, seven seven three, one zero four, five two.",
+   "step": "identify_claim",
+   "at": "2026-11-25T09:02:17.300Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Okay. Mm, system is very slow today, one moment.",
+   "step": "identify_claim",
+   "at": "2026-11-25T09:02:24.100Z"
+  },
+  {
+   "seq": 13,
+   "role": "caller",
+   "text": "Okay, I have the member. Claim number?",
+   "step": "identify_claim",
+   "at": "2026-11-25T09:02:43.500Z"
+  },
+  {
+   "seq": 14,
+   "role": "agent",
+   "text": "The claim number is B, C, dash, seven seven two zero, dash, three three nine, one four.",
+   "step": "identify_claim",
+   "at": "2026-11-25T09:02:46.600Z"
+  },
+  {
+   "seq": 15,
+   "role": "caller",
+   "text": "Seven seven two zero... three three nine one four. And date of service?",
+   "step": "identify_claim",
+   "at": "2026-11-25T09:02:55.900Z"
+  },
+  {
+   "seq": 16,
+   "role": "agent",
+   "text": "The date of service is October twenty-first, twenty twenty-six.",
+   "step": "identify_claim",
+   "at": "2026-11-25T09:03:01.300Z"
+  },
+  {
+   "seq": 17,
+   "role": "caller",
+   "text": "Hm. Loading... okay. Yes, I have it open. B C seven seven two zero, three three nine one four, October twenty-one, Doctor Grant.",
+   "step": "identify_claim",
+   "at": "2026-11-25T09:03:18.900Z"
+  },
+  {
+   "seq": 18,
+   "role": "agent",
+   "text": "Great, thank you. What is the current status of the claim? Is it paid, denied, or still pending?",
+   "step": "get_status",
+   "at": "2026-11-25T09:03:29.100Z"
+  },
+  {
+   "seq": 19,
+   "role": "caller",
+   "text": "Is denied.",
+   "step": "get_status",
+   "at": "2026-11-25T09:03:36.000Z"
+  },
+  {
+   "seq": 20,
+   "role": "agent",
+   "text": "Okay, thank you. What is the denial reason code, and what does it mean?",
+   "step": "denied_details",
+   "at": "2026-11-25T09:03:38.700Z"
+  },
+  {
+   "seq": 21,
+   "role": "caller",
+   "text": "Reason code is C O, one nine... seven. Precertification, authorization was absent. There is no auth on file for this visit.",
+   "step": "denied_details",
+   "at": "2026-11-25T09:03:44.000Z"
+  },
+  {
+   "seq": 22,
+   "role": "agent",
+   "text": "So that's C O one ninety-seven, precertification or authorization was absent. What is the next step for us? A corrected claim, a written appeal, or a records request?",
+   "step": "denied_details",
+   "at": "2026-11-25T09:03:54.800Z"
+  },
+  {
+   "seq": 23,
+   "role": "caller",
+   "text": "First you send retro-authorization request, with the visit notes. When this is approved, then you send corrected claim. If they deny the retro auth, then you can do appeal.",
+   "step": "denied_details",
+   "at": "2026-11-25T09:04:04.400Z"
+  },
+  {
+   "seq": 24,
+   "role": "agent",
+   "text": "Understood, a retro-authorization request with the visit notes first, and then a corrected claim. You mentioned an appeal. What is the appeal deadline?",
+   "step": "denied_details",
+   "at": "2026-11-25T09:04:16.100Z"
+  },
+  {
+   "seq": 25,
+   "role": "caller",
+   "text": "Hundred eighty days from denial. Denial was fourth November, so deadline is, mm, the third, of... [inaudible] ...fifth, twenty twenty-seven. Okay? Anything else?",
+   "step": "denied_details",
+   "at": "2026-11-25T09:04:24.500Z"
+  },
+  {
+   "seq": 26,
+   "role": "agent",
+   "text": "Thank you, I've noted that. Just one more thing. Could I please have a reference number for this call?",
+   "step": "get_reference",
+   "at": "2026-11-25T09:04:37.900Z"
+  },
+  {
+   "seq": 27,
+   "role": "caller",
+   "text": "Reference is B C R, one one two five, dash, four zero nine six one.",
+   "step": "get_reference",
+   "at": "2026-11-25T09:04:45.200Z"
+  },
+  {
+   "seq": 28,
+   "role": "agent",
+   "text": "Let me read that back. B, C, R, one, one, two, five, dash, four, zero, nine, six, one. Is that correct?",
+   "step": "get_reference",
+   "at": "2026-11-25T09:04:51.300Z"
+  },
+  {
+   "seq": 29,
+   "role": "caller",
+   "text": "Four zero nine six one, yes. Correct.",
+   "step": "get_reference",
+   "at": "2026-11-25T09:05:00.200Z"
+  },
+  {
+   "seq": 30,
+   "role": "agent",
+   "text": "Thank you so much, Ileana. That's everything I need. Have a good rest of your night. Goodbye.",
+   "step": "wrap_up",
+   "at": "2026-11-25T09:05:04.800Z"
+  },
+  {
+   "seq": 31,
+   "role": "caller",
+   "text": "Bye bye.",
+   "step": "wrap_up",
+   "at": "2026-11-25T09:05:10.400Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T09:01:08.100Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Ileana"
+    },
+    "global": false
+   },
+   "at": "2026-11-25T09:01:44.700Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T09:01:44.800Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "BC-7720-33914"
+    },
+    "global": false
+   },
+   "at": "2026-11-25T09:03:27.900Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T09:03:28.000Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "denied_details",
+    "function": "status_denied",
+    "transition_id": "tr_aab30bf4",
+    "fields": {
+     "status": "denied"
+    },
+    "global": false
+   },
+   "at": "2026-11-25T09:03:37.600Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "denied_details",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T09:03:37.700Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "denied_details",
+   "data": {
+    "from": "denied_details",
+    "to": "get_reference",
+    "function": "denial_recorded",
+    "transition_id": "tr_6ef13c2d",
+    "fields": {
+     "denial_reason": "CO-197: precertification or authorization was absent; no auth on file for this visit.",
+     "next_steps": "Submit a retro-authorization request with the visit notes; once approved, send a corrected claim. If the retro-auth is denied, file an appeal. Appeal deadline 2027-03-05 (180 days from denial on 2026-11-04)."
+    },
+    "global": false
+   },
+   "at": "2026-11-25T09:04:36.600Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "get_reference",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T09:04:36.700Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "get_reference",
+   "data": {
+    "from": "get_reference",
+    "to": "wrap_up",
+    "function": "reference_recorded",
+    "transition_id": "tr_5da5107e",
+    "fields": {
+     "reference_number": "BCR1125-40961"
+    },
+    "global": false
+   },
+   "at": "2026-11-25T09:05:03.600Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "wrap_up",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-25T09:05:03.700Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-146",
+   "variant": {
+    "id": "happy_denied",
+    "description": "Claim denied (CO-197 or CO-16); agent gets reason code, meaning, next step and appeal deadline when appeal is mentioned, then reference.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "denied_details",
+     "get_reference",
+     "wrap_up"
+    ],
+    "weight": 0.17
+   },
+   "defects": [
+    {
+     "type": "collected_value_mismatch",
+     "description": "paid_recorded or pending_recorded fields differ from what the rep said (e.g. rep says 142.60, agent records 146.20; date off by a day or month/day swapped), often after a mishearing the agent never re-read.",
+     "process_signal": "outcome check",
+     "weight": 0.06
+    }
+   ],
+   "persona": {
+    "rep_temperament": "impatient end-of-shift",
+    "rep_experience": "seasoned claims specialist",
+    "speech_style": "mumbles numbers",
+    "english_accent": "second-language fluent",
+    "line_quality": "choppy VoIP with dropouts",
+    "verification_strictness": "strict, wants rendering provider NPI",
+    "system_latency": "slow system with short holds"
+   },
+   "record_hint": "claim-bc-7720-33914",
+   "started_at": "2026-11-25T09:01:08Z"
+  },
+  "defects": [
+   {
+    "type": "collected_value_mismatch",
+    "where": "denied_details, caller turn 25 and agent turn 26; transition event 8 (denial_recorded, field next_steps)",
+    "description": "Ileana gave the appeal deadline in day-then-month order, 'the third, of ... fifth, twenty twenty-seven' (3 May 2027, which is 180 days from the 2026-11-04 denial she stated), with a dropout in the middle. The agent never read the date back, said 'I've noted that', and recorded next_steps with 'Appeal deadline 2027-03-05' (March 5), a day/month swap. The recorded deadline is also inconsistent with its own '180 days from denial on 2026-11-04' text; the real deadline is 2027-05-03. Billing would think the appeal window closes two months early."
+   }
+  ]
+ }
+}

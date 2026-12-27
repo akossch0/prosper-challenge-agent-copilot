@@ -1,0 +1,132 @@
+{
+ "call": {
+  "id": "claim_status_caller-057",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Bluecrest Health",
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "member_id": "BCH77310452",
+   "claim_number": "BC-7720-33914",
+   "date_of_service": "2026-11-08",
+   "billed_amount": "320.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-13T09:17:49Z",
+  "ended_at": "2026-12-13T09:19:05.400Z",
+  "duration_s": 76.4,
+  "outcome": "hung_up",
+  "end_step": "introduce",
+  "collected": {},
+  "persona": "Ruxandra, a patient, thorough Romanian-born Bluecrest rep on the weekend member-services queue, fluent but second-language English, cuts in mid-sentence, explains that provider claim inquiries go through the portal or weekday provider services, then disconnects; choppy VoIP line.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is a billing assistant calling from Lakeside Family Clinic about a claim. Our billing N P I is one, two, three, four, five, six, seven...",
+   "step": "introduce",
+   "at": "2026-12-13T09:17:50.300Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Sorry, sorry, excuse me, I stop you there. You said N P I? You are calling from a provider office?",
+   "step": "introduce",
+   "at": "2026-12-13T09:17:57.800Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Yes, that's right, we're the provider's office. I'd like to check the status of one claim. May I have your name, please?",
+   "step": "introduce",
+   "at": "2026-12-13T09:18:03.400Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Okay. My name is Ruxandra. But you have reached the weekend line, this is, uh... [audio drops] ...members, pharmacy, the urgent authorization for... [audio drops]",
+   "step": "introduce",
+   "at": "2026-12-13T09:18:09.900Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Sorry, Ruxandra, the line cut out for a second. Did you say this line is only for members?",
+   "step": "introduce",
+   "at": "2026-12-13T09:18:19.200Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Yes. On weekend this queue is members only. For claim status the provider must use the Bluecrest provider portal, it is open twenty-four seven, or you call provider services Monday to Friday. And they will ask the tax ID first, always, so have it ready. From here I cannot open the claims, I don't have this access, really.",
+   "step": "introduce",
+   "at": "2026-12-13T09:18:24.600Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I understand, thank you for explaining. Is there any way you could transfer me to provider services, or to someone who...",
+   "step": "introduce",
+   "at": "2026-12-13T09:18:41.100Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "No, no, wait, one second... I look at the transfer list... [pause] ...no. Provider services is closed, they open Monday seven A M Central. So it is the portal, or Monday. I am sorry. Have a nice day, okay? Bye-bye.",
+   "step": "introduce",
+   "at": "2026-12-13T09:18:46.300Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Understood. Thank you, Ruxandra, I'll pass that along to the clinic so they can...",
+   "step": "introduce",
+   "at": "2026-12-13T09:19:01.700Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-13T09:17:49.100Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-057",
+   "variant": {
+    "id": "early_hangup_intro",
+    "description": "Rep disconnects at the intro (wrong queue, IVR-like greeting, says providers must use the portal and hangs up); ends hung_up in introduce.",
+    "path_hint": [
+     "introduce"
+    ],
+    "weight": 0.03
+   },
+   "defects": [],
+   "persona": {
+    "rep_temperament": "patient and thorough",
+    "rep_experience": "seasoned claims specialist",
+    "speech_style": "interrupts mid-sentence",
+    "english_accent": "second-language fluent",
+    "line_quality": "choppy VoIP with dropouts",
+    "verification_strictness": "strict, demands tax ID",
+    "system_latency": "slow system with short holds"
+   },
+   "record_hint": "claim-bc-7720-33914",
+   "started_at": "2026-12-13T09:17:49Z"
+  },
+  "defects": []
+ }
+}

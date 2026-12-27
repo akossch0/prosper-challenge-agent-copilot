@@ -1,0 +1,184 @@
+{
+ "call": {
+  "id": "appointment_reminder-099",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "appointment_date": "Monday, November 30",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 1 at 9 AM",
+   "alt_slot_2": "Wednesday, December 2 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-25T11:17:46Z",
+  "ended_at": "2026-11-25T11:18:53Z",
+  "duration_s": 67.0,
+  "outcome": "hung_up",
+  "end_step": "remind_appointment",
+  "collected": {
+   "date_of_birth": "1988-04-12"
+  },
+  "persona": "Dana Reyes, 38, Spanish-dominant, on an early bakery shift with one bar of signal in the back room; her roommate Marisol picks up the shared phone first and hands it over; curt, starts to keep the visit then remembers a Monday conflict and the line drops",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5001"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Dana Reyes. Am I speaking with Dana?",
+   "step": "right_party_check",
+   "at": "2026-11-25T11:17:47Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Uh, no, no, this is her roommate. Hold on. Dana! Dana, es para ti, una clínica o algo.",
+   "step": "right_party_check",
+   "at": "2026-11-25T11:17:54Z"
+  },
+  {
+   "seq": 3,
+   "role": "caller",
+   "text": "Bueno? Yes, this is Dana. Rápido please, I'm at work.",
+   "step": "right_party_check",
+   "at": "2026-11-25T11:18:06Z"
+  },
+  {
+   "seq": 4,
+   "role": "agent",
+   "text": "Thank you, Dana. Before I continue, I need to confirm your date of birth. Could you tell me your date of birth, please?",
+   "step": "verify_birthdate",
+   "at": "2026-11-25T11:18:09Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "Abril doce, April twelve, eighty... you're cutting out... eighty-eight.",
+   "step": "verify_birthdate",
+   "at": "2026-11-25T11:18:15Z"
+  },
+  {
+   "seq": 6,
+   "role": "agent",
+   "text": "Thank you. This is a reminder of your appointment on Monday, November 30 at 10 AM with Dr. Sarah Chen. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-25T11:18:21Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "Monday the thirty... sí, okay, keep it, I'll be... no, espera, wait. Monday I have inventario, I can't. Better we move it, can you...",
+   "step": "remind_appointment",
+   "at": "2026-11-25T11:18:31Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "Sorry, the line broke up a little. Did you say you'd like to move the appointment to a different time?",
+   "step": "remind_appointment",
+   "at": "2026-11-25T11:18:42Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "Sí, move... el lunes no... hello? Hello? Ay, no hay señal aquí...",
+   "step": "remind_appointment",
+   "at": "2026-11-25T11:18:47Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T11:17:46Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-25T11:18:08Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T11:18:08Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1988-04-12"
+    },
+    "global": false
+   },
+   "at": "2026-11-25T11:18:20Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T11:18:20Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-099",
+   "variant": {
+    "id": "hangup_at_reminder",
+    "description": "Verified patient drops during remind_appointment (bad signal, interrupted by work, agent turn too long). outcome hung_up.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment"
+    ],
+    "weight": 0.02
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "busy and curt",
+    "age_group": "50s-60s",
+    "speech_style": "clear and direct",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "poor cell signal",
+    "who_answers": "roommate or wrong number",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-11-25T11:17:46Z"
+  },
+  "defects": []
+ }
+}

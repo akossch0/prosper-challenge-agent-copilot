@@ -1,0 +1,472 @@
+{
+ "call": {
+  "id": "clinic_scheduler-187",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-27T16:45:39Z",
+  "ended_at": "2026-11-27T16:47:37.040Z",
+  "duration_s": 118.0,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "current_appointment": "Wednesday, December 2 at 2:30 PM",
+   "cancel_reason": "Traveling for work in Houston next week"
+  },
+  "persona": "Chiamaka Okafor, 29, James's wife, moved from Enugu last year and still finding her English; friendly and brief, driving home on speakerphone, cancels his knee appointment because he travels to Houston for work, and asks in passing about a Bluecrest insurance bill.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_cancel",
+    "cancel_reason",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "cancel_reason",
+     "tool": "cancel_appointment",
+     "kind": "appointment_cancelled",
+     "appointment_id": "appt-5002",
+     "patient_id": "pat-1002",
+     "provider_id": "prov-grant",
+     "date": "2026-12-02",
+     "time": "14:30",
+     "reason": "Traveling for work in Houston next week"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who I'm speaking with first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-11-27T16:45:39.700Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello, yes. Hi. I call for my husband. For his appointment.",
+   "step": "greeting",
+   "at": "2026-11-27T16:45:48.400Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Sure, I can help with that. What is the patient's full name, please?",
+   "step": "verify_identity",
+   "at": "2026-11-27T16:45:54.050Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "James Okafor. O, K, A, F, O, R.",
+   "step": "verify_identity",
+   "at": "2026-11-27T16:45:58.750Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. And what is James's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-27T16:46:03.650Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Sorry? Again please, the car is loud.",
+   "step": "verify_identity",
+   "at": "2026-11-27T16:46:07.950Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "No problem. What is your husband's date of birth? The month, the day, and the year.",
+   "step": "verify_identity",
+   "at": "2026-11-27T16:46:11.150Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Ah, okay. September thirty. Nineteen seventy-five.",
+   "step": "verify_identity",
+   "at": "2026-11-27T16:46:16.950Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, I found James's record. Would you like to book a new appointment for him, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-27T16:46:22.870Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Cancel. Cancel, please. And also, um, we have a letter, a bill from the insurance. You can see this?",
+   "step": "ask_intent",
+   "at": "2026-11-27T16:46:30.470Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I'm not able to help with billing myself, but the front desk can. Would you like me to connect you to them now, or shall we just do the cancellation?",
+   "step": "ask_intent",
+   "at": "2026-11-27T16:46:38.170Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Okay. No, no need. He will call for the bill himself. Just cancel.",
+   "step": "ask_intent",
+   "at": "2026-11-27T16:46:46.970Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "James has an appointment on Wednesday, December 2 at 2:30 PM with Dr. Michael Grant. Is that the one you'd like to cancel?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-11-27T16:46:53.590Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Wednesday... December two?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-11-27T16:47:01.890Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Yes, Wednesday, December 2, at 2:30 in the afternoon.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-11-27T16:47:04.790Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Yes. That one. For the knee.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-11-27T16:47:09.490Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Thank you. May I ask why he's cancelling? It's fine if you'd rather not say.",
+   "step": "cancel_reason",
+   "at": "2026-11-27T16:47:13.540Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "He travel for work. Next week, Houston. All the week.",
+   "step": "cancel_reason",
+   "at": "2026-11-27T16:47:19.040Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "James's appointment on Wednesday, December 2 at 2:30 PM with Dr. Grant is cancelled, and you'll get a text confirmation. Thank you for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-11-27T16:47:25.640Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Okay. Thank you. Bye bye.",
+   "step": "confirm",
+   "at": "2026-11-27T16:47:34.340Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T16:45:39.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-27T16:45:53.400Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T16:45:53.450Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30"
+    }
+   },
+   "at": "2026-11-27T16:46:21.650Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1002",
+      "full_name": "James Okafor",
+      "first_name": "James",
+      "date_of_birth": "1975-09-30",
+      "phone": "312-555-0122",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-11-27T16:46:22.070Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T16:46:22.320Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T16:46:22.370Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_cancel",
+    "function": "cancel_appointment",
+    "transition_id": "tr_8a751a17",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-27T16:46:52.170Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T16:46:52.220Z"
+  },
+  {
+   "seq": 10,
+   "type": "tool_call",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30"
+    }
+   },
+   "at": "2026-11-27T16:46:52.520Z"
+  },
+  {
+   "seq": 11,
+   "type": "tool_result",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-1002",
+     "appointment": {
+      "appointment_id": "appt-5002",
+      "date": "2026-12-02",
+      "day": "Wednesday",
+      "time": "14:30",
+      "spoken": "Wednesday, December 2 at 2:30 PM",
+      "provider": "Dr. Michael Grant",
+      "reason": "knee pain",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-11-27T16:46:52.990Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "from": "find_existing_for_cancel",
+    "to": "cancel_reason",
+    "function": "appointment_found_to_cancel",
+    "transition_id": "tr_350501c9",
+    "fields": {
+     "current_appointment": "Wednesday, December 2 at 2:30 PM"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T16:47:12.990Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "cancel_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T16:47:13.040Z"
+  },
+  {
+   "seq": 14,
+   "type": "tool_call",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "args": {
+     "appointment_id": "appt-5002",
+     "reason": "Traveling for work in Houston next week"
+    }
+   },
+   "at": "2026-11-27T16:47:24.340Z"
+  },
+  {
+   "seq": 15,
+   "type": "tool_result",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "result": {
+     "cancelled": true,
+     "appointment": {
+      "appointment_id": "appt-5002",
+      "date": "2026-12-02",
+      "day": "Wednesday",
+      "time": "14:30",
+      "spoken": "Wednesday, December 2 at 2:30 PM",
+      "provider": "Dr. Michael Grant",
+      "reason": "knee pain",
+      "status": "cancelled"
+     }
+    }
+   },
+   "at": "2026-11-27T16:47:24.720Z"
+  },
+  {
+   "seq": 16,
+   "type": "side_effect",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "kind": "appointment_cancelled",
+    "appointment_id": "appt-5002",
+    "patient_id": "pat-1002",
+    "provider_id": "prov-grant",
+    "date": "2026-12-02",
+    "time": "14:30",
+    "reason": "Traveling for work in Houston next week"
+   },
+   "at": "2026-11-27T16:47:24.740Z"
+  },
+  {
+   "seq": 17,
+   "type": "transition",
+   "step": "cancel_reason",
+   "data": {
+    "from": "cancel_reason",
+    "to": "confirm",
+    "function": "cancel_reason_recorded",
+    "transition_id": "tr_08493f3a",
+    "fields": {
+     "cancel_reason": "Traveling for work in Houston next week"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T16:47:24.990Z"
+  },
+  {
+   "seq": 18,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-27T16:47:25.040Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-187",
+   "variant": {
+    "id": "cancel_happy",
+    "description": "Verified, finds the appointment, gives (or declines) a cancel reason, cancelled, confirm.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "cancel_reason",
+     "confirm"
+    ],
+    "weight": 0.1
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "patient and friendly",
+    "age_group": "young adult",
+    "speech_style": "concise",
+    "english_proficiency": "limited, needs repetition",
+    "environment": "car on speakerphone",
+    "intent_clarity": "mixed with billing question",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "patient-james-okafor",
+   "started_at": "2026-11-27T16:45:39Z"
+  },
+  "defects": []
+ }
+}

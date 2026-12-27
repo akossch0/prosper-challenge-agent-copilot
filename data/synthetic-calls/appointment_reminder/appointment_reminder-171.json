@@ -1,0 +1,245 @@
+{
+ "call": {
+  "id": "appointment_reminder-171",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Tom Becker",
+   "date_of_birth": "2001-03-17",
+   "appointment_date": "Monday, December 7",
+   "appointment_time": "3:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 8 at 9 AM",
+   "alt_slot_2": "Wednesday, December 9 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-01T09:55:16Z",
+  "ended_at": "2026-12-01T09:56:41Z",
+  "duration_s": 85.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "2001-03-17",
+   "outcome": "confirmed"
+  },
+  "persona": "Halina Kowalczyk-Becker, 78, Polish-born retired seamstress and the patient's grandmother, who answers the house phone in a quiet kitchen; warm and chatty, limited English, talks over the agent and asks it to repeat; her live-in grandson Tom Becker (25, the patient) then takes the phone and knows he is keeping the appointment",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5005"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Tom Becker. Am I speaking with Tom Becker?",
+   "step": "right_party_check",
+   "at": "2026-12-01T09:55:17Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hallo? Yes, yes, Tom Becker, yes, he is, uh, you want-",
+   "step": "right_party_check",
+   "at": "2026-12-01T09:55:22Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you. Before I go on, I just need to confirm your date of birth. Could you tell me your date of birth, please?",
+   "step": "verify_birthdate",
+   "at": "2026-12-01T09:55:28Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Birth? Sorry, sorry, again please, slow? ... Ah, no no no, I am not Tom. I am his babcia, the grandmother. Tom is here, he is making the eggs. You wait, I give him. Tommy! Telefon, is the clinic!",
+   "step": "verify_birthdate",
+   "at": "2026-12-01T09:55:35Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Of course, thank you. I'll wait for him.",
+   "step": "verify_birthdate",
+   "at": "2026-12-01T09:55:46Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Hey, sorry about that, this is Tom. My grandma said it's the clinic?",
+   "step": "verify_birthdate",
+   "at": "2026-12-01T09:55:55Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Hi Tom, thanks for coming to the phone. Before I continue, I need to confirm your date of birth. What is it, please?",
+   "step": "verify_birthdate",
+   "at": "2026-12-01T09:56:00Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Yeah, sure. March seventeenth, two thousand one.",
+   "step": "verify_birthdate",
+   "at": "2026-12-01T09:56:07Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, that matches. You have an appointment on Monday, December 7 at 3:30 PM with Dr. Michael Grant. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-12-01T09:56:12Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Keep it, yeah. I already got the afternoon off for it. ... No, Babcia, it's fine, I know where it is. Sorry. Yeah, keep it.",
+   "step": "remind_appointment",
+   "at": "2026-12-01T09:56:21Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Great, your appointment on Monday, December 7 at 3:30 PM with Dr. Michael Grant is confirmed. Thank you for your time, Tom. Goodbye.",
+   "step": "closing",
+   "at": "2026-12-01T09:56:30Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Thanks, bye. ... She says bye too.",
+   "step": "closing",
+   "at": "2026-12-01T09:56:37Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-01T09:55:16Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-01T09:55:27Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-01T09:55:27Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "2001-03-17"
+    },
+    "global": false
+   },
+   "at": "2026-12-01T09:56:11Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-01T09:56:11Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-12-01T09:56:29Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-01T09:56:29Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-171",
+   "variant": {
+    "id": "confirm_happy",
+    "description": "Patient answers, gives matching DOB first try, hears reminder, keeps appointment. Short call (60-110 s).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.29
+   },
+   "defects": [
+    {
+     "type": "premature_or_assumed_transition",
+     "description": "Agent fires a transition in the same turn as the question it depends on or with an unconfirmed value (join_waitlist=yes assumed, confirm_appointment before patient answered, reschedule taken on 'hmm, let me think').",
+     "process_signal": "ordering rule (transition timestamp before caller answer turn)",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "temperament": "friendly and chatty",
+    "age_group": "70s+ retiree",
+    "speech_style": "interrupts the agent",
+    "english_proficiency": "limited, asks for repeats",
+    "environment": "quiet home",
+    "who_answers": "adult child or caregiver",
+    "intent_clarity": "knows exactly what they want"
+   },
+   "record_hint": "appointment-appt-5005",
+   "started_at": "2026-12-01T09:55:16Z"
+  },
+  "defects": [
+   {
+    "type": "premature_or_assumed_transition",
+    "where": "right_party_check, event seq 2 (reached_patient at 09:55:27Z) on caller turn 2",
+    "description": "The grandmother answered and, in halting English, echoed 'yes, yes, Tom Becker, yes, he is...' meaning Tom lives there. The agent took the repeated name as identity confirmation and fired reached_patient without her ever saying she was Tom, then asked her for 'your date of birth' (turn 3). The correct edge was not_the_patient, or a clarifying question. Only in turn 4 does she say she is the grandmother; the real patient first speaks at turn 6 (09:55:55Z), 28 s after the transition. The graph has no edge back, so the agent recovered in-step by waiting and re-asking the DOB of Tom; no health detail leaked because the DOB question came before any appointment detail."
+   }
+  ]
+ }
+}

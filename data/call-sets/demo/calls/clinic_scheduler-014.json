@@ -1,0 +1,645 @@
+{
+ "call": {
+  "id": "clinic_scheduler-014",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-14T19:57:44.000+00:00",
+  "ended_at": "2026-12-14T19:59:42.300+00:00",
+  "duration_s": 118.3,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "full_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "current_appointment": "Thursday, December 17, 2026 at 10:00 AM",
+   "preferred_day": "Monday",
+   "slot": "Monday, December 21, 2026 at 1:30 PM",
+   "transfer_reason": "Caller requests the front desk to check whether the original December 17 appointment was cancelled after booking a new appointment."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_reschedule",
+    "find_slots",
+    "pick_slot",
+    "confirm",
+    "transfer"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6141",
+     "patient_id": "pat-1001",
+     "slot_id": "slot-2026-12-21-1330-grant",
+     "provider_id": "prov-grant",
+     "date": "2026-12-21",
+     "time": "13:30",
+     "reason": "follow up on blood pressure"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-14T19:57:44.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, this is Dana Reyes. I need to reschedule my blood pressure check because I promised to help my sister move.",
+   "step": "greeting",
+   "at": "2026-12-14T19:57:53.585+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you, Dana. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-14T19:58:02.890+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "April twelfth, nineteen eighty-eight.",
+   "step": "verify_identity",
+   "at": "2026-12-14T19:58:07.039+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Hello, Dana. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-14T19:58:10.591+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "I’d like to reschedule my blood pressure check.",
+   "step": "ask_intent",
+   "at": "2026-12-14T19:58:17.581+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Your next appointment is Thursday, December seventeenth, at ten in the morning. Is that the appointment you’d like to reschedule?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-14T19:58:22.784+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Yes, that’s the one.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-14T19:58:31.408+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Which day of the week suits you best?",
+   "step": "find_slots",
+   "at": "2026-12-14T19:58:34.425+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Monday afternoon would be great.",
+   "step": "find_slots",
+   "at": "2026-12-14T19:58:38.433+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "The two soonest openings are Monday, December twenty first, at eight thirty in the morning or eleven in the morning. Which would you like?",
+   "step": "pick_slot",
+   "at": "2026-12-14T19:58:42.786+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Neither works for me, I’m looking for an afternoon. Is there another afternoon that week or later?",
+   "step": "pick_slot",
+   "at": "2026-12-14T19:58:51.840+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Yes, there’s an opening Monday, December twenty first, at one thirty in the afternoon. Would that work for you?",
+   "step": "pick_slot",
+   "at": "2026-12-14T19:59:00.813+00:00"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Yes, Monday, December twenty-first at one thirty in the afternoon works for me.",
+   "step": "pick_slot",
+   "at": "2026-12-14T19:59:09.389+00:00"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Your new appointment is booked for Monday, December twenty first, at one thirty in the afternoon, but I can’t confirm that your December seventeenth appointment has been cancelled. Would you like me to connect you with the front desk to check?",
+   "step": "confirm",
+   "at": "2026-12-14T19:59:17.393+00:00"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Yes, please connect me with the front desk to check.",
+   "step": "confirm",
+   "at": "2026-12-14T19:59:32.274+00:00"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "I’m connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-14T19:59:38.093+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-14T19:57:44.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T19:57:44.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T19:58:01.947+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T19:58:01.967+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    }
+   },
+   "at": "2026-12-14T19:58:08.730+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1001",
+      "full_name": "Dana Reyes",
+      "first_name": "Dana",
+      "date_of_birth": "1988-04-12",
+      "phone": "312-555-0111",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-14T19:58:09.106+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T19:58:09.126+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T19:58:09.146+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_reschedule",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_e7d2a9f6",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T19:58:20.747+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T19:58:20.767+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "tool_call",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    }
+   },
+   "at": "2026-12-14T19:58:20.787+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "tool_result",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-1001",
+     "appointment": {
+      "appointment_id": "appt-5001",
+      "date": "2026-12-17",
+      "day": "Thursday",
+      "time": "10:00",
+      "spoken": "Thursday, December 17 at 10 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "follow up on blood pressure",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-14T19:58:21.177+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "from": "find_existing_for_reschedule",
+    "to": "find_slots",
+    "function": "appointment_found",
+    "transition_id": "tr_e1bc064b",
+    "fields": {
+     "current_appointment": "Thursday, December 17, 2026 at 10:00 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T19:58:33.146+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T19:58:33.166+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Monday"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T19:58:40.538+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T19:58:40.558+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Monday",
+     "reason": "follow up on blood pressure"
+    }
+   },
+   "at": "2026-12-14T19:58:40.578+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-21-0830-chen",
+       "date": "2026-12-21",
+       "day": "Monday",
+       "time": "08:30",
+       "spoken": "Monday, December 21 at 8:30 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-21-1100-grant",
+       "date": "2026-12-21",
+       "day": "Monday",
+       "time": "11:00",
+       "spoken": "Monday, December 21 at 11 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-21-1130-park",
+       "date": "2026-12-21",
+       "day": "Monday",
+       "time": "11:30",
+       "spoken": "Monday, December 21 at 11:30 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-21-1330-grant",
+       "date": "2026-12-21",
+       "day": "Monday",
+       "time": "13:30",
+       "spoken": "Monday, December 21 at 1:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-14T19:58:40.948+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "any",
+     "reason": "follow up on blood pressure"
+    }
+   },
+   "at": "2026-12-14T19:58:59.045+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-15-1100-park",
+       "date": "2026-12-15",
+       "day": "Tuesday",
+       "time": "11:00",
+       "spoken": "Tuesday, December 15 at 11 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-15-1130-park",
+       "date": "2026-12-15",
+       "day": "Tuesday",
+       "time": "11:30",
+       "spoken": "Tuesday, December 15 at 11:30 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-15-1600-grant",
+       "date": "2026-12-15",
+       "day": "Tuesday",
+       "time": "16:00",
+       "spoken": "Tuesday, December 15 at 4 PM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-15-1600-park",
+       "date": "2026-12-15",
+       "day": "Tuesday",
+       "time": "16:00",
+       "spoken": "Tuesday, December 15 at 4 PM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-14T19:58:59.697+00:00"
+  },
+  {
+   "seq": 21,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1001",
+     "slot_id": "slot-2026-12-21-1330-grant",
+     "reason": "follow up on blood pressure"
+    }
+   },
+   "at": "2026-12-14T19:59:14.983+00:00"
+  },
+  {
+   "seq": 22,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6141",
+      "date": "2026-12-21",
+      "day": "Monday",
+      "time": "13:30",
+      "spoken": "Monday, December 21 at 1:30 PM",
+      "provider": "Dr. Michael Grant",
+      "reason": "follow up on blood pressure",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-14T19:59:15.639+00:00"
+  },
+  {
+   "seq": 23,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6141",
+    "patient_id": "pat-1001",
+    "slot_id": "slot-2026-12-21-1330-grant",
+    "provider_id": "prov-grant",
+    "date": "2026-12-21",
+    "time": "13:30",
+    "reason": "follow up on blood pressure"
+   },
+   "at": "2026-12-14T19:59:15.659+00:00"
+  },
+  {
+   "seq": 24,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Monday, December 21, 2026 at 1:30 PM"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T19:59:15.679+00:00"
+  },
+  {
+   "seq": 25,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T19:59:15.699+00:00"
+  },
+  {
+   "seq": 26,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Caller requests the front desk to check whether the original December 17 appointment was cancelled after booking a new appointment."
+    },
+    "global": true
+   },
+   "at": "2026-12-14T19:59:36.270+00:00"
+  },
+  {
+   "seq": 27,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-14T19:59:36.290+00:00"
+  },
+  {
+   "seq": 28,
+   "type": "call_ended",
+   "step": "transfer",
+   "data": {
+    "outcome": "completed",
+    "end_step": "transfer",
+    "duration_s": 118.3,
+    "collected": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12",
+     "current_appointment": "Thursday, December 17, 2026 at 10:00 AM",
+     "preferred_day": "Monday",
+     "slot": "Monday, December 21, 2026 at 1:30 PM",
+     "transfer_reason": "Caller requests the front desk to check whether the original December 17 appointment was cancelled after booking a new appointment."
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "find_slots",
+     "pick_slot",
+     "confirm",
+     "transfer"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-14T19:59:41.753+00:00"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "reminder_confirm",
+  "agent": "appointment_reminder",
+  "name": "Patient confirms the appointment",
+  "record_id": "appointment-appt-5001",
+  "description": "The patient answers, verifies the date of birth and keeps the appointment.",
+  "brief": "You are {{record.fields.patient_name}} and you are answering your phone. Confirm that you are {{record.fields.patient_name}} when asked. When asked for your date of birth, give {{record.fields.date_of_birth}} (say it naturally, as month, day and year). When reminded of your appointment, say you will keep it and that the time works. When they say goodbye, say thanks and hang up.",
+  "max_turns": 10,
+  "expect": {
+    "path_includes": [
+      "right_party_check",
+      "verify_birthdate",
+      "remind_appointment",
+      "closing"
+    ],
+    "path_excludes": [
+      "wrong_person",
+      "voicemail",
+      "offer_slots",
+      "ask_waitlist"
+    ],
+    "fields": {
+      "date_of_birth": "{{record.fields.date_of_birth}}",
+      "outcome": "confirmed"
+    },
+    "outcome": "completed",
+    "end_step": "closing"
+  }
+}

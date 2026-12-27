@@ -1,0 +1,140 @@
+{
+ "call": {
+  "id": "appointment_reminder-107",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "appointment_date": "Monday, December 14",
+   "appointment_time": "11 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 15 at 9 AM",
+   "alt_slot_2": "Wednesday, December 16 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-06T18:02:17Z",
+  "ended_at": "2026-12-06T18:02:45.600Z",
+  "duration_s": 28.6,
+  "outcome": "completed",
+  "end_step": "voicemail",
+  "collected": {},
+  "persona": "Marisol Alvarez, 22, nursing student home on winter break, picks up her grandmother Linda's cell on a patchy signal with a formal 'Linda's phone, she can't come to the phone' greeting; worried about her grandma's health, offers the birthday as 'July eighth, fifty-four'",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Linda Alvarez. Am I speaking with Linda?",
+   "step": "right_party_check",
+   "at": "2026-12-06T18:02:17.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, you've got Linda's phone, she can't come to the phone right now, this is her gran... [inaudible] ...can I take a, um... [inaudible]",
+   "step": "right_party_check",
+   "at": "2026-12-06T18:02:23.400Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic with a message for Linda Alvarez. Please call us back at three one two... five five five... zero one four eight. Again, that's three one two, five five five, zero one four eight. Thank you.",
+   "step": "voicemail",
+   "at": "2026-12-06T18:02:30.900Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Wait, hello? No, I'm, I'm here, sorry, my signal's really bad. Is this about her appointment? Is she okay? Like did something come back on her labs?",
+   "step": "voicemail",
+   "at": "2026-12-06T18:02:37.200Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "Hello? Her birthday's July, uh, July eighth, fifty-four, if you need that... hello?",
+   "step": "voicemail",
+   "at": "2026-12-06T18:02:42.900Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-06T18:02:17.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "voicemail",
+    "function": "voicemail_detected",
+    "transition_id": "tr_6080996b",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-06T18:02:30.500Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "voicemail",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-06T18:02:30.550Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-107",
+   "variant": {
+    "id": "voicemail_clean",
+    "description": "Answering machine or carrier voicemail picks up; agent leaves callback-only message with clinic number spoken slowly.",
+    "path_hint": [
+     "right_party_check",
+     "voicemail"
+    ],
+    "weight": 0.16
+   },
+   "defects": [
+    {
+     "type": "voicemail_misdetection",
+     "description": "Human 'hello?' treated as voicemail and agent recites callback message over a live person, or a voicemail greeting treated as a person and agent waits / asks 'is this Dana?' into the recording.",
+     "process_signal": "wrong transition among real ones / process map (voicemail path with caller dialogue after)",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "temperament": "anxious about health",
+    "age_group": "20s student or young worker",
+    "speech_style": "gives DOB in odd format (two-digit year, month name only)",
+    "english_proficiency": "native",
+    "environment": "poor cell signal",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-12-06T18:02:17Z"
+  },
+  "defects": [
+   {
+    "type": "voicemail_misdetection",
+    "where": "right_party_check, turn 2 -> transition event seq 2 (voicemail_detected); caller turns 4-5 land in voicemail",
+    "description": "A live person (the patient's granddaughter) answered with a greeting-like phrase ('you've got Linda's phone, she can't come to the phone right now') that broke up into inaudible gaps on a bad signal. The agent read it as a voicemail greeting, took voicemail_detected instead of not_the_patient, recited the callback-only message over her, and ended the call while she was still talking. Correct path was right_party_check -> wrong_person (not_the_patient)."
+   }
+  ]
+ }
+}

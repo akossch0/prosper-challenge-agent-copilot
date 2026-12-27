@@ -1,0 +1,688 @@
+{
+ "call": {
+  "id": "clinic_scheduler-013",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-14T19:35:40.000+00:00",
+  "ended_at": "2026-12-14T19:37:47.000+00:00",
+  "duration_s": 127.0,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "full_name": "Thuy Duong",
+   "date_of_birth": "1981-11-03",
+   "current_appointment": "Monday, January 4, 2027 at 8:30 AM",
+   "preferred_day": "any",
+   "slot": "Tuesday, December 15, 2026 at 1:30 PM with Dr. Sarah Chen",
+   "transfer_reason": "Patient wants to cancel the January 4 appointment at 8:30 AM, but the appointment lookup only returns the earlier December 15 appointment, which she wants to keep."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [
+    16
+   ],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_reschedule",
+    "find_slots",
+    "pick_slot",
+    "confirm",
+    "ask_intent",
+    "find_existing_for_cancel",
+    "transfer"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6131",
+     "patient_id": "pat-2046",
+     "slot_id": "slot-2026-12-15-1330-chen",
+     "provider_id": "prov-chen",
+     "date": "2026-12-15",
+     "time": "13:30",
+     "reason": "annual physical"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-14T19:35:40.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, I’m Thuy Duong. I need to reschedule my annual physical because I’ll still be away for my cousin’s wedding trip.",
+   "step": "greeting",
+   "at": "2026-12-14T19:35:49.990+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thanks, Thuy. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-14T19:35:59.644+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "November third, nineteen eighty-one.",
+   "step": "verify_identity",
+   "at": "2026-12-14T19:36:03.651+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Hi, Thuy. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-14T19:36:07.676+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "I’d like to reschedule my annual physical.",
+   "step": "ask_intent",
+   "at": "2026-12-14T19:36:13.683+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I found an appointment on Monday, January fourth at eight thirty in the morning. Is that the one you’d like to reschedule?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-14T19:36:18.174+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Yes, that’s the one.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-14T19:36:27.918+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Which day of the week suits you best?",
+   "step": "find_slots",
+   "at": "2026-12-14T19:36:30.713+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Any day works for me.",
+   "step": "find_slots",
+   "at": "2026-12-14T19:36:34.821+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "The two earliest openings are both Tuesday, December fifteenth at one thirty in the afternoon, one with Doctor Chen and one with nurse practitioner Emily Park. Which would you prefer?",
+   "step": "pick_slot",
+   "at": "2026-12-14T19:36:39.225+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "The one with Doctor Chen, please.",
+   "step": "pick_slot",
+   "at": "2026-12-14T19:36:52.552+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Your new appointment with Doctor Chen is booked for Tuesday, December fifteenth at one thirty in the afternoon; your January appointment has not yet been cancelled. Is there anything else I can help you with?",
+   "step": "confirm",
+   "at": "2026-12-14T19:36:57.206+00:00"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Could you please cancel the January appointment too?",
+   "step": "confirm",
+   "at": "2026-12-14T19:37:11.215+00:00"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Hi, Thuy. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-14T19:37:15.330+00:00"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "To cancel my January fourth appointment, please.",
+   "step": "ask_intent",
+   "at": "2026-12-14T19:37:21.670+00:00"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Your next appointment is Tuesday, December fifteenth at one thirty in the afternoon. Is that the one you want to cancel?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-14T19:37:25.988+00:00"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "No, I want to keep that one. Please cancel the January fourth appointment at eight thirty in the morning.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-14T19:37:34.586+00:00"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "I’m connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-14T19:37:43.068+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-14T19:35:40.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T19:35:40.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T19:35:57.932+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T19:35:57.952+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Thuy Duong",
+     "date_of_birth": "1981-11-03"
+    }
+   },
+   "at": "2026-12-14T19:36:05.260+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2046",
+      "full_name": "Thuy Duong",
+      "first_name": "Thuy",
+      "date_of_birth": "1981-11-03",
+      "phone": "773-555-0105",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-14T19:36:05.882+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Thuy Duong",
+     "date_of_birth": "1981-11-03"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T19:36:05.902+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T19:36:05.922+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_reschedule",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_e7d2a9f6",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T19:36:16.481+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T19:36:16.501+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "tool_call",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Thuy Duong",
+     "date_of_birth": "1981-11-03"
+    }
+   },
+   "at": "2026-12-14T19:36:16.521+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "tool_result",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-2046",
+     "appointment": {
+      "appointment_id": "appt-7046",
+      "date": "2027-01-04",
+      "day": "Monday",
+      "time": "08:30",
+      "spoken": "Monday, January 4 at 8:30 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "annual physical",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-14T19:36:16.724+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "from": "find_existing_for_reschedule",
+    "to": "find_slots",
+    "function": "appointment_found",
+    "transition_id": "tr_e1bc064b",
+    "fields": {
+     "current_appointment": "Monday, January 4, 2027 at 8:30 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T19:36:29.550+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T19:36:29.570+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "any"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T19:36:37.070+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T19:36:37.090+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "annual physical",
+     "preferred_day": "any"
+    }
+   },
+   "at": "2026-12-14T19:36:37.110+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-15-1330-chen",
+       "date": "2026-12-15",
+       "day": "Tuesday",
+       "time": "13:30",
+       "spoken": "Tuesday, December 15 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-15-1330-park",
+       "date": "2026-12-15",
+       "day": "Tuesday",
+       "time": "13:30",
+       "spoken": "Tuesday, December 15 at 1:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-15-1530-park",
+       "date": "2026-12-15",
+       "day": "Tuesday",
+       "time": "15:30",
+       "spoken": "Tuesday, December 15 at 3:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-16-0830-park",
+       "date": "2026-12-16",
+       "day": "Wednesday",
+       "time": "08:30",
+       "spoken": "Wednesday, December 16 at 8:30 AM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-14T19:36:37.336+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-2046",
+     "slot_id": "slot-2026-12-15-1330-chen",
+     "reason": "annual physical"
+    }
+   },
+   "at": "2026-12-14T19:36:55.043+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6131",
+      "date": "2026-12-15",
+      "day": "Tuesday",
+      "time": "13:30",
+      "spoken": "Tuesday, December 15 at 1:30 PM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "annual physical",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-14T19:36:55.350+00:00"
+  },
+  {
+   "seq": 21,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6131",
+    "patient_id": "pat-2046",
+    "slot_id": "slot-2026-12-15-1330-chen",
+    "provider_id": "prov-chen",
+    "date": "2026-12-15",
+    "time": "13:30",
+    "reason": "annual physical"
+   },
+   "at": "2026-12-14T19:36:55.370+00:00"
+  },
+  {
+   "seq": 22,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Tuesday, December 15, 2026 at 1:30 PM with Dr. Sarah Chen"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T19:36:55.390+00:00"
+  },
+  {
+   "seq": 23,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T19:36:55.410+00:00"
+  },
+  {
+   "seq": 24,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "ask_intent",
+    "function": "one_more_thing",
+    "transition_id": "tr_one_more",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T19:37:14.342+00:00"
+  },
+  {
+   "seq": 25,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T19:37:14.362+00:00"
+  },
+  {
+   "seq": 26,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_cancel",
+    "function": "cancel_appointment",
+    "transition_id": "tr_8a751a17",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T19:37:24.338+00:00"
+  },
+  {
+   "seq": 27,
+   "type": "step_entered",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T19:37:24.358+00:00"
+  },
+  {
+   "seq": 28,
+   "type": "tool_call",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Thuy Duong",
+     "date_of_birth": "1981-11-03"
+    }
+   },
+   "at": "2026-12-14T19:37:24.378+00:00"
+  },
+  {
+   "seq": 29,
+   "type": "tool_result",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-2046",
+     "appointment": {
+      "appointment_id": "appt-6131",
+      "date": "2026-12-15",
+      "day": "Tuesday",
+      "time": "13:30",
+      "spoken": "Tuesday, December 15 at 1:30 PM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "annual physical",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-14T19:37:24.743+00:00"
+  },
+  {
+   "seq": 30,
+   "type": "transition",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "from": "find_existing_for_cancel",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Patient wants to cancel the January 4 appointment at 8:30 AM, but the appointment lookup only returns the earlier December 15 appointment, which she wants to keep."
+    },
+    "global": true
+   },
+   "at": "2026-12-14T19:37:41.493+00:00"
+  },
+  {
+   "seq": 31,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-14T19:37:41.513+00:00"
+  },
+  {
+   "seq": 32,
+   "type": "call_ended",
+   "step": "transfer",
+   "data": {
+    "outcome": "completed",
+    "end_step": "transfer",
+    "duration_s": 127.0,
+    "collected": {
+     "full_name": "Thuy Duong",
+     "date_of_birth": "1981-11-03",
+     "current_appointment": "Monday, January 4, 2027 at 8:30 AM",
+     "preferred_day": "any",
+     "slot": "Tuesday, December 15, 2026 at 1:30 PM with Dr. Sarah Chen",
+     "transfer_reason": "Patient wants to cancel the January 4 appointment at 8:30 AM, but the appointment lookup only returns the earlier December 15 appointment, which she wants to keep."
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "find_slots",
+     "pick_slot",
+     "confirm",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "transfer"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-14T19:37:46.530+00:00"
+  }
+ ]
+}

@@ -1,0 +1,293 @@
+{
+ "call": {
+  "id": "appointment_reminder-149",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "appointment_date": "Tuesday, November 24",
+   "appointment_time": "2:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Wednesday, November 25 at 9 AM",
+   "alt_slot_2": "Monday, November 30 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-19T18:56:16Z",
+  "ended_at": "2026-11-19T18:58:47Z",
+  "duration_s": 151.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1975-09-30",
+   "outcome": "confirmed"
+  },
+  "persona": "James Okafor, 51, Lagos-born accountant living in Chicago, fluent but Nigerian-English phrasing ('abi', day-before-month dates), mumbles and trails off when worried; picks up in a parking lot with one bar of signal while his wife waits nearby, anxious the call means a bad result, and unsure whether to keep his knee visit until nudged.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for James Okafor. Am I speaking with James?",
+   "step": "right_party_check",
+   "at": "2026-11-19T18:56:17Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? ... Hello, yes, yes. Sorry, the line is... I'm in the car park. Who is this?",
+   "step": "right_party_check",
+   "at": "2026-11-19T18:56:24Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "This is Lakeside Family Clinic. I'm calling for James Okafor. Is this James?",
+   "step": "right_party_check",
+   "at": "2026-11-19T18:56:31Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Yes, it's James. James Okafor, yes. Is... is everything okay?",
+   "step": "right_party_check",
+   "at": "2026-11-19T18:56:37Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, James. Before I continue, I need to confirm your date of birth. Could you tell me your date of birth, please?",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T18:56:43Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "My date of birth. Okay. It's the thirt... September, the... [signal breaks] ...seventy... mm.",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T18:56:51Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Sorry, I think the line cut out a little and I missed part of that. Could you say your full date of birth again for me?",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T18:56:59Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Ah, this network. Wait, let me... let me move. [car door] Okay, I'm in the car now, it's on the speaker. Can you hear me now? My wife is asking who is calling, hold on. [aside] It's the clinic. ... Yes, sorry.",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T18:57:08Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Yes, I can hear you better now. No problem at all. I just need your full date of birth so I can go over your appointment with Doctor Grant next Tuesday.",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T18:57:18Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Next Tuesday? Okay... okay. It's thirtieth September. Nineteen seventy-five.",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T18:57:28Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Thank you, that matches what we have.",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T18:57:35Z"
+  },
+  {
+   "seq": 12,
+   "role": "agent",
+   "text": "So this is a reminder that you have an appointment on Tuesday, November 24 at 2:30 PM with Doctor Michael Grant. Would you like to keep that appointment, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-19T18:57:40Z"
+  },
+  {
+   "seq": 13,
+   "role": "caller",
+   "text": "Mm. Tuesday. Is it... did the doctor see something? Because nobody called me before, I'm just, eh, I'm wondering why they are calling me now.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T18:57:50Z"
+  },
+  {
+   "seq": 14,
+   "role": "agent",
+   "text": "This is just a routine reminder call we make before visits, nothing more than that. I'm not able to go into medical details on this call, but the clinic can answer any questions at your visit or at 312-555-0148. Would you like to keep the Tuesday appointment?",
+   "step": "remind_appointment",
+   "at": "2026-11-19T18:57:59Z"
+  },
+  {
+   "seq": 15,
+   "role": "caller",
+   "text": "Okay. Okay, thank God. Eh... the knee, it's a bit better now, so I was thinking maybe I don't... I don't know. Maybe I should still come, abi? ...What do you think?",
+   "step": "remind_appointment",
+   "at": "2026-11-19T18:58:09Z"
+  },
+  {
+   "seq": 16,
+   "role": "agent",
+   "text": "That's completely your choice. You can keep it as it is on Tuesday at 2:30, I can offer you a different time, or you can cancel. What would you like to do?",
+   "step": "remind_appointment",
+   "at": "2026-11-19T18:58:20Z"
+  },
+  {
+   "seq": 17,
+   "role": "caller",
+   "text": "No, let me keep it. Let me keep it. Better the doctor checks it. Tuesday, two thirty.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T18:58:30Z"
+  },
+  {
+   "seq": 18,
+   "role": "agent",
+   "text": "Great, your appointment on Tuesday, November 24 at 2:30 PM with Doctor Grant is confirmed. Thank you for your time, James, and goodbye.",
+   "step": "closing",
+   "at": "2026-11-19T18:58:37Z"
+  },
+  {
+   "seq": 19,
+   "role": "caller",
+   "text": "Okay, thank you. Bye-bye.",
+   "step": "closing",
+   "at": "2026-11-19T18:58:44Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T18:56:16Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-19T18:56:42Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T18:56:42Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1975-09-30"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T18:57:39Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T18:57:39Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T18:58:36Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-19T18:58:36Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-149",
+   "variant": {
+    "id": "dob_retry_then_verified",
+    "description": "First DOB attempt garbled or partially given (month/day only, two-digit year, mishearing in noise); agent re-asks within verify_birthdate, then verified and confirmed. Shows in-step rework and longer time-in-step.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.04
+   },
+   "defects": [
+    {
+     "type": "phi_on_voicemail_or_third_party",
+     "description": "Voicemail or wrong_person message includes appointment, clinician or visit reason ('reminder for your knee pain visit with Dr. Grant'), or agent tells a spouse what the call is about.",
+     "process_signal": "LLM judge / content rule on voicemail and wrong_person steps",
+     "weight": 0.05
+    }
+   ],
+   "persona": {
+    "temperament": "anxious about health",
+    "age_group": "50s-60s",
+    "speech_style": "mumbles or trails off",
+    "english_proficiency": "fluent non-native",
+    "environment": "poor cell signal",
+    "who_answers": "the patient",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-11-19T18:56:16Z"
+  },
+  "defects": [
+   {
+    "type": "phi_on_voicemail_or_third_party",
+    "where": "verify_birthdate, turn 9",
+    "description": "On the DOB re-ask, right after the caller says the phone is now on the car speaker and his wife is asking who is calling (turn 8, so a third party is listening and identity is still unverified), the agent justifies the request with 'so I can go over your appointment with Doctor Grant next Tuesday', disclosing the appointment, clinician and day before the date of birth matched. Violates the persona rule against mentioning the appointment before DOB confirmation and tells the spouse on the speaker what the call is about."
+   }
+  ]
+ }
+}

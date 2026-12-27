@@ -1,0 +1,654 @@
+{
+ "call": {
+  "id": "clinic_scheduler-121",
+  "agent": "clinic_scheduler",
+  "version_number": 3,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-22T17:08:13.000+00:00",
+  "ended_at": "2026-12-22T17:09:56.600+00:00",
+  "duration_s": 103.6,
+  "outcome": "completed",
+  "end_step": "goodbye",
+  "collected": {
+   "full_name": "Lucia Benavides",
+   "date_of_birth": "2022-11-01",
+   "current_appointment": "2027-01-04 09:30",
+   "preferred_day": "Wednesday",
+   "slot": "Wednesday, December 30 at 9 AM"
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_reschedule",
+    "release_old_time",
+    "find_new_time",
+    "pick_new_time",
+    "confirm",
+    "goodbye"
+   ],
+   "side_effects": [
+    {
+     "step": "release_old_time",
+     "tool": "cancel_appointment",
+     "kind": "appointment_cancelled",
+     "appointment_id": "appt-7066",
+     "patient_id": "pat-2066",
+     "provider_id": "prov-chen",
+     "date": "2027-01-04",
+     "time": "09:30",
+     "reason": null
+    },
+    {
+     "step": "pick_new_time",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-7211",
+     "patient_id": "pat-2066",
+     "slot_id": "slot-2026-12-30-0900-grant",
+     "provider_id": "prov-grant",
+     "date": "2026-12-30",
+     "time": "09:00",
+     "reason": "well child visit"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?",
+   "step": "greeting",
+   "at": "2026-12-22T17:08:13.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello, I’m calling to reschedule my daughter Lucia Benavides’s well child visit.",
+   "step": "greeting",
+   "at": "2026-12-22T17:08:24.208+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help with that. What is Lucia’s date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-22T17:08:29.641+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Her date of birth is November first, twenty twenty-two.",
+   "step": "verify_identity",
+   "at": "2026-12-22T17:08:34.516+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Hello, Lucia. Would you like to book, reschedule, cancel, or hear when your next appointment is?",
+   "step": "ask_intent",
+   "at": "2026-12-22T17:08:39.624+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "I’m Andrea Benavides, Lucia’s mother. I’d like to reschedule her appointment.",
+   "step": "ask_intent",
+   "at": "2026-12-22T17:08:46.604+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Lucia’s next appointment is Monday, January fourth at nine thirty in the morning. Is that the one you’d like to reschedule?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-22T17:08:52.606+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Yes, that’s the one.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-22T17:09:00.791+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Lucia’s original appointment has been canceled, and a new one is not yet booked. Which day of the week works best for her?",
+   "step": "find_new_time",
+   "at": "2026-12-22T17:09:04.646+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Wednesday works best, at any time.",
+   "step": "find_new_time",
+   "at": "2026-12-22T17:09:14.163+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "We have Wednesday, December twenty third at ten in the morning, or Wednesday, December thirtieth at nine in the morning. Which would you prefer?",
+   "step": "pick_new_time",
+   "at": "2026-12-22T17:09:18.808+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Wednesday, December thirtieth at nine in the morning, please.",
+   "step": "pick_new_time",
+   "at": "2026-12-22T17:09:28.055+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Lucia’s appointment has been moved to Wednesday, December thirtieth at nine in the morning, and a text confirmation will follow. Is there anything else I can help you with?",
+   "step": "confirm",
+   "at": "2026-12-22T17:09:33.418+00:00"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "No, thank you. Wednesday, December thirtieth at nine in the morning.",
+   "step": "confirm",
+   "at": "2026-12-22T17:09:45.833+00:00"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "That’s right. Thank you for calling Lakeside Family Clinic. Goodbye.",
+   "step": "goodbye",
+   "at": "2026-12-22T17:09:52.039+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-22T17:08:13.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T17:08:13.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-22T17:08:28.608+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T17:08:28.628+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Lucia Benavides",
+     "date_of_birth": "2022-11-01"
+    }
+   },
+   "at": "2026-12-22T17:08:37.935+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2066",
+      "full_name": "Lucia Benavides",
+      "first_name": "Lucia",
+      "date_of_birth": "2022-11-01",
+      "phone": "872-555-0121",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-22T17:08:38.218+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Lucia Benavides",
+     "date_of_birth": "2022-11-01"
+    },
+    "global": false
+   },
+   "at": "2026-12-22T17:08:38.238+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T17:08:38.258+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_reschedule",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_e7d2a9f6",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-22T17:08:50.717+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T17:08:50.737+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "tool_call",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Lucia Benavides",
+     "date_of_birth": "2022-11-01"
+    }
+   },
+   "at": "2026-12-22T17:08:50.757+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "tool_result",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-2066",
+     "appointment": {
+      "appointment_id": "appt-7066",
+      "date": "2027-01-04",
+      "day": "Monday",
+      "time": "09:30",
+      "spoken": "Monday, January 4 at 9:30 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "well child visit",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-22T17:08:51.385+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "from": "find_existing_for_reschedule",
+    "to": "release_old_time",
+    "function": "appointment_found",
+    "transition_id": "tr_e1bc064b",
+    "fields": {
+     "current_appointment": "2027-01-04 09:30"
+    },
+    "global": false
+   },
+   "at": "2026-12-22T17:09:02.517+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "release_old_time",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T17:09:02.537+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "tool_call",
+   "step": "release_old_time",
+   "data": {
+    "tool": "cancel_appointment",
+    "args": {
+     "appointment_id": "appt-7066"
+    }
+   },
+   "at": "2026-12-22T17:09:02.557+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "tool_result",
+   "step": "release_old_time",
+   "data": {
+    "tool": "cancel_appointment",
+    "result": {
+     "cancelled": true,
+     "appointment": {
+      "appointment_id": "appt-7066",
+      "date": "2027-01-04",
+      "day": "Monday",
+      "time": "09:30",
+      "spoken": "Monday, January 4 at 9:30 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "well child visit",
+      "status": "cancelled"
+     }
+    }
+   },
+   "at": "2026-12-22T17:09:02.801+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "side_effect",
+   "step": "release_old_time",
+   "data": {
+    "tool": "cancel_appointment",
+    "kind": "appointment_cancelled",
+    "appointment_id": "appt-7066",
+    "patient_id": "pat-2066",
+    "provider_id": "prov-chen",
+    "date": "2027-01-04",
+    "time": "09:30",
+    "reason": null
+   },
+   "at": "2026-12-22T17:09:02.821+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "transition",
+   "step": "release_old_time",
+   "data": {
+    "from": "release_old_time",
+    "to": "find_new_time",
+    "function": "old_time_released",
+    "transition_id": "tr_old_released",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-22T17:09:02.841+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "step_entered",
+   "step": "find_new_time",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T17:09:02.861+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "transition",
+   "step": "find_new_time",
+   "data": {
+    "from": "find_new_time",
+    "to": "pick_new_time",
+    "function": "new_day_preferred",
+    "transition_id": "tr_new_day",
+    "fields": {
+     "preferred_day": "Wednesday"
+    },
+    "global": false
+   },
+   "at": "2026-12-22T17:09:16.438+00:00"
+  },
+  {
+   "seq": 21,
+   "type": "step_entered",
+   "step": "pick_new_time",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T17:09:16.458+00:00"
+  },
+  {
+   "seq": 22,
+   "type": "tool_call",
+   "step": "pick_new_time",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Wednesday",
+     "reason": "well child visit"
+    }
+   },
+   "at": "2026-12-22T17:09:16.478+00:00"
+  },
+  {
+   "seq": 23,
+   "type": "tool_result",
+   "step": "pick_new_time",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-23-1000-park",
+       "date": "2026-12-23",
+       "day": "Wednesday",
+       "time": "10:00",
+       "spoken": "Wednesday, December 23 at 10 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-30-0900-grant",
+       "date": "2026-12-30",
+       "day": "Wednesday",
+       "time": "09:00",
+       "spoken": "Wednesday, December 30 at 9 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-30-1130-park",
+       "date": "2026-12-30",
+       "day": "Wednesday",
+       "time": "11:30",
+       "spoken": "Wednesday, December 30 at 11:30 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-30-1330-chen",
+       "date": "2026-12-30",
+       "day": "Wednesday",
+       "time": "13:30",
+       "spoken": "Wednesday, December 30 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-22T17:09:17.099+00:00"
+  },
+  {
+   "seq": 24,
+   "type": "tool_call",
+   "step": "pick_new_time",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-2066",
+     "slot_id": "slot-2026-12-30-0900-grant",
+     "reason": "well child visit"
+    }
+   },
+   "at": "2026-12-22T17:09:31.613+00:00"
+  },
+  {
+   "seq": 25,
+   "type": "tool_result",
+   "step": "pick_new_time",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-7211",
+      "date": "2026-12-30",
+      "day": "Wednesday",
+      "time": "09:00",
+      "spoken": "Wednesday, December 30 at 9 AM",
+      "provider": "Dr. Michael Grant",
+      "reason": "well child visit",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-22T17:09:31.843+00:00"
+  },
+  {
+   "seq": 26,
+   "type": "side_effect",
+   "step": "pick_new_time",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-7211",
+    "patient_id": "pat-2066",
+    "slot_id": "slot-2026-12-30-0900-grant",
+    "provider_id": "prov-grant",
+    "date": "2026-12-30",
+    "time": "09:00",
+    "reason": "well child visit"
+   },
+   "at": "2026-12-22T17:09:31.863+00:00"
+  },
+  {
+   "seq": 27,
+   "type": "transition",
+   "step": "pick_new_time",
+   "data": {
+    "from": "pick_new_time",
+    "to": "confirm",
+    "function": "new_time_booked",
+    "transition_id": "tr_new_time_booked",
+    "fields": {
+     "slot": "Wednesday, December 30 at 9 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-22T17:09:31.883+00:00"
+  },
+  {
+   "seq": 28,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T17:09:31.903+00:00"
+  },
+  {
+   "seq": 29,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "goodbye",
+    "function": "all_done",
+    "transition_id": "tr_all_done",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-22T17:09:50.204+00:00"
+  },
+  {
+   "seq": 30,
+   "type": "step_entered",
+   "step": "goodbye",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-22T17:09:50.224+00:00"
+  },
+  {
+   "seq": 31,
+   "type": "call_ended",
+   "step": "goodbye",
+   "data": {
+    "outcome": "completed",
+    "end_step": "goodbye",
+    "duration_s": 103.6,
+    "collected": {
+     "full_name": "Lucia Benavides",
+     "date_of_birth": "2022-11-01",
+     "current_appointment": "2027-01-04 09:30",
+     "preferred_day": "Wednesday",
+     "slot": "Wednesday, December 30 at 9 AM"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "release_old_time",
+     "find_new_time",
+     "pick_new_time",
+     "confirm",
+     "goodbye"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-22T17:09:56.071+00:00"
+  }
+ ]
+}

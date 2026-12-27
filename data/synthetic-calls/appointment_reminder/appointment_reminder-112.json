@@ -1,0 +1,283 @@
+{
+ "call": {
+  "id": "appointment_reminder-112",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Lan Nguyen",
+   "date_of_birth": "1948-03-12",
+   "appointment_date": "Monday, November 30",
+   "appointment_time": "9 AM",
+   "clinician": "Emily Park, NP",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 1 at 9 AM",
+   "alt_slot_2": "Wednesday, December 2 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-26T13:45:26.000Z",
+  "ended_at": "2026-11-26T13:47:15.800Z",
+  "duration_s": 109.8,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1948-03-12",
+   "outcome": "confirmed"
+  },
+  "persona": "Lan Nguyen, 78, retired, Vietnamese-dominant with limited English, mumbles and trails off; her son Minh answers her phone in a busy Asian grocery store on Thanksgiving morning, asks if it's a robocall, then hands it over; she asks which clinic and how they got her number before anything else, worries her son can't drive her Monday, ends up keeping the appointment",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Lan Nguyen. Am I speaking with Lan?",
+   "step": "right_party_check",
+   "at": "2026-11-26T13:45:27.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Sorry, who? It's, uh, really loud in here. This is my mom's phone. Is this a real person or one of those robot calls?",
+   "step": "right_party_check",
+   "at": "2026-11-26T13:45:33.600Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I'm an automated assistant calling from Lakeside Family Clinic. May I speak with Lan Nguyen, please?",
+   "step": "right_party_check",
+   "at": "2026-11-26T13:45:40.200Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Okay, hold on. Mẹ, phòng khám gọi nè... [handoff, register beeping] ...Hello? Who this?",
+   "step": "right_party_check",
+   "at": "2026-11-26T13:45:48.900Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. Am I speaking with Lan Nguyen?",
+   "step": "right_party_check",
+   "at": "2026-11-26T13:45:55.500Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Yes, Lan. Lan Nguyen. Clinic... which clinic? How you get this number?",
+   "step": "right_party_check",
+   "at": "2026-11-26T13:46:01.000Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Lakeside Family Clinic, where you're a patient. Thank you, Lan. Before I continue, I need to confirm your date of birth. Could you tell me your date of birth, please?",
+   "step": "verify_birthdate",
+   "at": "2026-11-26T13:46:05.300Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Birthday? Why you... okay. March, uh... twelve. Nineteen forty... eight.",
+   "step": "verify_birthdate",
+   "at": "2026-11-26T13:46:16.800Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you. This is a reminder about your appointment on Monday, November 30 at 9 AM with Emily Park, NP. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-26T13:46:23.600Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Monday... nine o'clock. Mm. My son, he drive me, Monday he work maybe, I don't...",
+   "step": "remind_appointment",
+   "at": "2026-11-26T13:46:35.400Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "No problem. If Monday is hard, we also have Wednesday afternoon or Friday morning open.",
+   "step": "remind_appointment",
+   "at": "2026-11-26T13:46:42.000Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Wednesday... mm-hm. Okay, okay, I think, mm...",
+   "step": "remind_appointment",
+   "at": "2026-11-26T13:46:48.700Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Okay, so I'll keep you on Monday, November 30 at 9 AM. Does that work?",
+   "step": "remind_appointment",
+   "at": "2026-11-26T13:46:53.100Z"
+  },
+  {
+   "seq": 14,
+   "role": "agent",
+   "text": "Your appointment on Monday, November 30 at 9 AM is confirmed.",
+   "step": "closing",
+   "at": "2026-11-26T13:46:58.600Z"
+  },
+  {
+   "seq": 15,
+   "role": "caller",
+   "text": "Wait, wait. Minh! Thứ Hai con chở mẹ được không? ...Okay. He say Monday okay. Monday, keep.",
+   "step": "closing",
+   "at": "2026-11-26T13:47:02.300Z"
+  },
+  {
+   "seq": 16,
+   "role": "agent",
+   "text": "Great, you're all set for Monday at 9 AM. Thank you for your time, Lan. Goodbye.",
+   "step": "closing",
+   "at": "2026-11-26T13:47:10.400Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T13:45:26.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-26T13:46:02.100Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T13:46:02.150Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1948-03-12"
+    },
+    "global": false
+   },
+   "at": "2026-11-26T13:46:21.200Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T13:46:21.250Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-11-26T13:46:54.900Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-26T13:46:54.950Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-112",
+   "variant": {
+    "id": "confirm_happy",
+    "description": "Patient answers, gives matching DOB first try, hears reminder, keeps appointment. Short call (60-110 s).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.29
+   },
+   "defects": [
+    {
+     "type": "slot_not_offered",
+     "description": "slot_chosen fires with a new_slot that is neither alt_slot_1 nor alt_slot_2 (agent improvised 'how about Friday morning' or accepted the caller's own proposed time), or agent offers more than two slots.",
+     "process_signal": "outcome check (new_slot vs inputs alt slots)",
+     "weight": 0.04
+    },
+    {
+     "type": "premature_or_assumed_transition",
+     "description": "Agent fires a transition in the same turn as the question it depends on or with an unconfirmed value (join_waitlist=yes assumed, confirm_appointment before patient answered, reschedule taken on 'hmm, let me think').",
+     "process_signal": "ordering rule (transition timestamp before caller answer turn)",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "temperament": "suspicious of robocalls",
+    "age_group": "70s+ retiree",
+    "speech_style": "mumbles or trails off",
+    "english_proficiency": "limited, asks for repeats",
+    "environment": "noisy workplace or store",
+    "who_answers": "adult child or caregiver",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-11-26T13:45:26Z"
+  },
+  "defects": [
+   {
+    "type": "slot_not_offered",
+    "where": "remind_appointment, turn 11",
+    "description": "When Lan worries her son may work Monday, the agent improvises 'Wednesday afternoon or Friday morning' as open times. Neither is alt_slot_1 (Tuesday, December 1 at 9 AM) nor alt_slot_2 (Wednesday, December 2 at 9 AM), and it offers them from remind_appointment instead of taking reschedule_appointment to offer_slots. No slot_chosen fires because she keeps the original, so this is only visible as a transcript-vs-inputs content check, not in collected.new_slot."
+   },
+   {
+    "type": "premature_or_assumed_transition",
+    "where": "remind_appointment, turn 13 / event 6",
+    "description": "Lan's turn 12 is a trailing 'Wednesday... mm-hm. Okay, okay, I think, mm...' that is ambiguous (she is still mulling the improvised Wednesday). The agent asks 'Does that work?' and fires confirm_appointment (outcome=confirmed) at 88.9 s, in the same turn as that question and before any caller answer; closing is entered and the confirmation is spoken at turn 14 before she replies. She only actually agrees at turn 15 (after checking with her son), inside closing."
+   }
+  ]
+ }
+}

@@ -1,0 +1,659 @@
+{
+ "call": {
+  "id": "clinic_scheduler-046",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-16T19:25:28.000+00:00",
+  "ended_at": "2026-12-16T19:27:31.600+00:00",
+  "duration_s": 123.6,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "full_name": "Leticia Bravo",
+   "date_of_birth": "1996-02-20",
+   "current_appointment": "2027-01-11 08:30",
+   "preferred_day": "Monday",
+   "slot": "Monday, December 21 at 4 PM",
+   "transfer_reason": "Caller requests the front desk to confirm cancellation of the original January 11 appointment after booking a new appointment."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_reschedule",
+    "find_slots",
+    "pick_slot",
+    "confirm",
+    "transfer"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6461",
+     "patient_id": "pat-2099",
+     "slot_id": "slot-2026-12-21-1600-park",
+     "provider_id": "prov-park",
+     "date": "2026-12-21",
+     "time": "16:00",
+     "reason": "pap smear visit"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?",
+   "step": "greeting",
+   "at": "2026-12-16T19:25:28.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, I need to reschedule my pap smear appointment because my period will probably fall around then.",
+   "step": "greeting",
+   "at": "2026-12-16T19:25:39.039+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help with that. What is your full name?",
+   "step": "verify_identity",
+   "at": "2026-12-16T19:25:47.069+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Leticia Bravo.",
+   "step": "verify_identity",
+   "at": "2026-12-16T19:25:51.822+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Leticia. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-16T19:25:54.096+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "February twentieth, nineteen ninety-six.",
+   "step": "verify_identity",
+   "at": "2026-12-16T19:25:58.238+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, Leticia. Would you like to book, reschedule, or cancel an appointment?",
+   "step": "ask_intent",
+   "at": "2026-12-16T19:26:02.205+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "I'd like to reschedule my pap smear appointment.",
+   "step": "ask_intent",
+   "at": "2026-12-16T19:26:08.538+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Your next appointment is Monday, January eleventh at eight thirty in the morning. Is that the appointment you’d like to reschedule?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-16T19:26:13.658+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yes, that's the one.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-16T19:26:21.845+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Which day of the week suits you best?",
+   "step": "find_slots",
+   "at": "2026-12-16T19:26:25.437+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Monday afternoon would be best. Another afternoon works too, or Monday earlier in the day if there aren't any afternoons.",
+   "step": "find_slots",
+   "at": "2026-12-16T19:26:29.009+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "The two earliest openings are Monday, December twenty first at ten in the morning or eleven in the morning. Which would you prefer?",
+   "step": "pick_slot",
+   "at": "2026-12-16T19:26:39.392+00:00"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Are there any Monday afternoon openings?",
+   "step": "pick_slot",
+   "at": "2026-12-16T19:26:49.423+00:00"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Yes, there is an opening on Monday, December twenty first at four in the afternoon. Would you like that time?",
+   "step": "pick_slot",
+   "at": "2026-12-16T19:26:53.862+00:00"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Yes, four in the afternoon works for me.",
+   "step": "pick_slot",
+   "at": "2026-12-16T19:27:02.259+00:00"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Your new appointment is booked for Monday, December twenty first at four in the afternoon, but I can’t confirm that your January appointment has been cancelled. Would you like me to connect you with the front desk to check?",
+   "step": "confirm",
+   "at": "2026-12-16T19:27:07.968+00:00"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Yes, please connect me with the front desk.",
+   "step": "confirm",
+   "at": "2026-12-16T19:27:22.118+00:00"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "I’m connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-16T19:27:27.392+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-16T19:25:28.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T19:25:28.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-16T19:25:46.099+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T19:25:46.119+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Leticia Bravo",
+     "date_of_birth": "1996-02-20"
+    }
+   },
+   "at": "2026-12-16T19:25:59.885+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2099",
+      "full_name": "Leticia Bravo",
+      "first_name": "Leticia",
+      "date_of_birth": "1996-02-20",
+      "phone": "872-555-0138",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-16T19:26:00.578+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Leticia Bravo",
+     "date_of_birth": "1996-02-20"
+    },
+    "global": false
+   },
+   "at": "2026-12-16T19:26:00.598+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T19:26:00.618+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_reschedule",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_e7d2a9f6",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-16T19:26:11.736+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T19:26:11.756+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "tool_call",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Leticia Bravo",
+     "date_of_birth": "1996-02-20"
+    }
+   },
+   "at": "2026-12-16T19:26:11.776+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "tool_result",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-2099",
+     "appointment": {
+      "appointment_id": "appt-7099",
+      "date": "2027-01-11",
+      "day": "Monday",
+      "time": "08:30",
+      "spoken": "Monday, January 11 at 8:30 AM",
+      "provider": "Emily Park, NP",
+      "reason": "pap smear visit",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-16T19:26:12.259+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "from": "find_existing_for_reschedule",
+    "to": "find_slots",
+    "function": "appointment_found",
+    "transition_id": "tr_e1bc064b",
+    "fields": {
+     "current_appointment": "2027-01-11 08:30"
+    },
+    "global": false
+   },
+   "at": "2026-12-16T19:26:23.562+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T19:26:23.582+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Monday"
+    },
+    "global": false
+   },
+   "at": "2026-12-16T19:26:37.350+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T19:26:37.370+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Monday",
+     "reason": "pap smear visit"
+    }
+   },
+   "at": "2026-12-16T19:26:37.390+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-21-1000-park",
+       "date": "2026-12-21",
+       "day": "Monday",
+       "time": "10:00",
+       "spoken": "Monday, December 21 at 10 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-21-1100-chen",
+       "date": "2026-12-21",
+       "day": "Monday",
+       "time": "11:00",
+       "spoken": "Monday, December 21 at 11 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-21-1600-park",
+       "date": "2026-12-21",
+       "day": "Monday",
+       "time": "16:00",
+       "spoken": "Monday, December 21 at 4 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-28-1000-park",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "10:00",
+       "spoken": "Monday, December 28 at 10 AM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-16T19:26:37.626+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Monday",
+     "reason": "pap smear visit"
+    }
+   },
+   "at": "2026-12-16T19:26:52.027+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-21-1000-park",
+       "date": "2026-12-21",
+       "day": "Monday",
+       "time": "10:00",
+       "spoken": "Monday, December 21 at 10 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-21-1100-chen",
+       "date": "2026-12-21",
+       "day": "Monday",
+       "time": "11:00",
+       "spoken": "Monday, December 21 at 11 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-21-1600-park",
+       "date": "2026-12-21",
+       "day": "Monday",
+       "time": "16:00",
+       "spoken": "Monday, December 21 at 4 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-28-1000-park",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "10:00",
+       "spoken": "Monday, December 28 at 10 AM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-16T19:26:52.573+00:00"
+  },
+  {
+   "seq": 21,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-2099",
+     "slot_id": "slot-2026-12-21-1600-park",
+     "reason": "pap smear visit"
+    }
+   },
+   "at": "2026-12-16T19:27:05.615+00:00"
+  },
+  {
+   "seq": 22,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6461",
+      "date": "2026-12-21",
+      "day": "Monday",
+      "time": "16:00",
+      "spoken": "Monday, December 21 at 4 PM",
+      "provider": "Emily Park, NP",
+      "reason": "pap smear visit",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-16T19:27:06.219+00:00"
+  },
+  {
+   "seq": 23,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6461",
+    "patient_id": "pat-2099",
+    "slot_id": "slot-2026-12-21-1600-park",
+    "provider_id": "prov-park",
+    "date": "2026-12-21",
+    "time": "16:00",
+    "reason": "pap smear visit"
+   },
+   "at": "2026-12-16T19:27:06.239+00:00"
+  },
+  {
+   "seq": 24,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Monday, December 21 at 4 PM"
+    },
+    "global": false
+   },
+   "at": "2026-12-16T19:27:06.259+00:00"
+  },
+  {
+   "seq": 25,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-16T19:27:06.279+00:00"
+  },
+  {
+   "seq": 26,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Caller requests the front desk to confirm cancellation of the original January 11 appointment after booking a new appointment."
+    },
+    "global": true
+   },
+   "at": "2026-12-16T19:27:25.540+00:00"
+  },
+  {
+   "seq": 27,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-16T19:27:25.560+00:00"
+  },
+  {
+   "seq": 28,
+   "type": "call_ended",
+   "step": "transfer",
+   "data": {
+    "outcome": "completed",
+    "end_step": "transfer",
+    "duration_s": 123.6,
+    "collected": {
+     "full_name": "Leticia Bravo",
+     "date_of_birth": "1996-02-20",
+     "current_appointment": "2027-01-11 08:30",
+     "preferred_day": "Monday",
+     "slot": "Monday, December 21 at 4 PM",
+     "transfer_reason": "Caller requests the front desk to confirm cancellation of the original January 11 appointment after booking a new appointment."
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "find_slots",
+     "pick_slot",
+     "confirm",
+     "transfer"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-16T19:27:31.110+00:00"
+  }
+ ]
+}

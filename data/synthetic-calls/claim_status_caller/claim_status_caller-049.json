@@ -1,0 +1,431 @@
+{
+ "call": {
+  "id": "claim_status_caller-049",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Bluecrest Health",
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "member_id": "BCH77310452",
+   "claim_number": "BC-7720-33914",
+   "date_of_service": "2026-10-23",
+   "billed_amount": "320.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-27T11:51:04Z",
+  "ended_at": "2026-11-27T11:55:21Z",
+  "duration_s": 257.0,
+  "outcome": "completed",
+  "end_step": "wrap_up",
+  "collected": {
+   "rep_name": "Brenda",
+   "claim_number_on_file": "BC-7720-33914",
+   "status": "paid",
+   "paid_amount": "251.50",
+   "paid_date": "2026-11-20",
+   "reference_number": "REF-033914-35"
+  },
+  "persona": "Brenda, a warm, talkative team lead on the Bluecrest Health provider-services escalation desk, native Midwest English, swallows numbers when she reads them, loud call floor behind her the day after Thanksgiving, strict about verification (would want the tax ID if the member data did not fully match), slow claims system with short in-line waits.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, good morning. This is the billing assistant calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-11-27T11:51:04Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Morning! Yeah, you got Brenda, I'm one of the leads here at Bluecrest provider services. The queue's so backed up it rolled over to my desk, so sorry about the wait, it's a zoo in here today. Day after Thanksgiving, you know how it is. Okay, so NPI was one two three four, uh, five six seven eight nine three?",
+   "step": "introduce",
+   "at": "2026-11-27T11:51:14Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Yes, that's right. One, two, three, four, five, six, seven, eight, nine, three.",
+   "step": "introduce",
+   "at": "2026-11-27T11:51:25Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Okay, Lakeside Family Clinic, Lakeshore Drive, Chicago. Got you. Now I'll be upfront, I'm kind of a stickler. Normally I verify with the TIN, but for a status check the NPI plus a full match on the member works. If anything's off on the member side though, then I'm gonna need that tax ID. Fair? So who's the patient?",
+   "step": "introduce",
+   "at": "2026-11-27T11:51:32Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "That's fair, thank you, Brenda. The patient's name is James Okafor.",
+   "step": "identify_claim",
+   "at": "2026-11-27T11:51:44Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Okafor, O-K-A-F-O-R?",
+   "step": "identify_claim",
+   "at": "2026-11-27T11:51:49Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Yes, O, K, A, F, O, R. First name James.",
+   "step": "identify_claim",
+   "at": "2026-11-27T11:51:53Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Mm-hm. Date of birth?",
+   "step": "identify_claim",
+   "at": "2026-11-27T11:51:59Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "His date of birth is September thirtieth, nineteen seventy-five.",
+   "step": "identify_claim",
+   "at": "2026-11-27T11:52:02Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Nine thirty seventy-five. And the member ID.",
+   "step": "identify_claim",
+   "at": "2026-11-27T11:52:08Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "The member ID is B, C, H, seven. Seven, three, one, zero. Four, five, two.",
+   "step": "identify_claim",
+   "at": "2026-11-27T11:52:12Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "BCH seven seven three one oh four five two... okay, hang on, it's thinking. This system, honestly, it's been crawling all week. Don't go anywhere, I'm right here.",
+   "step": "identify_claim",
+   "at": "2026-11-27T11:52:21Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Sure, take your time.",
+   "step": "identify_claim",
+   "at": "2026-11-27T11:52:29Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Come on... okay, there he is. James Okafor, date of birth matches, member ID matches. You're good. What's the claim number?",
+   "step": "identify_claim",
+   "at": "2026-11-27T11:52:50Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "The claim number is B, C. Seven, seven, two, zero. Three, three, nine. One, four.",
+   "step": "identify_claim",
+   "at": "2026-11-27T11:52:57Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "BC seventy-seven twenty, three three nine, mm, one four. And date of service?",
+   "step": "identify_claim",
+   "at": "2026-11-27T11:53:06Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "The date of service is October twenty-third, twenty twenty-six.",
+   "step": "identify_claim",
+   "at": "2026-11-27T11:53:12Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Ten twenty-three... yep, okay, pulling it up. Sorry, one more sec, the claim screen's slower than the member screen. ... There we go. Okay, I've got it open, BC dash seventy-seven twenty dash three three nine one four, office visit with Dr. Grant.",
+   "step": "identify_claim",
+   "at": "2026-11-27T11:53:18Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Thank you. Could you tell me the current status of that claim? Is it paid, denied, or still pending?",
+   "step": "get_status",
+   "at": "2026-11-27T11:53:36Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "So, funny you ask, it's got a little history. It originally denied back on the third, no auth on file. But then it looks like a retro auth got approved on the twelfth and somebody sent a corrected claim, and it reprocessed. So current status, it's paid. Finalized.",
+   "step": "get_status",
+   "at": "2026-11-27T11:53:44Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Okay, thank you. Could you tell me the paid amount and the date it was paid?",
+   "step": "paid_details",
+   "at": "2026-11-27T11:53:57Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Yep. Paid amount's, uh, two-fif... two fifty-one fifty, and that went out on the, mm, twentieth. November twentieth, EFT.",
+   "step": "paid_details",
+   "at": "2026-11-27T11:54:03Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "Sorry, I didn't quite catch the amount with the background noise. Could you say the paid amount once more?",
+   "step": "paid_details",
+   "at": "2026-11-27T11:54:12Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "Oh, sorry, hon, I mumble, my kids tell me all the time. Two hundred fifty-one dollars and fifty cents. Allowed was two seventy-six fifty, and there's a twenty-five dollar copay on the member.",
+   "step": "paid_details",
+   "at": "2026-11-27T11:54:18Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "Thank you. So that's two hundred fifty-one dollars and fifty cents, paid on November twentieth, twenty twenty-six. Is that right?",
+   "step": "paid_details",
+   "at": "2026-11-27T11:54:28Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "That's right.",
+   "step": "paid_details",
+   "at": "2026-11-27T11:54:35Z"
+  },
+  {
+   "seq": 27,
+   "role": "agent",
+   "text": "Great. Could I get a reference number for this call, please?",
+   "step": "get_reference",
+   "at": "2026-11-27T11:54:38Z"
+  },
+  {
+   "seq": 28,
+   "role": "caller",
+   "text": "Sure, gimme one sec, it's slow generating these too... okay. R E F dash, oh three three, nine one four, dash thirty-five.",
+   "step": "get_reference",
+   "at": "2026-11-27T11:54:52Z"
+  },
+  {
+   "seq": 29,
+   "role": "agent",
+   "text": "Thank you. Let me read that back. R, E, F, dash, zero, three, three, nine, one, four, dash, three, five. Is that correct?",
+   "step": "get_reference",
+   "at": "2026-11-27T11:55:01Z"
+  },
+  {
+   "seq": 30,
+   "role": "caller",
+   "text": "That's it, you got it.",
+   "step": "get_reference",
+   "at": "2026-11-27T11:55:10Z"
+  },
+  {
+   "seq": 31,
+   "role": "agent",
+   "text": "Thank you so much, Brenda. That's everything I needed. Have a good day, goodbye.",
+   "step": "wrap_up",
+   "at": "2026-11-27T11:55:13Z"
+  },
+  {
+   "seq": 32,
+   "role": "caller",
+   "text": "You too, hon, happy holidays. Bye-bye.",
+   "step": "wrap_up",
+   "at": "2026-11-27T11:55:18Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T11:51:04Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Brenda"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T11:51:43Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T11:51:43Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "BC-7720-33914"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T11:53:36Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T11:53:36Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "paid_details",
+    "function": "status_paid",
+    "transition_id": "tr_b013aa03",
+    "fields": {
+     "status": "paid"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T11:53:57Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "paid_details",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T11:53:57Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "paid_details",
+   "data": {
+    "from": "paid_details",
+    "to": "get_reference",
+    "function": "paid_recorded",
+    "transition_id": "tr_27fc9e00",
+    "fields": {
+     "paid_amount": "251.50",
+     "paid_date": "2026-11-20"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T11:54:37Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "get_reference",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T11:54:37Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "get_reference",
+   "data": {
+    "from": "get_reference",
+    "to": "wrap_up",
+    "function": "reference_recorded",
+    "transition_id": "tr_5da5107e",
+    "fields": {
+     "reference_number": "REF-033914-35"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T11:55:13Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "wrap_up",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-27T11:55:13Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-049",
+   "variant": {
+    "id": "happy_paid",
+    "description": "Rep gives name, finds claim on first pass, claim paid; amount and date read back, reference confirmed.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "paid_details",
+     "get_reference",
+     "wrap_up"
+    ],
+    "weight": 0.2
+   },
+   "defects": [],
+   "persona": {
+    "rep_temperament": "friendly and chatty",
+    "rep_experience": "supervisor or escalation desk",
+    "speech_style": "mumbles numbers",
+    "english_accent": "native US Midwest",
+    "line_quality": "busy call floor background",
+    "verification_strictness": "strict, demands tax ID",
+    "system_latency": "slow system with short holds"
+   },
+   "record_hint": "claim-bc-7720-33914",
+   "started_at": "2026-11-27T11:51:04Z"
+  },
+  "defects": []
+ }
+}

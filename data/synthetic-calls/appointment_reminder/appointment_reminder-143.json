@@ -1,0 +1,314 @@
+{
+ "call": {
+  "id": "appointment_reminder-143",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Rosario Delgado",
+   "date_of_birth": "1963-02-19",
+   "appointment_date": "Monday, November 30",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 1 at 9 AM",
+   "alt_slot_2": "Wednesday, December 2 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-26T17:52:13.000Z",
+  "ended_at": "2026-11-26T17:54:57.600Z",
+  "duration_s": 164.6,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1963-02-19",
+   "outcome": "confirmed"
+  },
+  "persona": "Rosario Delgado, 63, works the deli counter at a grocery store on Thanksgiving, Spanish-dominant and switches mid-sentence, anxious the call means bad blood-pressure results; her Spanish voicemail greeting answers first and she picks up from the live voicemail screen; asks about video visit, parking, fasting, insurance card and visit length, thinks about moving it for work, then keeps it",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Rosario Delgado. Am I speaking with Rosario?",
+   "step": "right_party_check",
+   "at": "2026-11-26T17:52:13.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hola, habla Rosario. Ahorita no puedo contestar, deje su nombre y su número y le regreso la llamada. Leave your name and number, thank you. [tone]",
+   "step": "right_party_check",
+   "at": "2026-11-26T17:52:14.500Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hi Rosario, thanks for picking up. Sorry, I didn't catch all of that. Is this Rosario Delgado?",
+   "step": "right_party_check",
+   "at": "2026-11-26T17:52:23.800Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Bueno? Hello? Sí, sí, it's me, I'm here. I see it on the screen, the clinic. Sorry, I'm at work, it's very loud here.",
+   "step": "right_party_check",
+   "at": "2026-11-26T17:52:34.900Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Rosario. Before I go on, I need to confirm your date of birth. Could you tell me that, please?",
+   "step": "verify_birthdate",
+   "at": "2026-11-26T17:52:43.700Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Ay, Dios. Is something wrong? Is it the results, from the blood? Algo malo con mi presión?",
+   "step": "verify_birthdate",
+   "at": "2026-11-26T17:52:49.600Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I understand you're worried. I can tell you more as soon as I confirm I'm speaking with the right person. What is your date of birth?",
+   "step": "verify_birthdate",
+   "at": "2026-11-26T17:52:56.000Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Okay, okay. Diecinueve de febrero... February nineteen. Sixty-three. Nineteen sixty-three.",
+   "step": "verify_birthdate",
+   "at": "2026-11-26T17:53:03.300Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, that matches. I'm calling to remind you of your appointment on Monday, November 30 at 10 AM with Dr. Sarah Chen. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-26T17:53:11.000Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Monday... Oh, so it's only the appointment? Not the results? Ay, gracias a Dios, you scare me. Okay. And this one, it's por video, or I have to go there?",
+   "step": "remind_appointment",
+   "at": "2026-11-26T17:53:19.600Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "It's just a reminder call. I don't have the visit type in front of me, so I can't say for sure if it's by video. The front desk at 312-555-0148 can tell you.",
+   "step": "remind_appointment",
+   "at": "2026-11-26T17:53:29.200Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Okay. And the parking, there is parking there? Last time I go around and around, twenty minutes.",
+   "step": "remind_appointment",
+   "at": "2026-11-26T17:53:37.600Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I'm sorry, I don't have parking details here either. The front desk can help you with that too.",
+   "step": "remind_appointment",
+   "at": "2026-11-26T17:53:44.200Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "¡Ya voy, un momentito! ... Sorry, sorry, my coworker. And I have to come sin comer? Fasting? Because last time they take the blood.",
+   "step": "remind_appointment",
+   "at": "2026-11-26T17:53:49.800Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "That's a good question for the clinic, because I don't have any fasting instructions here. If you call 312-555-0148 before Monday, they can tell you.",
+   "step": "remind_appointment",
+   "at": "2026-11-26T17:53:59.600Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Okay. And the insurance card, I bring it? I have a new one, I change my job in October.",
+   "step": "remind_appointment",
+   "at": "2026-11-26T17:54:07.400Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "It's a good idea to bring the new card with you, yes. The front desk can update it in your file when you check in.",
+   "step": "remind_appointment",
+   "at": "2026-11-26T17:54:13.600Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Okay. And how long it takes? Because Monday I start here at eleven. Maybe I change it... qué otros días tienen?",
+   "step": "remind_appointment",
+   "at": "2026-11-26T17:54:19.800Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "I don't know exactly how long the visit will take. If ten o'clock is hard with your work, I can offer you a different time. Would you like to keep Monday at 10, or move it?",
+   "step": "remind_appointment",
+   "at": "2026-11-26T17:54:28.000Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Mmm... no. No, mejor no. If I move it, it's more days, and I'm worry about my pressure. My manager is okay, I come a little late. I keep it. Monday, ten o'clock.",
+   "step": "remind_appointment",
+   "at": "2026-11-26T17:54:37.500Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Perfect, your appointment on Monday, November 30 at 10 AM with Dr. Sarah Chen is confirmed. Thank you for your time, Rosario, and goodbye.",
+   "step": "closing",
+   "at": "2026-11-26T17:54:48.300Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Okay, gracias, mija. Bye, bye.",
+   "step": "closing",
+   "at": "2026-11-26T17:54:55.100Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T17:52:13.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-26T17:52:42.550Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T17:52:42.600Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1963-02-19"
+    },
+    "global": false
+   },
+   "at": "2026-11-26T17:53:09.750Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T17:53:09.800Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-11-26T17:54:47.250Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-26T17:54:47.300Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-143",
+   "variant": {
+    "id": "waver_then_confirm",
+    "description": "Patient hesitates, asks questions (parking, fasting, bring insurance card, how long it takes, is it telehealth), considers moving, then keeps it. Long remind_appointment step, confirm_appointment.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.035
+   },
+   "defects": [
+    {
+     "type": "voicemail_misdetection",
+     "description": "Human 'hello?' treated as voicemail and agent recites callback message over a live person, or a voicemail greeting treated as a person and agent waits / asks 'is this Dana?' into the recording.",
+     "process_signal": "wrong transition among real ones / process map (voicemail path with caller dialogue after)",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "temperament": "anxious about health",
+    "age_group": "50s-60s",
+    "speech_style": "clear and direct",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "noisy workplace or store",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-11-26T17:52:13Z"
+  },
+  "defects": [
+   {
+    "type": "voicemail_misdetection",
+    "where": "right_party_check, agent turn 3 (after the voicemail greeting in caller turn 2); no voicemail_detected fired, the step's only transition is reached_patient at event seq 2",
+    "description": "Rosario's personal Spanish/English voicemail greeting answered (turn 2, ending in a tone). The step instruction says to treat a voicemail greeting or beep as voicemail, but the agent took the greeting for a live answer: it thanked her 'for picking up' and asked 'Is this Rosario Delgado?' into the recording after the tone, repeating the patient's full name on the tape. The call only recovered because her phone's live voicemail screen showed the transcript and she picked up about 6 s later (turn 4). No health details leaked. Signals: a machine-greeting caller turn followed by an agent question in right_party_check, about 30 s in the step versus a typical ~10 s, and an agent turn that addresses a greeting as a person."
+   }
+  ]
+ }
+}

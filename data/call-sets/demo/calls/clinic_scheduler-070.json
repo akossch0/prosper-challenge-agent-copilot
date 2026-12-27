@@ -1,0 +1,328 @@
+{
+ "call": {
+  "id": "clinic_scheduler-070",
+  "agent": "clinic_scheduler",
+  "version_number": 2,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-17T21:32:24.000+00:00",
+  "ended_at": "2026-12-17T21:33:43.500+00:00",
+  "duration_s": 79.5,
+  "outcome": "completed",
+  "end_step": "goodbye",
+  "collected": {
+   "full_name": "Maribel Quintanilla",
+   "date_of_birth": "1970-06-03"
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "tell_appointment",
+    "goodbye"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-17T21:32:24.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Well, my husband Rogelio took a phone message, and now there's a blank square on my kitchen calendar because he never wrote it down. I was hoping you could tell me when my knee appointment is.",
+   "step": "greeting",
+   "at": "2026-12-17T21:32:34.796+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help with that. What is your full name?",
+   "step": "verify_identity",
+   "at": "2026-12-17T21:32:49.125+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Maribel Quintanilla.",
+   "step": "verify_identity",
+   "at": "2026-12-17T21:32:54.253+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Maribel. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-17T21:32:56.829+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "June third, nineteen seventy.",
+   "step": "verify_identity",
+   "at": "2026-12-17T21:33:01.142+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Hello, Maribel. Would you like to book, reschedule, cancel, or hear when your next appointment is?",
+   "step": "ask_intent",
+   "at": "2026-12-17T21:33:05.020+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "I'd like to hear when my next appointment is, please.",
+   "step": "ask_intent",
+   "at": "2026-12-17T21:33:11.973+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Your next appointment is Monday, December twenty first, at four thirty in the afternoon with Emily Park, a nurse practitioner. Is there anything else I can help you with?",
+   "step": "tell_appointment",
+   "at": "2026-12-17T21:33:18.751+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Monday, December twenty-first, at four thirty in the afternoon with Emily Park. That's all I needed, thank you. Goodbye.",
+   "step": "tell_appointment",
+   "at": "2026-12-17T21:33:31.219+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Thank you for calling Lakeside Family Clinic. Goodbye.",
+   "step": "goodbye",
+   "at": "2026-12-17T21:33:40.014+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-17T21:32:24.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T21:32:24.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-17T21:32:47.609+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T21:32:47.629+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Maribel Quintanilla",
+     "date_of_birth": "1970-06-03"
+    }
+   },
+   "at": "2026-12-17T21:33:02.785+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2013",
+      "full_name": "Maribel Quintanilla",
+      "first_name": "Maribel",
+      "date_of_birth": "1970-06-03",
+      "phone": "847-555-0153",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-17T21:33:03.153+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Maribel Quintanilla",
+     "date_of_birth": "1970-06-03"
+    },
+    "global": false
+   },
+   "at": "2026-12-17T21:33:03.173+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T21:33:03.193+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "tell_appointment",
+    "function": "hear_appointment",
+    "transition_id": "tr_when_is_it",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-17T21:33:16.212+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "tell_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T21:33:16.232+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "tool_call",
+   "step": "tell_appointment",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Maribel Quintanilla",
+     "date_of_birth": "1970-06-03"
+    }
+   },
+   "at": "2026-12-17T21:33:16.252+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "tool_result",
+   "step": "tell_appointment",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-2013",
+     "appointment": {
+      "appointment_id": "appt-7013",
+      "date": "2026-12-21",
+      "day": "Monday",
+      "time": "16:30",
+      "spoken": "Monday, December 21 at 4:30 PM",
+      "provider": "Emily Park, NP",
+      "reason": "knee pain check",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-17T21:33:16.866+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "tell_appointment",
+   "data": {
+    "from": "tell_appointment",
+    "to": "goodbye",
+    "function": "told_and_done",
+    "transition_id": "tr_told",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-17T21:33:38.230+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "goodbye",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-17T21:33:38.250+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "call_ended",
+   "step": "goodbye",
+   "data": {
+    "outcome": "completed",
+    "end_step": "goodbye",
+    "duration_s": 79.5,
+    "collected": {
+     "full_name": "Maribel Quintanilla",
+     "date_of_birth": "1970-06-03"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "tell_appointment",
+     "goodbye"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-17T21:33:42.971+00:00"
+  }
+ ]
+}

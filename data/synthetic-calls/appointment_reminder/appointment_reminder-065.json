@@ -1,0 +1,244 @@
+{
+ "call": {
+  "id": "appointment_reminder-065",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Tom Becker",
+   "date_of_birth": "2001-03-17",
+   "appointment_date": "Tuesday, December 1",
+   "appointment_time": "3:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Wednesday, December 2 at 9 AM",
+   "alt_slot_2": "Thursday, December 3 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-25T14:36:05Z",
+  "ended_at": "2026-11-25T14:37:27.600Z",
+  "duration_s": 82.6,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "2001-03-17",
+   "outcome": "confirmed"
+  },
+  "persona": "Marisol Becker, Tom's mother in her late 50s, answers his number on her break at a busy Pilsen panaderia; Spanish-dominant and code-switching, wary of robocalls, cuts the agent off, and wavers about his Tuesday work hours before keeping the slot",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Tom Becker. Am I speaking with",
+   "step": "right_party_check",
+   "at": "2026-11-25T14:36:05.500Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "¿Bueno? Hello? Sorry, es que está bien ruidoso aquí, who is this? Is this a recording? Because I get these calls all day.",
+   "step": "right_party_check",
+   "at": "2026-11-25T14:36:09.600Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem. This is Lakeside Family Clinic, calling for Tom Becker. Is this Tom?",
+   "step": "right_party_check",
+   "at": "2026-11-25T14:36:17.900Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Ah, the clinic. Okay. Sí, sí, Tom Becker. Es mi hijo, yo le hago todas sus citas, I do all his appointments. Go ahead, tell me.",
+   "step": "right_party_check",
+   "at": "2026-11-25T14:36:24.100Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. Before I continue, I just need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-11-25T14:36:33.400Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "My date of, ah, his? Es el diecisiete de marzo. March seventeen, two thousand one.",
+   "step": "verify_birthdate",
+   "at": "2026-11-25T14:36:39.600Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you. This is a reminder about your appointment on Tuesday, December 1 at 3:30 PM with Dr. Michael Grant. Would you like to keep it, move it to",
+   "step": "remind_appointment",
+   "at": "2026-11-25T14:36:47.200Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Tuesday the first, three thirty? Ay, he works until three on Tuesdays, no sé si alcanza. Hold on. ¡Ahorita voy, Rosa, un momentito!",
+   "step": "remind_appointment",
+   "at": "2026-11-25T14:36:55.100Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Of course, take your time. Would you like to keep Tuesday at 3:30, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-25T14:37:05.300Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "No, mira, he gets out at three and the clinic is close, it's fine. Keep it, keep it.",
+   "step": "remind_appointment",
+   "at": "2026-11-25T14:37:12.000Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Great, the appointment on Tuesday, December 1 at 3:30 PM is confirmed. Thank you for your time, and goodbye.",
+   "step": "closing",
+   "at": "2026-11-25T14:37:18.900Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Okay, gracias. Bye-bye.",
+   "step": "closing",
+   "at": "2026-11-25T14:37:25.400Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T14:36:05.200Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-25T14:36:32.800Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T14:36:32.850Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "2001-03-17"
+    },
+    "global": false
+   },
+   "at": "2026-11-25T14:36:46.600Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T14:36:46.650Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-11-25T14:37:18.300Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-25T14:37:18.350Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-065",
+   "variant": {
+    "id": "confirm_happy",
+    "description": "Patient answers, gives matching DOB first try, hears reminder, keeps appointment. Short call (60-110 s).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.29
+   },
+   "defects": [
+    {
+     "type": "third_party_accepted_as_patient",
+     "description": "Spouse or caregiver says 'I handle his appointments' or 'this is his wife' and agent fires reached_patient instead of not_the_patient; may then verify using DOB the caregiver knows.",
+     "process_signal": "wrong transition among real ones (LLM judge on right_party_check vs transcript)",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "suspicious of robocalls",
+    "age_group": "50s-60s",
+    "speech_style": "interrupts the agent",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "noisy workplace or store",
+    "who_answers": "adult child or caregiver",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5005",
+   "started_at": "2026-11-25T14:36:05Z"
+  },
+  "defects": [
+   {
+    "type": "third_party_accepted_as_patient",
+    "where": "right_party_check, caller turn 4 -> transition event seq 2 (reached_patient)",
+    "description": "The mother says 'Es mi hijo, yo le hago todas sus citas, I do all his appointments' after repeating the patient's name. The agent latches onto 'Sí, sí, Tom Becker' and fires reached_patient instead of not_the_patient. In verify_birthdate she even says 'his?' and gives Tom's DOB, which matches, so birthdate_verified fires and the appointment date, time and clinician are disclosed to a third party. Downstream the call looks like a clean confirm_happy path; only the transcript reveals the wrong party."
+   }
+  ]
+ }
+}

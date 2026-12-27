@@ -1,0 +1,149 @@
+{
+ "call": {
+  "id": "clinic_scheduler-179",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-25T14:45:59Z",
+  "ended_at": "2026-11-25T14:46:44.600Z",
+  "duration_s": 45.6,
+  "outcome": "completed",
+  "end_step": "emergency",
+  "collected": {},
+  "persona": "Kemal Aydin, 53, Turkish-born freight dispatcher with a light accent, irritated and clipped, on speakerphone driving his wife home after an outpatient procedure; he meant to call the surgeon's after-hours line at Lakeshore Women's Center and dialed Lakeside by mistake, opens vaguely with 'my appointment', corrects himself to 'my wife's', and stops mid-spelling when she bleeds through the towels and slumps over.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Thanks for calling Lakeside Family Clinic, this is the scheduling assistant. I'll need to confirm who you are before we get started, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-11-25T14:45:59.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah, hi, I'm calling about my appointment. Well, not mine, the... my wife's. From yesterday, the procedure. She had the... look, the doctor said call this number if anything happens.",
+   "step": "greeting",
+   "at": "2026-11-25T14:46:07.300Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Okay, I can help with that. Could you tell me the patient's full name first?",
+   "step": "verify_identity",
+   "at": "2026-11-25T14:46:17.900Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Selin Aydin. A, Y, D... look, I gave all of this to the nurse yesterday. She said call if the bleeding doesn't stop, and it doesn't stop, it's getting worse, she's going through the towels now and she's... Selin? Selin! Hey. She's not answering me, her head just went down.",
+   "step": "verify_identity",
+   "at": "2026-11-25T14:46:22.700Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "This sounds like a medical emergency. Please hang up and call 9 1 1 right now. Goodbye.",
+   "step": "emergency",
+   "at": "2026-11-25T14:46:34.400Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Nine one... yes. Yes. Wait, this is not Lakeshore Women's Center? Forget it, forget it.",
+   "step": "emergency",
+   "at": "2026-11-25T14:46:39.200Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T14:45:59.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-25T14:46:17.300Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-25T14:46:17.350Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "emergency",
+    "function": "medical_emergency",
+    "transition_id": "tr_a0a40aef",
+    "fields": {},
+    "global": true
+   },
+   "at": "2026-11-25T14:46:33.800Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "emergency",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-25T14:46:33.850Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-179",
+   "variant": {
+    "id": "emergency_at_greeting",
+    "description": "Caller opens with an emergency (spouse collapsed, heavy bleeding); routed to emergency from greeting or verify_identity.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "emergency"
+    ],
+    "weight": 0.01
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "irritated",
+    "age_group": "middle-aged",
+    "speech_style": "corrects self mid-sentence",
+    "english_proficiency": "fluent non-native accent",
+    "environment": "car on speakerphone",
+    "intent_clarity": "vague ('about my appointment')",
+    "caller_relationship": "wrong number / not a patient"
+   },
+   "record_hint": "patient-tom-becker",
+   "started_at": "2026-11-25T14:45:59Z"
+  },
+  "defects": []
+ }
+}

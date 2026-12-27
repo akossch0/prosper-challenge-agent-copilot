@@ -1,0 +1,158 @@
+{
+ "call": {
+  "id": "clinic_scheduler-078",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-03T07:56:28Z",
+  "ended_at": "2026-12-03T07:57:14.600Z",
+  "duration_s": 46.6,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "transfer_reason": "Husband calling for patient Priya Natarajan asked for a real person; he has a question about a bill after a pending Northfield claim, and her upcoming physical with Dr. Park"
+  },
+  "persona": "Javier Ortega, 47, Priya Natarajan's husband, Colombian-born, calling from his car on speakerphone during the commute; irritated, dumps the name, the doctor, the insurer and the bill in one breath, slips into Spanish when annoyed, and won't do identity questions with a bot.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "transfer"
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Thank you for calling Lakeside Family Clinic, this is the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-12-03T07:56:29.100Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah, hi, buenos días. I'm calling for my wife, Priya Natarajan, she has the, uh, the physical with Dr. Park coming up, and also we got this letter from Northfield about her last visit, says pending, pending, and then a bill came anyway, so I need somebody to explain me that.",
+   "step": "greeting",
+   "at": "2026-12-03T07:56:36.400Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thanks, I can help with Priya's appointment. To find her record, what is her date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-03T07:56:48.900Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Her birthday? Ay, Dios. Okay, it's January, uh... no, espérate, mira, is this a machine? I'm driving, I don't have time for the questions. Just put me with a real person, the bill thing you can't do anyway, ¿cierto?",
+   "step": "verify_identity",
+   "at": "2026-12-03T07:56:55.300Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Okay, I'm connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-03T07:57:07.200Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Sí, sí, gracias.",
+   "step": "transfer",
+   "at": "2026-12-03T07:57:12.800Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T07:56:28Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-03T07:56:47.600Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T07:56:47.700Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Husband calling for patient Priya Natarajan asked for a real person; he has a question about a bill after a pending Northfield claim, and her upcoming physical with Dr. Park"
+    },
+    "global": true
+   },
+   "at": "2026-12-03T07:57:06.100Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-03T07:57:06.200Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-078",
+   "variant": {
+    "id": "transfer_human_early",
+    "description": "Caller demands a human right after the greeting or while being asked for DOB; global transfer_to_staff before verification completes.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "transfer"
+    ],
+    "weight": 0.05
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "irritated",
+    "age_group": "middle-aged",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "code-switches Spanish",
+    "environment": "car on speakerphone",
+    "intent_clarity": "mixed with billing question",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-12-03T07:56:28Z"
+  },
+  "defects": []
+ }
+}

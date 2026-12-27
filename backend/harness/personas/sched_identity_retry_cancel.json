@@ -1,0 +1,35 @@
+{
+  "id": "sched_identity_retry_cancel",
+  "agent": "clinic_scheduler",
+  "name": "Fumbles identity, then cancels",
+  "record_id": "patient-james-okafor",
+  "description": "Patient gets the date of birth wrong once, corrects it on the retry, then cancels the upcoming appointment.",
+  "brief": "You are {{record.fields.full_name}}, a patient of Lakeside Family Clinic, calling to cancel your upcoming appointment. Your real date of birth is {{record.fields.date_of_birth}}. The first time you are asked for your date of birth, you misspeak and say September thirteenth, nineteen seventy-five. If the assistant says it could not find you, apologize and give the correct date of birth, September thirtieth, nineteen seventy-five, and your full name again. When the assistant reads back your next appointment, confirm it is the one to cancel. If asked why, say your work schedule changed. When the assistant confirms the cancellation and says goodbye, say thanks and hang up.",
+  "max_turns": 14,
+  "expect": {
+    "path_includes": [
+      "verify_identity",
+      "ask_intent",
+      "find_existing_for_cancel",
+      "cancel_reason",
+      "confirm"
+    ],
+    "path_excludes": [
+      "transfer",
+      "book_reason",
+      "pick_slot"
+    ],
+    "fields": {
+      "full_name": "{{record.fields.full_name}}",
+      "date_of_birth": "{{record.fields.date_of_birth}}",
+      "current_appointment": "*",
+      "cancel_reason": "*"
+    },
+    "outcome": "completed",
+    "end_step": "confirm",
+    "side_effects": {
+      "appointment_cancelled": 1,
+      "appointment_booked": 0
+    }
+  }
+}

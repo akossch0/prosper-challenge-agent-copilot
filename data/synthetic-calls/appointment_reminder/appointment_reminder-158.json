@@ -1,0 +1,260 @@
+{
+ "call": {
+  "id": "appointment_reminder-158",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "appointment_date": "Monday, December 14",
+   "appointment_time": "2:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 15 at 9 AM",
+   "alt_slot_2": "Wednesday, December 16 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-07T16:30:52Z",
+  "ended_at": "2026-12-07T16:32:40.250Z",
+  "duration_s": 108.3,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1975-09-30",
+   "outcome": "confirmed"
+  },
+  "persona": "James Okafor, 51, Nigerian-born warehouse shift lead in Chicago, driving home on a patchy cell connection; his phone's call screener answers first and he picks up mid-screen; anxious that the clinic is calling about bad test results, limited English and asks for repeats, rambles about his knee, the stairs at work and his wife, unsure about his Monday shift until prompted, then keeps the appointment",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5002"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for James Okafor. Am I speaking with James?",
+   "step": "right_party_check",
+   "at": "2026-12-07T16:30:52.500Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, the person you're calling is using a call screening service and will get a copy of this conversation. Go ahead and say your name and why you're calling.",
+   "step": "right_party_check",
+   "at": "2026-12-07T16:30:58.000Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic, calling for James Okafor. Could we speak with him, please?",
+   "step": "right_party_check",
+   "at": "2026-12-07T16:31:06.400Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Hello? Hello, yes, sorry, sorry, I am here. This is, eh... the line is not good, I am driving, the signal is going. Who is calling?",
+   "step": "right_party_check",
+   "at": "2026-12-07T16:31:14.700Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "No problem. This is Lakeside Family Clinic. Am I speaking with James Okafor?",
+   "step": "right_party_check",
+   "at": "2026-12-07T16:31:23.700Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Yes, yes, James Okafor, it is me. The clinic? Is it my, eh, my test? Something is wrong?",
+   "step": "right_party_check",
+   "at": "2026-12-07T16:31:28.900Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, James. Before I go on, I need to confirm your date of birth. Could you tell me your date of birth, please?",
+   "step": "verify_birthdate",
+   "at": "2026-12-07T16:31:35.850Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Sorry, you are... you are cutting. My date of what?",
+   "step": "verify_birthdate",
+   "at": "2026-12-07T16:31:42.450Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Your date of birth, please. Your birthday.",
+   "step": "verify_birthdate",
+   "at": "2026-12-07T16:31:46.450Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Ah, birthday. September thirty... thirtieth. Nineteen seventy-five. Thirty September, seventy-five.",
+   "step": "verify_birthdate",
+   "at": "2026-12-07T16:31:50.350Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Thank you. I'm calling to remind you about your appointment on Monday, December 14 at 2:30 PM with Dr. Michael Grant. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-12-07T16:31:57.800Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Monday the fourteen, two-thirty. Ah, OK, so it is only the appointment, nothing is wrong. You know, the knee, every morning the stairs at work, I am thinking maybe it is something big, my wife says James, you worry too much. And Monday, eh, I don't know, maybe they put me on the late shift, I don't know yet.",
+   "step": "remind_appointment",
+   "at": "2026-12-07T16:32:07.200Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I understand. Would you like to keep Monday at 2:30, or would another time work better for you?",
+   "step": "remind_appointment",
+   "at": "2026-12-07T16:32:17.800Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Eh... no. No, I keep it. I will talk to my supervisor. Better I see the doctor, I don't want to wait more. Keep it.",
+   "step": "remind_appointment",
+   "at": "2026-12-07T16:32:24.100Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Great, you're all set for Monday, December 14 at 2:30 PM with Dr. Grant. Thank you for your time, James, and goodbye.",
+   "step": "closing",
+   "at": "2026-12-07T16:32:31.750Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "OK, thank you, thank you. Bye-bye.",
+   "step": "closing",
+   "at": "2026-12-07T16:32:37.850Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-07T16:30:52.300Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-07T16:31:34.900Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-07T16:31:34.950Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1975-09-30"
+    },
+    "global": false
+   },
+   "at": "2026-12-07T16:31:56.850Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-07T16:31:56.900Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-12-07T16:32:30.800Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-07T16:32:30.850Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-158",
+   "variant": {
+    "id": "confirm_happy",
+    "description": "Patient answers, gives matching DOB first try, hears reminder, keeps appointment. Short call (60-110 s).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.29
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "anxious about health",
+    "age_group": "50s-60s",
+    "speech_style": "rambling with tangents",
+    "english_proficiency": "limited, asks for repeats",
+    "environment": "poor cell signal",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-12-07T16:30:52Z"
+  },
+  "defects": []
+ }
+}

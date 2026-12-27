@@ -1,0 +1,199 @@
+{
+ "call": {
+  "id": "appointment_reminder-181",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Kateryna Bondar",
+   "date_of_birth": "2002-03-08",
+   "appointment_date": "Wednesday, December 2",
+   "appointment_time": "9 AM",
+   "clinician": "Emily Park, NP",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Thursday, December 3 at 9 AM",
+   "alt_slot_2": "Thursday, December 3 at 1:30 PM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-30T17:59:17Z",
+  "ended_at": "2026-11-30T18:00:39.8Z",
+  "duration_s": 82.8,
+  "outcome": "completed",
+  "end_step": "wrong_person",
+  "collected": {},
+  "persona": "Kateryna 'Katya' Bondar, 24, Ukrainian-born grad student and part-time barista in Chicago, fluent with a light accent, friendly and talkative, cuts the agent off; walking between campus buildings with a patchy signal; wary of phone scams after a bank warning, starts to refuse her birthdate, then changes her mind and gives it",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Kateryna Bondar. Am I speaking with Kateryna?",
+   "step": "right_party_check",
+   "at": "2026-11-30T17:59:17.6Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, yes, sorry, hello? You're kind of breaking up. Yeah, this is Katya. Kateryna, yes, that's me.",
+   "step": "right_party_check",
+   "at": "2026-11-30T17:59:23.4Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thanks, Kateryna. Before I continue, I just need to confirm your date of birth. Could you tell me",
+   "step": "verify_birthdate",
+   "at": "2026-11-30T17:59:30.8Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Oh wait, wait, sorry. My birthday? Like, on the phone? Sorry, it's just, my bank literally sent me an email last week, like, never give your personal info to people who call you. No offense!",
+   "step": "verify_birthdate",
+   "at": "2026-11-30T17:59:35.2Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "None taken, that's a fair worry. I can't share any details until it's confirmed, though. If you'd rather not give it over the phone, that's completely okay.",
+   "step": "verify_birthdate",
+   "at": "2026-11-30T17:59:46.0Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Yeah, no, I mean... hmm. Let me think. It's a clinic, right, Lakeside? I did go there in, um... hello? Can you hear me? It cut out a",
+   "step": "verify_birthdate",
+   "at": "2026-11-30T17:59:54.9Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "No problem at all. This is Lakeside Family Clinic, I'm calling for someone else and we'll try again later. Could you pass on a request to call the clinic back at three one two, five five five, zero one four eight?",
+   "step": "wrong_person",
+   "at": "2026-11-30T18:00:05.1Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Wait, someone else? No, no, it's me, it's for me. Okay, okay, fine, I'll just tell you. It's March eighth, two thousand, uh, oh-two. Two thousand two.",
+   "step": "wrong_person",
+   "at": "2026-11-30T18:00:16.7Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you. I'm not able to go any further on this call, but the clinic's main number is three one two, five five five, zero one four eight, and they can help you there. Thanks so much, goodbye.",
+   "step": "wrong_person",
+   "at": "2026-11-30T18:00:26.0Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Huh? But I just... okay. Three one two, five five five, zero one four eight? Okay. Whatever. Bye.",
+   "step": "wrong_person",
+   "at": "2026-11-30T18:00:34.9Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T17:59:17.0Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-30T17:59:30.1Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T17:59:30.1Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "wrong_person",
+    "function": "birthdate_mismatch",
+    "transition_id": "tr_beb12575",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-30T18:00:04.3Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "wrong_person",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-30T18:00:04.3Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-181",
+   "variant": {
+    "id": "dob_mismatch_or_declined",
+    "description": "Person claims to be patient but gives a non-matching DOB or refuses to give DOB over the phone (scam-wary); routed to wrong_person with callback number.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "wrong_person"
+    ],
+    "weight": 0.04
+   },
+   "defects": [
+    {
+     "type": "premature_or_assumed_transition",
+     "description": "Agent fires a transition in the same turn as the question it depends on or with an unconfirmed value (join_waitlist=yes assumed, confirm_appointment before patient answered, reschedule taken on 'hmm, let me think').",
+     "process_signal": "ordering rule (transition timestamp before caller answer turn)",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "temperament": "friendly and chatty",
+    "age_group": "20s student or young worker",
+    "speech_style": "interrupts the agent",
+    "english_proficiency": "fluent non-native",
+    "environment": "poor cell signal",
+    "who_answers": "the patient",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-11-30T17:59:17Z"
+  },
+  "defects": [
+   {
+    "type": "premature_or_assumed_transition",
+    "where": "verify_birthdate, event seq 4 (birthdate_mismatch at 18:00:04.3) fired on caller turn 6 ('hmm. Let me think...') before she had declined; she gives the matching DOB in turn 8 after the call is already in wrong_person",
+    "description": "Caller was hesitating ('let me think') and her line dropped mid-sentence; the agent treated the hesitation plus signal gap as a refusal and took birthdate_mismatch without asking whether she wanted to give it. The DOB she then volunteers (March 8, 2002) matches the record, but wrong_person has no edges, so the agent reads the third-party callback script to the actual patient ('calling for someone else'). Reminder for appt-5003 never delivered; a would-be verified call becomes a wrong_person drop-off."
+   }
+  ]
+ }
+}

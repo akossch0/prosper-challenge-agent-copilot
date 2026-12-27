@@ -1,0 +1,946 @@
+{
+ "call": {
+  "id": "clinic_scheduler-103",
+  "agent": "clinic_scheduler",
+  "version_number": 2,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-21T19:36:14.000+00:00",
+  "ended_at": "2026-12-21T19:39:13.400+00:00",
+  "duration_s": 179.4,
+  "outcome": "completed",
+  "end_step": "goodbye",
+  "collected": {
+   "full_name": "Anh Truong",
+   "date_of_birth": "1968-04-02",
+   "reason": "Routine physical",
+   "preferred_day": "any",
+   "slot": "Monday, December 28 at 8:30 AM"
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm",
+    "goodbye"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-7031",
+     "patient_id": "pat-2077",
+     "slot_id": "slot-2026-12-31-1000-chen",
+     "provider_id": "prov-chen",
+     "date": "2026-12-31",
+     "time": "10:00",
+     "reason": "Trouble following what people say when there is a lot of noise."
+    },
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-7032",
+     "patient_id": "pat-2086",
+     "slot_id": "slot-2026-12-28-0830-park",
+     "provider_id": "prov-park",
+     "date": "2026-12-28",
+     "time": "08:30",
+     "reason": "Routine physical"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-21T19:36:14.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, this is Walter Kuykendall. I’d like to have my hearing looked at; I had trouble following the talk at the last pancake breakfast with all the clatter.",
+   "step": "greeting",
+   "at": "2026-12-21T19:36:24.387+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you, Walter. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-21T19:36:35.921+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "March twenty-fourth, nineteen forty-eight.",
+   "step": "verify_identity",
+   "at": "2026-12-21T19:36:40.299+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Hello, Walter. Would you like to book a new appointment, reschedule or cancel one, or hear when your next appointment is?",
+   "step": "ask_intent",
+   "at": "2026-12-21T19:36:43.889+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "I’d like to book a new appointment, please.",
+   "step": "ask_intent",
+   "at": "2026-12-21T19:36:52.623+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Certainly, Walter. What would you like the visit to be for?",
+   "step": "book_reason",
+   "at": "2026-12-21T19:36:57.470+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "I’ve been having trouble following what people say when there’s a lot of noise, like at the pancake breakfast.",
+   "step": "book_reason",
+   "at": "2026-12-21T19:37:02.128+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Which day of the week suits you best, Walter?",
+   "step": "find_slots",
+   "at": "2026-12-21T19:37:10.742+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Thursday morning, if possible. Otherwise, another morning or later Thursday would be fine.",
+   "step": "find_slots",
+   "at": "2026-12-21T19:37:14.587+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "We have Thursday, December thirty-first at ten in the morning or one in the afternoon. Which would you prefer?",
+   "step": "pick_slot",
+   "at": "2026-12-21T19:37:21.793+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Ten in the morning would be lovely, thank you.",
+   "step": "pick_slot",
+   "at": "2026-12-21T19:37:29.706+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "You’re booked for Thursday, December thirty-first at ten in the morning, and a text confirmation will follow. Is there anything else I can help you with?",
+   "step": "confirm",
+   "at": "2026-12-21T19:37:34.595+00:00"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Yes, my neighbor Anh Truong, who drives me around, needs a routine physical too. Anh can come in whenever.",
+   "step": "confirm",
+   "at": "2026-12-21T19:37:44.980+00:00"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "What is Anh’s date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-21T19:37:53.464+00:00"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "April second, nineteen sixty-eight.",
+   "step": "verify_identity",
+   "at": "2026-12-21T19:37:56.370+00:00"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "For Anh, would you like to book a new appointment, reschedule or cancel one, or hear when the next appointment is?",
+   "step": "ask_intent",
+   "at": "2026-12-21T19:38:00.085+00:00"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "I’d like to book a new appointment for Anh, please.",
+   "step": "ask_intent",
+   "at": "2026-12-21T19:38:09.140+00:00"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "What is Anh’s visit for?",
+   "step": "book_reason",
+   "at": "2026-12-21T19:38:15.220+00:00"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Anh is due for a routine physical.",
+   "step": "book_reason",
+   "at": "2026-12-21T19:38:18.385+00:00"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Which day of the week suits Anh best?",
+   "step": "find_slots",
+   "at": "2026-12-21T19:38:22.664+00:00"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Anh can do whenever.",
+   "step": "find_slots",
+   "at": "2026-12-21T19:38:27.010+00:00"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "We have Monday, December twenty-eighth at eight thirty in the morning or one thirty in the afternoon. Which would Anh prefer?",
+   "step": "pick_slot",
+   "at": "2026-12-21T19:38:30.978+00:00"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "I’m not sure which Anh would prefer.",
+   "step": "pick_slot",
+   "at": "2026-12-21T19:38:39.542+00:00"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "Would you like to check with Anh before choosing a time?",
+   "step": "pick_slot",
+   "at": "2026-12-21T19:38:44.253+00:00"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "Anh can do whenever, so let’s take eight thirty in the morning.",
+   "step": "pick_slot",
+   "at": "2026-12-21T19:38:49.343+00:00"
+  },
+  {
+   "seq": 27,
+   "role": "agent",
+   "text": "Anh is booked for Monday, December twenty-eighth at eight thirty in the morning, and a text confirmation will follow. Is there anything else I can help with?",
+   "step": "confirm",
+   "at": "2026-12-21T19:38:55.825+00:00"
+  },
+  {
+   "seq": 28,
+   "role": "caller",
+   "text": "No, that’s everything. Thank you kindly.",
+   "step": "confirm",
+   "at": "2026-12-21T19:39:05.921+00:00"
+  },
+  {
+   "seq": 29,
+   "role": "agent",
+   "text": "Thank you for calling Lakeside Family Clinic. Goodbye, Walter.",
+   "step": "goodbye",
+   "at": "2026-12-21T19:39:09.622+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-21T19:36:14.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T19:36:14.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-21T19:36:34.817+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T19:36:34.837+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Walter Kuykendall",
+     "date_of_birth": "1948-03-24"
+    }
+   },
+   "at": "2026-12-21T19:36:42.035+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2077",
+      "full_name": "Walter Kuykendall",
+      "first_name": "Walter",
+      "date_of_birth": "1948-03-24",
+      "phone": "224-555-0180",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-21T19:36:42.646+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Walter Kuykendall",
+     "date_of_birth": "1948-03-24"
+    },
+    "global": false
+   },
+   "at": "2026-12-21T19:36:42.666+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T19:36:42.686+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-21T19:36:55.843+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T19:36:55.863+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "Trouble following what people say when there is a lot of noise."
+    },
+    "global": false
+   },
+   "at": "2026-12-21T19:37:09.287+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T19:37:09.307+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Thursday"
+    },
+    "global": false
+   },
+   "at": "2026-12-21T19:37:20.020+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T19:37:20.040+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Thursday",
+     "reason": "Trouble following what people say when there is a lot of noise."
+    }
+   },
+   "at": "2026-12-21T19:37:20.060+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-31-1000-chen",
+       "date": "2026-12-31",
+       "day": "Thursday",
+       "time": "10:00",
+       "spoken": "Thursday, December 31 at 10 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-31-1300-park",
+       "date": "2026-12-31",
+       "day": "Thursday",
+       "time": "13:00",
+       "spoken": "Thursday, December 31 at 1 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-31-1500-park",
+       "date": "2026-12-31",
+       "day": "Thursday",
+       "time": "15:00",
+       "spoken": "Thursday, December 31 at 3 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-31-1630-chen",
+       "date": "2026-12-31",
+       "day": "Thursday",
+       "time": "16:30",
+       "spoken": "Thursday, December 31 at 4:30 PM",
+       "provider": "Dr. Sarah Chen"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-21T19:37:20.730+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-2077",
+     "slot_id": "slot-2026-12-31-1000-chen",
+     "reason": "Trouble following what people say when there is a lot of noise."
+    }
+   },
+   "at": "2026-12-21T19:37:33.010+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-7031",
+      "date": "2026-12-31",
+      "day": "Thursday",
+      "time": "10:00",
+      "spoken": "Thursday, December 31 at 10 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "Trouble following what people say when there is a lot of noise.",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-21T19:37:33.631+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-7031",
+    "patient_id": "pat-2077",
+    "slot_id": "slot-2026-12-31-1000-chen",
+    "provider_id": "prov-chen",
+    "date": "2026-12-31",
+    "time": "10:00",
+    "reason": "Trouble following what people say when there is a lot of noise."
+   },
+   "at": "2026-12-21T19:37:33.651+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Thursday, December 31 at 10 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-21T19:37:33.671+00:00"
+  },
+  {
+   "seq": 21,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T19:37:33.691+00:00"
+  },
+  {
+   "seq": 22,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "verify_identity",
+    "function": "for_someone_else",
+    "transition_id": "tr_someone_else",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-21T19:37:52.006+00:00"
+  },
+  {
+   "seq": 23,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T19:37:52.026+00:00"
+  },
+  {
+   "seq": 24,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Anh Truong",
+     "date_of_birth": "1968-04-02"
+    }
+   },
+   "at": "2026-12-21T19:37:57.997+00:00"
+  },
+  {
+   "seq": 25,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2086",
+      "full_name": "Anh Truong",
+      "first_name": "Anh",
+      "date_of_birth": "1968-04-02",
+      "phone": "773-555-0165",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-21T19:37:58.423+00:00"
+  },
+  {
+   "seq": 26,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Anh Truong",
+     "date_of_birth": "1968-04-02"
+    },
+    "global": false
+   },
+   "at": "2026-12-21T19:37:58.443+00:00"
+  },
+  {
+   "seq": 27,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T19:37:58.463+00:00"
+  },
+  {
+   "seq": 28,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-21T19:38:13.405+00:00"
+  },
+  {
+   "seq": 29,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T19:38:13.425+00:00"
+  },
+  {
+   "seq": 30,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "Routine physical"
+    },
+    "global": false
+   },
+   "at": "2026-12-21T19:38:21.055+00:00"
+  },
+  {
+   "seq": 31,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T19:38:21.075+00:00"
+  },
+  {
+   "seq": 32,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "any"
+    },
+    "global": false
+   },
+   "at": "2026-12-21T19:38:28.666+00:00"
+  },
+  {
+   "seq": 33,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T19:38:28.686+00:00"
+  },
+  {
+   "seq": 34,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "any",
+     "reason": "Routine physical"
+    }
+   },
+   "at": "2026-12-21T19:38:28.706+00:00"
+  },
+  {
+   "seq": 35,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-28-0830-park",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "08:30",
+       "spoken": "Monday, December 28 at 8:30 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-28-1330-chen",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "13:30",
+       "spoken": "Monday, December 28 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-28-1400-grant",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "14:00",
+       "spoken": "Monday, December 28 at 2 PM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-29-0900-park",
+       "date": "2026-12-29",
+       "day": "Tuesday",
+       "time": "09:00",
+       "spoken": "Tuesday, December 29 at 9 AM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-21T19:38:29.314+00:00"
+  },
+  {
+   "seq": 36,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-2086",
+     "slot_id": "slot-2026-12-28-0830-park",
+     "reason": "Routine physical"
+    }
+   },
+   "at": "2026-12-21T19:38:53.821+00:00"
+  },
+  {
+   "seq": 37,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-7032",
+      "date": "2026-12-28",
+      "day": "Monday",
+      "time": "08:30",
+      "spoken": "Monday, December 28 at 8:30 AM",
+      "provider": "Emily Park, NP",
+      "reason": "Routine physical",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-21T19:38:54.246+00:00"
+  },
+  {
+   "seq": 38,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-7032",
+    "patient_id": "pat-2086",
+    "slot_id": "slot-2026-12-28-0830-park",
+    "provider_id": "prov-park",
+    "date": "2026-12-28",
+    "time": "08:30",
+    "reason": "Routine physical"
+   },
+   "at": "2026-12-21T19:38:54.266+00:00"
+  },
+  {
+   "seq": 39,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Monday, December 28 at 8:30 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-21T19:38:54.286+00:00"
+  },
+  {
+   "seq": 40,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T19:38:54.306+00:00"
+  },
+  {
+   "seq": 41,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "goodbye",
+    "function": "all_done",
+    "transition_id": "tr_all_done",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-21T19:39:08.331+00:00"
+  },
+  {
+   "seq": 42,
+   "type": "step_entered",
+   "step": "goodbye",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-21T19:39:08.351+00:00"
+  },
+  {
+   "seq": 43,
+   "type": "call_ended",
+   "step": "goodbye",
+   "data": {
+    "outcome": "completed",
+    "end_step": "goodbye",
+    "duration_s": 179.4,
+    "collected": {
+     "full_name": "Anh Truong",
+     "date_of_birth": "1968-04-02",
+     "reason": "Routine physical",
+     "preferred_day": "any",
+     "slot": "Monday, December 28 at 8:30 AM"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm",
+     "goodbye"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-21T19:39:12.939+00:00"
+  }
+ ]
+}

@@ -1,0 +1,270 @@
+{
+ "call": {
+  "id": "appointment_reminder-059",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Priya Natarajan",
+   "date_of_birth": "1992-01-05",
+   "appointment_date": "Friday, November 20",
+   "appointment_time": "9 AM",
+   "clinician": "Emily Park, NP",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Monday, November 23 at 9 AM",
+   "alt_slot_2": "Tuesday, November 24 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-18T12:34:12Z",
+  "ended_at": "2026-11-18T12:36:12Z",
+  "duration_s": 120.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1992-01-05",
+   "join_waitlist": "yes"
+  },
+  "persona": "Phone picked up by Karthik, 24, Priya's younger brother and grad student who lives with her family and helps with the kids; he hands it to Priya Natarajan, 34, grew up in Chennai, fluent but non-native English, rushing to get two small kids out the door at 6:30 AM with cartoons blaring; clipped but drifts into side stories about a job change, new insurance and a past surprise dental bill; starts to move the visit, cancels instead, refuses the waitlist and then takes it",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5003"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Priya Natarajan. Am I speaking with Priya?",
+   "step": "right_party_check",
+   "at": "2026-11-18T12:34:13Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Uh, no, this is her brother. Hang on. Akka! Phone! Some clinic. ... She's coming, one sec.",
+   "step": "right_party_check",
+   "at": "2026-11-18T12:34:19Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem, I'll hold.",
+   "step": "right_party_check",
+   "at": "2026-11-18T12:34:26Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Hello? Yes, this is Priya. Sorry, the kids have their cartoon going, it's very loud here. Who is this?",
+   "step": "right_party_check",
+   "at": "2026-11-18T12:34:38Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Hi Priya, thank you. This is Lakeside Family Clinic. Before I continue, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-11-18T12:34:45Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Fifth January, ninety two. Nineteen ninety two. Arjun, kanna, lower it please. Sorry. Yes, January fifth.",
+   "step": "verify_birthdate",
+   "at": "2026-11-18T12:34:53Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, that matches. I'm calling to remind you about your appointment on Friday, November 20 at 9 AM with Emily Park, NP. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-18T12:35:00Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Friday. Okay. Hmm, can we maybe move it to next week, I... actually no, wait. Long story, I don't have much time, I have to drop the kids. I'm changing my job, I start at the new place December first, and the insurance is all changing, they put me on some new plan, I don't even know if you people take it. HR said the card is coming but nothing yet. My husband says just go Friday on the old one, but last year with the dentist I got a surprise bill, four hundred dollars, so no. Just cancel it. I'll call when I have the card.",
+   "step": "remind_appointment",
+   "at": "2026-11-18T12:35:10Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Understood, we'll cancel the Friday appointment. Would you like to join our waitlist in case an earlier or different time opens up?",
+   "step": "ask_waitlist",
+   "at": "2026-11-18T12:35:32Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "No, no need, I'll just... actually wait. Waitlist means what, you call me if something opens?",
+   "step": "ask_waitlist",
+   "at": "2026-11-18T12:35:40Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Yes, if a time opens up, the clinic would reach out to you. Would you like to be on the waitlist?",
+   "step": "ask_waitlist",
+   "at": "2026-11-18T12:35:47Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Okay, yes, put me. By then maybe I have the card. Karthik, Meera's shoes, the pink ones. Sorry. Yes, waitlist.",
+   "step": "ask_waitlist",
+   "at": "2026-11-18T12:35:54Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "All set, your Friday appointment is cancelled and you're on the waitlist. Thank you for your time, Priya, and have a good morning. Goodbye.",
+   "step": "closing",
+   "at": "2026-11-18T12:36:02Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Okay, bye bye.",
+   "step": "closing",
+   "at": "2026-11-18T12:36:10Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-18T12:34:12Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-18T12:34:44Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-18T12:34:44Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1992-01-05"
+    },
+    "global": false
+   },
+   "at": "2026-11-18T12:34:59Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-18T12:34:59Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "ask_waitlist",
+    "function": "cancel_appointment",
+    "transition_id": "tr_c8c57fa2",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-18T12:35:31Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_waitlist",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-18T12:35:31Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_waitlist",
+   "data": {
+    "from": "ask_waitlist",
+    "to": "closing",
+    "function": "waitlist_answered",
+    "transition_id": "tr_fa7c7c98",
+    "fields": {
+     "join_waitlist": "yes"
+    },
+    "global": false
+   },
+   "at": "2026-11-18T12:36:01Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-18T12:36:01Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-059",
+   "variant": {
+    "id": "cancel_join_waitlist",
+    "description": "Patient cancels (feeling better, saw urgent care, insurance change) and accepts waitlist spot.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "ask_waitlist",
+     "closing"
+    ],
+    "weight": 0.03
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "busy and curt",
+    "age_group": "20s student or young worker",
+    "speech_style": "rambling with tangents",
+    "english_proficiency": "fluent non-native",
+    "environment": "kids or TV in background",
+    "who_answers": "adult child or caregiver",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-11-18T12:34:12Z"
+  },
+  "defects": []
+ }
+}

@@ -1,0 +1,292 @@
+{
+ "call": {
+  "id": "clinic_scheduler-016",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-23T16:48:20Z",
+  "ended_at": "2026-11-23T16:49:29.300Z",
+  "duration_s": 69.3,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "full_name": "Tom Becker",
+   "date_of_birth": "2001-03-17",
+   "transfer_reason": "Has a billing and insurance question: Bluecrest letter says his upcoming sports physical is not covered, and he disputes a 45 dollar copay balance from a previous visit."
+  },
+  "persona": "Tom Becker, 25, warehouse shift lead and young dad, bilingual Spanish-English, irritated and rushed with his two toddlers crying in the background; says it is 'about my appointment' but really wants to dispute a Bluecrest letter about his sports physical and a copay balance.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "verify_identity",
+    "ask_intent",
+    "transfer"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who I'm speaking with first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-11-23T16:48:20.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah, hi. It's about my appointment. Tom Becker, B, E, C, K, E, R, birthday diecisiete del tres, oh one. Sofía, ya, ya, dame un segundo, mija. Sorry. Can you just pull it up?",
+   "step": "greeting",
+   "at": "2026-11-23T16:48:28.400Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thanks, Tom. I wasn't able to find a match with those details. Could you give me your full name and date of birth again, spelled out if needed?",
+   "step": "verify_identity",
+   "at": "2026-11-23T16:48:41.300Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "What? You didn't find me? I've been going there since I was like twelve. Tom Becker. Becker with a K. And it's March, marzo, March seventeenth, two thousand one. Okay? Three, seventeen, oh one.",
+   "step": "verify_identity",
+   "at": "2026-11-23T16:48:49.800Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Got it, I found you, Tom. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-23T16:49:01.900Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "None of those, I mean, it's the one I already got, the physical, for the soccer league, next week with Doctor Grant. Bluecrest sent me a letter saying the sports physical isn't covered, and there's a forty five dollar copay from last time too, no sé, I thought it was free. Ay, Mateo, no. Who do I talk to about that?",
+   "step": "ask_intent",
+   "at": "2026-11-23T16:49:09.200Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "That's a question for our front desk, so I'm connecting you to them now. Goodbye, Tom.",
+   "step": "transfer",
+   "at": "2026-11-23T16:49:24.800Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-23T16:48:20Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-23T16:48:39.200Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-23T16:48:39.350Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "2001-17-03"
+    }
+   },
+   "at": "2026-11-23T16:48:40.100Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-11-23T16:48:40.700Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-23T16:48:40.900Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-23T16:48:41.050Z"
+  },
+  {
+   "seq": 8,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "2001-03-17"
+    }
+   },
+   "at": "2026-11-23T16:49:00.800Z"
+  },
+  {
+   "seq": 9,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1006",
+      "full_name": "Tom Becker",
+      "first_name": "Tom",
+      "date_of_birth": "2001-03-17",
+      "phone": "312-555-0166",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-11-23T16:49:01.300Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "2001-03-17"
+    },
+    "global": false
+   },
+   "at": "2026-11-23T16:49:01.700Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-23T16:49:01.800Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Has a billing and insurance question: Bluecrest letter says his upcoming sports physical is not covered, and he disputes a 45 dollar copay balance from a previous visit."
+    },
+    "global": true
+   },
+   "at": "2026-11-23T16:49:24.000Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-23T16:49:24.150Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-016",
+   "variant": {
+    "id": "transfer_billing_midflow",
+    "description": "Verified caller asks a billing or insurance question (copay, denied claim) at ask_intent or in book_reason; global transfer_to_staff.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "transfer"
+    ],
+    "weight": 0.06
+   },
+   "defects": [
+    {
+     "type": "tool_wrong_args",
+     "description": "Tool misuse: lookup_patient called with DOB not yet given or in wrong format (1988-12-04 for April 12), find_open_slots called in the same turn as the day question, or cancel_appointment with a guessed appointment_id.",
+     "process_signal": "ordering rule",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "irritated",
+    "age_group": "middle-aged",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "code-switches Spanish",
+    "environment": "crying kids in background",
+    "intent_clarity": "vague ('about my appointment')",
+    "caller_relationship": "the patient"
+   },
+   "record_hint": "appointment-appt-5005",
+   "started_at": "2026-11-23T16:48:20Z"
+  },
+  "defects": [
+   {
+    "type": "tool_wrong_args",
+    "where": "verify_identity, event 4 (first lookup_patient call), caused by caller turn 2; consequence events 5-7 and turns 3-4",
+    "description": "The caller gave his birthday Spanish-style, day before month ('diecisiete del tres, oh one' = 17 March 2001). The agent passed date_of_birth '2001-17-03', slotting the day into the month position, which is not a valid date, so the lookup returned found false. The agent then told a real patient it could not find him and spent a retry_verification loop (events 6-7) before the second lookup with the correct '2001-03-17' matched. This is a tool-argument error, not caller error: the caller's details were complete and correct the first time. Detectable as a retry loop whose first lookup used a malformed ISO date and whose second used the same name with a reordered date."
+   }
+  ]
+ }
+}

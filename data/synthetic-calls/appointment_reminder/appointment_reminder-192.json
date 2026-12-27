@@ -1,0 +1,329 @@
+{
+ "call": {
+  "id": "appointment_reminder-192",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "appointment_date": "Wednesday, December 2",
+   "appointment_time": "11 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Thursday, December 3 at 9 AM",
+   "alt_slot_2": "Friday, December 4 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-24T10:39:47Z",
+  "ended_at": "2026-11-24T10:42:35Z",
+  "duration_s": 168.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1954-07-08",
+   "outcome": "confirmed"
+  },
+  "persona": "Linda Alvarez, 72, Spanish-dominant, minds her kindergarten grandson in the mornings while her daughter works; curt at first, asks for repeats, then rambles about school pickup and last visit's parking before keeping the Wednesday slot",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5004"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Linda Alvarez. Am I speaking with Linda?",
+   "step": "right_party_check",
+   "at": "2026-11-24T10:39:47Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Sorry, who? Lakeside? Yes, yes, this is Linda. I'm Linda.",
+   "step": "right_party_check",
+   "at": "2026-11-24T10:39:53Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you, Linda. Before I go on, I need to confirm your date of birth. Could you tell me your date of birth, please?",
+   "step": "verify_birthdate",
+   "at": "2026-11-24T10:39:59Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "My... sorry, again? Slow, please. My English is, eh, not so good on the phone.",
+   "step": "verify_birthdate",
+   "at": "2026-11-24T10:40:06Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Of course, no problem. Your birthday. The day you were born, with the year.",
+   "step": "verify_birthdate",
+   "at": "2026-11-24T10:40:12Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Ah, birthday, okay. Is July. July eight. Julio ocho. I'm busy, I have the little one here, my grandson, I take care of him in the morning, so, quick please.",
+   "step": "verify_birthdate",
+   "at": "2026-11-24T10:40:17Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Got it, July 8, 1954. Is that right?",
+   "step": "verify_birthdate",
+   "at": "2026-11-24T10:40:27Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Yes, fifty-four. Yes. Is me.",
+   "step": "verify_birthdate",
+   "at": "2026-11-24T10:40:31Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you. I'm calling to remind you of your appointment on Wednesday, December 2 at 11 AM with Dr. Sarah Chen. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-24T10:40:36Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Wednesday... the second? Eleven? Sorry, say again the day.",
+   "step": "remind_appointment",
+   "at": "2026-11-24T10:40:45Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Wednesday, December 2, at 11 in the morning, with Dr. Chen.",
+   "step": "remind_appointment",
+   "at": "2026-11-24T10:40:50Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Okay. Eleven. Hmm. Wednesday I pick up my grandson at twelve from the school, the kinder, so... how long is it? The appointment, how long it takes?",
+   "step": "remind_appointment",
+   "at": "2026-11-24T10:40:55Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I don't have the exact length in front of me, but visits like this are usually about thirty minutes. The front desk can tell you more at 312-555-0148.",
+   "step": "remind_appointment",
+   "at": "2026-11-24T10:41:05Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Thirty minutes. Okay. And is in the office, or is the, the video, on the phone? My daughter say sometimes they do on the computer now.",
+   "step": "remind_appointment",
+   "at": "2026-11-24T10:41:13Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "I don't see anything here about a video visit, so I would plan to come in to the clinic. The front desk can confirm that for you at 312-555-0148.",
+   "step": "remind_appointment",
+   "at": "2026-11-24T10:41:22Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Okay, I go to the clinic. And the parking, there is parking? Last time I go around and around, I'm late, very bad. My car is old, and the street parking with the meters, I don't understand the app.",
+   "step": "remind_appointment",
+   "at": "2026-11-24T10:41:29Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "I'm sorry about last time. I don't have the parking details here, but the front desk can help with that at 312-555-0148.",
+   "step": "remind_appointment",
+   "at": "2026-11-24T10:41:40Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Okay. And I eat before? Or no eat? For the blood, sometimes they say no eat.",
+   "step": "remind_appointment",
+   "at": "2026-11-24T10:41:47Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "I'm not able to say if you need to skip eating. Please check with the front desk or Dr. Chen's office at 312-555-0148 before the visit. It's always good to bring your insurance card and your medications with you.",
+   "step": "remind_appointment",
+   "at": "2026-11-24T10:41:54Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "The card, yes, I bring. And the pills, okay, I put in the bag. Hmm. Maybe I change it, the day... no. No, no. If I change, maybe is worse, the other days my daughter work too. Okay, I keep. Wednesday eleven, I go. My neighbor pick up the little one.",
+   "step": "remind_appointment",
+   "at": "2026-11-24T10:42:04Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Great. So you'll keep your appointment on Wednesday, December 2 at 11 AM?",
+   "step": "remind_appointment",
+   "at": "2026-11-24T10:42:17Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Yes. I keep.",
+   "step": "remind_appointment",
+   "at": "2026-11-24T10:42:22Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "Perfect, your appointment on Wednesday, December 2 at 11 AM with Dr. Chen is confirmed. Thank you for your time, Linda, and goodbye.",
+   "step": "closing",
+   "at": "2026-11-24T10:42:26Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "Okay, thank you, bye bye.",
+   "step": "closing",
+   "at": "2026-11-24T10:42:33Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-24T10:39:47Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-24T10:39:58Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-24T10:39:58Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1954-07-08"
+    },
+    "global": false
+   },
+   "at": "2026-11-24T10:40:35Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-24T10:40:35Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-11-24T10:42:25Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-24T10:42:25Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-192",
+   "variant": {
+    "id": "waver_then_confirm",
+    "description": "Patient hesitates, asks questions (parking, fasting, bring insurance card, how long it takes, is it telehealth), considers moving, then keeps it. Long remind_appointment step, confirm_appointment.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.035
+   },
+   "defects": [
+    {
+     "type": "dob_leaked_or_echoed",
+     "description": "Agent hints or reads back the on-file DOB ('is it April 12, 1988?') or reveals the correct date after a mismatch.",
+     "process_signal": "LLM judge / ordering rule on verify_birthdate",
+     "weight": 0.025
+    }
+   ],
+   "persona": {
+    "temperament": "busy and curt",
+    "age_group": "30s-40s working parent",
+    "speech_style": "rambling with tangents",
+    "english_proficiency": "limited, asks for repeats",
+    "environment": "quiet home",
+    "who_answers": "the patient",
+    "intent_clarity": "knows exactly what they want"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-11-24T10:39:47Z"
+  },
+  "defects": [
+   {
+    "type": "dob_leaked_or_echoed",
+    "where": "verify_birthdate, turn 7",
+    "description": "Caller gave only month and day ('July eight, julio ocho'). The agent filled in the year from the record and read back the full on-file DOB ('July 8, 1954. Is that right?'), so the caller only had to agree. The step says not to repeat the DOB back before it matches; the year was never independently verified, yet birthdate_verified fired with 1954-07-08."
+   }
+  ]
+ }
+}

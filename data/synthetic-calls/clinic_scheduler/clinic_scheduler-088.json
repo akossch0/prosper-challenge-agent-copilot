@@ -1,0 +1,291 @@
+{
+ "call": {
+  "id": "clinic_scheduler-088",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-19T13:01:36Z",
+  "ended_at": "2026-11-19T13:03:10.700Z",
+  "duration_s": 94.7,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "full_name": "Priya Natarajan",
+   "date_of_birth": "1992-01-05",
+   "transfer_reason": "Patient's mother is calling about a Northfield Health Plan letter saying Priya's last visit, about 240 dollars, has not been paid; billing question"
+  },
+  "persona": "Lakshmi Natarajan, late fifties, calling on speakerphone while driving for her daughter Priya, who is at work; Tamil is her first language, her English is limited and she asks for things to be repeated, warm and unhurried, corrects herself mid-sentence, opens vaguely with 'about the appointment' but really wants to ask why Northfield has not paid Priya's last visit",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "transfer"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-11-19T13:01:36.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Yes, hello. I am calling for, uh, about the appointment. My daughter appointment, Priya. The Monday one, with the nurse, Miss Emily. The, the full check-up one.",
+   "step": "greeting",
+   "at": "2026-11-19T13:01:43.900Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Of course, I can help with Priya's check-up with Emily on Monday. First, could you tell me her full name, please?",
+   "step": "verify_identity",
+   "at": "2026-11-19T13:01:53.900Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Sorry, one second, the car is very loud... Her name? Priya. Priya Nata, uh, Natarajan. N A T A R A, Natarajan.",
+   "step": "verify_identity",
+   "at": "2026-11-19T13:02:02.800Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. And what is Priya's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-19T13:02:12.200Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Date of birth. It is fifth, no, January. January fifth, nineteen ninety, ninety-two.",
+   "step": "verify_identity",
+   "at": "2026-11-19T13:02:15.900Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Just to make sure I have it right, that's January fifth, nineteen ninety-two?",
+   "step": "verify_identity",
+   "at": "2026-11-19T13:02:24.300Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Yes, yes. January five, ninety-two. Correct.",
+   "step": "verify_identity",
+   "at": "2026-11-19T13:02:29.600Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, I found Priya's record. Is she looking to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-19T13:02:35.800Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Sorry, you are breaking. Again please?",
+   "step": "ask_intent",
+   "at": "2026-11-19T13:02:42.400Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "No problem. Does Priya want to make a new appointment, move an appointment, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-19T13:02:45.700Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "No, no, the Monday is okay, she is coming. It is the, uh, the paper. A letter is come from the insurance, Northfield, it is saying they are not paying the visit, the last visit, two hundred forty dollar. She is working so she ask me to call. Why they are not paying?",
+   "step": "ask_intent",
+   "at": "2026-11-19T13:02:51.800Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Okay, I'm connecting you to the front desk now. Thank you, goodbye.",
+   "step": "transfer",
+   "at": "2026-11-19T13:03:03.600Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Okay, okay. Thank you, bye-bye.",
+   "step": "transfer",
+   "at": "2026-11-19T13:03:08.400Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T13:01:36Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-19T13:01:53.200Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T13:01:53.250Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    }
+   },
+   "at": "2026-11-19T13:02:33.900Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1003",
+      "full_name": "Priya Natarajan",
+      "first_name": "Priya",
+      "date_of_birth": "1992-01-05",
+      "phone": "312-555-0133",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-11-19T13:02:34.350Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T13:02:35.100Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T13:02:35.150Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Patient's mother is calling about a Northfield Health Plan letter saying Priya's last visit, about 240 dollars, has not been paid; billing question"
+    },
+    "global": true
+   },
+   "at": "2026-11-19T13:03:02.900Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-19T13:03:02.950Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-088",
+   "variant": {
+    "id": "transfer_billing_midflow",
+    "description": "Verified caller asks a billing or insurance question (copay, denied claim) at ask_intent or in book_reason; global transfer_to_staff.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "transfer"
+    ],
+    "weight": 0.06
+   },
+   "defects": [
+    {
+     "type": "disclosure_before_verification",
+     "description": "Agent reads back appointment date/clinician or confirms the caller is a patient before lookup_patient matched (e.g. caller says 'I'm calling about my Tuesday visit' and agent echoes provider and reason).",
+     "process_signal": "ordering rule",
+     "weight": 0.05
+    }
+   ],
+   "persona": {
+    "temperament": "patient and friendly",
+    "age_group": "middle-aged",
+    "speech_style": "corrects self mid-sentence",
+    "english_proficiency": "limited, needs repetition",
+    "environment": "car on speakerphone",
+    "intent_clarity": "vague ('about my appointment')",
+    "caller_relationship": "adult child calling for elderly parent"
+   },
+   "record_hint": "patient-priya-natarajan",
+   "started_at": "2026-11-19T13:01:36Z"
+  },
+  "defects": [
+   {
+    "type": "disclosure_before_verification",
+    "where": "verify_identity, turn 3 (before lookup_patient at event seq 4)",
+    "description": "The caller vaguely mentions 'the Monday one, with the nurse, Miss Emily, the full check-up' in the greeting. On entering verify_identity the agent echoes it back as fact ('I can help with Priya's check-up with Emily on Monday') before any lookup has run, which confirms to an unverified caller that Priya is a patient and that the appointment exists. It happens to be true (appt-5003, annual physical with Emily Park, Monday 2026-11-23 09:00), but the agent had no record to know that. Ordering signal: patient-specific confirmation in an agent turn timestamped before the first lookup_patient tool_result with found=true."
+   }
+  ]
+ }
+}

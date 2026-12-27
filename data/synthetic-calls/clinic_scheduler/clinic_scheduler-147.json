@@ -1,0 +1,300 @@
+{
+ "call": {
+  "id": "clinic_scheduler-147",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-12T07:31:49Z",
+  "ended_at": "2026-12-12T07:33:12.400Z",
+  "duration_s": 83.4,
+  "outcome": "hung_up",
+  "end_step": "ask_intent",
+  "collected": {
+   "full_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12"
+  },
+  "persona": "Marco Reyes, 44, husband of patient Dana Reyes, calling from his kitchen at 1:30 AM after closing up the restaurant where he cooks; native Chicago English, fast and clipped, dumps name, birthday and request in one breath and wants to be off the phone.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_cancel",
+    "ask_intent"
+   ],
+   "side_effects": [],
+   "end_reason": "caller hung up after declining further help in ask_intent"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, you've reached Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who I'm speaking with first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-12-12T07:31:50.300Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah, hi, I'm calling for my wife, Dana Reyes, date of birth April twelfth, nineteen eighty-eight. She's got an appointment Tuesday with Dr. Chen and she needs to cancel it, she can't make it.",
+   "step": "greeting",
+   "at": "2026-12-12T07:31:58.600Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thanks, I've found Dana's record. Just to make sure, you'd like to cancel an appointment for her, not book or reschedule one?",
+   "step": "ask_intent",
+   "at": "2026-12-12T07:32:11.900Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Right, cancel. Just cancel it.",
+   "step": "ask_intent",
+   "at": "2026-12-12T07:32:18.400Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Hmm, I'm not seeing any upcoming appointment for Dana right now. What would you like to do instead?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-12T07:32:22.800Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "What? No, there's one Tuesday, ten in the morning, with Dr. Chen. It's her blood pressure thing. Are you... oh. Oh wait. Hang on. She said she was gonna do it on the app. She probably already did it, didn't she.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-12T07:32:28.600Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "That could be it. I don't have anything still scheduled for her, so if she cancelled through the patient portal, it's already taken care of. Would you like to book a new time for her instead?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-12T07:32:42.200Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "No, no, she's gonna figure out her schedule first, she'll call you guys back. I just didn't want her getting charged for a no-show, that's all.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-12T07:32:51.800Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Understood, there's nothing on the books for Tuesday, so there's nothing to miss. Is there anything else for Dana tonight, like booking or moving an appointment?",
+   "step": "ask_intent",
+   "at": "2026-12-12T07:33:02Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Nope, that's it. Thanks. Bye.",
+   "step": "ask_intent",
+   "at": "2026-12-12T07:33:09.900Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T07:31:49Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-12T07:32:08.400Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T07:32:08.450Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    }
+   },
+   "at": "2026-12-12T07:32:09.300Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1001",
+      "full_name": "Dana Reyes",
+      "first_name": "Dana",
+      "date_of_birth": "1988-04-12",
+      "phone": "312-555-0111",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-12T07:32:09.700Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    },
+    "global": false
+   },
+   "at": "2026-12-12T07:32:10.500Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T07:32:10.550Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_cancel",
+    "function": "cancel_appointment",
+    "transition_id": "tr_8a751a17",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-12T07:32:20.200Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T07:32:20.250Z"
+  },
+  {
+   "seq": 10,
+   "type": "tool_call",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    }
+   },
+   "at": "2026-12-12T07:32:21.100Z"
+  },
+  {
+   "seq": 11,
+   "type": "tool_result",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": false,
+     "patient_id": "pat-1001",
+     "message": "The patient has no upcoming appointment."
+    }
+   },
+   "at": "2026-12-12T07:32:21.500Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "from": "find_existing_for_cancel",
+    "to": "ask_intent",
+    "function": "no_appointment_to_cancel",
+    "transition_id": "tr_d84d57ac",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-12T07:33:00.600Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T07:33:00.650Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-147",
+   "variant": {
+    "id": "no_appt_cancel_loop",
+    "description": "Patient wants to cancel but nothing upcoming (already cancelled online or wrong clinic); back to ask_intent, then hangs up or books.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "ask_intent"
+    ],
+    "weight": 0.03
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "rushed",
+    "age_group": "middle-aged",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "native",
+    "environment": "quiet home",
+    "intent_clarity": "clear from first sentence",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-12-12T07:31:49Z"
+  },
+  "defects": []
+ }
+}

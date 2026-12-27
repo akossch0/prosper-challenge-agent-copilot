@@ -1,0 +1,522 @@
+{
+ "call": {
+  "id": "claim_status_caller-143",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Northfield Health Plan",
+   "patient_name": "Priya Natarajan",
+   "date_of_birth": "1992-01-05",
+   "member_id": "NFH550128846",
+   "claim_number": "NF2026-120377",
+   "date_of_service": "2026-11-03",
+   "billed_amount": "240.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-21T12:58:44.000Z",
+  "ended_at": "2026-11-21T13:03:45.050Z",
+  "duration_s": 301.1,
+  "outcome": "completed",
+  "end_step": "wrap_up",
+  "collected": {
+   "rep_name": "Kristine",
+   "claim_number_on_file": "NF2026-120377",
+   "status": "denied",
+   "denial_reason": "CO-16: claim lacks information needed for adjudication; itemized records requested by medical review on 2026-11-06 were not received within 10 days, auto-denied 2026-11-17",
+   "next_steps": "No corrected claim needed. Send a reconsideration (first level appeal) with the itemized records and visit notes, uploaded in the provider portal under the claim or faxed to the appeals unit with the claim number on the cover sheet. Deadline 2027-05-16, 180 days from the 2026-11-17 denial.",
+   "reference_number": "REF-120377-18"
+  },
+  "persona": "Northfield Health Plan provider services, offshore desk in Manila: Kristine, a warm, talkative claims specialist with years on the phones and a strong Filipino accent, who insists on the tax ID before settling for an NPI plus full member match, runs numbers together under her breath, and apologizes for a slow Saturday system while it loads.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, good morning. I'm calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-11-21T12:58:53.450Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yes, hello, good morning, thank you for calling Northfield Health Plan provider services, my name is Kristine, I will be the one assisting you today. Okay so before we start, sir, for the verification I will need the tax ID of the practice, please.",
+   "step": "introduce",
+   "at": "2026-11-21T12:59:04.150Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you, Kristine. I'm sorry, I don't have the tax ID on hand. I do have the billing NPI and the patient's full details, if those can be used to verify.",
+   "step": "introduce",
+   "at": "2026-11-21T12:59:13.050Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Ahh, okay. Normally we really require the tax ID, sir, but I can do the alternate verification. NPI plus all the member details, and everything has to match, okay? So the NPI was (mumbles) one-two-three-four, five-six-seven, eight-nine-three, correct?",
+   "step": "introduce",
+   "at": "2026-11-21T12:59:24.150Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Yes, that's correct. One, two, three, four, five, six, seven, eight, nine, three.",
+   "step": "introduce",
+   "at": "2026-11-21T12:59:30.250Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Okay, perfect, that's matching. Go ahead with the patient name, sir.",
+   "step": "introduce",
+   "at": "2026-11-21T12:59:34.350Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you. The patient's name is Priya Natarajan.",
+   "step": "identify_claim",
+   "at": "2026-11-21T12:59:39.150Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Priya... and the last name, can you spell it for me?",
+   "step": "identify_claim",
+   "at": "2026-11-21T12:59:42.850Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Sure. N, A, T, A, R, A, J, A, N.",
+   "step": "identify_claim",
+   "at": "2026-11-21T12:59:48.350Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "N-A-T-A-R-A-J-A-N, okay. Date of birth?",
+   "step": "identify_claim",
+   "at": "2026-11-21T12:59:52.650Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "January fifth, nineteen ninety-two.",
+   "step": "identify_claim",
+   "at": "2026-11-21T12:59:56.350Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Mm-hm, oh-one, oh-five, ninety-two. And the member ID?",
+   "step": "identify_claim",
+   "at": "2026-11-21T13:00:00.950Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "The member ID is N F H, five five zero, one two eight, eight four six.",
+   "step": "identify_claim",
+   "at": "2026-11-21T13:00:08.250Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "N-F-H, five-five-zero, one-two-eight, eight-four-six. Okay, give me one second, sir, our system is a bit slow today, it's still loading, even on a Saturday, can you believe.",
+   "step": "identify_claim",
+   "at": "2026-11-21T13:00:17.650Z"
+  },
+  {
+   "seq": 15,
+   "role": "caller",
+   "text": "Okay, here, the member is showing. Do you have the claim number?",
+   "step": "identify_claim",
+   "at": "2026-11-21T13:00:32.950Z"
+  },
+  {
+   "seq": 16,
+   "role": "agent",
+   "text": "Yes. The claim number is N F two zero two six, dash, one two zero, three seven seven.",
+   "step": "identify_claim",
+   "at": "2026-11-21T13:00:40.750Z"
+  },
+  {
+   "seq": 17,
+   "role": "caller",
+   "text": "One-two-zero, three-seven-seven. And date of service?",
+   "step": "identify_claim",
+   "at": "2026-11-21T13:00:44.550Z"
+  },
+  {
+   "seq": 18,
+   "role": "agent",
+   "text": "November third, twenty twenty-six.",
+   "step": "identify_claim",
+   "at": "2026-11-21T13:00:48.050Z"
+  },
+  {
+   "seq": 19,
+   "role": "caller",
+   "text": "(mumbles) Eleven, oh-three... okay, wait lang, it's searching... sorry about this, sir, it's been like this my whole shift.",
+   "step": "identify_claim",
+   "at": "2026-11-21T13:00:54.950Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Okay, I have it here. Claim N-F twenty-twenty-six, dash, one-two-oh-three-seven-seven, rendering is Emily Park, two hundred forty billed. That's the one?",
+   "step": "identify_claim",
+   "at": "2026-11-21T13:01:12.450Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Yes, that's the one. Just to confirm, you have claim N F two zero two six, dash, one two zero, three seven seven open now?",
+   "step": "identify_claim",
+   "at": "2026-11-21T13:01:20.350Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Yes, yes, I have it open, sir.",
+   "step": "identify_claim",
+   "at": "2026-11-21T13:01:22.950Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "Great, thank you. What's the current status of this claim? Is it paid, denied, or still pending?",
+   "step": "get_status",
+   "at": "2026-11-21T13:01:29.850Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "Okay so this one, sir, it went to medical review first, and then it was denied. Denied on November seventeen.",
+   "step": "get_status",
+   "at": "2026-11-21T13:01:36.650Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "Okay, thank you. What's the denial reason code, and what does it mean?",
+   "step": "denied_details",
+   "at": "2026-11-21T13:01:42.350Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "The code is (mumbles) C-O-sixteen.",
+   "step": "denied_details",
+   "at": "2026-11-21T13:01:45.250Z"
+  },
+  {
+   "seq": 27,
+   "role": "agent",
+   "text": "Sorry, was that C O one six, sixteen?",
+   "step": "denied_details",
+   "at": "2026-11-21T13:01:48.750Z"
+  },
+  {
+   "seq": 28,
+   "role": "caller",
+   "text": "Yes, yes, C-O one-six, sixteen. Claim lacks information needed for adjudication. So what happened, medical review sent a request for the itemized records to your office on November six, ten days to respond, and nothing came back.",
+   "step": "denied_details",
+   "at": "2026-11-21T13:01:59.450Z"
+  },
+  {
+   "seq": 29,
+   "role": "caller",
+   "text": "So then the system auto-denied it on the seventeenth. It's very common, sir, honestly, we see it every day.",
+   "step": "denied_details",
+   "at": "2026-11-21T13:02:05.450Z"
+  },
+  {
+   "seq": 30,
+   "role": "agent",
+   "text": "I see. So C O sixteen, missing information, because the itemized records weren't received. What's the next step for us? Would that be a corrected claim, a written appeal, or sending the records?",
+   "step": "denied_details",
+   "at": "2026-11-21T13:02:14.350Z"
+  },
+  {
+   "seq": 31,
+   "role": "caller",
+   "text": "So no need for corrected claim, sir, the claim itself is fine. You will just send the itemized records together with the visit notes as a reconsideration, that's the first level appeal. You can upload it in the provider portal under the claim, or fax to the appeals unit.",
+   "step": "denied_details",
+   "at": "2026-11-21T13:02:25.050Z"
+  },
+  {
+   "seq": 32,
+   "role": "caller",
+   "text": "Just put the claim number on the cover sheet so it gets attached.",
+   "step": "denied_details",
+   "at": "2026-11-21T13:02:28.350Z"
+  },
+  {
+   "seq": 33,
+   "role": "agent",
+   "text": "Got it. Since that's an appeal, what's the deadline to submit it?",
+   "step": "denied_details",
+   "at": "2026-11-21T13:02:32.850Z"
+  },
+  {
+   "seq": 34,
+   "role": "caller",
+   "text": "Let me check... one second, it's loading again.",
+   "step": "denied_details",
+   "at": "2026-11-21T13:02:35.950Z"
+  },
+  {
+   "seq": 35,
+   "role": "caller",
+   "text": "Okay. You have one hundred eighty days from the denial date, so that's until (mumbles) May sixteen, twenty-twenty-seven.",
+   "step": "denied_details",
+   "at": "2026-11-21T13:02:49.950Z"
+  },
+  {
+   "seq": 36,
+   "role": "agent",
+   "text": "Just to be sure, that's May sixteenth, twenty twenty-seven?",
+   "step": "denied_details",
+   "at": "2026-11-21T13:02:54.250Z"
+  },
+  {
+   "seq": 37,
+   "role": "caller",
+   "text": "Yes, May sixteen, twenty-twenty-seven, correct.",
+   "step": "denied_details",
+   "at": "2026-11-21T13:02:57.550Z"
+  },
+  {
+   "seq": 38,
+   "role": "agent",
+   "text": "Thank you, Kristine. Could I get a reference number for this call, please?",
+   "step": "get_reference",
+   "at": "2026-11-21T13:03:02.950Z"
+  },
+  {
+   "seq": 39,
+   "role": "caller",
+   "text": "Sure, sir. Reference number is R-E-F (mumbles) one-two-oh-three-seven-seven-eighteen.",
+   "step": "get_reference",
+   "at": "2026-11-21T13:03:08.950Z"
+  },
+  {
+   "seq": 40,
+   "role": "agent",
+   "text": "Sorry, I caught R E F, then one two zero three seven seven. Could you repeat the end, after that?",
+   "step": "get_reference",
+   "at": "2026-11-21T13:03:15.450Z"
+  },
+  {
+   "seq": 41,
+   "role": "caller",
+   "text": "Ah, sorry, sorry. After R-E-F there's a dash, and after the seven-seven another dash, then one-eight. Eighteen.",
+   "step": "get_reference",
+   "at": "2026-11-21T13:03:22.150Z"
+  },
+  {
+   "seq": 42,
+   "role": "agent",
+   "text": "Thank you. Let me read it back. R, E, F, dash, one, two, zero, three, seven, seven, dash, one, eight. Is that correct?",
+   "step": "get_reference",
+   "at": "2026-11-21T13:03:31.050Z"
+  },
+  {
+   "seq": 43,
+   "role": "caller",
+   "text": "Yes, that's correct, sir.",
+   "step": "get_reference",
+   "at": "2026-11-21T13:03:33.250Z"
+  },
+  {
+   "seq": 44,
+   "role": "agent",
+   "text": "Thank you so much for your help, Kristine. I have everything I need. Have a good day, goodbye.",
+   "step": "wrap_up",
+   "at": "2026-11-21T13:03:39.750Z"
+  },
+  {
+   "seq": 45,
+   "role": "caller",
+   "text": "You're welcome, sir, thank you for calling Northfield, have a nice weekend, bye-bye.",
+   "step": "wrap_up",
+   "at": "2026-11-21T13:03:44.250Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T12:58:44.050Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Kristine"
+    },
+    "global": false
+   },
+   "at": "2026-11-21T12:59:34.800Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T12:59:34.850Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "NF2026-120377"
+    },
+    "global": false
+   },
+   "at": "2026-11-21T13:01:23.400Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T13:01:23.450Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "denied_details",
+    "function": "status_denied",
+    "transition_id": "tr_aab30bf4",
+    "fields": {
+     "status": "denied"
+    },
+    "global": false
+   },
+   "at": "2026-11-21T13:01:37.100Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "denied_details",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T13:01:37.150Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "denied_details",
+   "data": {
+    "from": "denied_details",
+    "to": "get_reference",
+    "function": "denial_recorded",
+    "transition_id": "tr_6ef13c2d",
+    "fields": {
+     "denial_reason": "CO-16: claim lacks information needed for adjudication; itemized records requested by medical review on 2026-11-06 were not received within 10 days, auto-denied 2026-11-17",
+     "next_steps": "No corrected claim needed. Send a reconsideration (first level appeal) with the itemized records and visit notes, uploaded in the provider portal under the claim or faxed to the appeals unit with the claim number on the cover sheet. Deadline 2027-05-16, 180 days from the 2026-11-17 denial."
+    },
+    "global": false
+   },
+   "at": "2026-11-21T13:02:58.000Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "get_reference",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T13:02:58.050Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "get_reference",
+   "data": {
+    "from": "get_reference",
+    "to": "wrap_up",
+    "function": "reference_recorded",
+    "transition_id": "tr_5da5107e",
+    "fields": {
+     "reference_number": "REF-120377-18"
+    },
+    "global": false
+   },
+   "at": "2026-11-21T13:03:33.700Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "wrap_up",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-21T13:03:33.750Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-143",
+   "variant": {
+    "id": "happy_denied",
+    "description": "Claim denied (CO-197 or CO-16); agent gets reason code, meaning, next step and appeal deadline when appeal is mentioned, then reference.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "denied_details",
+     "get_reference",
+     "wrap_up"
+    ],
+    "weight": 0.17
+   },
+   "defects": [],
+   "persona": {
+    "rep_temperament": "friendly and chatty",
+    "rep_experience": "seasoned claims specialist",
+    "speech_style": "mumbles numbers",
+    "english_accent": "offshore call center, strong accent",
+    "line_quality": "clean",
+    "verification_strictness": "strict, demands tax ID",
+    "system_latency": "slow system with short holds"
+   },
+   "record_hint": "claim-nf2026-120377",
+   "started_at": "2026-11-21T12:58:44Z"
+  },
+  "defects": []
+ }
+}

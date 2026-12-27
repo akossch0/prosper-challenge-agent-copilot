@@ -1,0 +1,246 @@
+{
+ "call": {
+  "id": "appointment_reminder-017",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "appointment_date": "Thursday, December 10",
+   "appointment_time": "11 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Friday, December 11 at 9 AM",
+   "alt_slot_2": "Monday, December 14 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-02T16:26:48Z",
+  "ended_at": "2026-12-02T16:28:26Z",
+  "duration_s": 98.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1954-07-08",
+   "outcome": "confirmed"
+  },
+  "persona": "Linda Alvarez, 72, retired school secretary and caregiver for her husband, driving home from the pharmacy on car speakerphone; wary of robocalls and blunt about it, clear and direct, knows she is keeping her visit; road noise swallows part of her first DOB answer",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5004"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Linda Alvarez. Am I speaking with Linda?",
+   "step": "right_party_check",
+   "at": "2026-12-02T16:26:49Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Who's calling? You're breaking up a little, I'm in the car.",
+   "step": "right_party_check",
+   "at": "2026-12-02T16:26:56Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Sorry about that. This is Lakeside Family Clinic, and I'm calling for Linda Alvarez. Is this Linda?",
+   "step": "right_party_check",
+   "at": "2026-12-02T16:27:00Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "This is Linda. But I'll tell you right now, I get these calls all day, so if you're selling something I'm hanging up.",
+   "step": "right_party_check",
+   "at": "2026-12-02T16:27:06Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Linda, and I'm not selling anything. Before I go on, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-12-02T16:27:14Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Why do you need that? You called me.",
+   "step": "verify_birthdate",
+   "at": "2026-12-02T16:27:23Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "That's a fair question. It's just so I can be sure I'm talking to the right person before I share anything private. What is your date of birth?",
+   "step": "verify_birthdate",
+   "at": "2026-12-02T16:27:26Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Alright. It's July eighth, nineteen... hold on, this truck... four.",
+   "step": "verify_birthdate",
+   "at": "2026-12-02T16:27:35Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I'm sorry, the line cut out in the middle and I only caught part of that. Could you say the full date again, including the year?",
+   "step": "verify_birthdate",
+   "at": "2026-12-02T16:27:42Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Gosh. Okay. July. The eighth. Nineteen fifty-four. Seven, eight, fifty-four. Can you hear me now?",
+   "step": "verify_birthdate",
+   "at": "2026-12-02T16:27:50Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Yes, I can hear you now, thank you. I'm calling to remind you of your appointment on Thursday, December 10 at 11 AM with Dr. Sarah Chen. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-12-02T16:27:59Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Thursday the tenth at eleven. Yes, I've got that on the calendar. I'll be there.",
+   "step": "remind_appointment",
+   "at": "2026-12-02T16:28:10Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Great, you're all set for Thursday, December 10 at 11 AM with Dr. Chen. Thank you for your time, Linda, and drive safely. Goodbye.",
+   "step": "closing",
+   "at": "2026-12-02T16:28:16Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Okay. Bye now.",
+   "step": "closing",
+   "at": "2026-12-02T16:28:24Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T16:26:48Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-02T16:27:13Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T16:27:13Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1954-07-08"
+    },
+    "global": false
+   },
+   "at": "2026-12-02T16:27:58Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T16:27:58Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-12-02T16:28:15Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-02T16:28:15Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-017",
+   "variant": {
+    "id": "dob_retry_then_verified",
+    "description": "First DOB attempt garbled or partially given (month/day only, two-digit year, mishearing in noise); agent re-asks within verify_birthdate, then verified and confirmed. Shows in-step rework and longer time-in-step.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.04
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "suspicious of robocalls",
+    "age_group": "70s+ retiree",
+    "speech_style": "clear and direct",
+    "english_proficiency": "native",
+    "environment": "driving on speakerphone",
+    "who_answers": "adult child or caregiver",
+    "intent_clarity": "knows exactly what they want"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-12-02T16:26:48Z"
+  },
+  "defects": []
+ }
+}

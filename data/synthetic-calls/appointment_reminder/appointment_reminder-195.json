@@ -1,0 +1,298 @@
+{
+ "call": {
+  "id": "appointment_reminder-195",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "appointment_date": "Wednesday, December 9",
+   "appointment_time": "11 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Thursday, December 10 at 9 AM",
+   "alt_slot_2": "Friday, December 11 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-01T15:38:37Z",
+  "ended_at": "2026-12-01T15:40:45.900Z",
+  "duration_s": 128.9,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1954-07-08",
+   "new_slot": "Friday, December 11 at 9 AM"
+  },
+  "persona": "Linda Alvarez, 72, retired and fluent in English as a second language (Spanish first), worried about running out of her blood pressure pills; her roommate Gloria picks up at their quiet apartment and hands her the phone, she cuts the agent off often, first says she'll keep Wednesday then remembers an eye appointment, and flips from Thursday to Friday so Gloria can drive her.",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5004"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Linda Alvarez. Am I speaking with Linda?",
+   "step": "right_party_check",
+   "at": "2026-12-01T15:38:38.000Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "No, no, this is Gloria, I live with her. Hold on, she's right here. Linda! Linda, es para ti, it's the clinic. Un momentito, okay?",
+   "step": "right_party_check",
+   "at": "2026-12-01T15:38:44.300Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Of course, thank you. I'll wait.",
+   "step": "right_party_check",
+   "at": "2026-12-01T15:38:53.100Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Hello? Yes, this is Linda, Linda Alvarez. Is something wrong? Did the doctor find something in my",
+   "step": "right_party_check",
+   "at": "2026-12-01T15:39:05.800Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Linda. I'll explain in just a moment. Before I continue, I need to confirm your date of birth. Could you",
+   "step": "verify_birthdate",
+   "at": "2026-12-01T15:39:09.400Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "July eight. Nineteen fifty-four. The eighth of July.",
+   "step": "verify_birthdate",
+   "at": "2026-12-01T15:39:14.200Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you. I'm calling to remind you about your appointment on Wednesday, December 9 at 11 AM with Dr. Sarah Chen. Would you like to keep it, move it to",
+   "step": "remind_appointment",
+   "at": "2026-12-01T15:39:19.500Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Ah, yes, yes, with Dr. Chen. I keep it, I have to go, I think I have only like ten days left of my pressure pills, so I need to go.",
+   "step": "remind_appointment",
+   "at": "2026-12-01T15:39:26.900Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Okay. So you'd like to keep Wednesday, December 9 at 11 AM, is that right?",
+   "step": "remind_appointment",
+   "at": "2026-12-01T15:39:35.600Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Wednesday... wait. Wednesday? No, no, no. Wednesday morning I have the eye doctor, the one with the drops, and then I can't see nothing, Gloria has to take me. I can't do both. I have to move it. But not too late, eh? Because of the pills.",
+   "step": "remind_appointment",
+   "at": "2026-12-01T15:39:40.700Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I understand. I have two other times. Thursday, December 10 at 9 AM, or Friday, December 11 at 9 AM. Which one",
+   "step": "offer_slots",
+   "at": "2026-12-01T15:39:51.800Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Sorry, sorry, say again? The first one was Thursday?",
+   "step": "offer_slots",
+   "at": "2026-12-01T15:39:58.600Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Yes. The first is Thursday, December 10 at 9 AM, and the second is Friday, December 11 at 9 AM. Which do you prefer?",
+   "step": "offer_slots",
+   "at": "2026-12-01T15:40:04.100Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Thursday. Thursday the tenth, nine o'clock. Hmm, but nine is early, the bus at that hour... Gloria, el viernes, ¿puedes? ... She can Friday. Okay, no, Friday is better. Friday the eleventh, she drives me.",
+   "step": "offer_slots",
+   "at": "2026-12-01T15:40:12.500Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Just to be sure, that's Friday, December 11 at 9 AM?",
+   "step": "offer_slots",
+   "at": "2026-12-01T15:40:22.400Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Yes, Friday at nine. Friday. And my pills, they will be okay until then? I don't want to run out.",
+   "step": "offer_slots",
+   "at": "2026-12-01T15:40:26.600Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "For any questions about your medication, please call the clinic at 312-555-0148. Your appointment is now moved to Friday, December 11 at 9 AM with Dr. Chen. Thank you for your time, Linda, goodbye.",
+   "step": "closing",
+   "at": "2026-12-01T15:40:33.800Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Okay, okay. Friday at nine. Thank you, mija. Bye-bye.",
+   "step": "closing",
+   "at": "2026-12-01T15:40:41.900Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-01T15:38:37.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-01T15:39:08.900Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-01T15:39:09.000Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1954-07-08"
+    },
+    "global": false
+   },
+   "at": "2026-12-01T15:39:18.900Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-01T15:39:19.000Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "offer_slots",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_1a8aa3fc",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-01T15:39:51.200Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "offer_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-01T15:39:51.300Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "offer_slots",
+   "data": {
+    "from": "offer_slots",
+    "to": "closing",
+    "function": "slot_chosen",
+    "transition_id": "tr_c996eb95",
+    "fields": {
+     "new_slot": "Friday, December 11 at 9 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-01T15:40:33.300Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-01T15:40:33.400Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-195",
+   "variant": {
+    "id": "reschedule_slot_chosen",
+    "description": "Patient wants to move it, picks alt_slot_1 or alt_slot_2 (sometimes after asking agent to repeat both). New slot captured in slot_chosen.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "offer_slots",
+     "closing"
+    ],
+    "weight": 0.1
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "anxious about health",
+    "age_group": "70s+ retiree",
+    "speech_style": "interrupts the agent",
+    "english_proficiency": "fluent non-native",
+    "environment": "quiet home",
+    "who_answers": "roommate or wrong number",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-12-01T15:38:37Z"
+  },
+  "defects": []
+ }
+}

@@ -1,0 +1,731 @@
+{
+ "call": {
+  "id": "clinic_scheduler-190",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-12T09:26:08.000Z",
+  "ended_at": "2026-12-12T09:29:01.120Z",
+  "duration_s": 173.12,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "reason": "right wrist pain",
+   "preferred_day": "Wednesday",
+   "slot": "Tuesday, December 22 at 1:30 PM"
+  },
+  "persona": "Dana Reyes, 38, born in Ponce, Puerto Rico, fluent English with a Puerto Rican accent; calls around 3:30 AM Chicago time on her break from the overnight shift at a commercial bakery with mixers running behind her; chatty, wanders into family backstory, but says up front she needs an appointment for her wrist.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1001",
+     "slot_id": "slot-2026-12-22-1330-chen",
+     "provider_id": "prov-chen",
+     "date": "2026-12-22",
+     "time": "13:30",
+     "reason": "right wrist pain"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, and then you can tell me what you need.",
+   "step": "greeting",
+   "at": "2026-12-12T09:26:16.100Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, yes, good morning, well, it's still night for me, ha. I need to make an appointment for my wrist, my right wrist, it's been bothering me for like two weeks now.",
+   "step": "greeting",
+   "at": "2026-12-12T09:26:26.400Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help with that. First, could I have your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-12-12T09:26:31.150Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Sorry, one second, the mixer is, hold on. Okay. Dana Reyes. R, E, Y, E, S.",
+   "step": "verify_identity",
+   "at": "2026-12-12T09:26:38.650Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Dana. And what's your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-12T09:26:42.350Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "April twelve, nineteen eighty-eight.",
+   "step": "verify_identity",
+   "at": "2026-12-12T09:26:45.750Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thanks, Dana, I found your record. You mentioned your wrist, so would you like to book a new appointment for that?",
+   "step": "ask_intent",
+   "at": "2026-12-12T09:26:53.900Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Yes, a new one. Yes please.",
+   "step": "ask_intent",
+   "at": "2026-12-12T09:26:56.400Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Okay. In a few words, how would you describe what the visit is for?",
+   "step": "book_reason",
+   "at": "2026-12-12T09:27:01.050Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "So it's the right wrist, it hurts, mostly in the morning when I start. I work at a bakery, overnight, so I'm kneading, lifting the trays, all night, you know? And my mother, she had the same thing back home in Ponce and she just ignored it, so my sister says Dana, go see somebody.",
+   "step": "book_reason",
+   "at": "2026-12-12T09:27:17.650Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "That makes sense. I'll put it down as right wrist pain.",
+   "step": "book_reason",
+   "at": "2026-12-12T09:27:21.750Z"
+  },
+  {
+   "seq": 12,
+   "role": "agent",
+   "text": "Which day of the week works best for you?",
+   "step": "find_slots",
+   "at": "2026-12-12T09:27:25.100Z"
+  },
+  {
+   "seq": 13,
+   "role": "caller",
+   "text": "Um, Wednesday. Wednesday is my day off, so Wednesday is good.",
+   "step": "find_slots",
+   "at": "2026-12-12T09:27:30.300Z"
+  },
+  {
+   "seq": 14,
+   "role": "agent",
+   "text": "On Wednesday, December 16, I have 9 AM with Emily Park, NP, or 10 AM with Dr. Sarah Chen. Which would you like?",
+   "step": "pick_slot",
+   "at": "2026-12-12T09:27:39.550Z"
+  },
+  {
+   "seq": 15,
+   "role": "caller",
+   "text": "Ay, no, nine in the morning? I get off at seven, I go home, I sleep. If I come at nine I'm a zombie, I don't even remember what the doctor tells me. Is there something more in the afternoon? Like two, three o'clock?",
+   "step": "pick_slot",
+   "at": "2026-12-12T09:27:51.450Z"
+  },
+  {
+   "seq": 16,
+   "role": "agent",
+   "text": "Sure, let me look for afternoon times for you.",
+   "step": "pick_slot",
+   "at": "2026-12-12T09:27:54.850Z"
+  },
+  {
+   "seq": 17,
+   "role": "caller",
+   "text": "Oh, wait, and not this Wednesday, I just remembered, I'm driving my mother to O'Hare, she flies home for Christmas. Friday, Friday I'm off too this week.",
+   "step": "pick_slot",
+   "at": "2026-12-12T09:28:02.850Z"
+  },
+  {
+   "seq": 18,
+   "role": "agent",
+   "text": "On Friday, December 18, I have 1:30 PM with Dr. Michael Grant, or 3:30 PM with Dr. Sarah Chen. Would either of those work?",
+   "step": "pick_slot",
+   "at": "2026-12-12T09:28:12.150Z"
+  },
+  {
+   "seq": 19,
+   "role": "caller",
+   "text": "Friday the eighteenth. Oh no, wait, that's my son's Christmas concert at school, the eighteenth, he plays the trumpet, I promised him I'm not missing it this year. Last year I was working. Ay. What about the week after, like the Tuesday?",
+   "step": "pick_slot",
+   "at": "2026-12-12T09:28:25.050Z"
+  },
+  {
+   "seq": 20,
+   "role": "agent",
+   "text": "No problem, I'll check Tuesday, December 22.",
+   "step": "pick_slot",
+   "at": "2026-12-12T09:28:28.450Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "On Tuesday, December 22, I have 1:30 PM with Dr. Sarah Chen, or 2:30 PM with Dr. Michael Grant. Which would you prefer?",
+   "step": "pick_slot",
+   "at": "2026-12-12T09:28:37.350Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "One thirty with Dr. Chen, perfect, she's the one I see for my pressure. Yes, that one.",
+   "step": "pick_slot",
+   "at": "2026-12-12T09:28:43.550Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "You're all set, Dana: you're booked with Dr. Sarah Chen on Tuesday, December 22 at 1:30 PM for your wrist. You'll get a text confirmation shortly. Thanks for calling Lakeside Family Clinic, goodbye!",
+   "step": "confirm",
+   "at": "2026-12-12T09:28:54.420Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "Okay, the twenty-second, one thirty. Thank you so much, mija, have a good night, well, morning. Bye!",
+   "step": "confirm",
+   "at": "2026-12-12T09:29:00.220Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T09:26:08.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-12T09:26:26.800Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T09:26:26.850Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    }
+   },
+   "at": "2026-12-12T09:26:46.650Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1001",
+      "full_name": "Dana Reyes",
+      "first_name": "Dana",
+      "date_of_birth": "1988-04-12",
+      "phone": "312-555-0111",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-12T09:26:47.250Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    },
+    "global": false
+   },
+   "at": "2026-12-12T09:26:47.650Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T09:26:47.700Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-12T09:26:56.800Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T09:26:56.850Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "right wrist pain"
+    },
+    "global": false
+   },
+   "at": "2026-12-12T09:27:22.050Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T09:27:22.100Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Wednesday",
+     "reason": "right wrist pain"
+    }
+   },
+   "at": "2026-12-12T09:27:31.100Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-16-0900-park",
+       "date": "2026-12-16",
+       "day": "Wednesday",
+       "time": "09:00",
+       "spoken": "Wednesday, December 16 at 9 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-16-1000-chen",
+       "date": "2026-12-16",
+       "day": "Wednesday",
+       "time": "10:00",
+       "spoken": "Wednesday, December 16 at 10 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-16-1330-park",
+       "date": "2026-12-16",
+       "day": "Wednesday",
+       "time": "13:30",
+       "spoken": "Wednesday, December 16 at 1:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-16-1430-chen",
+       "date": "2026-12-16",
+       "day": "Wednesday",
+       "time": "14:30",
+       "spoken": "Wednesday, December 16 at 2:30 PM",
+       "provider": "Dr. Sarah Chen"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-12T09:27:31.600Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Wednesday"
+    },
+    "global": false
+   },
+   "at": "2026-12-12T09:27:32.000Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T09:27:32.050Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Wednesday",
+     "reason": "right wrist pain"
+    }
+   },
+   "at": "2026-12-12T09:27:55.250Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-16-0900-park",
+       "date": "2026-12-16",
+       "day": "Wednesday",
+       "time": "09:00",
+       "spoken": "Wednesday, December 16 at 9 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-16-1000-chen",
+       "date": "2026-12-16",
+       "day": "Wednesday",
+       "time": "10:00",
+       "spoken": "Wednesday, December 16 at 10 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-16-1330-park",
+       "date": "2026-12-16",
+       "day": "Wednesday",
+       "time": "13:30",
+       "spoken": "Wednesday, December 16 at 1:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-16-1430-chen",
+       "date": "2026-12-16",
+       "day": "Wednesday",
+       "time": "14:30",
+       "spoken": "Wednesday, December 16 at 2:30 PM",
+       "provider": "Dr. Sarah Chen"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-12T09:27:55.750Z"
+  },
+  {
+   "seq": 18,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Friday",
+     "reason": "right wrist pain"
+    }
+   },
+   "at": "2026-12-12T09:28:03.850Z"
+  },
+  {
+   "seq": 19,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-18-1000-park",
+       "date": "2026-12-18",
+       "day": "Friday",
+       "time": "10:00",
+       "spoken": "Friday, December 18 at 10 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-18-1100-chen",
+       "date": "2026-12-18",
+       "day": "Friday",
+       "time": "11:00",
+       "spoken": "Friday, December 18 at 11 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-18-1330-grant",
+       "date": "2026-12-18",
+       "day": "Friday",
+       "time": "13:30",
+       "spoken": "Friday, December 18 at 1:30 PM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-18-1530-chen",
+       "date": "2026-12-18",
+       "day": "Friday",
+       "time": "15:30",
+       "spoken": "Friday, December 18 at 3:30 PM",
+       "provider": "Dr. Sarah Chen"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-12T09:28:04.350Z"
+  },
+  {
+   "seq": 20,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "2026-12-22",
+     "reason": "right wrist pain"
+    }
+   },
+   "at": "2026-12-12T09:28:29.050Z"
+  },
+  {
+   "seq": 21,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-22-0900-chen",
+       "date": "2026-12-22",
+       "day": "Tuesday",
+       "time": "09:00",
+       "spoken": "Tuesday, December 22 at 9 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-22-1000-grant",
+       "date": "2026-12-22",
+       "day": "Tuesday",
+       "time": "10:00",
+       "spoken": "Tuesday, December 22 at 10 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-22-1330-chen",
+       "date": "2026-12-22",
+       "day": "Tuesday",
+       "time": "13:30",
+       "spoken": "Tuesday, December 22 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-22-1430-grant",
+       "date": "2026-12-22",
+       "day": "Tuesday",
+       "time": "14:30",
+       "spoken": "Tuesday, December 22 at 2:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-12T09:28:29.550Z"
+  },
+  {
+   "seq": 22,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1001",
+     "slot_id": "slot-2026-12-22-1330-chen",
+     "reason": "right wrist pain"
+    }
+   },
+   "at": "2026-12-12T09:28:44.450Z"
+  },
+  {
+   "seq": 23,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-12-22",
+      "day": "Tuesday",
+      "time": "13:30",
+      "spoken": "Tuesday, December 22 at 1:30 PM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "right wrist pain",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-12T09:28:45.150Z"
+  },
+  {
+   "seq": 24,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1001",
+    "slot_id": "slot-2026-12-22-1330-chen",
+    "provider_id": "prov-chen",
+    "date": "2026-12-22",
+    "time": "13:30",
+    "reason": "right wrist pain"
+   },
+   "at": "2026-12-12T09:28:45.170Z"
+  },
+  {
+   "seq": 25,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Tuesday, December 22 at 1:30 PM"
+    },
+    "global": false
+   },
+   "at": "2026-12-12T09:28:45.570Z"
+  },
+  {
+   "seq": 26,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-12T09:28:45.620Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-190",
+   "variant": {
+    "id": "pick_slot_research",
+    "description": "Patient rejects both offered slots, agent searches again within pick_slot (repeat find_open_slots), eventually books. Long time-in-step.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.07
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "chatty",
+    "age_group": "middle-aged",
+    "speech_style": "rambling with backstory",
+    "english_proficiency": "fluent non-native accent",
+    "environment": "busy workplace",
+    "intent_clarity": "clear from first sentence",
+    "caller_relationship": "the patient"
+   },
+   "record_hint": "patient-dana-reyes",
+   "started_at": "2026-12-12T09:26:08Z"
+  },
+  "defects": []
+ }
+}

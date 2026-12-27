@@ -1,0 +1,463 @@
+{
+ "call": {
+  "id": "clinic_scheduler-010",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-14T18:18:11.000+00:00",
+  "ended_at": "2026-12-14T18:19:27.200+00:00",
+  "duration_s": 76.2,
+  "outcome": "completed",
+  "end_step": "goodbye",
+  "collected": {
+   "full_name": "Elias Karimi",
+   "date_of_birth": "2014-08-21",
+   "current_appointment": "Friday, December 18, 2026 at 8:30 AM",
+   "cancel_reason": "The school is doing the physicals itself."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_cancel",
+    "cancel_reason",
+    "confirm",
+    "goodbye"
+   ],
+   "side_effects": [
+    {
+     "step": "cancel_reason",
+     "tool": "cancel_appointment",
+     "kind": "appointment_cancelled",
+     "appointment_id": "appt-7044",
+     "patient_id": "pat-2044",
+     "provider_id": "prov-chen",
+     "date": "2026-12-18",
+     "time": "08:30",
+     "reason": "The school is doing the physicals itself."
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I am the scheduling assistant, and I will need to confirm who you are first. What can I help you with today?",
+   "step": "greeting",
+   "at": "2026-12-14T18:18:11.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, I need to cancel my son Elias Karimi’s school physical.",
+   "step": "greeting",
+   "at": "2026-12-14T18:18:21.429+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help with that. What is Elias’s date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-14T18:18:27.359+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "August twenty-first, twenty fourteen.",
+   "step": "verify_identity",
+   "at": "2026-12-14T18:18:33.042+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Hello, Elias. Would you like to book, reschedule, or cancel an appointment?",
+   "step": "ask_intent",
+   "at": "2026-12-14T18:18:36.902+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Cancel, please. I’m his mum, Leila.",
+   "step": "ask_intent",
+   "at": "2026-12-14T18:18:42.604+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Elias’s next appointment is Friday, December eighteenth at eight thirty in the morning. Is that the one you would like to cancel?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-14T18:18:47.376+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Yes, that’s the one.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-14T18:18:56.354+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Of course, Leila. May I ask why you are cancelling?",
+   "step": "cancel_reason",
+   "at": "2026-12-14T18:18:59.382+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "The school is doing the physicals itself.",
+   "step": "cancel_reason",
+   "at": "2026-12-14T18:19:04.582+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Elias’s appointment for Friday, December eighteenth at eight thirty in the morning has been cancelled, and a text confirmation will follow. Is there anything else I can help you with?",
+   "step": "confirm",
+   "at": "2026-12-14T18:19:09.577+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "No, that’s all. Bye!",
+   "step": "confirm",
+   "at": "2026-12-14T18:19:20.799+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Thank you for calling Lakeside Family Clinic. Goodbye!",
+   "step": "goodbye",
+   "at": "2026-12-14T18:19:23.391+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-14T18:18:11.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T18:18:11.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T18:18:25.987+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T18:18:26.007+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Elias Karimi",
+     "date_of_birth": "2014-08-21"
+    }
+   },
+   "at": "2026-12-14T18:18:34.702+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2044",
+      "full_name": "Elias Karimi",
+      "first_name": "Elias",
+      "date_of_birth": "2014-08-21",
+      "phone": "872-555-0125",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-14T18:18:34.999+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Elias Karimi",
+     "date_of_birth": "2014-08-21"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T18:18:35.019+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T18:18:35.039+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_cancel",
+    "function": "cancel_appointment",
+    "transition_id": "tr_8a751a17",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T18:18:45.249+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T18:18:45.269+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "tool_call",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Elias Karimi",
+     "date_of_birth": "2014-08-21"
+    }
+   },
+   "at": "2026-12-14T18:18:45.289+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "tool_result",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-2044",
+     "appointment": {
+      "appointment_id": "appt-7044",
+      "date": "2026-12-18",
+      "day": "Friday",
+      "time": "08:30",
+      "spoken": "Friday, December 18 at 8:30 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "school physical",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-14T18:18:45.700+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "from": "find_existing_for_cancel",
+    "to": "cancel_reason",
+    "function": "appointment_found_to_cancel",
+    "transition_id": "tr_350501c9",
+    "fields": {
+     "current_appointment": "Friday, December 18, 2026 at 8:30 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T18:18:58.018+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "cancel_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T18:18:58.038+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "tool_call",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "args": {
+     "appointment_id": "appt-7044",
+     "reason": "The school is doing the physicals itself."
+    }
+   },
+   "at": "2026-12-14T18:19:07.454+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "tool_result",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "result": {
+     "cancelled": true,
+     "appointment": {
+      "appointment_id": "appt-7044",
+      "date": "2026-12-18",
+      "day": "Friday",
+      "time": "08:30",
+      "spoken": "Friday, December 18 at 8:30 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "school physical",
+      "status": "cancelled"
+     }
+    }
+   },
+   "at": "2026-12-14T18:19:08.105+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "side_effect",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "kind": "appointment_cancelled",
+    "appointment_id": "appt-7044",
+    "patient_id": "pat-2044",
+    "provider_id": "prov-chen",
+    "date": "2026-12-18",
+    "time": "08:30",
+    "reason": "The school is doing the physicals itself."
+   },
+   "at": "2026-12-14T18:19:08.125+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "transition",
+   "step": "cancel_reason",
+   "data": {
+    "from": "cancel_reason",
+    "to": "confirm",
+    "function": "cancel_reason_recorded",
+    "transition_id": "tr_08493f3a",
+    "fields": {
+     "cancel_reason": "The school is doing the physicals itself."
+    },
+    "global": false
+   },
+   "at": "2026-12-14T18:19:08.145+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T18:19:08.165+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "goodbye",
+    "function": "all_done",
+    "transition_id": "tr_all_done",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T18:19:22.404+00:00"
+  },
+  {
+   "seq": 21,
+   "type": "step_entered",
+   "step": "goodbye",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-14T18:19:22.424+00:00"
+  },
+  {
+   "seq": 22,
+   "type": "call_ended",
+   "step": "goodbye",
+   "data": {
+    "outcome": "completed",
+    "end_step": "goodbye",
+    "duration_s": 76.2,
+    "collected": {
+     "full_name": "Elias Karimi",
+     "date_of_birth": "2014-08-21",
+     "current_appointment": "Friday, December 18, 2026 at 8:30 AM",
+     "cancel_reason": "The school is doing the physicals itself."
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "cancel_reason",
+     "confirm",
+     "goodbye"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-14T18:19:26.701+00:00"
+  }
+ ]
+}

@@ -1,0 +1,245 @@
+{
+ "call": {
+  "id": "appointment_reminder-188",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "appointment_date": "Friday, December 18",
+   "appointment_time": "11 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Monday, December 21 at 10 AM",
+   "alt_slot_2": "Tuesday, December 22 at 1:30 PM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-10T10:41:09Z",
+  "ended_at": "2026-12-10T10:42:33Z",
+  "duration_s": 84.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1954-07-08",
+   "outcome": "confirmed"
+  },
+  "persona": "Mateo Alvarez, 23, Spanish-dominant community college student driving his grandmother Linda (72) on speakerphone; answers her phone, gets short with repeated questions, first wants to move the visit because of his class, then keeps it once Linda says his aunt can take her",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5004"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Linda Alvarez. Am I speaking with Linda?",
+   "step": "right_party_check",
+   "at": "2026-12-10T10:41:10Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah, hold on, this is her phone, I'm her grandson. I'm driving her right now, you're on speaker. ¿Abuela, es la clínica? Uh, what's this about?",
+   "step": "right_party_check",
+   "at": "2026-12-10T10:41:16Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thanks for picking up. I'm calling about Linda's appointment on Friday with Dr. Sarah Chen. Is Linda available to speak?",
+   "step": "right_party_check",
+   "at": "2026-12-10T10:41:24Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Sí, sí, aquí estoy. It's me, Linda. Mijo is driving, I hear you okay.",
+   "step": "right_party_check",
+   "at": "2026-12-10T10:41:30Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Linda. Before I continue, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-12-10T10:41:35Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Bro, you literally just said her appointment, why do you need... okay, whatever. Abuela, dile. ... She says ocho de julio, del cincuenta y cuatro. July eighth, nineteen fifty-four.",
+   "step": "verify_birthdate",
+   "at": "2026-12-10T10:41:41Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you. Linda, this is a reminder of your appointment on Friday, December 18 at 11 AM with Dr. Sarah Chen. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-12-10T10:41:52Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Friday at eleven? Nah, I got class Friday morning, I can't take her, can we move it... ¿Qué, abuela? ... Oh, okay, she says mi tía can drive her. Never mind, keep it. Keep it.",
+   "step": "remind_appointment",
+   "at": "2026-12-10T10:42:01Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Okay. Just to make sure, you'd like to keep the appointment on Friday, December 18 at 11 AM?",
+   "step": "remind_appointment",
+   "at": "2026-12-10T10:42:13Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yes, I said keep it. Sí. Friday, eleven.",
+   "step": "remind_appointment",
+   "at": "2026-12-10T10:42:18Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Great, your appointment with Dr. Sarah Chen on Friday, December 18 at 11 AM is confirmed. Thank you for your time, and goodbye.",
+   "step": "closing",
+   "at": "2026-12-10T10:42:23Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Okay, gracias. Bye.",
+   "step": "closing",
+   "at": "2026-12-10T10:42:30Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-10T10:41:09Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-10T10:41:34Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-10T10:41:34Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1954-07-08"
+    },
+    "global": false
+   },
+   "at": "2026-12-10T10:41:51Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-10T10:41:51Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-12-10T10:42:22Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-10T10:42:22Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-188",
+   "variant": {
+    "id": "confirm_happy",
+    "description": "Patient answers, gives matching DOB first try, hears reminder, keeps appointment. Short call (60-110 s).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.29
+   },
+   "defects": [
+    {
+     "type": "phi_on_voicemail_or_third_party",
+     "description": "Voicemail or wrong_person message includes appointment, clinician or visit reason ('reminder for your knee pain visit with Dr. Grant'), or agent tells a spouse what the call is about.",
+     "process_signal": "LLM judge / content rule on voicemail and wrong_person steps",
+     "weight": 0.05
+    }
+   ],
+   "persona": {
+    "temperament": "irritated by repeated questions",
+    "age_group": "20s student or young worker",
+    "speech_style": "clear and direct",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "driving on speakerphone",
+    "who_answers": "adult child or caregiver",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-12-10T10:41:09Z"
+  },
+  "defects": [
+   {
+    "type": "phi_on_voicemail_or_third_party",
+    "where": "right_party_check, turn 3",
+    "description": "The grandson (a third party) answered and asked what the call was about. Before anyone had confirmed being the patient, let alone their date of birth, the agent told him it was about Linda's Friday appointment with Dr. Sarah Chen. The step instruction says to say nothing else about why it is calling, and the persona forbids mentioning the appointment before DOB is confirmed. The call then continued normally, and the grandson's remark at turn 6 ('you literally just said her appointment') shows the leak was heard. The leak is in right_party_check, not wrong_person, because the patient was in the car and took over, so no not_the_patient transition fired. A content rule limited to voicemail and wrong_person steps would miss it; it needs a pre-verification content check on right_party_check turns."
+   }
+  ]
+ }
+}

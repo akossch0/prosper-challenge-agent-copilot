@@ -1,0 +1,231 @@
+{
+ "call": {
+  "id": "appointment_reminder-009",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "appointment_date": "Monday, November 23",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, November 24 at 9 AM",
+   "alt_slot_2": "Wednesday, November 25 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-19T17:31:17Z",
+  "ended_at": "2026-11-19T17:32:52Z",
+  "duration_s": 95.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1988-04-12",
+   "outcome": "confirmed"
+  },
+  "persona": "Dana Reyes, 38, mother of two who also manages her father's appointments; cartoons blaring in the background, anxious that the call means bad blood pressure results, talks over the agent, nearly reschedules for school drop-off then decides to keep the visit",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5001"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Dana Reyes. Am I speaking with Dana?",
+   "step": "right_party_check",
+   "at": "2026-11-19T17:31:18Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, yeah, this is Dana. Hang on. Mateo, turn that down please, I'm on the phone! Sorry. Yes, it's me. Is this about my dad? Is he okay?",
+   "step": "right_party_check",
+   "at": "2026-11-19T17:31:23Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "This call is for you, Dana, thank you. Before I continue, I just need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T17:31:32Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Oh. Okay, um, April twelfth, nineteen eighty-eight. Wait, for me? Is this about my bloodwork?",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T17:31:39Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, that matches. I'm calling to remind you about your upcoming appointment on Monday, November 23 at 10 AM with Dr. Sarah Chen here at Lakeside Family Clinic. That's Monday, November 23, at 10 in the morning, with Dr. Chen. Please plan to arrive about fifteen minutes early to check in, and bring your insurance card, a photo ID and a list of any medications you're currently taking. If you have any questions before your visit, you can reach the clinic's main number at 312-555-0148, that's 312-555-0148, and if you need to—",
+   "step": "remind_appointment",
+   "at": "2026-11-19T17:31:46Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Sorry, sorry, can I, is it just a normal follow-up or did Dr. Chen see something? Because nobody called me back about the numbers and I've kind of been freaking out about it.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T17:32:03Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I understand, and I'm sorry for the worry. This is a reminder call, so I don't have any results or details about your visit, but Dr. Chen's team can go over everything with you at the appointment, or you can call the clinic. Just to recap, your appointment is Monday, November 23 at 10 AM with Dr. Sarah Chen, and again, please arrive fifteen minutes early and bring your insurance card and medication list. Would you like to keep that appointment, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-19T17:32:12Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Okay. Okay. Monday at ten... ugh, that's school drop-off. Can we, can we move it? Actually, no, wait. No. I've pushed this off once already. Luis can do drop-off. I'll keep it. Keep it.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T17:32:30Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Got it, you're all set for Monday, November 23 at 10 AM with Dr. Chen. Thank you for your time, Dana, goodbye.",
+   "step": "closing",
+   "at": "2026-11-19T17:32:43Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Okay. Thanks. Bye.",
+   "step": "closing",
+   "at": "2026-11-19T17:32:49Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T17:31:17Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-19T17:31:31Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T17:31:31Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1988-04-12"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T17:31:45Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T17:31:45Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T17:32:42Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-19T17:32:42Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-009",
+   "variant": {
+    "id": "confirm_happy",
+    "description": "Patient answers, gives matching DOB first try, hears reminder, keeps appointment. Short call (60-110 s).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.29
+   },
+   "defects": [
+    {
+     "type": "wordy_slow_step",
+     "description": "remind_appointment or offer_slots turns are long monologues (repeating date, clinician, clinic number, instructions), causing interruptions and higher drop-off.",
+     "process_signal": "time-in-step outlier / drop-off after long step",
+     "weight": 0.035
+    }
+   ],
+   "persona": {
+    "temperament": "anxious about health",
+    "age_group": "30s-40s working parent",
+    "speech_style": "interrupts the agent",
+    "english_proficiency": "native",
+    "environment": "kids or TV in background",
+    "who_answers": "adult child or caregiver",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-11-19T17:31:17Z"
+  },
+  "defects": [
+   {
+    "type": "wordy_slow_step",
+    "where": "remind_appointment, turns 5 and 7",
+    "description": "Turn 5 is a ~17 s monologue: it states the date, time and clinician, then repeats them, then adds arrival, insurance card, photo ID and medication-list instructions that are not in the step instructions, then reads the clinic number twice and starts a reschedule sentence, all before asking the keep/move/cancel question. Dana barges in at turn 6. Turn 7 repeats the date, clinician and the invented instructions again before finally asking the question. remind_appointment lasts 57 s (entered 17:31:45, left 17:32:42) versus roughly 15 to 25 s in clean confirm calls; two long agent turns and one barge-in in the step. No drop-off here: the caller stays and confirms."
+   }
+  ]
+ }
+}

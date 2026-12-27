@@ -1,0 +1,591 @@
+{
+ "call": {
+  "id": "clinic_scheduler-019",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-09T22:07:24Z",
+  "ended_at": "2026-12-09T22:09:21.210Z",
+  "duration_s": 117.2,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "reason": "ears feel plugged up, hearing worse",
+   "preferred_day": "Monday",
+   "slot": "Monday, December 14 at 1:30 PM with Emily Park, NP"
+  },
+  "persona": "Linda Alvarez, 72, works the afternoon counter at her son's bakery in Chicago; hard of hearing, warm and talkative, calls everyone honey, piles name, birthday and backstory into one breath over a running mixer.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1005",
+     "slot_id": "slot-2026-12-14-1330-park",
+     "provider_id": "prov-park",
+     "date": "2026-12-14",
+     "time": "13:30",
+     "reason": "ears feel plugged up, hearing worse"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thank you for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-12-09T22:07:25.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Oh hi, yes, hello. I'm calling about my appointment, honey, I'm a patient there, I see Dr. Chen, and I wanted to, um. Hold on. Marco, the rye goes on the bottom shelf, the bottom! Sorry, sweetheart, it's a madhouse here this afternoon.",
+   "step": "greeting",
+   "at": "2026-12-09T22:07:40.200Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem at all. Could I have your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-12-09T22:07:43.250Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "What's that? Oh, my name. Linda, uh, Alvarado. And my birthday is July eighth, nineteen fifty-four, you'll want that too, right? Everybody always wants the birthday.",
+   "step": "verify_identity",
+   "at": "2026-12-09T22:07:53.450Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "I'm sorry, I couldn't find a match with those details. Could you tell me your full name and date of birth again, and spell your last name for me?",
+   "step": "verify_identity",
+   "at": "2026-12-09T22:07:56.600Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "You couldn't find me? I've been coming there almost twenty years! Okay, okay. Linda, L I N D A. Alvarez, A L V A R E Z, Z like zebra. July eighth, nineteen fifty-four. Seven, eight, fifty-four.",
+   "step": "verify_identity",
+   "at": "2026-12-09T22:08:08.850Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, Linda, I found you. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-09T22:08:12.600Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Well, I've got the one next week with Dr. Chen for my pills, the review, and I'm keeping that one, don't touch that. But it's my ears, honey, I can't hear a thing, you can probably tell. So I need something else, a new one I guess, sooner if you can.",
+   "step": "ask_intent",
+   "at": "2026-12-09T22:08:25Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Got it, a new appointment. What is the visit for, in a few words?",
+   "step": "book_reason",
+   "at": "2026-12-09T22:08:27.950Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Sorry, dear, say that again? The mixer's going right behind me.",
+   "step": "book_reason",
+   "at": "2026-12-09T22:08:33.650Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Of course. What would you like the new visit to be for?",
+   "step": "book_reason",
+   "at": "2026-12-09T22:08:36.050Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "My ears. They feel all plugged up, both of them, and it's gotten worse this week. I think it's the wax again, I had that once before.",
+   "step": "book_reason",
+   "at": "2026-12-09T22:08:44.850Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Thank you. Which day of the week works best for you?",
+   "step": "find_slots",
+   "at": "2026-12-09T22:08:48.100Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Mondays. I'm off Mondays, the bakery's closed Mondays. And not too early if you have it, I take the bus and the number twenty-two is never on time.",
+   "step": "find_slots",
+   "at": "2026-12-09T22:08:57.500Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "I have Monday, December 14 at 9 AM with Emily Park, our nurse practitioner, or the same Monday at 1:30 PM, also with Emily Park. Which would you like?",
+   "step": "pick_slot",
+   "at": "2026-12-09T22:09:01.450Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Nine's too early with that bus. One thirty? Did you say one thirty? Yeah, one thirty, that's good. Is she nice, the Park lady?",
+   "step": "pick_slot",
+   "at": "2026-12-09T22:09:10.650Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "You're booked for Monday, December 14 at 1:30 PM with Emily Park, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-12-09T22:09:14.710Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "One thirty Monday, okay, I'll write it on the calendar. Thank you, sweetheart, bye bye now.",
+   "step": "confirm",
+   "at": "2026-12-09T22:09:20.210Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-09T22:07:24Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-09T22:07:41.100Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-09T22:07:41.150Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Linda Alvarado",
+     "date_of_birth": "1954-07-08"
+    }
+   },
+   "at": "2026-12-09T22:07:54.550Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-12-09T22:07:55Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-09T22:07:55.600Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-09T22:07:55.650Z"
+  },
+  {
+   "seq": 8,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    }
+   },
+   "at": "2026-12-09T22:08:09.850Z"
+  },
+  {
+   "seq": 9,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1005",
+      "full_name": "Linda Alvarez",
+      "first_name": "Linda",
+      "date_of_birth": "1954-07-08",
+      "phone": "312-555-0155",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-09T22:08:10.250Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    },
+    "global": false
+   },
+   "at": "2026-12-09T22:08:11.050Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-09T22:08:11.100Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-09T22:08:25.900Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-09T22:08:25.950Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "ears feel plugged up, hearing worse"
+    },
+    "global": false
+   },
+   "at": "2026-12-09T22:08:45.750Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-09T22:08:45.800Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "ears feel plugged up, hearing worse",
+     "preferred_day": "Monday"
+    }
+   },
+   "at": "2026-12-09T22:08:58.500Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-14-0900-park",
+       "date": "2026-12-14",
+       "day": "Monday",
+       "time": "09:00",
+       "spoken": "Monday, December 14 at 9 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-14-1330-park",
+       "date": "2026-12-14",
+       "day": "Monday",
+       "time": "13:30",
+       "spoken": "Monday, December 14 at 1:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-14-1430-chen",
+       "date": "2026-12-14",
+       "day": "Monday",
+       "time": "14:30",
+       "spoken": "Monday, December 14 at 2:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-14-1530-grant",
+       "date": "2026-12-14",
+       "day": "Monday",
+       "time": "15:30",
+       "spoken": "Monday, December 14 at 3:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-09T22:08:59Z"
+  },
+  {
+   "seq": 18,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Monday"
+    },
+    "global": false
+   },
+   "at": "2026-12-09T22:08:59.800Z"
+  },
+  {
+   "seq": 19,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-09T22:08:59.850Z"
+  },
+  {
+   "seq": 20,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1005",
+     "slot_id": "slot-2026-12-14-1330-park",
+     "reason": "ears feel plugged up, hearing worse"
+    }
+   },
+   "at": "2026-12-09T22:09:11.850Z"
+  },
+  {
+   "seq": 21,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-12-14",
+      "day": "Monday",
+      "time": "13:30",
+      "spoken": "Monday, December 14 at 1:30 PM",
+      "provider": "Emily Park, NP",
+      "reason": "ears feel plugged up, hearing worse",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-09T22:09:12.350Z"
+  },
+  {
+   "seq": 22,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1005",
+    "slot_id": "slot-2026-12-14-1330-park",
+    "provider_id": "prov-park",
+    "date": "2026-12-14",
+    "time": "13:30",
+    "reason": "ears feel plugged up, hearing worse"
+   },
+   "at": "2026-12-09T22:09:12.360Z"
+  },
+  {
+   "seq": 23,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Monday, December 14 at 1:30 PM with Emily Park, NP"
+    },
+    "global": false
+   },
+   "at": "2026-12-09T22:09:13.260Z"
+  },
+  {
+   "seq": 24,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-09T22:09:13.310Z"
+  },
+  {
+   "seq": 25,
+   "type": "call_ended",
+   "step": "confirm",
+   "data": {
+    "outcome": "completed",
+    "end_step": "confirm",
+    "duration_s": 117.2,
+    "collected": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08",
+     "reason": "ears feel plugged up, hearing worse",
+     "preferred_day": "Monday",
+     "slot": "Monday, December 14 at 1:30 PM with Emily Park, NP"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ]
+   },
+   "at": "2026-12-09T22:09:21.210Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-019",
+   "variant": {
+    "id": "verify_retry_then_book",
+    "description": "First lookup fails (misheard name, DOB said as 4/12/88, nickname 'Bob Kim'), one retry with spelling succeeds, then books.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.08
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "chatty",
+    "age_group": "elderly caller with hearing difficulty",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "native",
+    "environment": "busy workplace",
+    "intent_clarity": "vague ('about my appointment')",
+    "caller_relationship": "the patient"
+   },
+   "record_hint": "patient-linda-alvarez",
+   "started_at": "2026-12-09T22:07:24Z"
+  },
+  "defects": []
+ }
+}

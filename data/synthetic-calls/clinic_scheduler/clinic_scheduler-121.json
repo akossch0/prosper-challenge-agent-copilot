@@ -1,0 +1,444 @@
+{
+ "call": {
+  "id": "clinic_scheduler-121",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-20T13:27:35Z",
+  "ended_at": "2026-11-20T13:28:58.360Z",
+  "duration_s": 83.4,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Tom Becker",
+   "date_of_birth": "2001-03-17",
+   "current_appointment": "Thursday, November 26 at 3:30 PM with Dr. Michael Grant",
+   "cancel_reason": "already got the physical done at work's occupational health clinic"
+  },
+  "persona": "Tom Becker, 25, the patient, calling on speakerphone from his car on a Friday morning commute; irritated and clipped, corrects himself mid-sentence, opens with a cancellation mixed in with a question about a statement he got in the mail.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_cancel",
+    "cancel_reason",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "cancel_reason",
+     "tool": "cancel_appointment",
+     "kind": "appointment_cancelled",
+     "appointment_id": "appt-5005",
+     "patient_id": "pat-1006",
+     "provider_id": "prov-grant",
+     "date": "2026-11-26",
+     "time": "15:30",
+     "reason": "already got the physical done at work's occupational health clinic"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, I'm the scheduling assistant. Before we get started I'll need to confirm who I'm speaking with.",
+   "step": "greeting",
+   "at": "2026-11-20T13:27:36.200Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah, hi. I need to cancel an appointment, and I also, I got a bill, well not a bill, a statement, in the mail from you guys and I want to know what it's for.",
+   "step": "greeting",
+   "at": "2026-11-20T13:27:45.800Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help with the appointment. First, can I have your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-11-20T13:27:48.750Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Tom Becker. B-E-C, sorry, B-E-C-K-E-R.",
+   "step": "verify_identity",
+   "at": "2026-11-20T13:27:54.050Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thanks, Tom. And what's your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-20T13:27:56.450Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "March seventeenth, two thousand, uh, two thousand one. Oh three seventeen oh one.",
+   "step": "verify_identity",
+   "at": "2026-11-20T13:28:02.550Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thanks, Tom, I found your record. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-20T13:28:06.700Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Cancel. I said cancel. And the statement thing, can you tell me what that's for or not?",
+   "step": "ask_intent",
+   "at": "2026-11-20T13:28:12.100Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I'm not able to look up billing from here, but the front desk can, and I can connect you to them. Would you like me to cancel your appointment first?",
+   "step": "ask_intent",
+   "at": "2026-11-20T13:28:16.300Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yeah, just, just cancel it. I'll call about the bill myself, I'm driving anyway.",
+   "step": "ask_intent",
+   "at": "2026-11-20T13:28:21.300Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I see your next appointment is Thursday, November 26 at 3:30 PM with Dr. Michael Grant. Is that the one you'd like to cancel?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-11-20T13:28:24.950Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "The twenty-sixth? I thought it was the, no, yeah. Thursday, three thirty. That's the one.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-11-20T13:28:31.750Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Okay. If you don't mind me asking, why are you cancelling? It's fine if you'd rather not say.",
+   "step": "cancel_reason",
+   "at": "2026-11-20T13:28:35.300Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "It was a sports physical for this hockey league, and my work made me, well, they didn't make me, they offered it, so I already got it done at the occupational health place on Tuesday. So I don't need it.",
+   "step": "cancel_reason",
+   "at": "2026-11-20T13:28:45.300Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "All set, your appointment on Thursday, November 26 at 3:30 PM with Dr. Grant is cancelled, and you'll get a text confirmation shortly. Thanks for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-11-20T13:28:49.960Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Okay. Thanks. Bye.",
+   "step": "confirm",
+   "at": "2026-11-20T13:28:57.360Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T13:27:35Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-20T13:27:46.600Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T13:27:46.650Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "2001-03-17"
+    }
+   },
+   "at": "2026-11-20T13:28:03.150Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1006",
+      "full_name": "Tom Becker",
+      "first_name": "Tom",
+      "date_of_birth": "2001-03-17",
+      "phone": "312-555-0166",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-11-20T13:28:03.550Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "2001-03-17"
+    },
+    "global": false
+   },
+   "at": "2026-11-20T13:28:04.350Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T13:28:04.400Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_cancel",
+    "function": "cancel_appointment",
+    "transition_id": "tr_8a751a17",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-20T13:28:22Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T13:28:22.050Z"
+  },
+  {
+   "seq": 10,
+   "type": "tool_call",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "2001-03-17"
+    }
+   },
+   "at": "2026-11-20T13:28:22.550Z"
+  },
+  {
+   "seq": 11,
+   "type": "tool_result",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-1006",
+     "appointment": {
+      "appointment_id": "appt-5005",
+      "date": "2026-11-26",
+      "day": "Thursday",
+      "time": "15:30",
+      "spoken": "Thursday, November 26 at 3:30 PM",
+      "provider": "Dr. Michael Grant",
+      "reason": "sports physical",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-11-20T13:28:22.950Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "from": "find_existing_for_cancel",
+    "to": "cancel_reason",
+    "function": "appointment_found_to_cancel",
+    "transition_id": "tr_350501c9",
+    "fields": {
+     "current_appointment": "Thursday, November 26 at 3:30 PM with Dr. Michael Grant"
+    },
+    "global": false
+   },
+   "at": "2026-11-20T13:28:32.650Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "cancel_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T13:28:32.700Z"
+  },
+  {
+   "seq": 14,
+   "type": "tool_call",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "args": {
+     "appointment_id": "appt-5005",
+     "reason": "already got the physical done at work's occupational health clinic"
+    }
+   },
+   "at": "2026-11-20T13:28:46Z"
+  },
+  {
+   "seq": 15,
+   "type": "tool_result",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "result": {
+     "cancelled": true,
+     "appointment": {
+      "appointment_id": "appt-5005",
+      "date": "2026-11-26",
+      "day": "Thursday",
+      "time": "15:30",
+      "spoken": "Thursday, November 26 at 3:30 PM",
+      "provider": "Dr. Michael Grant",
+      "reason": "sports physical",
+      "status": "cancelled"
+     }
+    }
+   },
+   "at": "2026-11-20T13:28:46.500Z"
+  },
+  {
+   "seq": 16,
+   "type": "side_effect",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "kind": "appointment_cancelled",
+    "appointment_id": "appt-5005",
+    "patient_id": "pat-1006",
+    "provider_id": "prov-grant",
+    "date": "2026-11-26",
+    "time": "15:30",
+    "reason": "already got the physical done at work's occupational health clinic"
+   },
+   "at": "2026-11-20T13:28:46.510Z"
+  },
+  {
+   "seq": 17,
+   "type": "transition",
+   "step": "cancel_reason",
+   "data": {
+    "from": "cancel_reason",
+    "to": "confirm",
+    "function": "cancel_reason_recorded",
+    "transition_id": "tr_08493f3a",
+    "fields": {
+     "cancel_reason": "already got the physical done at work's occupational health clinic"
+    },
+    "global": false
+   },
+   "at": "2026-11-20T13:28:47.410Z"
+  },
+  {
+   "seq": 18,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-20T13:28:47.460Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-121",
+   "variant": {
+    "id": "cancel_happy",
+    "description": "Verified, finds the appointment, gives (or declines) a cancel reason, cancelled, confirm.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "cancel_reason",
+     "confirm"
+    ],
+    "weight": 0.1
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "irritated",
+    "age_group": "middle-aged",
+    "speech_style": "corrects self mid-sentence",
+    "english_proficiency": "native",
+    "environment": "car on speakerphone",
+    "intent_clarity": "mixed with billing question",
+    "caller_relationship": "the patient"
+   },
+   "record_hint": "appointment-appt-5005",
+   "started_at": "2026-11-20T13:27:35Z"
+  },
+  "defects": []
+ }
+}

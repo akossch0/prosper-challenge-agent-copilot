@@ -1,0 +1,548 @@
+{
+ "call": {
+  "id": "clinic_scheduler-135",
+  "agent": "clinic_scheduler",
+  "version_number": 3,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-23T19:50:28.000+00:00",
+  "ended_at": "2026-12-23T19:52:14.000+00:00",
+  "duration_s": 106.0,
+  "outcome": "completed",
+  "end_step": "goodbye",
+  "collected": {
+   "full_name": "Lorraine Castellano",
+   "date_of_birth": "1949-03-30",
+   "reason": "Left heel pain, especially with the first steps in the morning.",
+   "preferred_day": "any",
+   "slot": "Monday, December 28 at 11 AM"
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [
+    2
+   ],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm",
+    "goodbye"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-7351",
+     "patient_id": "pat-2022",
+     "slot_id": "slot-2026-12-28-1100-park",
+     "provider_id": "prov-park",
+     "date": "2026-12-28",
+     "time": "11:00",
+     "reason": "Left heel pain, especially with the first steps in the morning."
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is the scheduling assistant at Lakeside Family Clinic. I’ll need to confirm who you are first, but how can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-23T19:50:28.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Someone to look at my left heel. It’s been hurting for about two months, especially with the first steps in the morning.",
+   "step": "greeting",
+   "at": "2026-12-23T19:50:38.602+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help you arrange an appointment. May I have your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-12-23T19:50:48.365+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Lorraine Castellano.",
+   "step": "verify_identity",
+   "at": "2026-12-23T19:50:54.168+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Lorraine. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-23T19:50:56.475+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "March thirtieth, nineteen forty-nine.",
+   "step": "verify_identity",
+   "at": "2026-12-23T19:51:00.999+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, Lorraine. Would you like to book, reschedule, or cancel an appointment, or find out when your next appointment is?",
+   "step": "ask_intent",
+   "at": "2026-12-23T19:51:04.349+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "I’d like to book an appointment, please.",
+   "step": "ask_intent",
+   "at": "2026-12-23T19:51:13.238+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "What would you like the visit to be for? A short phrase is fine.",
+   "step": "book_reason",
+   "at": "2026-12-23T19:51:17.786+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Left heel pain, especially with the first steps in the morning.",
+   "step": "book_reason",
+   "at": "2026-12-23T19:51:24.361+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Which day of the week suits you best?",
+   "step": "find_slots",
+   "at": "2026-12-23T19:51:29.357+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Any day is fine. I’ll take the soonest appointment.",
+   "step": "find_slots",
+   "at": "2026-12-23T19:51:33.431+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "The closest openings are Monday, December twenty eighth at eleven in the morning or four thirty in the afternoon. Which would you like?",
+   "step": "pick_slot",
+   "at": "2026-12-23T19:51:38.868+00:00"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Eleven in the morning, please. That’s a bit of a wait, though.",
+   "step": "pick_slot",
+   "at": "2026-12-23T19:51:47.226+00:00"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "I understand that feels like a wait; you’re booked for Monday, December twenty eighth at eleven in the morning, and a text confirmation will follow. Is there anything else I can help with?",
+   "step": "confirm",
+   "at": "2026-12-23T19:51:53.880+00:00"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "No, that’s all. Thank you.",
+   "step": "confirm",
+   "at": "2026-12-23T19:52:06.427+00:00"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Thank you for calling Lakeside Family Clinic. Goodbye, Lorraine.",
+   "step": "goodbye",
+   "at": "2026-12-23T19:52:10.188+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-23T19:50:28.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T19:50:28.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-23T19:50:47.143+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T19:50:47.163+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Lorraine Castellano",
+     "date_of_birth": "1949-03-30"
+    }
+   },
+   "at": "2026-12-23T19:51:02.804+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2022",
+      "full_name": "Lorraine Castellano",
+      "first_name": "Lorraine",
+      "date_of_birth": "1949-03-30",
+      "phone": "872-555-0155",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-23T19:51:03.289+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Lorraine Castellano",
+     "date_of_birth": "1949-03-30"
+    },
+    "global": false
+   },
+   "at": "2026-12-23T19:51:03.309+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T19:51:03.329+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-23T19:51:16.274+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T19:51:16.294+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "Left heel pain, especially with the first steps in the morning."
+    },
+    "global": false
+   },
+   "at": "2026-12-23T19:51:28.375+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T19:51:28.395+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "any"
+    },
+    "global": false
+   },
+   "at": "2026-12-23T19:51:36.879+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T19:51:36.899+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "Left heel pain, especially with the first steps in the morning.",
+     "preferred_day": "any"
+    }
+   },
+   "at": "2026-12-23T19:51:36.919+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-28-1100-park",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "11:00",
+       "spoken": "Monday, December 28 at 11 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-28-1630-park",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "16:30",
+       "spoken": "Monday, December 28 at 4:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-29-0900-chen",
+       "date": "2026-12-29",
+       "day": "Tuesday",
+       "time": "09:00",
+       "spoken": "Tuesday, December 29 at 9 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-29-1130-park",
+       "date": "2026-12-29",
+       "day": "Tuesday",
+       "time": "11:30",
+       "spoken": "Tuesday, December 29 at 11:30 AM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-23T19:51:37.424+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-2022",
+     "slot_id": "slot-2026-12-28-1100-park",
+     "reason": "Left heel pain, especially with the first steps in the morning."
+    }
+   },
+   "at": "2026-12-23T19:51:52.398+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-7351",
+      "date": "2026-12-28",
+      "day": "Monday",
+      "time": "11:00",
+      "spoken": "Monday, December 28 at 11 AM",
+      "provider": "Emily Park, NP",
+      "reason": "Left heel pain, especially with the first steps in the morning.",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-23T19:51:52.676+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-7351",
+    "patient_id": "pat-2022",
+    "slot_id": "slot-2026-12-28-1100-park",
+    "provider_id": "prov-park",
+    "date": "2026-12-28",
+    "time": "11:00",
+    "reason": "Left heel pain, especially with the first steps in the morning."
+   },
+   "at": "2026-12-23T19:51:52.696+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Monday, December 28 at 11 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-23T19:51:52.716+00:00"
+  },
+  {
+   "seq": 21,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T19:51:52.736+00:00"
+  },
+  {
+   "seq": 22,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "goodbye",
+    "function": "all_done",
+    "transition_id": "tr_all_done",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-23T19:52:08.523+00:00"
+  },
+  {
+   "seq": 23,
+   "type": "step_entered",
+   "step": "goodbye",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-23T19:52:08.543+00:00"
+  },
+  {
+   "seq": 24,
+   "type": "call_ended",
+   "step": "goodbye",
+   "data": {
+    "outcome": "completed",
+    "end_step": "goodbye",
+    "duration_s": 106.0,
+    "collected": {
+     "full_name": "Lorraine Castellano",
+     "date_of_birth": "1949-03-30",
+     "reason": "Left heel pain, especially with the first steps in the morning.",
+     "preferred_day": "any",
+     "slot": "Monday, December 28 at 11 AM"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm",
+     "goodbye"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-23T19:52:13.454+00:00"
+  }
+ ]
+}

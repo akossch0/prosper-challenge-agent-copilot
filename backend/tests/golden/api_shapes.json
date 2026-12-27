@@ -1,0 +1,5815 @@
+{
+ "DELETE /api/agents/{id}": null,
+ "DELETE /api/scenarios/{id}": null,
+ "GET /api/agents": [
+  {
+   "drafted_name": "null",
+   "first_draft": "bool",
+   "id": "str",
+   "latest_version": "int",
+   "name": "str",
+   "news": {
+    "calls": "int",
+    "kind": "str"
+   },
+   "outline": {
+    "arrows": [
+     [
+      "int"
+     ]
+    ],
+    "steps": "int"
+   },
+   "problem_count": "int",
+   "updated_at": "str"
+  }
+ ],
+ "GET /api/agents/{id}": {
+  "agent": {
+   "created_at": "str",
+   "id": "str",
+   "name": "str",
+   "updated_at": "str"
+  },
+  "draft": {
+   "config": {
+    "direction": "str",
+    "global_edges": [
+     {
+      "description": "str",
+      "function": "str",
+      "id": "str",
+      "meta": {
+       "guideline_ids": [
+        "str"
+       ]
+      },
+      "properties": {
+       "transfer_reason": {
+        "description": "str",
+        "type": "str"
+       }
+      },
+      "required": [
+       "str"
+      ],
+      "requires": [],
+      "target": "str"
+     }
+    ],
+    "guidelines": [
+     {
+      "checks": {
+       "[oneof]": [
+        [],
+        {
+         "[typed]": {
+          "type=always_reachable": {
+           "a": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "b": [],
+           "endings": "str",
+           "good_endings": [],
+           "guideline_id": "str",
+           "id": "str",
+           "max": "null",
+           "meta": {},
+           "text": "str",
+           "type": "str",
+           "when": []
+          }
+         }
+        },
+        {
+         "[typed]": {
+          "type=before": {
+           "a": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "b": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "endings": "str",
+           "good_endings": [],
+           "guideline_id": "str",
+           "id": "str",
+           "max": "null",
+           "meta": {},
+           "text": "str",
+           "type": "str",
+           "when": []
+          }
+         }
+        },
+        {
+         "[typed]": {
+          "type=max_retries": {
+           "a": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "b": [],
+           "endings": "str",
+           "good_endings": [],
+           "guideline_id": "str",
+           "id": "str",
+           "max": "int",
+           "meta": {},
+           "text": "str",
+           "type": "str",
+           "when": []
+          }
+         }
+        }
+       ]
+      },
+      "id": "str",
+      "meta": {},
+      "text": "str"
+     }
+    ],
+    "initial_node": "str",
+    "inputs": [],
+    "meta": {
+     "guideline_ids": [
+      "str"
+     ]
+    },
+    "model": "str",
+    "name": "str",
+    "nodes": [
+     {
+      "edges": [
+       {
+        "description": "str",
+        "function": "str",
+        "id": "str",
+        "meta": {
+         "guideline_ids": [
+          "str"
+         ]
+        },
+        "properties": {
+         "cancel_reason": {
+          "description": "str",
+          "type": "str"
+         },
+         "current_appointment": {
+          "description": "str",
+          "type": "str"
+         },
+         "date_of_birth": {
+          "description": "str",
+          "type": "str"
+         },
+         "full_name": {
+          "description": "str",
+          "type": "str"
+         },
+         "preferred_day": {
+          "description": "str",
+          "type": "str"
+         },
+         "reason": {
+          "description": "str",
+          "type": "str"
+         },
+         "slot": {
+          "description": "str",
+          "type": "str"
+         }
+        },
+        "required": [
+         "str"
+        ],
+        "requires": [
+         "str"
+        ],
+        "target": "str"
+       }
+      ],
+      "end": "bool",
+      "id": "str",
+      "meta": {
+       "guideline_ids": [
+        "str"
+       ]
+      },
+      "name": "str",
+      "post_actions": [],
+      "pre_actions": [],
+      "role_message": "null",
+      "task_messages": [
+       {
+        "content": "str",
+        "role": "str"
+       }
+      ],
+      "tools": [
+       "str"
+      ]
+     }
+    ],
+    "persona": "str",
+    "voice_id": "str"
+   },
+   "revision": "int",
+   "updated_at": "str"
+  },
+  "draft_matches_latest": "bool",
+  "latest_version": {
+   "author": "str",
+   "changes": [],
+   "config": {
+    "direction": "str",
+    "global_edges": [
+     {
+      "description": "str",
+      "function": "str",
+      "id": "str",
+      "meta": {
+       "guideline_ids": [
+        "str"
+       ]
+      },
+      "properties": {
+       "transfer_reason": {
+        "description": "str",
+        "type": "str"
+       }
+      },
+      "required": [
+       "str"
+      ],
+      "requires": [],
+      "target": "str"
+     }
+    ],
+    "guidelines": [
+     {
+      "checks": {
+       "[oneof]": [
+        [],
+        {
+         "[typed]": {
+          "type=always_reachable": {
+           "a": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "b": [],
+           "endings": "str",
+           "good_endings": [],
+           "guideline_id": "str",
+           "id": "str",
+           "max": "null",
+           "meta": {},
+           "text": "str",
+           "type": "str",
+           "when": []
+          }
+         }
+        },
+        {
+         "[typed]": {
+          "type=before": {
+           "a": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "b": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "endings": "str",
+           "good_endings": [],
+           "guideline_id": "str",
+           "id": "str",
+           "max": "null",
+           "meta": {},
+           "text": "str",
+           "type": "str",
+           "when": []
+          }
+         }
+        },
+        {
+         "[typed]": {
+          "type=max_retries": {
+           "a": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "b": [],
+           "endings": "str",
+           "good_endings": [],
+           "guideline_id": "str",
+           "id": "str",
+           "max": "int",
+           "meta": {},
+           "text": "str",
+           "type": "str",
+           "when": []
+          }
+         }
+        }
+       ]
+      },
+      "id": "str",
+      "meta": {},
+      "text": "str"
+     }
+    ],
+    "initial_node": "str",
+    "inputs": [],
+    "meta": {
+     "guideline_ids": [
+      "str"
+     ]
+    },
+    "model": "str",
+    "name": "str",
+    "nodes": [
+     {
+      "edges": [
+       {
+        "description": "str",
+        "function": "str",
+        "id": "str",
+        "meta": {
+         "guideline_ids": [
+          "str"
+         ]
+        },
+        "properties": {
+         "cancel_reason": {
+          "description": "str",
+          "type": "str"
+         },
+         "current_appointment": {
+          "description": "str",
+          "type": "str"
+         },
+         "date_of_birth": {
+          "description": "str",
+          "type": "str"
+         },
+         "full_name": {
+          "description": "str",
+          "type": "str"
+         },
+         "preferred_day": {
+          "description": "str",
+          "type": "str"
+         },
+         "reason": {
+          "description": "str",
+          "type": "str"
+         },
+         "slot": {
+          "description": "str",
+          "type": "str"
+         }
+        },
+        "required": [
+         "str"
+        ],
+        "requires": [
+         "str"
+        ],
+        "target": "str"
+       }
+      ],
+      "end": "bool",
+      "id": "str",
+      "meta": {
+       "guideline_ids": [
+        "str"
+       ]
+      },
+      "name": "str",
+      "post_actions": [],
+      "pre_actions": [],
+      "role_message": "null",
+      "task_messages": [
+       {
+        "content": "str",
+        "role": "str"
+       }
+      ],
+      "tools": [
+       "str"
+      ]
+     }
+    ],
+    "persona": "str",
+    "voice_id": "str"
+   },
+   "created_at": "str",
+   "message": "str",
+   "number": "int",
+   "problem_count": "int"
+  },
+  "problems": []
+ },
+ "GET /api/agents/{id} (404)": {
+  "detail": "str"
+ },
+ "GET /api/agents/{id}/calls": [
+  {
+   "agent_id": "str",
+   "collected": {
+    "date_of_birth": "str",
+    "full_name": "str",
+    "preferred_day": "str",
+    "reason": "str",
+    "slot": "str"
+   },
+   "duration_s": "float",
+   "end_step": "str",
+   "ended_at": "str",
+   "id": "str",
+   "inputs": {},
+   "meta": {
+    "channel": "str",
+    "made_by": "str",
+    "mode": "str",
+    "path": [
+     "str"
+    ],
+    "side_effects": [
+     {
+      "appointment_id": "str",
+      "date": "str",
+      "kind": "str",
+      "patient_id": "str",
+      "provider_id": "str",
+      "reason": "str",
+      "slot_id": "str",
+      "step": "str",
+      "time": "str",
+      "tool": "str"
+     }
+    ]
+   },
+   "model": "str",
+   "on_draft": "bool",
+   "outcome": "str",
+   "passed": "null",
+   "persona": "str",
+   "scenario_id": "null",
+   "source": "str",
+   "started_at": "str",
+   "turn_count": "int",
+   "version_number": "int"
+  }
+ ],
+ "GET /api/agents/{id}/copilot": {
+  "chats": [
+   {
+    "agent_id": "str",
+    "created_at": "str",
+    "id": "str",
+    "model": "str",
+    "pinned": "bool",
+    "run": "null",
+    "title": "str",
+    "updated_at": "str",
+    "usage": {
+     "cached_tokens": "int",
+     "cost_usd": "int",
+     "input_tokens": "int",
+     "output_tokens": "int",
+     "simulation_cost_usd": "float"
+    }
+   }
+  ],
+  "draft_revision": "int",
+  "proposals": [
+   {
+    "agent_id": "str",
+    "aim": "str",
+    "applied_revision": "null",
+    "base_revision": "int",
+    "broken_callers": [],
+    "changes_your_edits": [],
+    "chat_id": "str",
+    "checks": [
+     {
+      "ask": [
+       "str"
+      ],
+      "calls": [
+       {
+        "at": "int|null|null",
+        "call_id": "str",
+        "passed": "bool",
+        "side": "str"
+       }
+      ],
+      "detail": "null|str",
+      "id": "str",
+      "state": "str",
+      "text": "str",
+      "value": "null|str"
+     }
+    ],
+    "clashes": [],
+    "created_at": "str",
+    "depends_on": "null",
+    "edits": {
+     "agent": [
+      {
+       "change": "str",
+       "fields": [
+        {
+         "after": [
+          "str"
+         ],
+         "before": [],
+         "field": "str",
+         "label": "str"
+        }
+       ],
+       "from": {
+        "id": "str",
+        "name": "str"
+       },
+       "id": "str",
+       "kind": "str",
+       "name": "str",
+       "renamed_from": "null",
+       "to": {
+        "id": "str",
+        "name": "str"
+       }
+      }
+     ],
+     "guidelines": []
+    },
+    "effect": "str",
+    "estimate": {
+     "callers": "int",
+     "calls": "int",
+     "cost_usd": "float",
+     "seconds": "int",
+     "targets": "int"
+    },
+    "evidence": [
+     {
+      "call_id": "str",
+      "note": "str",
+      "seq": "int"
+     }
+    ],
+    "gate": {
+     "calls": "str",
+     "calls_on_older_draft": "bool",
+     "cost_usd": "float",
+     "graph": "str",
+     "lint": {
+      "new_errors": [],
+      "new_warnings": [],
+      "passed": "bool"
+     },
+     "progress": {
+      "done": "int",
+      "total": "int"
+     },
+     "reasons": [
+      {
+       "from": "str",
+       "text": "str"
+      }
+     ],
+     "reproduced": "bool",
+     "rules": [
+      {
+       "after": {
+        "never_triggers": "bool",
+        "path": [
+         {
+          "global": "bool",
+          "id": "str",
+          "kind": "str",
+          "name": "str",
+          "ok": "bool",
+          "step_id": "str"
+         }
+        ],
+        "reason": "str",
+        "status": "str"
+       },
+       "before": {
+        "never_triggers": "bool",
+        "path": [
+         {
+          "global": "bool",
+          "id": "str",
+          "kind": "str",
+          "name": "str",
+          "ok": "bool",
+          "step_id": "str"
+         }
+        ],
+        "reason": "str",
+        "status": "str"
+       },
+       "good_endings_only": "bool",
+       "guideline_id": "str",
+       "regressed": "bool",
+       "rule_id": "str",
+       "target": "bool",
+       "text": "str"
+      }
+     ],
+     "seeds": [
+      {
+       "after": {
+        "[oneof]": [
+         {
+          "[oneof]": [
+           "null",
+           {
+            "call_ids": [
+             "str"
+            ],
+            "calls": [
+             {
+              "call_id": "str",
+              "failed_checks": [
+               "str"
+              ],
+              "passed": "bool",
+              "problems": [
+               {
+                "at": "int",
+                "text": "str"
+               }
+              ],
+              "read": "bool",
+              "rehearsal": "bool",
+              "remarks": []
+             }
+            ],
+            "failed_checks": [
+             "str"
+            ],
+            "live": [],
+            "passed": "int",
+            "planned": "int",
+            "running": "int",
+            "runs": "int"
+           },
+           {
+            "call_ids": [
+             "str"
+            ],
+            "calls": [
+             {
+              "call_id": "str",
+              "failed_checks": [],
+              "passed": "bool",
+              "problems": [],
+              "read": "bool",
+              "rehearsal": "bool",
+              "remarks": []
+             }
+            ],
+            "failed_checks": [],
+            "live": [],
+            "passed": "int",
+            "planned": "int",
+            "running": "int",
+            "runs": "int"
+           }
+          ]
+         }
+        ]
+       },
+       "before": {
+        "[oneof]": [
+         {
+          "[oneof]": [
+           "null",
+           {
+            "call_ids": [
+             "str"
+            ],
+            "calls": [
+             {
+              "call_id": "str",
+              "failed_checks": [],
+              "passed": "bool",
+              "problems": [],
+              "read": "bool",
+              "rehearsal": "bool",
+              "remarks": []
+             }
+            ],
+            "failed_checks": [],
+            "live": [],
+            "passed": "int",
+            "planned": "int",
+            "running": "int",
+            "runs": "int"
+           }
+          ]
+         }
+        ]
+       },
+       "name": "str",
+       "seed_id": "str",
+       "target": "bool",
+       "verdict": "str"
+      }
+     ],
+     "stored_calls": [
+      {
+       "about": "str",
+       "all_calls": "int",
+       "call_ids": [],
+       "on_versions": "int",
+       "outside": "null",
+       "rule_id": "str",
+       "triggered": "int",
+       "versions": [
+        "int"
+       ],
+       "violated": "int"
+      }
+     ]
+    },
+    "guidelines": [
+     {
+      "id": "str",
+      "text": "str"
+     }
+    ],
+    "id": "str",
+    "in_draft": "null",
+    "keeps": "null",
+    "kind": "str",
+    "needs_proposal": "null",
+    "new_callers": [],
+    "op_lines": [
+     "str"
+    ],
+    "ops": [
+     {
+      "op": "str",
+      "tools": [
+       "str"
+      ],
+      "transition": "str"
+     }
+    ],
+    "record": "null",
+    "replaced_by": "null",
+    "restores": "null",
+    "rule_ids": [
+     "str"
+    ],
+    "seed_ids": [
+     "str"
+    ],
+    "state": "str",
+    "title": "str",
+    "trade_off": "str",
+    "uncovered": [
+     {
+      "id": "str",
+      "text": "str"
+     }
+    ],
+    "undo": "null",
+    "updated_at": "str",
+    "version": "null",
+    "why": "str"
+   }
+  ],
+  "stream": {
+   "id": "str",
+   "seq": "int"
+  }
+ },
+ "GET /api/agents/{id}/diff": {
+  "diff": {
+   "agent": {
+    "persona": {
+     "from": "str",
+     "to": "str"
+    }
+   },
+   "empty": "bool",
+   "globals": {
+    "added": [],
+    "changed": [],
+    "removed": []
+   },
+   "guidelines": {
+    "added": [],
+    "changed": [],
+    "removed": []
+   },
+   "inputs": {
+    "added": [],
+    "changed": [],
+    "removed": []
+   },
+   "rules": {
+    "added": [],
+    "changed": [],
+    "removed": []
+   },
+   "steps": {
+    "added": [],
+    "changed": [],
+    "removed": [],
+    "renamed": []
+   },
+   "transitions": {
+    "added": [],
+    "changed": [],
+    "removed": []
+   }
+  },
+  "from": "str",
+  "to": "str"
+ },
+ "GET /api/agents/{id}/draft/edits": {
+  "base": "int",
+  "count": "int",
+  "edits": {
+   "agent": [
+    {
+     "after": "str",
+     "before": "str",
+     "change": "str",
+     "id": "str",
+     "kind": "str",
+     "label": "str"
+    }
+   ],
+   "guidelines": []
+  },
+  "errors": "int",
+  "message": "str"
+ },
+ "GET /api/agents/{id}/findings": {
+  "findings": [
+   {
+    "agent_id": "str",
+    "calls": [
+     {
+      "call_id": "str",
+      "seq": "int"
+     }
+    ],
+    "came_back": "bool",
+    "chat_id": "null",
+    "check": "null",
+    "closed_by": "null",
+    "count": "int",
+    "detail": "str",
+    "first_seen": "str",
+    "fix": "null",
+    "group": "str",
+    "guideline": "null",
+    "guideline_id": "null",
+    "id": "str",
+    "last_seen": "str",
+    "of": "int",
+    "proposal_id": "null",
+    "rule_id": "null",
+    "since_fix": "null",
+    "step_ids": [],
+    "title": "str",
+    "transition_ids": [],
+    "versions": []
+   }
+  ],
+  "last_run": {
+   "at": "str",
+   "calls": "int",
+   "found": "int",
+   "versions": [
+    "int"
+   ]
+  },
+  "newest_version": "int"
+ },
+ "GET /api/agents/{id}/guidelines": {
+  "lines": [
+   {
+    "broken_calls": [],
+    "chat_id": "null",
+    "checks": [
+     {
+      "answers": {
+       "calls": "null|str",
+       "graph": "str"
+      },
+      "calls": {
+       "[oneof]": [
+        "null",
+        {
+         "all_calls": "int",
+         "checked": "int",
+         "kept": "int",
+         "not_checkable": "int",
+         "other_versions": [],
+         "outside": "null",
+         "triggered": "int",
+         "versions": [
+          "int"
+         ],
+         "violated": "int",
+         "violations": []
+        }
+       ]
+      },
+      "graph": {
+       "never_triggers": "bool",
+       "path": [
+        {
+         "global": "bool",
+         "id": "str",
+         "kind": "str",
+         "name": "str",
+         "ok": "bool",
+         "step_id": "str"
+        }
+       ],
+       "reason": "str",
+       "status": "str"
+      },
+      "path": {
+       "a": [
+        "str"
+       ],
+       "b": [
+        "str"
+       ],
+       "when": []
+      },
+      "rule": {
+       "a": [
+        {
+         "kind": "str",
+         "ref": "str"
+        }
+       ],
+       "b": [
+        {
+         "kind": "str",
+         "ref": "str"
+        }
+       ],
+       "endings": "str",
+       "good_endings": [],
+       "guideline_id": "str",
+       "id": "str",
+       "max": "int|null",
+       "meta": {},
+       "text": "str",
+       "type": "str",
+       "when": []
+      },
+      "summary": "str"
+     }
+    ],
+    "covered": "bool",
+    "id": "str",
+    "produced": {
+     "persona": "bool",
+     "step_ids": [
+      "str"
+     ],
+     "transition_ids": [
+      "str"
+     ]
+    },
+    "status": "null|str",
+    "summary": "str",
+    "text": "str"
+   }
+  ],
+  "ref": "str",
+  "revision": "int"
+ },
+ "GET /api/agents/{id}/json": {
+  "direction": "str",
+  "global_edges": [
+   {
+    "description": "str",
+    "function": "str",
+    "id": "str",
+    "meta": {
+     "guideline_ids": [
+      "str"
+     ]
+    },
+    "properties": {
+     "transfer_reason": {
+      "description": "str",
+      "type": "str"
+     }
+    },
+    "required": [
+     "str"
+    ],
+    "requires": [],
+    "target": "str"
+   }
+  ],
+  "guidelines": [
+   {
+    "checks": {
+     "[oneof]": [
+      [],
+      {
+       "[typed]": {
+        "type=always_reachable": {
+         "a": [
+          {
+           "kind": "str",
+           "ref": "str"
+          }
+         ],
+         "b": [],
+         "endings": "str",
+         "good_endings": [],
+         "guideline_id": "str",
+         "id": "str",
+         "max": "null",
+         "meta": {},
+         "text": "str",
+         "type": "str",
+         "when": []
+        }
+       }
+      },
+      {
+       "[typed]": {
+        "type=before": {
+         "a": [
+          {
+           "kind": "str",
+           "ref": "str"
+          }
+         ],
+         "b": [
+          {
+           "kind": "str",
+           "ref": "str"
+          }
+         ],
+         "endings": "str",
+         "good_endings": [],
+         "guideline_id": "str",
+         "id": "str",
+         "max": "null",
+         "meta": {},
+         "text": "str",
+         "type": "str",
+         "when": []
+        }
+       }
+      },
+      {
+       "[typed]": {
+        "type=max_retries": {
+         "a": [
+          {
+           "kind": "str",
+           "ref": "str"
+          }
+         ],
+         "b": [],
+         "endings": "str",
+         "good_endings": [],
+         "guideline_id": "str",
+         "id": "str",
+         "max": "int",
+         "meta": {},
+         "text": "str",
+         "type": "str",
+         "when": []
+        }
+       }
+      }
+     ]
+    },
+    "id": "str",
+    "meta": {},
+    "text": "str"
+   }
+  ],
+  "initial_node": "str",
+  "inputs": [],
+  "meta": {
+   "guideline_ids": [
+    "str"
+   ]
+  },
+  "model": "str",
+  "name": "str",
+  "nodes": [
+   {
+    "edges": [
+     {
+      "description": "str",
+      "function": "str",
+      "id": "str",
+      "meta": {
+       "guideline_ids": [
+        "str"
+       ]
+      },
+      "properties": {
+       "cancel_reason": {
+        "description": "str",
+        "type": "str"
+       },
+       "current_appointment": {
+        "description": "str",
+        "type": "str"
+       },
+       "date_of_birth": {
+        "description": "str",
+        "type": "str"
+       },
+       "full_name": {
+        "description": "str",
+        "type": "str"
+       },
+       "preferred_day": {
+        "description": "str",
+        "type": "str"
+       },
+       "reason": {
+        "description": "str",
+        "type": "str"
+       },
+       "slot": {
+        "description": "str",
+        "type": "str"
+       }
+      },
+      "required": [
+       "str"
+      ],
+      "requires": [
+       "str"
+      ],
+      "target": "str"
+     }
+    ],
+    "end": "bool",
+    "id": "str",
+    "meta": {
+     "guideline_ids": [
+      "str"
+     ]
+    },
+    "name": "str",
+    "post_actions": [],
+    "pre_actions": [],
+    "role_message": "null",
+    "task_messages": [
+     {
+      "content": "str",
+      "role": "str"
+     }
+    ],
+    "tools": [
+     "str"
+    ]
+   }
+  ],
+  "persona": "str",
+  "voice_id": "str"
+ },
+ "GET /api/agents/{id}/notes": [
+  {
+   "agent_id": "str",
+   "chars": "int",
+   "created_at": "str",
+   "id": "str",
+   "title": "str"
+  }
+ ],
+ "GET /api/agents/{id}/scenarios": [
+  {
+   "agent_id": "str",
+   "brief": "str",
+   "created_at": "str",
+   "description": "str",
+   "expect": {
+    "agent_must_not_say": [
+     "str"
+    ],
+    "end_step": "str",
+    "fields": {
+     "date_of_birth": "str",
+     "new_slot": "str",
+     "outcome": "str"
+    },
+    "outcome": "str",
+    "path_excludes": [
+     "str"
+    ],
+    "path_includes": [
+     "str"
+    ],
+    "side_effects": {
+     "appointment_booked": "int",
+     "appointment_cancelled": "int"
+    }
+   },
+   "id": "str",
+   "last_result": "null",
+   "max_turns": "int",
+   "meta": {
+    "description": "str"
+   },
+   "name": "str",
+   "record_id": "str",
+   "updated_at": "str"
+  }
+ ],
+ "GET /api/agents/{id}/seeds": [
+  {
+   "agent_id": "str",
+   "caller": "str",
+   "created_at": "str",
+   "created_by": "str",
+   "expect": {
+    "collected": {
+     "reason": "str"
+    },
+    "end_steps": [
+     "str"
+    ],
+    "never_said": [],
+    "side_effects": {
+     "appointment_booked": "int",
+     "appointment_cancelled": "int"
+    }
+   },
+   "facts": {
+    "date of birth": "str",
+    "full name": "str"
+   },
+   "goal": "str",
+   "id": "str",
+   "last_run": "null",
+   "max_turns": "int",
+   "name": "str",
+   "record_id": "null"
+  }
+ ],
+ "GET /api/agents/{id}/versions": [
+  {
+   "author": "str",
+   "changes": [],
+   "created_at": "str",
+   "edits": {
+    "[oneof]": [
+     "null",
+     {
+      "agent": [
+       {
+        "after": "str",
+        "before": "str",
+        "change": "str",
+        "id": "str",
+        "kind": "str",
+        "label": "str"
+       }
+      ],
+      "guidelines": []
+     }
+    ]
+   },
+   "message": "str",
+   "number": "int",
+   "problem_count": "int"
+  }
+ ],
+ "GET /api/agents/{id}/versions (with a change)": [
+  {
+   "author": "str",
+   "changes": [
+    {
+     "accepted": [
+      "str"
+     ],
+     "applied_at": "str",
+     "call_ids": [
+      "str"
+     ],
+     "calls": "str",
+     "calls_on_older_draft": "bool",
+     "chat_id": "str",
+     "finding_id": "null",
+     "graph": "str",
+     "guideline": {
+      "id": "str",
+      "text": "str"
+     },
+     "kept": "null",
+     "passed": "int",
+     "proposal_id": "str",
+     "reasons": [
+      {
+       "from": "str",
+       "text": "str"
+      }
+     ],
+     "runs": "int",
+     "title": "str",
+     "why": "str"
+    }
+   ],
+   "created_at": "str",
+   "edits": {
+    "[oneof]": [
+     "null",
+     {
+      "agent": [
+       {
+        "after": "str",
+        "before": "str",
+        "change": "str",
+        "id": "str",
+        "kind": "str",
+        "label": "str"
+       }
+      ],
+      "guidelines": []
+     },
+     {
+      "agent": [
+       {
+        "change": "str",
+        "fields": [
+         {
+          "after": [
+           "str"
+          ],
+          "before": [],
+          "field": "str",
+          "label": "str"
+         }
+        ],
+        "from": {
+         "id": "str",
+         "name": "str"
+        },
+        "id": "str",
+        "kind": "str",
+        "name": "str",
+        "renamed_from": "null",
+        "to": {
+         "id": "str",
+         "name": "str"
+        }
+       }
+      ],
+      "guidelines": []
+     }
+    ]
+   },
+   "message": "str",
+   "number": "int",
+   "problem_count": "int"
+  }
+ ],
+ "GET /api/agents/{id}/versions/{n}": {
+  "author": "str",
+  "changes": [],
+  "config": {
+   "direction": "str",
+   "global_edges": [
+    {
+     "description": "str",
+     "function": "str",
+     "id": "str",
+     "meta": {
+      "guideline_ids": [
+       "str"
+      ]
+     },
+     "properties": {
+      "transfer_reason": {
+       "description": "str",
+       "type": "str"
+      }
+     },
+     "required": [
+      "str"
+     ],
+     "requires": [],
+     "target": "str"
+    }
+   ],
+   "guidelines": [
+    {
+     "checks": {
+      "[oneof]": [
+       [],
+       {
+        "[typed]": {
+         "type=always_reachable": {
+          "a": [
+           {
+            "kind": "str",
+            "ref": "str"
+           }
+          ],
+          "b": [],
+          "endings": "str",
+          "good_endings": [],
+          "guideline_id": "str",
+          "id": "str",
+          "max": "null",
+          "meta": {},
+          "text": "str",
+          "type": "str",
+          "when": []
+         }
+        }
+       },
+       {
+        "[typed]": {
+         "type=before": {
+          "a": [
+           {
+            "kind": "str",
+            "ref": "str"
+           }
+          ],
+          "b": [
+           {
+            "kind": "str",
+            "ref": "str"
+           }
+          ],
+          "endings": "str",
+          "good_endings": [],
+          "guideline_id": "str",
+          "id": "str",
+          "max": "null",
+          "meta": {},
+          "text": "str",
+          "type": "str",
+          "when": []
+         }
+        }
+       },
+       {
+        "[typed]": {
+         "type=max_retries": {
+          "a": [
+           {
+            "kind": "str",
+            "ref": "str"
+           }
+          ],
+          "b": [],
+          "endings": "str",
+          "good_endings": [],
+          "guideline_id": "str",
+          "id": "str",
+          "max": "int",
+          "meta": {},
+          "text": "str",
+          "type": "str",
+          "when": []
+         }
+        }
+       }
+      ]
+     },
+     "id": "str",
+     "meta": {},
+     "text": "str"
+    }
+   ],
+   "initial_node": "str",
+   "inputs": [],
+   "meta": {
+    "guideline_ids": [
+     "str"
+    ]
+   },
+   "model": "str",
+   "name": "str",
+   "nodes": [
+    {
+     "edges": [
+      {
+       "description": "str",
+       "function": "str",
+       "id": "str",
+       "meta": {
+        "guideline_ids": [
+         "str"
+        ]
+       },
+       "properties": {
+        "cancel_reason": {
+         "description": "str",
+         "type": "str"
+        },
+        "current_appointment": {
+         "description": "str",
+         "type": "str"
+        },
+        "date_of_birth": {
+         "description": "str",
+         "type": "str"
+        },
+        "full_name": {
+         "description": "str",
+         "type": "str"
+        },
+        "preferred_day": {
+         "description": "str",
+         "type": "str"
+        },
+        "reason": {
+         "description": "str",
+         "type": "str"
+        },
+        "slot": {
+         "description": "str",
+         "type": "str"
+        }
+       },
+       "required": [
+        "str"
+       ],
+       "requires": [
+        "str"
+       ],
+       "target": "str"
+      }
+     ],
+     "end": "bool",
+     "id": "str",
+     "meta": {
+      "guideline_ids": [
+       "str"
+      ]
+     },
+     "name": "str",
+     "post_actions": [],
+     "pre_actions": [],
+     "role_message": "null",
+     "task_messages": [
+      {
+       "content": "str",
+       "role": "str"
+      }
+     ],
+     "tools": [
+      "str"
+     ]
+    }
+   ],
+   "persona": "str",
+   "voice_id": "str"
+  },
+  "created_at": "str",
+  "message": "str",
+  "number": "int",
+  "problem_count": "int",
+  "problems": []
+ },
+ "GET /api/agents/{id}/versions/{n}/breaks": {
+  "breaks": []
+ },
+ "GET /api/agents/{id}/versions/{n}/restore-check": {
+  "breaks": [
+   {
+    "id": "str",
+    "reason": "str",
+    "text": "str"
+   }
+  ]
+ },
+ "GET /api/batch-runs/{id}": {
+  "created_at": "str",
+  "error": "null",
+  "finished_at": "null",
+  "id": "str",
+  "items": [
+   {
+    "call_id": "null",
+    "end_step": "null",
+    "error": "null",
+    "failed": [],
+    "failed_check": "null",
+    "outcome": "null",
+    "passed": "null",
+    "scenario_id": "str",
+    "status": "str",
+    "version": "int"
+   }
+  ],
+  "model": "str",
+  "status": "str",
+  "summary": {
+   "done": "int",
+   "failed": "int",
+   "passed": "int",
+   "pending": "int",
+   "running": "int",
+   "total": "int"
+  }
+ },
+ "GET /api/calls/{id} (mock_production)": {
+  "call": {
+   "agent_id": "str",
+   "collected": {
+    "date_of_birth": "str",
+    "full_name": "str",
+    "preferred_day": "str",
+    "reason": "str",
+    "slot": "str"
+   },
+   "duration_s": "float",
+   "end_step": "str",
+   "ended_at": "str",
+   "id": "str",
+   "inputs": {},
+   "meta": {
+    "channel": "str",
+    "made_by": "str",
+    "mode": "str",
+    "path": [
+     "str"
+    ],
+    "side_effects": [
+     {
+      "appointment_id": "str",
+      "date": "str",
+      "kind": "str",
+      "patient_id": "str",
+      "provider_id": "str",
+      "reason": "str",
+      "slot_id": "str",
+      "step": "str",
+      "time": "str",
+      "tool": "str"
+     }
+    ]
+   },
+   "model": "str",
+   "on_draft": "bool",
+   "outcome": "str",
+   "passed": "null",
+   "persona": "str",
+   "scenario_id": "null",
+   "source": "str",
+   "started_at": "str",
+   "version_number": "int"
+  },
+  "config": "null",
+  "events": {
+   "[typed]": {
+    "type=call_ended": {
+     "at": "str",
+     "data": {
+      "collected": {
+       "date_of_birth": "str",
+       "full_name": "str",
+       "preferred_day": "str",
+       "reason": "str",
+       "slot": "str"
+      },
+      "duration_s": "float",
+      "end_step": "str",
+      "outcome": "str",
+      "path": [
+       "str"
+      ]
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=side_effect": {
+     "at": "str",
+     "data": {
+      "appointment_id": "str",
+      "date": "str",
+      "kind": "str",
+      "patient_id": "str",
+      "provider_id": "str",
+      "reason": "str",
+      "slot_id": "str",
+      "time": "str",
+      "tool": "str"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=step_entered": {
+     "at": "str",
+     "data": {
+      "end": "bool"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=tool_call": {
+     "at": "str",
+     "data": {
+      "args": {
+       "date_of_birth": "str",
+       "full_name": "str",
+       "patient_id": "str",
+       "preferred_day": "str",
+       "reason": "str",
+       "slot_id": "str"
+      },
+      "tool": "str"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=tool_result": {
+     "at": "str",
+     "data": {
+      "result": {
+       "appointment": {
+        "appointment_id": "str",
+        "date": "str",
+        "day": "str",
+        "provider": "str",
+        "reason": "str",
+        "spoken": "str",
+        "status": "str",
+        "time": "str"
+       },
+       "booked": "bool",
+       "count": "int",
+       "found": "bool",
+       "patient": {
+        "date_of_birth": "str",
+        "first_name": "str",
+        "full_name": "str",
+        "insurance": "str",
+        "patient_id": "str",
+        "phone": "str"
+       },
+       "slots": [
+        {
+         "date": "str",
+         "day": "str",
+         "provider": "str",
+         "slot_id": "str",
+         "spoken": "str",
+         "time": "str"
+        }
+       ]
+      },
+      "tool": "str"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=transition": {
+     "at": "str",
+     "data": {
+      "fields": {
+       "date_of_birth": "str",
+       "full_name": "str",
+       "preferred_day": "str",
+       "reason": "str",
+       "slot": "str"
+      },
+      "from": "str",
+      "function": "str",
+      "global": "bool",
+      "to": "str",
+      "transition_id": "str"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=turn": {
+     "at": "str",
+     "data": {
+      "role": "str",
+      "text": "str",
+      "turn_seq": "int"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    }
+   }
+  },
+  "side_effects": [
+   {
+    "appointment_id": "str",
+    "date": "str",
+    "kind": "str",
+    "patient_id": "str",
+    "provider_id": "str",
+    "reason": "str",
+    "slot_id": "str",
+    "step": "str",
+    "time": "str",
+    "tool": "str"
+   }
+  ],
+  "turns": [
+   {
+    "at": "str",
+    "role": "str",
+    "seq": "int",
+    "step": "str",
+    "text": "str"
+   }
+  ]
+ },
+ "GET /api/calls/{id} (recorded)": {
+  "call": {
+   "agent_id": "str",
+   "collected": {
+    "x": "str"
+   },
+   "duration_s": "float",
+   "end_step": "str",
+   "ended_at": "str",
+   "id": "str",
+   "inputs": {
+    "x": "str"
+   },
+   "meta": {
+    "flow_state": {
+     "x": "str"
+    },
+    "path": [
+     "str"
+    ],
+    "side_effects": [
+     {
+      "appointment_id": "str",
+      "kind": "str",
+      "step": "str",
+      "tool": "str"
+     }
+    ]
+   },
+   "model": "str",
+   "on_draft": "bool",
+   "outcome": "str",
+   "passed": "null",
+   "persona": "str",
+   "scenario_id": "str",
+   "source": "str",
+   "started_at": "str",
+   "version_number": "int"
+  },
+  "config": "null",
+  "events": {
+   "[typed]": {
+    "type=call_ended": {
+     "at": "str",
+     "data": {
+      "collected": {
+       "x": "str"
+      },
+      "duration_s": "float",
+      "end_step": "str",
+      "outcome": "str",
+      "path": [
+       "str"
+      ]
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=call_started": {
+     "at": "str",
+     "data": {
+      "agent_id": "str",
+      "inputs": {
+       "x": "str"
+      },
+      "model": "str",
+      "source": "str",
+      "version": "int"
+     },
+     "seq": "int",
+     "step": "null",
+     "type": "str"
+    },
+    "type=error": {
+     "at": "str",
+     "data": {
+      "code": "str",
+      "message": "str"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=side_effect": {
+     "at": "str",
+     "data": {
+      "appointment_id": "str",
+      "kind": "str",
+      "tool": "str"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=step_entered": {
+     "at": "str",
+     "data": {
+      "end": "bool"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=tool_call": {
+     "at": "str",
+     "data": {
+      "args": {
+       "full_name": "str"
+      },
+      "tool": "str"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=tool_result": {
+     "at": "str",
+     "data": {
+      "result": {
+       "found": "bool"
+      },
+      "tool": "str"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=transition": {
+     "at": "str",
+     "data": {
+      "fields": {
+       "x": "str"
+      },
+      "from": "str",
+      "function": "str",
+      "global": "bool",
+      "to": "str",
+      "transition_id": "str"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=turn": {
+     "at": "str",
+     "data": {
+      "role": "str",
+      "text": "str",
+      "turn_seq": "int"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    }
+   }
+  },
+  "side_effects": [
+   {
+    "appointment_id": "str",
+    "kind": "str",
+    "step": "str",
+    "tool": "str"
+   }
+  ],
+  "turns": [
+   {
+    "at": "str",
+    "role": "str",
+    "seq": "int",
+    "step": "str",
+    "text": "str"
+   }
+  ]
+ },
+ "GET /api/calls/{id} (text call)": {
+  "call": {
+   "agent_id": "str",
+   "collected": {},
+   "duration_s": "float",
+   "end_step": "str",
+   "ended_at": "str",
+   "id": "str",
+   "inputs": {
+    "alt_slot_1": "str",
+    "alt_slot_2": "str",
+    "appointment_date": "str",
+    "appointment_time": "str",
+    "clinic_phone": "str",
+    "clinician": "str",
+    "date_of_birth": "str",
+    "patient_name": "str"
+   },
+   "meta": {
+    "end_reason": "str",
+    "flow_state": {},
+    "mode": "str",
+    "path": [
+     "str"
+    ],
+    "record_id": "str",
+    "side_effects": []
+   },
+   "model": "str",
+   "on_draft": "bool",
+   "outcome": "str",
+   "passed": "null",
+   "persona": "null",
+   "scenario_id": "null",
+   "source": "str",
+   "started_at": "str",
+   "version_number": "int"
+  },
+  "config": "null",
+  "events": {
+   "[typed]": {
+    "type=call_ended": {
+     "at": "str",
+     "data": {
+      "collected": {},
+      "duration_s": "float",
+      "end_step": "str",
+      "outcome": "str",
+      "path": [
+       "str"
+      ],
+      "reason": "str"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=call_started": {
+     "at": "str",
+     "data": {
+      "agent_id": "str",
+      "inputs": {
+       "alt_slot_1": "str",
+       "alt_slot_2": "str",
+       "appointment_date": "str",
+       "appointment_time": "str",
+       "clinic_phone": "str",
+       "clinician": "str",
+       "date_of_birth": "str",
+       "patient_name": "str"
+      },
+      "model": "str",
+      "source": "str",
+      "version": "int"
+     },
+     "seq": "int",
+     "step": "null",
+     "type": "str"
+    },
+    "type=step_entered": {
+     "at": "str",
+     "data": {
+      "end": "bool"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=turn": {
+     "at": "str",
+     "data": {
+      "role": "str",
+      "text": "str",
+      "turn_seq": "int"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    }
+   }
+  },
+  "side_effects": [],
+  "turns": [
+   {
+    "at": "str",
+    "role": "str",
+    "seq": "int",
+    "step": "str",
+    "text": "str"
+   }
+  ]
+ },
+ "GET /api/chats/{id}": {
+  "chat": {
+   "agent_id": "str",
+   "created_at": "str",
+   "id": "str",
+   "model": "str",
+   "pinned": "bool",
+   "run": "null",
+   "title": "str",
+   "updated_at": "str",
+   "usage": {
+    "cached_tokens": "int",
+    "cost_usd": "int",
+    "input_tokens": "int",
+    "output_tokens": "int",
+    "simulation_cost_usd": "int"
+   }
+  },
+  "items": [],
+  "proposals": [],
+  "stream": {
+   "id": "str",
+   "seq": "int"
+  }
+ },
+ "GET /api/copilot/models": {
+  "default": "str",
+  "models": [
+   {
+    "id": "str",
+    "label": "str"
+   }
+  ]
+ },
+ "GET /api/dev/calls/{id}/trace": {
+  "call": {
+   "agent_id": "str",
+   "collected": {
+    "x": "str"
+   },
+   "duration_s": "float",
+   "end_step": "str",
+   "ended_at": "str",
+   "id": "str",
+   "inputs": {
+    "x": "str"
+   },
+   "meta": {
+    "flow_state": {
+     "x": "str"
+    },
+    "path": [
+     "str"
+    ],
+    "side_effects": [
+     {
+      "appointment_id": "str",
+      "kind": "str",
+      "step": "str",
+      "tool": "str"
+     }
+    ]
+   },
+   "model": "str",
+   "on_draft": "bool",
+   "outcome": "str",
+   "passed": "null",
+   "persona": "str",
+   "scenario_id": "str",
+   "source": "str",
+   "started_at": "str",
+   "version_number": "int"
+  },
+  "config": "null",
+  "events": {
+   "[typed]": {
+    "type=call_ended": {
+     "at": "str",
+     "data": {
+      "collected": {
+       "x": "str"
+      },
+      "duration_s": "float",
+      "end_step": "str",
+      "outcome": "str",
+      "path": [
+       "str"
+      ]
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=call_started": {
+     "at": "str",
+     "data": {
+      "agent_id": "str",
+      "inputs": {
+       "x": "str"
+      },
+      "model": "str",
+      "source": "str",
+      "version": "int"
+     },
+     "seq": "int",
+     "step": "null",
+     "type": "str"
+    },
+    "type=error": {
+     "at": "str",
+     "data": {
+      "code": "str",
+      "message": "str"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=side_effect": {
+     "at": "str",
+     "data": {
+      "appointment_id": "str",
+      "kind": "str",
+      "tool": "str"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=step_entered": {
+     "at": "str",
+     "data": {
+      "end": "bool"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=tool_call": {
+     "at": "str",
+     "data": {
+      "args": {
+       "full_name": "str"
+      },
+      "tool": "str"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=tool_result": {
+     "at": "str",
+     "data": {
+      "result": {
+       "found": "bool"
+      },
+      "tool": "str"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=transition": {
+     "at": "str",
+     "data": {
+      "fields": {
+       "x": "str"
+      },
+      "from": "str",
+      "function": "str",
+      "global": "bool",
+      "to": "str",
+      "transition_id": "str"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=turn": {
+     "at": "str",
+     "data": {
+      "role": "str",
+      "text": "str",
+      "turn_seq": "int"
+     },
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    }
+   }
+  },
+  "flow_state": {
+   "x": "str"
+  },
+  "path": [
+   "str"
+  ],
+  "side_effects": [
+   {
+    "appointment_id": "str",
+    "kind": "str",
+    "step": "str",
+    "tool": "str"
+   }
+  ],
+  "turns": [
+   {
+    "at": "str",
+    "role": "str",
+    "seq": "int",
+    "step": "str",
+    "text": "str"
+   }
+  ]
+ },
+ "GET /api/health": {
+  "db": "str",
+  "ok": "bool",
+  "version": "str"
+ },
+ "GET /api/proposals/{id}": {
+  "agent_id": "str",
+  "aim": "str",
+  "applied_revision": "null",
+  "base": {
+   "direction": "str",
+   "global_edges": [
+    {
+     "description": "str",
+     "function": "str",
+     "id": "str",
+     "meta": {
+      "guideline_ids": [
+       "str"
+      ]
+     },
+     "properties": {
+      "transfer_reason": {
+       "description": "str",
+       "type": "str"
+      }
+     },
+     "required": [
+      "str"
+     ],
+     "requires": [],
+     "target": "str"
+    }
+   ],
+   "guidelines": [
+    {
+     "checks": {
+      "[oneof]": [
+       [],
+       {
+        "[typed]": {
+         "type=always_reachable": {
+          "a": [
+           {
+            "kind": "str",
+            "ref": "str"
+           }
+          ],
+          "b": [],
+          "endings": "str",
+          "good_endings": [],
+          "guideline_id": "str",
+          "id": "str",
+          "max": "null",
+          "meta": {},
+          "text": "str",
+          "type": "str",
+          "when": []
+         }
+        }
+       },
+       {
+        "[typed]": {
+         "type=before": {
+          "a": [
+           {
+            "kind": "str",
+            "ref": "str"
+           }
+          ],
+          "b": [
+           {
+            "kind": "str",
+            "ref": "str"
+           }
+          ],
+          "endings": "str",
+          "good_endings": [],
+          "guideline_id": "str",
+          "id": "str",
+          "max": "null",
+          "meta": {},
+          "text": "str",
+          "type": "str",
+          "when": []
+         }
+        }
+       },
+       {
+        "[typed]": {
+         "type=max_retries": {
+          "a": [
+           {
+            "kind": "str",
+            "ref": "str"
+           }
+          ],
+          "b": [],
+          "endings": "str",
+          "good_endings": [],
+          "guideline_id": "str",
+          "id": "str",
+          "max": "int",
+          "meta": {},
+          "text": "str",
+          "type": "str",
+          "when": []
+         }
+        }
+       }
+      ]
+     },
+     "id": "str",
+     "meta": {},
+     "text": "str"
+    }
+   ],
+   "initial_node": "str",
+   "inputs": [],
+   "meta": {
+    "guideline_ids": [
+     "str"
+    ]
+   },
+   "model": "str",
+   "name": "str",
+   "nodes": [
+    {
+     "edges": [
+      {
+       "description": "str",
+       "function": "str",
+       "id": "str",
+       "meta": {
+        "guideline_ids": [
+         "str"
+        ]
+       },
+       "properties": {
+        "cancel_reason": {
+         "description": "str",
+         "type": "str"
+        },
+        "current_appointment": {
+         "description": "str",
+         "type": "str"
+        },
+        "date_of_birth": {
+         "description": "str",
+         "type": "str"
+        },
+        "full_name": {
+         "description": "str",
+         "type": "str"
+        },
+        "preferred_day": {
+         "description": "str",
+         "type": "str"
+        },
+        "reason": {
+         "description": "str",
+         "type": "str"
+        },
+        "slot": {
+         "description": "str",
+         "type": "str"
+        }
+       },
+       "required": [
+        "str"
+       ],
+       "requires": [
+        "str"
+       ],
+       "target": "str"
+      }
+     ],
+     "end": "bool",
+     "id": "str",
+     "meta": {
+      "guideline_ids": [
+       "str"
+      ]
+     },
+     "name": "str",
+     "post_actions": [],
+     "pre_actions": [],
+     "role_message": "null",
+     "task_messages": [
+      {
+       "content": "str",
+       "role": "str"
+      }
+     ],
+     "tools": [
+      "str"
+     ]
+    }
+   ],
+   "persona": "str",
+   "voice_id": "str"
+  },
+  "base_revision": "int",
+  "before": "null",
+  "broken_callers": [],
+  "changes_your_edits": [],
+  "chat_id": "str",
+  "checks": [
+   {
+    "ask": [
+     "str"
+    ],
+    "calls": [
+     {
+      "at": "int|null|null",
+      "call_id": "str",
+      "passed": "bool",
+      "side": "str"
+     }
+    ],
+    "detail": "null|str",
+    "id": "str",
+    "state": "str",
+    "text": "str",
+    "value": "null|str"
+   }
+  ],
+  "clashes": [],
+  "config": {
+   "direction": "str",
+   "global_edges": [
+    {
+     "description": "str",
+     "function": "str",
+     "id": "str",
+     "meta": {
+      "guideline_ids": [
+       "str"
+      ]
+     },
+     "properties": {
+      "transfer_reason": {
+       "description": "str",
+       "type": "str"
+      }
+     },
+     "required": [
+      "str"
+     ],
+     "requires": [],
+     "target": "str"
+    }
+   ],
+   "guidelines": [
+    {
+     "checks": {
+      "[oneof]": [
+       [],
+       {
+        "[typed]": {
+         "type=always_reachable": {
+          "a": [
+           {
+            "kind": "str",
+            "ref": "str"
+           }
+          ],
+          "b": [],
+          "endings": "str",
+          "good_endings": [],
+          "guideline_id": "str",
+          "id": "str",
+          "max": "null",
+          "meta": {},
+          "text": "str",
+          "type": "str",
+          "when": []
+         }
+        }
+       },
+       {
+        "[typed]": {
+         "type=before": {
+          "a": [
+           {
+            "kind": "str",
+            "ref": "str"
+           }
+          ],
+          "b": [
+           {
+            "kind": "str",
+            "ref": "str"
+           }
+          ],
+          "endings": "str",
+          "good_endings": [],
+          "guideline_id": "str",
+          "id": "str",
+          "max": "null",
+          "meta": {},
+          "text": "str",
+          "type": "str",
+          "when": []
+         }
+        }
+       },
+       {
+        "[typed]": {
+         "type=max_retries": {
+          "a": [
+           {
+            "kind": "str",
+            "ref": "str"
+           }
+          ],
+          "b": [],
+          "endings": "str",
+          "good_endings": [],
+          "guideline_id": "str",
+          "id": "str",
+          "max": "int",
+          "meta": {},
+          "text": "str",
+          "type": "str",
+          "when": []
+         }
+        }
+       }
+      ]
+     },
+     "id": "str",
+     "meta": {},
+     "text": "str"
+    }
+   ],
+   "initial_node": "str",
+   "inputs": [],
+   "meta": {
+    "guideline_ids": [
+     "str"
+    ]
+   },
+   "model": "str",
+   "name": "str",
+   "nodes": [
+    {
+     "edges": [
+      {
+       "description": "str",
+       "function": "str",
+       "id": "str",
+       "meta": {
+        "guideline_ids": [
+         "str"
+        ]
+       },
+       "properties": {
+        "cancel_reason": {
+         "description": "str",
+         "type": "str"
+        },
+        "current_appointment": {
+         "description": "str",
+         "type": "str"
+        },
+        "date_of_birth": {
+         "description": "str",
+         "type": "str"
+        },
+        "full_name": {
+         "description": "str",
+         "type": "str"
+        },
+        "preferred_day": {
+         "description": "str",
+         "type": "str"
+        },
+        "reason": {
+         "description": "str",
+         "type": "str"
+        },
+        "slot": {
+         "description": "str",
+         "type": "str"
+        }
+       },
+       "required": [
+        "str"
+       ],
+       "requires": [
+        "str"
+       ],
+       "target": "str"
+      }
+     ],
+     "end": "bool",
+     "id": "str",
+     "meta": {
+      "guideline_ids": [
+       "str"
+      ]
+     },
+     "name": "str",
+     "post_actions": [],
+     "pre_actions": [],
+     "role_message": "null",
+     "task_messages": [
+      {
+       "content": "str",
+       "role": "str"
+      }
+     ],
+     "tools": [
+      "str"
+     ]
+    }
+   ],
+   "persona": "str",
+   "voice_id": "str"
+  },
+  "created_at": "str",
+  "depends_on": "null",
+  "diff": {
+   "agent": {},
+   "empty": "bool",
+   "globals": {
+    "added": [],
+    "changed": [],
+    "removed": []
+   },
+   "guidelines": {
+    "added": [],
+    "changed": [],
+    "removed": []
+   },
+   "inputs": {
+    "added": [],
+    "changed": [],
+    "removed": []
+   },
+   "rules": {
+    "added": [],
+    "changed": [],
+    "removed": []
+   },
+   "steps": {
+    "added": [],
+    "changed": [],
+    "removed": [],
+    "renamed": []
+   },
+   "transitions": {
+    "added": [],
+    "changed": [
+     {
+      "fields": [
+       "str"
+      ],
+      "function": "str",
+      "id": "str",
+      "moved": "null",
+      "retargeted": "null",
+      "step": "str"
+     }
+    ],
+    "removed": []
+   }
+  },
+  "edits": {
+   "agent": [
+    {
+     "change": "str",
+     "fields": [
+      {
+       "after": [
+        "str"
+       ],
+       "before": [],
+       "field": "str",
+       "label": "str"
+      }
+     ],
+     "from": {
+      "id": "str",
+      "name": "str"
+     },
+     "id": "str",
+     "kind": "str",
+     "name": "str",
+     "renamed_from": "null",
+     "to": {
+      "id": "str",
+      "name": "str"
+     }
+    }
+   ],
+   "guidelines": []
+  },
+  "effect": "str",
+  "estimate": {
+   "callers": "int",
+   "calls": "int",
+   "cost_usd": "float",
+   "seconds": "int",
+   "targets": "int"
+  },
+  "evidence": [
+   {
+    "call_id": "str",
+    "note": "str",
+    "seq": "int"
+   }
+  ],
+  "gate": {
+   "calls": "str",
+   "calls_on_older_draft": "bool",
+   "cost_usd": "float",
+   "graph": "str",
+   "lint": {
+    "new_errors": [],
+    "new_warnings": [],
+    "passed": "bool"
+   },
+   "progress": {
+    "done": "int",
+    "total": "int"
+   },
+   "reasons": [
+    {
+     "from": "str",
+     "text": "str"
+    }
+   ],
+   "reproduced": "bool",
+   "rules": [
+    {
+     "after": {
+      "never_triggers": "bool",
+      "path": [
+       {
+        "global": "bool",
+        "id": "str",
+        "kind": "str",
+        "name": "str",
+        "ok": "bool",
+        "step_id": "str"
+       }
+      ],
+      "reason": "str",
+      "status": "str"
+     },
+     "before": {
+      "never_triggers": "bool",
+      "path": [
+       {
+        "global": "bool",
+        "id": "str",
+        "kind": "str",
+        "name": "str",
+        "ok": "bool",
+        "step_id": "str"
+       }
+      ],
+      "reason": "str",
+      "status": "str"
+     },
+     "good_endings_only": "bool",
+     "guideline_id": "str",
+     "regressed": "bool",
+     "rule_id": "str",
+     "target": "bool",
+     "text": "str"
+    }
+   ],
+   "seeds": [
+    {
+     "after": {
+      "[oneof]": [
+       "null",
+       {
+        "call_ids": [
+         "str"
+        ],
+        "calls": [
+         {
+          "call_id": "str",
+          "failed_checks": [
+           "str"
+          ],
+          "passed": "bool",
+          "problems": [
+           {
+            "at": "int",
+            "text": "str"
+           }
+          ],
+          "read": "bool",
+          "rehearsal": "bool",
+          "remarks": []
+         }
+        ],
+        "failed_checks": [
+         "str"
+        ],
+        "live": [],
+        "passed": "int",
+        "planned": "int",
+        "running": "int",
+        "runs": "int"
+       },
+       {
+        "call_ids": [
+         "str"
+        ],
+        "calls": [
+         {
+          "call_id": "str",
+          "failed_checks": [],
+          "passed": "bool",
+          "problems": [],
+          "read": "bool",
+          "rehearsal": "bool",
+          "remarks": []
+         }
+        ],
+        "failed_checks": [],
+        "live": [],
+        "passed": "int",
+        "planned": "int",
+        "running": "int",
+        "runs": "int"
+       }
+      ]
+     },
+     "before": {
+      "[oneof]": [
+       "null",
+       {
+        "call_ids": [
+         "str"
+        ],
+        "calls": [
+         {
+          "call_id": "str",
+          "failed_checks": [],
+          "passed": "bool",
+          "problems": [],
+          "read": "bool",
+          "rehearsal": "bool",
+          "remarks": []
+         }
+        ],
+        "failed_checks": [],
+        "live": [],
+        "passed": "int",
+        "planned": "int",
+        "running": "int",
+        "runs": "int"
+       }
+      ]
+     },
+     "name": "str",
+     "seed_id": "str",
+     "target": "bool",
+     "verdict": "str"
+    }
+   ],
+   "stored_calls": [
+    {
+     "about": "str",
+     "all_calls": "int",
+     "call_ids": [],
+     "on_versions": "int",
+     "outside": "null",
+     "rule_id": "str",
+     "triggered": "int",
+     "versions": [
+      "int"
+     ],
+     "violated": "int"
+    }
+   ]
+  },
+  "guidelines": [
+   {
+    "id": "str",
+    "text": "str"
+   }
+  ],
+  "id": "str",
+  "in_draft": "null",
+  "keeps": "null",
+  "kind": "str",
+  "needs_proposal": "null",
+  "new_callers": [],
+  "op_lines": [
+   "str"
+  ],
+  "ops": [
+   {
+    "op": "str",
+    "tools": [
+     "str"
+    ],
+    "transition": "str"
+   }
+  ],
+  "problems": [],
+  "record": "null",
+  "replaced_by": "null",
+  "restores": "null",
+  "rule_ids": [
+   "str"
+  ],
+  "seed_ids": [
+   "str"
+  ],
+  "state": "str",
+  "title": "str",
+  "trade_off": "str",
+  "uncovered": [
+   {
+    "id": "str",
+    "text": "str"
+   }
+  ],
+  "undo": "null",
+  "updated_at": "str",
+  "version": "null",
+  "why": "str"
+ },
+ "GET /api/records": [
+  {
+   "facts": {
+    "appointment_id": "str",
+    "billed_amount": "str",
+    "claim_number": "str",
+    "date": "str",
+    "date_of_service": "str",
+    "denial_code": "str",
+    "denial_reason": "str",
+    "expected_date": "str",
+    "member_id": "str",
+    "next_steps": "str",
+    "paid_amount": "str",
+    "paid_date": "str",
+    "patient_id": "str",
+    "pending_reason": "str",
+    "phone": "str",
+    "reason": "str",
+    "reference_number": "str",
+    "status": "str",
+    "time": "str"
+   },
+   "fields": {
+    "alt_slot_1": "str",
+    "alt_slot_2": "str",
+    "appointment_date": "str",
+    "appointment_time": "str",
+    "billed_amount": "str",
+    "claim_number": "str",
+    "clinic_phone": "str",
+    "clinician": "str",
+    "date_of_birth": "str",
+    "date_of_service": "str",
+    "full_name": "str",
+    "member_id": "str",
+    "patient_name": "str",
+    "payer_name": "str",
+    "practice_name": "str",
+    "practice_npi": "str"
+   },
+   "id": "str",
+   "kind": "str",
+   "label": "str"
+  }
+ ],
+ "GET /api/scenarios/{id}": {
+  "agent_id": "str",
+  "brief": "str",
+  "created_at": "str",
+  "description": "null",
+  "expect": {
+   "outcome": "str"
+  },
+  "id": "str",
+  "last_result": "null",
+  "max_turns": "int",
+  "meta": {},
+  "name": "str",
+  "record_id": "str",
+  "updated_at": "str"
+ },
+ "GET /api/schema/agent (top-level keys)": [
+  "$defs",
+  "description",
+  "properties",
+  "required",
+  "title",
+  "type"
+ ],
+ "GET /api/tools": [
+  {
+   "description": "str",
+   "name": "str",
+   "parameters": {
+    "properties": {
+     "appointment_id": {
+      "description": "str",
+      "type": "str"
+     },
+     "claim_number": {
+      "description": "str",
+      "type": "str"
+     },
+     "date_of_birth": {
+      "description": "str",
+      "type": "str"
+     },
+     "full_name": {
+      "description": "str",
+      "type": "str"
+     },
+     "patient_id": {
+      "description": "str",
+      "type": "str"
+     },
+     "preferred_day": {
+      "description": "str",
+      "type": "str"
+     },
+     "reason": {
+      "description": "str",
+      "type": "str"
+     },
+     "slot_id": {
+      "description": "str",
+      "type": "str"
+     }
+    },
+    "required": [
+     "str"
+    ],
+    "type": "str"
+   },
+   "success": "str"
+  }
+ ],
+ "PATCH /api/agents/{id}": {
+  "agent": {
+   "created_at": "str",
+   "id": "str",
+   "name": "str",
+   "updated_at": "str"
+  },
+  "draft": {
+   "config": {
+    "direction": "str",
+    "global_edges": [],
+    "guidelines": [],
+    "initial_node": "str",
+    "inputs": [],
+    "meta": {},
+    "model": "str",
+    "name": "str",
+    "nodes": [],
+    "persona": "str",
+    "voice_id": "str"
+   },
+   "revision": "int",
+   "updated_at": "str"
+  },
+  "draft_matches_latest": "bool",
+  "latest_version": "null",
+  "problems": [
+   {
+    "code": "str",
+    "message": "str",
+    "severity": "str",
+    "step": "null",
+    "transition": "null"
+   }
+  ]
+ },
+ "PATCH /api/agents/{id}/versions/{n}": {
+  "author": "str",
+  "changes": [],
+  "created_at": "str",
+  "edits": {
+   "agent": [
+    {
+     "after": "str",
+     "before": "str",
+     "change": "str",
+     "id": "str",
+     "kind": "str",
+     "label": "str"
+    }
+   ],
+   "guidelines": []
+  },
+  "message": "str",
+  "number": "int",
+  "problem_count": "int"
+ },
+ "POST /api/agents (blank)": {
+  "agent": {
+   "created_at": "str",
+   "id": "str",
+   "name": "str",
+   "updated_at": "str"
+  },
+  "draft": {
+   "config": {
+    "direction": "str",
+    "global_edges": [],
+    "guidelines": [],
+    "initial_node": "str",
+    "inputs": [],
+    "meta": {},
+    "model": "str",
+    "name": "str",
+    "nodes": [],
+    "persona": "str",
+    "voice_id": "str"
+   },
+   "revision": "int",
+   "updated_at": "str"
+  },
+  "draft_matches_latest": "bool",
+  "latest_version": "null",
+  "problems": [
+   {
+    "code": "str",
+    "message": "str",
+    "severity": "str",
+    "step": "null",
+    "transition": "null"
+   }
+  ]
+ },
+ "POST /api/agents/{id}/chats": {
+  "agent_id": "str",
+  "created_at": "str",
+  "id": "str",
+  "model": "str",
+  "pinned": "bool",
+  "run": "null",
+  "title": "str",
+  "updated_at": "str",
+  "usage": {
+   "cached_tokens": "int",
+   "cost_usd": "int",
+   "input_tokens": "int",
+   "output_tokens": "int",
+   "simulation_cost_usd": "int"
+  }
+ },
+ "POST /api/agents/{id}/draft/patch": {
+  "applied": "bool",
+  "config": {
+   "direction": "str",
+   "global_edges": [
+    {
+     "description": "str",
+     "function": "str",
+     "id": "str",
+     "meta": {
+      "guideline_ids": [
+       "str"
+      ]
+     },
+     "properties": {
+      "transfer_reason": {
+       "description": "str",
+       "type": "str"
+      }
+     },
+     "required": [
+      "str"
+     ],
+     "requires": [],
+     "target": "str"
+    }
+   ],
+   "guidelines": [
+    {
+     "checks": {
+      "[oneof]": [
+       [],
+       {
+        "[typed]": {
+         "type=always_reachable": {
+          "a": [
+           {
+            "kind": "str",
+            "ref": "str"
+           }
+          ],
+          "b": [],
+          "endings": "str",
+          "good_endings": [],
+          "guideline_id": "str",
+          "id": "str",
+          "max": "null",
+          "meta": {},
+          "text": "str",
+          "type": "str",
+          "when": []
+         }
+        }
+       },
+       {
+        "[typed]": {
+         "type=before": {
+          "a": [
+           {
+            "kind": "str",
+            "ref": "str"
+           }
+          ],
+          "b": [
+           {
+            "kind": "str",
+            "ref": "str"
+           }
+          ],
+          "endings": "str",
+          "good_endings": [],
+          "guideline_id": "str",
+          "id": "str",
+          "max": "null",
+          "meta": {},
+          "text": "str",
+          "type": "str",
+          "when": []
+         }
+        }
+       },
+       {
+        "[typed]": {
+         "type=max_retries": {
+          "a": [
+           {
+            "kind": "str",
+            "ref": "str"
+           }
+          ],
+          "b": [],
+          "endings": "str",
+          "good_endings": [],
+          "guideline_id": "str",
+          "id": "str",
+          "max": "int",
+          "meta": {},
+          "text": "str",
+          "type": "str",
+          "when": []
+         }
+        }
+       }
+      ]
+     },
+     "id": "str",
+     "meta": {},
+     "text": "str"
+    }
+   ],
+   "initial_node": "str",
+   "inputs": [],
+   "meta": {
+    "guideline_ids": [
+     "str"
+    ]
+   },
+   "model": "str",
+   "name": "str",
+   "nodes": [
+    {
+     "edges": [
+      {
+       "description": "str",
+       "function": "str",
+       "id": "str",
+       "meta": {
+        "guideline_ids": [
+         "str"
+        ]
+       },
+       "properties": {
+        "cancel_reason": {
+         "description": "str",
+         "type": "str"
+        },
+        "current_appointment": {
+         "description": "str",
+         "type": "str"
+        },
+        "date_of_birth": {
+         "description": "str",
+         "type": "str"
+        },
+        "full_name": {
+         "description": "str",
+         "type": "str"
+        },
+        "preferred_day": {
+         "description": "str",
+         "type": "str"
+        },
+        "reason": {
+         "description": "str",
+         "type": "str"
+        },
+        "slot": {
+         "description": "str",
+         "type": "str"
+        }
+       },
+       "required": [
+        "str"
+       ],
+       "requires": [
+        "str"
+       ],
+       "target": "str"
+      }
+     ],
+     "end": "bool",
+     "id": "str",
+     "meta": {
+      "guideline_ids": [
+       "str"
+      ]
+     },
+     "name": "str",
+     "post_actions": [],
+     "pre_actions": [],
+     "role_message": "null",
+     "task_messages": [
+      {
+       "content": "str",
+       "role": "str"
+      }
+     ],
+     "tools": [
+      "str"
+     ]
+    }
+   ],
+   "persona": "str",
+   "voice_id": "str"
+  },
+  "diff": {
+   "agent": {
+    "persona": {
+     "from": "str",
+     "to": "str"
+    }
+   },
+   "empty": "bool",
+   "globals": {
+    "added": [],
+    "changed": [],
+    "removed": []
+   },
+   "guidelines": {
+    "added": [],
+    "changed": [],
+    "removed": []
+   },
+   "inputs": {
+    "added": [],
+    "changed": [],
+    "removed": []
+   },
+   "rules": {
+    "added": [],
+    "changed": [],
+    "removed": []
+   },
+   "steps": {
+    "added": [],
+    "changed": [],
+    "removed": [],
+    "renamed": []
+   },
+   "transitions": {
+    "added": [],
+    "changed": [],
+    "removed": []
+   }
+  },
+  "problems": [],
+  "revision": "int"
+ },
+ "POST /api/agents/{id}/findings/run": {
+  "findings": [],
+  "last_run": {
+   "at": "str",
+   "calls": "int",
+   "found": "int",
+   "versions": [
+    "int"
+   ]
+  },
+  "newest_version": "int"
+ },
+ "POST /api/agents/{id}/notes": {
+  "agent_id": "str",
+  "chars": "int",
+  "created_at": "str",
+  "id": "str",
+  "text": "str",
+  "title": "str"
+ },
+ "POST /api/agents/{id}/scenarios": {
+  "agent_id": "str",
+  "brief": "str",
+  "created_at": "str",
+  "description": "null",
+  "expect": {
+   "outcome": "str"
+  },
+  "id": "str",
+  "last_result": "null",
+  "max_turns": "int",
+  "meta": {},
+  "name": "str",
+  "record_id": "str",
+  "updated_at": "str"
+ },
+ "POST /api/agents/{id}/text-calls": {
+  "agent_turns": [
+   {
+    "step": "str",
+    "text": "str",
+    "turn_seq": "int"
+   }
+  ],
+  "call_id": "str",
+  "ended": "bool",
+  "events": {
+   "[typed]": {
+    "type=prosper.call_started": {
+     "agent_id": "str",
+     "at": "str",
+     "call_id": "str",
+     "inputs": {
+      "alt_slot_1": "str",
+      "alt_slot_2": "str",
+      "appointment_date": "str",
+      "appointment_time": "str",
+      "clinic_phone": "str",
+      "clinician": "str",
+      "date_of_birth": "str",
+      "patient_name": "str"
+     },
+     "model": "str",
+     "seq": "int",
+     "source": "str",
+     "step": "null",
+     "type": "str",
+     "version": "int"
+    },
+    "type=prosper.step_entered": {
+     "at": "str",
+     "call_id": "str",
+     "end": "bool",
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    },
+    "type=prosper.turn": {
+     "at": "str",
+     "call_id": "str",
+     "role": "str",
+     "seq": "int",
+     "step": "str",
+     "text": "str",
+     "turn_seq": "int",
+     "type": "str"
+    }
+   }
+  },
+  "outcome": "null"
+ },
+ "POST /api/agents/{id}/text-calls (refused)": {
+  "detail": {
+   "code": "str",
+   "message": "str"
+  }
+ },
+ "POST /api/agents/{id}/versions": {
+  "created": "bool",
+  "version": {
+   "author": "str",
+   "changes": [],
+   "config": {
+    "direction": "str",
+    "global_edges": [
+     {
+      "description": "str",
+      "function": "str",
+      "id": "str",
+      "meta": {
+       "guideline_ids": [
+        "str"
+       ]
+      },
+      "properties": {
+       "transfer_reason": {
+        "description": "str",
+        "type": "str"
+       }
+      },
+      "required": [
+       "str"
+      ],
+      "requires": [],
+      "target": "str"
+     }
+    ],
+    "guidelines": [
+     {
+      "checks": {
+       "[oneof]": [
+        [],
+        {
+         "[typed]": {
+          "type=always_reachable": {
+           "a": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "b": [],
+           "endings": "str",
+           "good_endings": [],
+           "guideline_id": "str",
+           "id": "str",
+           "max": "null",
+           "meta": {},
+           "text": "str",
+           "type": "str",
+           "when": []
+          }
+         }
+        },
+        {
+         "[typed]": {
+          "type=before": {
+           "a": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "b": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "endings": "str",
+           "good_endings": [],
+           "guideline_id": "str",
+           "id": "str",
+           "max": "null",
+           "meta": {},
+           "text": "str",
+           "type": "str",
+           "when": []
+          }
+         }
+        },
+        {
+         "[typed]": {
+          "type=max_retries": {
+           "a": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "b": [],
+           "endings": "str",
+           "good_endings": [],
+           "guideline_id": "str",
+           "id": "str",
+           "max": "int",
+           "meta": {},
+           "text": "str",
+           "type": "str",
+           "when": []
+          }
+         }
+        }
+       ]
+      },
+      "id": "str",
+      "meta": {},
+      "text": "str"
+     }
+    ],
+    "initial_node": "str",
+    "inputs": [],
+    "meta": {
+     "guideline_ids": [
+      "str"
+     ]
+    },
+    "model": "str",
+    "name": "str",
+    "nodes": [
+     {
+      "edges": [
+       {
+        "description": "str",
+        "function": "str",
+        "id": "str",
+        "meta": {
+         "guideline_ids": [
+          "str"
+         ]
+        },
+        "properties": {
+         "cancel_reason": {
+          "description": "str",
+          "type": "str"
+         },
+         "current_appointment": {
+          "description": "str",
+          "type": "str"
+         },
+         "date_of_birth": {
+          "description": "str",
+          "type": "str"
+         },
+         "full_name": {
+          "description": "str",
+          "type": "str"
+         },
+         "preferred_day": {
+          "description": "str",
+          "type": "str"
+         },
+         "reason": {
+          "description": "str",
+          "type": "str"
+         },
+         "slot": {
+          "description": "str",
+          "type": "str"
+         }
+        },
+        "required": [
+         "str"
+        ],
+        "requires": [
+         "str"
+        ],
+        "target": "str"
+       }
+      ],
+      "end": "bool",
+      "id": "str",
+      "meta": {
+       "guideline_ids": [
+        "str"
+       ]
+      },
+      "name": "str",
+      "post_actions": [],
+      "pre_actions": [],
+      "role_message": "null",
+      "task_messages": [
+       {
+        "content": "str",
+        "role": "str"
+       }
+      ],
+      "tools": [
+       "str"
+      ]
+     }
+    ],
+    "persona": "str",
+    "voice_id": "str"
+   },
+   "created_at": "str",
+   "message": "str",
+   "number": "int",
+   "problem_count": "int"
+  }
+ },
+ "POST /api/agents/{id}/versions (invalid)": {
+  "detail": {
+   "code": "str",
+   "message": "str",
+   "problems": [
+    {
+     "code": "str",
+     "message": "str",
+     "severity": "str",
+     "step": "null",
+     "transition": "null"
+    }
+   ]
+  }
+ },
+ "POST /api/agents/{id}/versions/{n}/restore": {
+  "draft": {
+   "config": {
+    "direction": "str",
+    "global_edges": [
+     {
+      "description": "str",
+      "function": "str",
+      "id": "str",
+      "meta": {
+       "guideline_ids": [
+        "str"
+       ]
+      },
+      "properties": {
+       "transfer_reason": {
+        "description": "str",
+        "type": "str"
+       }
+      },
+      "required": [
+       "str"
+      ],
+      "requires": [],
+      "target": "str"
+     }
+    ],
+    "guidelines": [
+     {
+      "checks": {
+       "[oneof]": [
+        [],
+        {
+         "[typed]": {
+          "type=always_reachable": {
+           "a": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "b": [],
+           "endings": "str",
+           "good_endings": [],
+           "guideline_id": "str",
+           "id": "str",
+           "max": "null",
+           "meta": {},
+           "text": "str",
+           "type": "str",
+           "when": []
+          }
+         }
+        },
+        {
+         "[typed]": {
+          "type=before": {
+           "a": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "b": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "endings": "str",
+           "good_endings": [],
+           "guideline_id": "str",
+           "id": "str",
+           "max": "null",
+           "meta": {},
+           "text": "str",
+           "type": "str",
+           "when": []
+          }
+         }
+        },
+        {
+         "[typed]": {
+          "type=max_retries": {
+           "a": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "b": [],
+           "endings": "str",
+           "good_endings": [],
+           "guideline_id": "str",
+           "id": "str",
+           "max": "int",
+           "meta": {},
+           "text": "str",
+           "type": "str",
+           "when": []
+          }
+         }
+        }
+       ]
+      },
+      "id": "str",
+      "meta": {},
+      "text": "str"
+     }
+    ],
+    "initial_node": "str",
+    "inputs": [],
+    "meta": {
+     "guideline_ids": [
+      "str"
+     ]
+    },
+    "model": "str",
+    "name": "str",
+    "nodes": [
+     {
+      "edges": [
+       {
+        "description": "str",
+        "function": "str",
+        "id": "str",
+        "meta": {
+         "guideline_ids": [
+          "str"
+         ]
+        },
+        "properties": {
+         "cancel_reason": {
+          "description": "str",
+          "type": "str"
+         },
+         "current_appointment": {
+          "description": "str",
+          "type": "str"
+         },
+         "date_of_birth": {
+          "description": "str",
+          "type": "str"
+         },
+         "full_name": {
+          "description": "str",
+          "type": "str"
+         },
+         "preferred_day": {
+          "description": "str",
+          "type": "str"
+         },
+         "reason": {
+          "description": "str",
+          "type": "str"
+         },
+         "slot": {
+          "description": "str",
+          "type": "str"
+         }
+        },
+        "required": [
+         "str"
+        ],
+        "requires": [
+         "str"
+        ],
+        "target": "str"
+       }
+      ],
+      "end": "bool",
+      "id": "str",
+      "meta": {
+       "guideline_ids": [
+        "str"
+       ]
+      },
+      "name": "str",
+      "post_actions": [],
+      "pre_actions": [],
+      "role_message": "null",
+      "task_messages": [
+       {
+        "content": "str",
+        "role": "str"
+       }
+      ],
+      "tools": [
+       "str"
+      ]
+     }
+    ],
+    "persona": "str",
+    "voice_id": "str"
+   },
+   "revision": "int",
+   "updated_at": "str"
+  },
+  "problems": [],
+  "saved_before": "null",
+  "version": {
+   "author": "str",
+   "changes": [],
+   "created_at": "str",
+   "message": "str",
+   "number": "int",
+   "problem_count": "int"
+  },
+  "version_skipped": "null"
+ },
+ "POST /api/diff": {
+  "diff": {
+   "agent": {
+    "persona": {
+     "from": "str",
+     "to": "str"
+    }
+   },
+   "empty": "bool",
+   "globals": {
+    "added": [],
+    "changed": [],
+    "removed": []
+   },
+   "guidelines": {
+    "added": [],
+    "changed": [],
+    "removed": []
+   },
+   "inputs": {
+    "added": [],
+    "changed": [],
+    "removed": []
+   },
+   "rules": {
+    "added": [],
+    "changed": [],
+    "removed": []
+   },
+   "steps": {
+    "added": [],
+    "changed": [],
+    "removed": [],
+    "renamed": []
+   },
+   "transitions": {
+    "added": [],
+    "changed": [],
+    "removed": []
+   }
+  }
+ },
+ "POST /api/proposals/{id}/apply": {
+  "applied": [
+   "str"
+  ],
+  "draft": {
+   "config": {
+    "direction": "str",
+    "global_edges": [
+     {
+      "description": "str",
+      "function": "str",
+      "id": "str",
+      "meta": {
+       "guideline_ids": [
+        "str"
+       ]
+      },
+      "properties": {
+       "transfer_reason": {
+        "description": "str",
+        "type": "str"
+       }
+      },
+      "required": [
+       "str"
+      ],
+      "requires": [],
+      "target": "str"
+     }
+    ],
+    "guidelines": [
+     {
+      "checks": {
+       "[oneof]": [
+        [],
+        {
+         "[typed]": {
+          "type=always_reachable": {
+           "a": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "b": [],
+           "endings": "str",
+           "good_endings": [],
+           "guideline_id": "str",
+           "id": "str",
+           "max": "null",
+           "meta": {},
+           "text": "str",
+           "type": "str",
+           "when": []
+          }
+         }
+        },
+        {
+         "[typed]": {
+          "type=before": {
+           "a": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "b": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "endings": "str",
+           "good_endings": [],
+           "guideline_id": "str",
+           "id": "str",
+           "max": "null",
+           "meta": {},
+           "text": "str",
+           "type": "str",
+           "when": []
+          }
+         }
+        },
+        {
+         "[typed]": {
+          "type=max_retries": {
+           "a": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "b": [],
+           "endings": "str",
+           "good_endings": [],
+           "guideline_id": "str",
+           "id": "str",
+           "max": "int",
+           "meta": {},
+           "text": "str",
+           "type": "str",
+           "when": []
+          }
+         }
+        }
+       ]
+      },
+      "id": "str",
+      "meta": {},
+      "text": "str"
+     }
+    ],
+    "initial_node": "str",
+    "inputs": [],
+    "meta": {
+     "guideline_ids": [
+      "str"
+     ]
+    },
+    "model": "str",
+    "name": "str",
+    "nodes": [
+     {
+      "edges": [
+       {
+        "description": "str",
+        "function": "str",
+        "id": "str",
+        "meta": {
+         "guideline_ids": [
+          "str"
+         ]
+        },
+        "properties": {
+         "cancel_reason": {
+          "description": "str",
+          "type": "str"
+         },
+         "current_appointment": {
+          "description": "str",
+          "type": "str"
+         },
+         "date_of_birth": {
+          "description": "str",
+          "type": "str"
+         },
+         "full_name": {
+          "description": "str",
+          "type": "str"
+         },
+         "preferred_day": {
+          "description": "str",
+          "type": "str"
+         },
+         "reason": {
+          "description": "str",
+          "type": "str"
+         },
+         "slot": {
+          "description": "str",
+          "type": "str"
+         }
+        },
+        "required": [
+         "str"
+        ],
+        "requires": [
+         "str"
+        ],
+        "target": "str"
+       }
+      ],
+      "end": "bool",
+      "id": "str",
+      "meta": {
+       "guideline_ids": [
+        "str"
+       ]
+      },
+      "name": "str",
+      "post_actions": [],
+      "pre_actions": [],
+      "role_message": "null",
+      "task_messages": [
+       {
+        "content": "str",
+        "role": "str"
+       }
+      ],
+      "tools": [
+       "str"
+      ]
+     }
+    ],
+    "persona": "str",
+    "voice_id": "str"
+   },
+   "revision": "int",
+   "updated_at": "str"
+  },
+  "problems": [],
+  "proposal": {
+   "agent_id": "str",
+   "aim": "str",
+   "applied_revision": "int",
+   "base_revision": "int",
+   "broken_callers": [],
+   "changes_your_edits": [],
+   "chat_id": "str",
+   "checks": [
+    {
+     "ask": [
+      "str"
+     ],
+     "calls": [
+      {
+       "at": "int|null|null",
+       "call_id": "str",
+       "passed": "bool",
+       "side": "str"
+      }
+     ],
+     "detail": "null|str",
+     "id": "str",
+     "state": "str",
+     "text": "str",
+     "value": "null|str"
+    }
+   ],
+   "clashes": [],
+   "created_at": "str",
+   "depends_on": "null",
+   "edits": {
+    "agent": [
+     {
+      "change": "str",
+      "fields": [
+       {
+        "after": [
+         "str"
+        ],
+        "before": [],
+        "field": "str",
+        "label": "str"
+       }
+      ],
+      "from": {
+       "id": "str",
+       "name": "str"
+      },
+      "id": "str",
+      "kind": "str",
+      "name": "str",
+      "renamed_from": "null",
+      "to": {
+       "id": "str",
+       "name": "str"
+      }
+     }
+    ],
+    "guidelines": []
+   },
+   "effect": "str",
+   "estimate": "null",
+   "evidence": [
+    {
+     "call_id": "str",
+     "note": "str",
+     "seq": "int"
+    }
+   ],
+   "gate": {
+    "calls": "str",
+    "calls_on_older_draft": "bool",
+    "cost_usd": "float",
+    "graph": "str",
+    "lint": {
+     "new_errors": [],
+     "new_warnings": [],
+     "passed": "bool"
+    },
+    "progress": {
+     "done": "int",
+     "total": "int"
+    },
+    "reasons": [
+     {
+      "from": "str",
+      "text": "str"
+     }
+    ],
+    "reproduced": "bool",
+    "rules": [
+     {
+      "after": {
+       "never_triggers": "bool",
+       "path": [
+        {
+         "global": "bool",
+         "id": "str",
+         "kind": "str",
+         "name": "str",
+         "ok": "bool",
+         "step_id": "str"
+        }
+       ],
+       "reason": "str",
+       "status": "str"
+      },
+      "before": {
+       "never_triggers": "bool",
+       "path": [
+        {
+         "global": "bool",
+         "id": "str",
+         "kind": "str",
+         "name": "str",
+         "ok": "bool",
+         "step_id": "str"
+        }
+       ],
+       "reason": "str",
+       "status": "str"
+      },
+      "good_endings_only": "bool",
+      "guideline_id": "str",
+      "regressed": "bool",
+      "rule_id": "str",
+      "target": "bool",
+      "text": "str"
+     }
+    ],
+    "seeds": [
+     {
+      "after": {
+       "[oneof]": [
+        "null",
+        {
+         "call_ids": [
+          "str"
+         ],
+         "calls": [
+          {
+           "call_id": "str",
+           "failed_checks": [
+            "str"
+           ],
+           "passed": "bool",
+           "problems": [
+            {
+             "at": "int",
+             "text": "str"
+            }
+           ],
+           "read": "bool",
+           "rehearsal": "bool",
+           "remarks": []
+          }
+         ],
+         "failed_checks": [
+          "str"
+         ],
+         "live": [],
+         "passed": "int",
+         "planned": "int",
+         "running": "int",
+         "runs": "int"
+        },
+        {
+         "call_ids": [
+          "str"
+         ],
+         "calls": [
+          {
+           "call_id": "str",
+           "failed_checks": [],
+           "passed": "bool",
+           "problems": [],
+           "read": "bool",
+           "rehearsal": "bool",
+           "remarks": []
+          }
+         ],
+         "failed_checks": [],
+         "live": [],
+         "passed": "int",
+         "planned": "int",
+         "running": "int",
+         "runs": "int"
+        }
+       ]
+      },
+      "before": {
+       "[oneof]": [
+        "null",
+        {
+         "call_ids": [
+          "str"
+         ],
+         "calls": [
+          {
+           "call_id": "str",
+           "failed_checks": [],
+           "passed": "bool",
+           "problems": [],
+           "read": "bool",
+           "rehearsal": "bool",
+           "remarks": []
+          }
+         ],
+         "failed_checks": [],
+         "live": [],
+         "passed": "int",
+         "planned": "int",
+         "running": "int",
+         "runs": "int"
+        }
+       ]
+      },
+      "name": "str",
+      "seed_id": "str",
+      "target": "bool",
+      "verdict": "str"
+     }
+    ],
+    "stored_calls": [
+     {
+      "about": "str",
+      "all_calls": "int",
+      "call_ids": [],
+      "on_versions": "int",
+      "outside": "null",
+      "rule_id": "str",
+      "triggered": "int",
+      "versions": [
+       "int"
+      ],
+      "violated": "int"
+     }
+    ]
+   },
+   "guidelines": [
+    {
+     "id": "str",
+     "text": "str"
+    }
+   ],
+   "id": "str",
+   "in_draft": "bool",
+   "keeps": "null",
+   "kind": "str",
+   "needs_proposal": "null",
+   "new_callers": [],
+   "op_lines": [
+    "str"
+   ],
+   "ops": [
+    {
+     "op": "str",
+     "tools": [
+      "str"
+     ],
+     "transition": "str"
+    }
+   ],
+   "record": {
+    "accepted": [
+     "str"
+    ],
+    "applied_at": "str",
+    "call_ids": [
+     "str"
+    ],
+    "calls": "str",
+    "calls_on_older_draft": "bool",
+    "chat_id": "str",
+    "finding_id": "null",
+    "graph": "str",
+    "guideline": {
+     "id": "str",
+     "text": "str"
+    },
+    "kept": "null",
+    "passed": "int",
+    "proposal_id": "str",
+    "reasons": [
+     {
+      "from": "str",
+      "text": "str"
+     }
+    ],
+    "runs": "int",
+    "title": "str",
+    "why": "str"
+   },
+   "replaced_by": "null",
+   "restores": "null",
+   "rule_ids": [
+    "str"
+   ],
+   "seed_ids": [
+    "str"
+   ],
+   "state": "str",
+   "title": "str",
+   "trade_off": "str",
+   "uncovered": [
+    {
+     "id": "str",
+     "text": "str"
+    }
+   ],
+   "undo": {
+    "to": "int"
+   },
+   "updated_at": "str",
+   "version": "int",
+   "why": "str"
+  },
+  "saved_before": "null",
+  "version": {
+   "author": "str",
+   "changes": [
+    {
+     "accepted": [
+      "str"
+     ],
+     "applied_at": "str",
+     "call_ids": [
+      "str"
+     ],
+     "calls": "str",
+     "calls_on_older_draft": "bool",
+     "chat_id": "str",
+     "finding_id": "null",
+     "graph": "str",
+     "guideline": {
+      "id": "str",
+      "text": "str"
+     },
+     "kept": "null",
+     "passed": "int",
+     "proposal_id": "str",
+     "reasons": [
+      {
+       "from": "str",
+       "text": "str"
+      }
+     ],
+     "runs": "int",
+     "title": "str",
+     "why": "str"
+    }
+   ],
+   "created_at": "str",
+   "message": "str",
+   "number": "int",
+   "problem_count": "int"
+  },
+  "version_skipped": "null"
+ },
+ "POST /api/proposals/{id}/apply (not accepted)": {
+  "detail": {
+   "code": "str",
+   "message": "str",
+   "missing": [
+    "str"
+   ]
+  }
+ },
+ "POST /api/proposals/{id}/undo": {
+  "applied": [],
+  "draft": {
+   "config": {
+    "direction": "str",
+    "global_edges": [
+     {
+      "description": "str",
+      "function": "str",
+      "id": "str",
+      "meta": {
+       "guideline_ids": [
+        "str"
+       ]
+      },
+      "properties": {
+       "transfer_reason": {
+        "description": "str",
+        "type": "str"
+       }
+      },
+      "required": [
+       "str"
+      ],
+      "requires": [],
+      "target": "str"
+     }
+    ],
+    "guidelines": [
+     {
+      "checks": {
+       "[oneof]": [
+        [],
+        {
+         "[typed]": {
+          "type=always_reachable": {
+           "a": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "b": [],
+           "endings": "str",
+           "good_endings": [],
+           "guideline_id": "str",
+           "id": "str",
+           "max": "null",
+           "meta": {},
+           "text": "str",
+           "type": "str",
+           "when": []
+          }
+         }
+        },
+        {
+         "[typed]": {
+          "type=before": {
+           "a": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "b": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "endings": "str",
+           "good_endings": [],
+           "guideline_id": "str",
+           "id": "str",
+           "max": "null",
+           "meta": {},
+           "text": "str",
+           "type": "str",
+           "when": []
+          }
+         }
+        },
+        {
+         "[typed]": {
+          "type=max_retries": {
+           "a": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "b": [],
+           "endings": "str",
+           "good_endings": [],
+           "guideline_id": "str",
+           "id": "str",
+           "max": "int",
+           "meta": {},
+           "text": "str",
+           "type": "str",
+           "when": []
+          }
+         }
+        }
+       ]
+      },
+      "id": "str",
+      "meta": {},
+      "text": "str"
+     }
+    ],
+    "initial_node": "str",
+    "inputs": [],
+    "meta": {
+     "guideline_ids": [
+      "str"
+     ]
+    },
+    "model": "str",
+    "name": "str",
+    "nodes": [
+     {
+      "edges": [
+       {
+        "description": "str",
+        "function": "str",
+        "id": "str",
+        "meta": {
+         "guideline_ids": [
+          "str"
+         ]
+        },
+        "properties": {
+         "cancel_reason": {
+          "description": "str",
+          "type": "str"
+         },
+         "current_appointment": {
+          "description": "str",
+          "type": "str"
+         },
+         "date_of_birth": {
+          "description": "str",
+          "type": "str"
+         },
+         "full_name": {
+          "description": "str",
+          "type": "str"
+         },
+         "preferred_day": {
+          "description": "str",
+          "type": "str"
+         },
+         "reason": {
+          "description": "str",
+          "type": "str"
+         },
+         "slot": {
+          "description": "str",
+          "type": "str"
+         }
+        },
+        "required": [
+         "str"
+        ],
+        "requires": [
+         "str"
+        ],
+        "target": "str"
+       }
+      ],
+      "end": "bool",
+      "id": "str",
+      "meta": {
+       "guideline_ids": [
+        "str"
+       ]
+      },
+      "name": "str",
+      "post_actions": [],
+      "pre_actions": [],
+      "role_message": "null",
+      "task_messages": [
+       {
+        "content": "str",
+        "role": "str"
+       }
+      ],
+      "tools": [
+       "str"
+      ]
+     }
+    ],
+    "persona": "str",
+    "voice_id": "str"
+   },
+   "revision": "int",
+   "updated_at": "str"
+  },
+  "problems": [],
+  "proposal": {
+   "agent_id": "str",
+   "aim": "str",
+   "applied_revision": "int",
+   "base_revision": "int",
+   "broken_callers": [],
+   "changes_your_edits": [],
+   "chat_id": "str",
+   "checks": [
+    {
+     "ask": [
+      "str"
+     ],
+     "calls": [
+      {
+       "at": "int|null|null",
+       "call_id": "str",
+       "passed": "bool",
+       "side": "str"
+      }
+     ],
+     "detail": "null|str",
+     "id": "str",
+     "state": "str",
+     "text": "str",
+     "value": "null|str"
+    }
+   ],
+   "clashes": [],
+   "created_at": "str",
+   "depends_on": "null",
+   "edits": {
+    "agent": [
+     {
+      "change": "str",
+      "fields": [
+       {
+        "after": [
+         "str"
+        ],
+        "before": [],
+        "field": "str",
+        "label": "str"
+       }
+      ],
+      "from": {
+       "id": "str",
+       "name": "str"
+      },
+      "id": "str",
+      "kind": "str",
+      "name": "str",
+      "renamed_from": "null",
+      "to": {
+       "id": "str",
+       "name": "str"
+      }
+     }
+    ],
+    "guidelines": []
+   },
+   "effect": "str",
+   "estimate": "null",
+   "evidence": [
+    {
+     "call_id": "str",
+     "note": "str",
+     "seq": "int"
+    }
+   ],
+   "gate": {
+    "calls": "str",
+    "calls_on_older_draft": "bool",
+    "cost_usd": "float",
+    "graph": "str",
+    "lint": {
+     "new_errors": [],
+     "new_warnings": [],
+     "passed": "bool"
+    },
+    "progress": {
+     "done": "int",
+     "total": "int"
+    },
+    "reasons": [
+     {
+      "from": "str",
+      "text": "str"
+     }
+    ],
+    "reproduced": "bool",
+    "rules": [
+     {
+      "after": {
+       "never_triggers": "bool",
+       "path": [
+        {
+         "global": "bool",
+         "id": "str",
+         "kind": "str",
+         "name": "str",
+         "ok": "bool",
+         "step_id": "str"
+        }
+       ],
+       "reason": "str",
+       "status": "str"
+      },
+      "before": {
+       "never_triggers": "bool",
+       "path": [
+        {
+         "global": "bool",
+         "id": "str",
+         "kind": "str",
+         "name": "str",
+         "ok": "bool",
+         "step_id": "str"
+        }
+       ],
+       "reason": "str",
+       "status": "str"
+      },
+      "good_endings_only": "bool",
+      "guideline_id": "str",
+      "regressed": "bool",
+      "rule_id": "str",
+      "target": "bool",
+      "text": "str"
+     }
+    ],
+    "seeds": [
+     {
+      "after": {
+       "[oneof]": [
+        "null",
+        {
+         "call_ids": [
+          "str"
+         ],
+         "calls": [
+          {
+           "call_id": "str",
+           "failed_checks": [
+            "str"
+           ],
+           "passed": "bool",
+           "problems": [
+            {
+             "at": "int",
+             "text": "str"
+            }
+           ],
+           "read": "bool",
+           "rehearsal": "bool",
+           "remarks": []
+          }
+         ],
+         "failed_checks": [
+          "str"
+         ],
+         "live": [],
+         "passed": "int",
+         "planned": "int",
+         "running": "int",
+         "runs": "int"
+        },
+        {
+         "call_ids": [
+          "str"
+         ],
+         "calls": [
+          {
+           "call_id": "str",
+           "failed_checks": [],
+           "passed": "bool",
+           "problems": [],
+           "read": "bool",
+           "rehearsal": "bool",
+           "remarks": []
+          }
+         ],
+         "failed_checks": [],
+         "live": [],
+         "passed": "int",
+         "planned": "int",
+         "running": "int",
+         "runs": "int"
+        }
+       ]
+      },
+      "before": {
+       "[oneof]": [
+        "null",
+        {
+         "call_ids": [
+          "str"
+         ],
+         "calls": [
+          {
+           "call_id": "str",
+           "failed_checks": [],
+           "passed": "bool",
+           "problems": [],
+           "read": "bool",
+           "rehearsal": "bool",
+           "remarks": []
+          }
+         ],
+         "failed_checks": [],
+         "live": [],
+         "passed": "int",
+         "planned": "int",
+         "running": "int",
+         "runs": "int"
+        }
+       ]
+      },
+      "name": "str",
+      "seed_id": "str",
+      "target": "bool",
+      "verdict": "str"
+     }
+    ],
+    "stored_calls": [
+     {
+      "about": "str",
+      "all_calls": "int",
+      "call_ids": [],
+      "on_versions": "int",
+      "outside": "null",
+      "rule_id": "str",
+      "triggered": "int",
+      "versions": [
+       "int"
+      ],
+      "violated": "int"
+     }
+    ]
+   },
+   "guidelines": [
+    {
+     "id": "str",
+     "text": "str"
+    }
+   ],
+   "id": "str",
+   "in_draft": "bool",
+   "keeps": "null",
+   "kind": "str",
+   "needs_proposal": "null",
+   "new_callers": [],
+   "op_lines": [
+    "str"
+   ],
+   "ops": [
+    {
+     "op": "str",
+     "tools": [
+      "str"
+     ],
+     "transition": "str"
+    }
+   ],
+   "record": {
+    "accepted": [
+     "str"
+    ],
+    "applied_at": "str",
+    "call_ids": [
+     "str"
+    ],
+    "calls": "str",
+    "calls_on_older_draft": "bool",
+    "chat_id": "str",
+    "finding_id": "null",
+    "graph": "str",
+    "guideline": {
+     "id": "str",
+     "text": "str"
+    },
+    "kept": "null",
+    "passed": "int",
+    "proposal_id": "str",
+    "reasons": [
+     {
+      "from": "str",
+      "text": "str"
+     }
+    ],
+    "runs": "int",
+    "title": "str",
+    "why": "str"
+   },
+   "replaced_by": "null",
+   "restores": "null",
+   "rule_ids": [
+    "str"
+   ],
+   "seed_ids": [
+    "str"
+   ],
+   "state": "str",
+   "title": "str",
+   "trade_off": "str",
+   "uncovered": [
+    {
+     "id": "str",
+     "text": "str"
+    }
+   ],
+   "undo": "null",
+   "updated_at": "str",
+   "version": "int",
+   "why": "str"
+  },
+  "saved_before": "null",
+  "version": {
+   "author": "str",
+   "changes": [],
+   "created_at": "str",
+   "message": "str",
+   "number": "int",
+   "problem_count": "int"
+  },
+  "version_skipped": "null"
+ },
+ "POST /api/text-calls/{id}/end": {
+  "agent_turns": [],
+  "call_id": "str",
+  "ended": "bool",
+  "events": {
+   "[typed]": {
+    "type=prosper.call_ended": {
+     "at": "str",
+     "call_id": "str",
+     "collected": {},
+     "duration_s": "float",
+     "end_step": "str",
+     "outcome": "str",
+     "path": [
+      "str"
+     ],
+     "reason": "str",
+     "seq": "int",
+     "step": "str",
+     "type": "str"
+    }
+   }
+  },
+  "outcome": "str"
+ },
+ "POST /api/text-calls/{id}/messages": {
+  "agent_turns": [
+   {
+    "step": "str",
+    "text": "str",
+    "turn_seq": "int"
+   }
+  ],
+  "call_id": "str",
+  "ended": "bool",
+  "events": {
+   "[typed]": {
+    "type=prosper.turn": {
+     "at": "str",
+     "call_id": "str",
+     "role": "str",
+     "seq": "int",
+     "step": "str",
+     "text": "str",
+     "turn_seq": "int",
+     "type": "str"
+    }
+   }
+  },
+  "outcome": "null"
+ },
+ "POST /api/validate": {
+  "problems": []
+ },
+ "PUT /api/agents/{id}/draft": {
+  "draft": {
+   "config": {
+    "direction": "str",
+    "global_edges": [
+     {
+      "description": "str",
+      "function": "str",
+      "id": "str",
+      "meta": {
+       "guideline_ids": [
+        "str"
+       ]
+      },
+      "properties": {
+       "transfer_reason": {
+        "description": "str",
+        "type": "str"
+       }
+      },
+      "required": [
+       "str"
+      ],
+      "requires": [],
+      "target": "str"
+     }
+    ],
+    "guidelines": [
+     {
+      "checks": {
+       "[oneof]": [
+        [],
+        {
+         "[typed]": {
+          "type=always_reachable": {
+           "a": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "b": [],
+           "endings": "str",
+           "good_endings": [],
+           "guideline_id": "str",
+           "id": "str",
+           "max": "null",
+           "meta": {},
+           "text": "str",
+           "type": "str",
+           "when": []
+          }
+         }
+        },
+        {
+         "[typed]": {
+          "type=before": {
+           "a": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "b": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "endings": "str",
+           "good_endings": [],
+           "guideline_id": "str",
+           "id": "str",
+           "max": "null",
+           "meta": {},
+           "text": "str",
+           "type": "str",
+           "when": []
+          }
+         }
+        },
+        {
+         "[typed]": {
+          "type=max_retries": {
+           "a": [
+            {
+             "kind": "str",
+             "ref": "str"
+            }
+           ],
+           "b": [],
+           "endings": "str",
+           "good_endings": [],
+           "guideline_id": "str",
+           "id": "str",
+           "max": "int",
+           "meta": {},
+           "text": "str",
+           "type": "str",
+           "when": []
+          }
+         }
+        }
+       ]
+      },
+      "id": "str",
+      "meta": {},
+      "text": "str"
+     }
+    ],
+    "initial_node": "str",
+    "inputs": [],
+    "meta": {
+     "guideline_ids": [
+      "str"
+     ]
+    },
+    "model": "str",
+    "name": "str",
+    "nodes": [
+     {
+      "edges": [
+       {
+        "description": "str",
+        "function": "str",
+        "id": "str",
+        "meta": {
+         "guideline_ids": [
+          "str"
+         ]
+        },
+        "properties": {
+         "cancel_reason": {
+          "description": "str",
+          "type": "str"
+         },
+         "current_appointment": {
+          "description": "str",
+          "type": "str"
+         },
+         "date_of_birth": {
+          "description": "str",
+          "type": "str"
+         },
+         "full_name": {
+          "description": "str",
+          "type": "str"
+         },
+         "preferred_day": {
+          "description": "str",
+          "type": "str"
+         },
+         "reason": {
+          "description": "str",
+          "type": "str"
+         },
+         "slot": {
+          "description": "str",
+          "type": "str"
+         }
+        },
+        "required": [
+         "str"
+        ],
+        "requires": [
+         "str"
+        ],
+        "target": "str"
+       }
+      ],
+      "end": "bool",
+      "id": "str",
+      "meta": {
+       "guideline_ids": [
+        "str"
+       ]
+      },
+      "name": "str",
+      "post_actions": [],
+      "pre_actions": [],
+      "role_message": "null",
+      "task_messages": [
+       {
+        "content": "str",
+        "role": "str"
+       }
+      ],
+      "tools": [
+       "str"
+      ]
+     }
+    ],
+    "persona": "str",
+    "voice_id": "str"
+   },
+   "revision": "int",
+   "updated_at": "str"
+  },
+  "problems": []
+ },
+ "PUT /api/agents/{id}/draft (stale)": {
+  "detail": {
+   "base_revision": "int",
+   "code": "str",
+   "draft": {
+    "config": {
+     "direction": "str",
+     "global_edges": [
+      {
+       "description": "str",
+       "function": "str",
+       "id": "str",
+       "meta": {
+        "guideline_ids": [
+         "str"
+        ]
+       },
+       "properties": {
+        "transfer_reason": {
+         "description": "str",
+         "type": "str"
+        }
+       },
+       "required": [
+        "str"
+       ],
+       "requires": [],
+       "target": "str"
+      }
+     ],
+     "guidelines": [
+      {
+       "checks": {
+        "[oneof]": [
+         [],
+         {
+          "[typed]": {
+           "type=always_reachable": {
+            "a": [
+             {
+              "kind": "str",
+              "ref": "str"
+             }
+            ],
+            "b": [],
+            "endings": "str",
+            "good_endings": [],
+            "guideline_id": "str",
+            "id": "str",
+            "max": "null",
+            "meta": {},
+            "text": "str",
+            "type": "str",
+            "when": []
+           }
+          }
+         },
+         {
+          "[typed]": {
+           "type=before": {
+            "a": [
+             {
+              "kind": "str",
+              "ref": "str"
+             }
+            ],
+            "b": [
+             {
+              "kind": "str",
+              "ref": "str"
+             }
+            ],
+            "endings": "str",
+            "good_endings": [],
+            "guideline_id": "str",
+            "id": "str",
+            "max": "null",
+            "meta": {},
+            "text": "str",
+            "type": "str",
+            "when": []
+           }
+          }
+         },
+         {
+          "[typed]": {
+           "type=max_retries": {
+            "a": [
+             {
+              "kind": "str",
+              "ref": "str"
+             }
+            ],
+            "b": [],
+            "endings": "str",
+            "good_endings": [],
+            "guideline_id": "str",
+            "id": "str",
+            "max": "int",
+            "meta": {},
+            "text": "str",
+            "type": "str",
+            "when": []
+           }
+          }
+         }
+        ]
+       },
+       "id": "str",
+       "meta": {},
+       "text": "str"
+      }
+     ],
+     "initial_node": "str",
+     "inputs": [],
+     "meta": {
+      "guideline_ids": [
+       "str"
+      ]
+     },
+     "model": "str",
+     "name": "str",
+     "nodes": [
+      {
+       "edges": [
+        {
+         "description": "str",
+         "function": "str",
+         "id": "str",
+         "meta": {
+          "guideline_ids": [
+           "str"
+          ]
+         },
+         "properties": {
+          "cancel_reason": {
+           "description": "str",
+           "type": "str"
+          },
+          "current_appointment": {
+           "description": "str",
+           "type": "str"
+          },
+          "date_of_birth": {
+           "description": "str",
+           "type": "str"
+          },
+          "full_name": {
+           "description": "str",
+           "type": "str"
+          },
+          "preferred_day": {
+           "description": "str",
+           "type": "str"
+          },
+          "reason": {
+           "description": "str",
+           "type": "str"
+          },
+          "slot": {
+           "description": "str",
+           "type": "str"
+          }
+         },
+         "required": [
+          "str"
+         ],
+         "requires": [
+          "str"
+         ],
+         "target": "str"
+        }
+       ],
+       "end": "bool",
+       "id": "str",
+       "meta": {
+        "guideline_ids": [
+         "str"
+        ]
+       },
+       "name": "str",
+       "post_actions": [],
+       "pre_actions": [],
+       "role_message": "null",
+       "task_messages": [
+        {
+         "content": "str",
+         "role": "str"
+        }
+       ],
+       "tools": [
+        "str"
+       ]
+      }
+     ],
+     "persona": "str",
+     "voice_id": "str"
+    },
+    "revision": "int",
+    "updated_at": "str"
+   },
+   "message": "str",
+   "revision": "int"
+  }
+ },
+ "PUT /api/scenarios/{id}": {
+  "agent_id": "str",
+  "brief": "str",
+  "created_at": "str",
+  "description": "null",
+  "expect": {
+   "outcome": "str"
+  },
+  "id": "str",
+  "last_result": "null",
+  "max_turns": "int",
+  "meta": {},
+  "name": "str",
+  "record_id": "str",
+  "updated_at": "str"
+ },
+ "live messages (RTVI server messages)": {
+  "[typed]": {
+   "type=prosper.call_ended": {
+    "at": "str",
+    "call_id": "str",
+    "collected": {
+     "x": "str"
+    },
+    "duration_s": "float",
+    "end_step": "str",
+    "outcome": "str",
+    "path": [
+     "str"
+    ],
+    "seq": "int",
+    "step": "str",
+    "type": "str"
+   },
+   "type=prosper.call_started": {
+    "agent_id": "str",
+    "at": "str",
+    "call_id": "str",
+    "inputs": {
+     "x": "str"
+    },
+    "model": "str",
+    "seq": "int",
+    "source": "str",
+    "step": "null",
+    "type": "str",
+    "version": "int"
+   },
+   "type=prosper.error": {
+    "at": "str",
+    "call_id": "str",
+    "code": "str",
+    "message": "str",
+    "seq": "int",
+    "step": "str",
+    "type": "str"
+   },
+   "type=prosper.side_effect": {
+    "appointment_id": "str",
+    "at": "str",
+    "call_id": "str",
+    "kind": "str",
+    "seq": "int",
+    "step": "str",
+    "tool": "str",
+    "type": "str"
+   },
+   "type=prosper.step_entered": {
+    "at": "str",
+    "call_id": "str",
+    "end": "bool",
+    "seq": "int",
+    "step": "str",
+    "type": "str"
+   },
+   "type=prosper.tool_call": {
+    "args": {
+     "full_name": "str"
+    },
+    "at": "str",
+    "call_id": "str",
+    "seq": "int",
+    "step": "str",
+    "tool": "str",
+    "type": "str"
+   },
+   "type=prosper.tool_result": {
+    "at": "str",
+    "call_id": "str",
+    "result": {
+     "found": "bool"
+    },
+    "seq": "int",
+    "step": "str",
+    "tool": "str",
+    "type": "str"
+   },
+   "type=prosper.transition": {
+    "at": "str",
+    "call_id": "str",
+    "fields": {
+     "x": "str"
+    },
+    "from": "str",
+    "function": "str",
+    "global": "bool",
+    "seq": "int",
+    "step": "str",
+    "to": "str",
+    "transition_id": "str",
+    "type": "str"
+   },
+   "type=prosper.turn": {
+    "at": "str",
+    "call_id": "str",
+    "role": "str",
+    "seq": "int",
+    "step": "str",
+    "text": "str",
+    "turn_seq": "int",
+    "type": "str"
+   }
+  }
+ }
+}

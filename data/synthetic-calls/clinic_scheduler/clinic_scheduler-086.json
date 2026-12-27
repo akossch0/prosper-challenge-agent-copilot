@@ -1,0 +1,640 @@
+{
+ "call": {
+  "id": "clinic_scheduler-086",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-19T11:59:12Z",
+  "ended_at": "2026-11-19T12:02:28.610Z",
+  "duration_s": 196.6,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "reason": "lightheaded in the mornings since blood pressure pill change",
+   "preferred_day": "Monday",
+   "slot": "Tuesday, November 24 at 2:30 PM with Dr. Sarah Chen"
+  },
+  "persona": "Ernesto Alvarez, 76, husband of patient Linda Alvarez, calling from their quiet home with Linda beside him; fluent English with a Mexican Spanish accent, anxious, piles several details into each answer and opens vaguely with 'about her appointment'.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1005",
+     "slot_id": "slot-2026-11-24-1430-chen",
+     "provider_id": "prov-chen",
+     "date": "2026-11-24",
+     "time": "14:30",
+     "reason": "lightheaded in the mornings since blood pressure pill change"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, thanks for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-11-19T11:59:13.300Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yes, hello, good morning. I am calling about my wife, about her appointment. Her name is Linda, Linda Alvarez, and I am the husband, Ernesto.",
+   "step": "greeting",
+   "at": "2026-11-19T11:59:21.800Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you, Ernesto. Just to be sure I have it right, the patient's full name is Linda Alvarez?",
+   "step": "verify_identity",
+   "at": "2026-11-19T11:59:32.250Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Yes, Linda Alvarez. A-L-V-A-R-E-Z. With a Z at the end.",
+   "step": "verify_identity",
+   "at": "2026-11-19T11:59:37.650Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. And what is Linda's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-19T11:59:43.550Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "July eight, nineteen fifty-four. Seven, eight, fifty-four. She is seventy-two now. And she is with Dr. Chen, Dr. Sarah Chen, for many years already.",
+   "step": "verify_identity",
+   "at": "2026-11-19T11:59:47.050Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, I found Linda's record. Would she like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-19T11:59:59.100Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Well, that's the thing. She has one already, I think Friday next week, the twenty-seventh, with Dr. Chen, for the medicines. But she's not feeling so good with the new pill, and I don't want to wait until then, you know? So I don't know what is best, to move it or what.",
+   "step": "ask_intent",
+   "at": "2026-11-19T12:00:05.900Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I understand. Would you like to keep the Friday visit and book an additional, earlier appointment, or move the Friday visit to an earlier day?",
+   "step": "ask_intent",
+   "at": "2026-11-19T12:00:17.500Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "No, no, keep the Friday. She needs that one too, for the review. Another one, sooner. A new one, yes.",
+   "step": "ask_intent",
+   "at": "2026-11-19T12:00:25.300Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Okay, a new appointment. In a few words, what is the visit for?",
+   "step": "book_reason",
+   "at": "2026-11-19T12:00:33.050Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "She gets dizzy, eh, lightheaded, in the morning when she stands up. Since maybe one week, since they changed the blood pressure pill. She's okay now, she's sitting here next to me, but in the morning she's, you know, wobbly.",
+   "step": "book_reason",
+   "at": "2026-11-19T12:00:37.550Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Thank you for explaining. Which day of the week works best for her?",
+   "step": "find_slots",
+   "at": "2026-11-19T12:00:49.300Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Monday. Monday is good, our son can drive us on Monday. Not Thursday, Thursday is Thanksgiving, the whole family comes to the house.",
+   "step": "find_slots",
+   "at": "2026-11-19T12:00:54Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "On Monday, November 23, I have 9 AM with Dr. Michael Grant, or 10 AM with Emily Park, the nurse practitioner. Would either of those work?",
+   "step": "pick_slot",
+   "at": "2026-11-19T12:01:04.050Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Nine, ten... hmm. That's early for us. Our son, Danny, he works nights, in the morning he sleeps. And Dr. Grant, we don't know him, she likes Dr. Chen, she's comfortable with her. Is there something in the afternoon? With Dr. Chen, if possible?",
+   "step": "pick_slot",
+   "at": "2026-11-19T12:01:12.650Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Of course, I'll look for an afternoon with Dr. Chen. Does it have to be Monday, or could Tuesday afternoon work too?",
+   "step": "pick_slot",
+   "at": "2026-11-19T12:01:24.150Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Tuesday... let me ask her. Linda? ... Tuesday, Danny is off? ... Yes, she says Tuesday he is off. Tuesday is okay. But after lunch, please, not the morning.",
+   "step": "pick_slot",
+   "at": "2026-11-19T12:01:30.850Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "On Tuesday, November 24, I have 1:30 PM with Emily Park, or 2:30 PM with Dr. Sarah Chen. Which one would she like?",
+   "step": "pick_slot",
+   "at": "2026-11-19T12:01:42.850Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Sorry, one more time? Two thirty is with who? The phone, it cut a little.",
+   "step": "pick_slot",
+   "at": "2026-11-19T12:01:50.350Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "No problem. 2:30 PM on Tuesday is with Dr. Sarah Chen, and 1:30 PM is with Emily Park.",
+   "step": "pick_slot",
+   "at": "2026-11-19T12:01:55.650Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Two thirty with Dr. Chen. Yes, that one, please. Tuesday the twenty-four, two thirty. And the Friday one stays, we don't lose it, right?",
+   "step": "pick_slot",
+   "at": "2026-11-19T12:02:01.550Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "You're all set, Linda is booked with Dr. Sarah Chen on Tuesday, November 24 at 2:30 PM, and her Friday appointment stays as it is. A text confirmation will follow. Thank you for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-11-19T12:02:12.410Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "Okay, okay, good. Tuesday two thirty. Thank you very much, you are very kind. Bye-bye.",
+   "step": "confirm",
+   "at": "2026-11-19T12:02:23.110Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T11:59:12Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-19T11:59:31.600Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T11:59:31.650Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    }
+   },
+   "at": "2026-11-19T11:59:57.250Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1005",
+      "full_name": "Linda Alvarez",
+      "first_name": "Linda",
+      "date_of_birth": "1954-07-08",
+      "phone": "312-555-0155",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-11-19T11:59:57.750Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T11:59:58.550Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T11:59:58.600Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-19T12:00:32.400Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T12:00:32.450Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "lightheaded in the mornings since blood pressure pill change"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T12:00:48.650Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T12:00:48.700Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "lightheaded in the mornings since blood pressure pill change",
+     "preferred_day": "Monday"
+    }
+   },
+   "at": "2026-11-19T12:01:01.900Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-11-23-0900-grant",
+       "date": "2026-11-23",
+       "day": "Monday",
+       "time": "09:00",
+       "spoken": "Monday, November 23 at 9 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-11-23-1000-park",
+       "date": "2026-11-23",
+       "day": "Monday",
+       "time": "10:00",
+       "spoken": "Monday, November 23 at 10 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-23-1100-chen",
+       "date": "2026-11-23",
+       "day": "Monday",
+       "time": "11:00",
+       "spoken": "Monday, November 23 at 11 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-11-23-1430-park",
+       "date": "2026-11-23",
+       "day": "Monday",
+       "time": "14:30",
+       "spoken": "Monday, November 23 at 2:30 PM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-19T12:01:02.500Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Monday"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T12:01:03.400Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T12:01:03.450Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "lightheaded in the mornings since blood pressure pill change",
+     "preferred_day": "Tuesday"
+    }
+   },
+   "at": "2026-11-19T12:01:41.550Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-11-24-0900-park",
+       "date": "2026-11-24",
+       "day": "Tuesday",
+       "time": "09:00",
+       "spoken": "Tuesday, November 24 at 9 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-24-1000-chen",
+       "date": "2026-11-24",
+       "day": "Tuesday",
+       "time": "10:00",
+       "spoken": "Tuesday, November 24 at 10 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-11-24-1330-park",
+       "date": "2026-11-24",
+       "day": "Tuesday",
+       "time": "13:30",
+       "spoken": "Tuesday, November 24 at 1:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-24-1430-chen",
+       "date": "2026-11-24",
+       "day": "Tuesday",
+       "time": "14:30",
+       "spoken": "Tuesday, November 24 at 2:30 PM",
+       "provider": "Dr. Sarah Chen"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-19T12:01:42.150Z"
+  },
+  {
+   "seq": 18,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1005",
+     "slot_id": "slot-2026-11-24-1430-chen",
+     "reason": "lightheaded in the mornings since blood pressure pill change"
+    }
+   },
+   "at": "2026-11-19T12:02:10.350Z"
+  },
+  {
+   "seq": 19,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-11-24",
+      "day": "Tuesday",
+      "time": "14:30",
+      "spoken": "Tuesday, November 24 at 2:30 PM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "lightheaded in the mornings since blood pressure pill change",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-11-19T12:02:10.850Z"
+  },
+  {
+   "seq": 20,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1005",
+    "slot_id": "slot-2026-11-24-1430-chen",
+    "provider_id": "prov-chen",
+    "date": "2026-11-24",
+    "time": "14:30",
+    "reason": "lightheaded in the mornings since blood pressure pill change"
+   },
+   "at": "2026-11-19T12:02:10.860Z"
+  },
+  {
+   "seq": 21,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Tuesday, November 24 at 2:30 PM with Dr. Sarah Chen"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T12:02:11.760Z"
+  },
+  {
+   "seq": 22,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-19T12:02:11.810Z"
+  },
+  {
+   "seq": 23,
+   "type": "call_ended",
+   "step": "confirm",
+   "data": {
+    "outcome": "completed",
+    "end_step": "confirm",
+    "duration_s": 196.6,
+    "collected": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08",
+     "reason": "lightheaded in the mornings since blood pressure pill change",
+     "preferred_day": "Monday",
+     "slot": "Tuesday, November 24 at 2:30 PM with Dr. Sarah Chen"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ]
+   },
+   "at": "2026-11-19T12:02:28.610Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-086",
+   "variant": {
+    "id": "pick_slot_research",
+    "description": "Patient rejects both offered slots, agent searches again within pick_slot (repeat find_open_slots), eventually books. Long time-in-step.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.07
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "anxious",
+    "age_group": "senior",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "fluent non-native accent",
+    "environment": "quiet home",
+    "intent_clarity": "vague ('about my appointment')",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-11-19T11:59:12Z"
+  },
+  "defects": []
+ }
+}

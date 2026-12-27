@@ -1,0 +1,438 @@
+{
+ "call": {
+  "id": "clinic_scheduler-060",
+  "agent": "clinic_scheduler",
+  "version_number": 2,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-17T14:42:22.000+00:00",
+  "ended_at": "2026-12-17T14:43:32.100+00:00",
+  "duration_s": 70.1,
+  "outcome": "hung_up",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Connor Mulcahy",
+   "date_of_birth": "2004-08-13",
+   "current_appointment": "Friday, January 8, 2027 at 10:30 AM",
+   "cancel_reason": "Roommate moved out and took the cat; sneezing stopped."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_cancel",
+    "cancel_reason",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "cancel_reason",
+     "tool": "cancel_appointment",
+     "kind": "appointment_cancelled",
+     "appointment_id": "appt-7071",
+     "patient_id": "pat-2071",
+     "provider_id": "prov-grant",
+     "date": "2027-01-08",
+     "time": "10:30",
+     "reason": "Roommate moved out and took the cat; sneezing stopped."
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?",
+   "step": "greeting",
+   "at": "2026-12-17T14:42:22.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "I need to cancel my allergy appointment.",
+   "step": "greeting",
+   "at": "2026-12-17T14:42:32.137+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help with that. What is your full name?",
+   "step": "verify_identity",
+   "at": "2026-12-17T14:42:36.012+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Connor Mulcahy.",
+   "step": "verify_identity",
+   "at": "2026-12-17T14:42:40.345+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Connor. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-17T14:42:42.626+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "August thirteenth, two thousand four.",
+   "step": "verify_identity",
+   "at": "2026-12-17T14:42:46.414+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Hello, Connor. Would you like to book, reschedule, cancel, or hear when your next appointment is?",
+   "step": "ask_intent",
+   "at": "2026-12-17T14:42:50.212+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Cancel.",
+   "step": "ask_intent",
+   "at": "2026-12-17T14:42:56.654+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Your next appointment is Friday, January eighth at ten thirty in the morning. Is that the one you want to cancel?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-17T14:42:59.539+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yeah.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-17T14:43:07.545+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "May I ask why you’re cancelling? It’s fine if you’d rather not say.",
+   "step": "cancel_reason",
+   "at": "2026-12-17T14:43:09.315+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "My roommate moved out and took the cat. The sneezing stopped.",
+   "step": "cancel_reason",
+   "at": "2026-12-17T14:43:15.035+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Your appointment for Friday, January eighth at ten thirty in the morning has been cancelled, and a text confirmation will follow. Is there anything else I can help with?",
+   "step": "confirm",
+   "at": "2026-12-17T14:43:20.941+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-17T14:42:22.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T14:42:22.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-17T14:42:34.986+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T14:42:35.006+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Connor Mulcahy",
+     "date_of_birth": "2004-08-13"
+    }
+   },
+   "at": "2026-12-17T14:42:48.407+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2071",
+      "full_name": "Connor Mulcahy",
+      "first_name": "Connor",
+      "date_of_birth": "2004-08-13",
+      "phone": "847-555-0188",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-17T14:42:48.841+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Connor Mulcahy",
+     "date_of_birth": "2004-08-13"
+    },
+    "global": false
+   },
+   "at": "2026-12-17T14:42:48.861+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T14:42:48.881+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_cancel",
+    "function": "cancel_appointment",
+    "transition_id": "tr_8a751a17",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-17T14:42:57.223+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T14:42:57.243+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "tool_call",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Connor Mulcahy",
+     "date_of_birth": "2004-08-13"
+    }
+   },
+   "at": "2026-12-17T14:42:57.263+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "tool_result",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-2071",
+     "appointment": {
+      "appointment_id": "appt-7071",
+      "date": "2027-01-08",
+      "day": "Friday",
+      "time": "10:30",
+      "spoken": "Friday, January 8 at 10:30 AM",
+      "provider": "Dr. Michael Grant",
+      "reason": "seasonal allergy visit",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-17T14:42:57.921+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "from": "find_existing_for_cancel",
+    "to": "cancel_reason",
+    "function": "appointment_found_to_cancel",
+    "transition_id": "tr_350501c9",
+    "fields": {
+     "current_appointment": "Friday, January 8, 2027 at 10:30 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-17T14:43:08.139+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "cancel_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T14:43:08.159+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "tool_call",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "args": {
+     "appointment_id": "appt-7071",
+     "reason": "Roommate moved out and took the cat; sneezing stopped."
+    }
+   },
+   "at": "2026-12-17T14:43:19.078+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "tool_result",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "result": {
+     "cancelled": true,
+     "appointment": {
+      "appointment_id": "appt-7071",
+      "date": "2027-01-08",
+      "day": "Friday",
+      "time": "10:30",
+      "spoken": "Friday, January 8 at 10:30 AM",
+      "provider": "Dr. Michael Grant",
+      "reason": "seasonal allergy visit",
+      "status": "cancelled"
+     }
+    }
+   },
+   "at": "2026-12-17T14:43:19.755+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "side_effect",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "kind": "appointment_cancelled",
+    "appointment_id": "appt-7071",
+    "patient_id": "pat-2071",
+    "provider_id": "prov-grant",
+    "date": "2027-01-08",
+    "time": "10:30",
+    "reason": "Roommate moved out and took the cat; sneezing stopped."
+   },
+   "at": "2026-12-17T14:43:19.775+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "transition",
+   "step": "cancel_reason",
+   "data": {
+    "from": "cancel_reason",
+    "to": "confirm",
+    "function": "cancel_reason_recorded",
+    "transition_id": "tr_08493f3a",
+    "fields": {
+     "cancel_reason": "Roommate moved out and took the cat; sneezing stopped."
+    },
+    "global": false
+   },
+   "at": "2026-12-17T14:43:19.795+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T14:43:19.815+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "call_ended",
+   "step": "confirm",
+   "data": {
+    "outcome": "hung_up",
+    "end_step": "confirm",
+    "duration_s": 70.1,
+    "collected": {
+     "full_name": "Connor Mulcahy",
+     "date_of_birth": "2004-08-13",
+     "current_appointment": "Friday, January 8, 2027 at 10:30 AM",
+     "cancel_reason": "Roommate moved out and took the cat; sneezing stopped."
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "cancel_reason",
+     "confirm"
+    ],
+    "reason": "caller_hung_up"
+   },
+   "at": "2026-12-17T14:43:31.649+00:00"
+  }
+ ]
+}

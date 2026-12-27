@@ -1,0 +1,271 @@
+{
+ "call": {
+  "id": "clinic_scheduler-004",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-14T14:36:13.000+00:00",
+  "ended_at": "2026-12-14T14:37:20.100+00:00",
+  "duration_s": 67.1,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "full_name": "Curtis Mayweather",
+   "date_of_birth": "1957-05-02",
+   "transfer_reason": "Patient requests the front desk to check the day and time of an existing appointment."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "transfer"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-14T14:36:13.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi there! The grandkids drew all over my calendar, and I can’t make out when my diabetes check is. Could you tell me the day and time?",
+   "step": "greeting",
+   "at": "2026-12-14T14:36:23.754+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help with that. May I have your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-12-14T14:36:34.919+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Curtis Mayweather.",
+   "step": "verify_identity",
+   "at": "2026-12-14T14:36:39.499+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Curtis. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-14T14:36:41.928+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "May second, nineteen fifty-seven.",
+   "step": "verify_identity",
+   "at": "2026-12-14T14:36:45.947+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Hello, Curtis. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-14T14:36:49.188+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "None of those, thanks. I just need the day and time of my diabetes check.",
+   "step": "ask_intent",
+   "at": "2026-12-14T14:36:55.850+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I don’t have access to your appointment details here. Would you like me to connect you with the front desk to check?",
+   "step": "ask_intent",
+   "at": "2026-12-14T14:37:02.677+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yes, please. Put that down, sweetie!",
+   "step": "ask_intent",
+   "at": "2026-12-14T14:37:11.849+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I’m connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-14T14:37:15.818+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-14T14:36:13.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T14:36:13.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-14T14:36:33.805+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T14:36:33.825+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Curtis Mayweather",
+     "date_of_birth": "1957-05-02"
+    }
+   },
+   "at": "2026-12-14T14:36:47.538+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2043",
+      "full_name": "Curtis Mayweather",
+      "first_name": "Curtis",
+      "date_of_birth": "1957-05-02",
+      "phone": "630-555-0126",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-14T14:36:48.020+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Curtis Mayweather",
+     "date_of_birth": "1957-05-02"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T14:36:48.040+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T14:36:48.060+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Patient requests the front desk to check the day and time of an existing appointment."
+    },
+    "global": true
+   },
+   "at": "2026-12-14T14:37:14.352+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-14T14:37:14.372+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "call_ended",
+   "step": "transfer",
+   "data": {
+    "outcome": "completed",
+    "end_step": "transfer",
+    "duration_s": 67.1,
+    "collected": {
+     "full_name": "Curtis Mayweather",
+     "date_of_birth": "1957-05-02",
+     "transfer_reason": "Patient requests the front desk to check the day and time of an existing appointment."
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "transfer"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-14T14:37:19.600+00:00"
+  }
+ ]
+}

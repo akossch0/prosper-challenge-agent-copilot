@@ -1,0 +1,451 @@
+{
+ "call": {
+  "id": "claim_status_caller-028",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Northfield Health Plan",
+   "patient_name": "Priya Natarajan",
+   "date_of_birth": "1992-01-05",
+   "member_id": "NFH550128846",
+   "claim_number": "NF2026-120377",
+   "date_of_service": "2026-11-14",
+   "billed_amount": "240.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-02T15:33:06Z",
+  "ended_at": "2026-12-02T15:37:20.800Z",
+  "duration_s": 254.8,
+  "outcome": "completed",
+  "end_step": "callback_promised",
+  "collected": {
+   "rep_name": "Gretchen",
+   "claim_number_on_file": "NF2026-120377",
+   "status": "pending",
+   "requested_info": "Itemized records for claim NF2026-120377 faxed to Northfield medical review at 877-555-0162, attention medical review, with the claim number and the practice tax ID on the cover sheet; a fax confirmation (date, time, page count) if already sent, or the itemized line items read now"
+  },
+  "persona": "Northfield Health Plan: Gretchen, a brisk, by-the-script floor supervisor on the provider escalation desk, native Midwest speaker who reads everything back in the phonetic alphabet, works off a noisy call floor and a slow claim system with short waits, and insists the practice tax ID go on every fax cover sheet.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, this is the billing assistant calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-12-02T15:33:14.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Northfield provider services, escalation desk, this is Gretchen, I'm one of the floor supervisors. This call is recorded for quality. Go ahead and read me that NPI one more time, slower, it's loud in here.",
+   "step": "introduce",
+   "at": "2026-12-02T15:33:23.600Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Of course. One. Two. Three. Four. Five. Six. Seven. Eight. Nine. Three.",
+   "step": "introduce",
+   "at": "2026-12-02T15:33:30.200Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "One two three four five six seven eight niner three. Okay. Lakeside Family Clinic, Lakeshore Drive, Chicago, and that ties to the tax ID we have on the account. You're verified at the provider level. Go ahead with the member.",
+   "step": "introduce",
+   "at": "2026-12-02T15:33:41.200Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Gretchen. The patient's name is Priya Natarajan.",
+   "step": "identify_claim",
+   "at": "2026-12-02T15:33:46.450Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Spell the last name.",
+   "step": "identify_claim",
+   "at": "2026-12-02T15:33:48.550Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Sure. N, A, T, A, R, A, J, A, N.",
+   "step": "identify_claim",
+   "at": "2026-12-02T15:33:53.650Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "November, Alpha, Tango, Alpha, Romeo, Alpha, Juliet, Alpha, November. Date of birth.",
+   "step": "identify_claim",
+   "at": "2026-12-02T15:33:59.750Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "The date of birth is January fifth, nineteen ninety two.",
+   "step": "identify_claim",
+   "at": "2026-12-02T15:34:04.050Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Zero one, zero five, ninety two. Member ID.",
+   "step": "identify_claim",
+   "at": "2026-12-02T15:34:07.850Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "The member ID is N F H. Five five zero. One two eight. Eight four six.",
+   "step": "identify_claim",
+   "at": "2026-12-02T15:34:14.550Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "November Foxtrot Hotel, five five zero, one two eight, eight four... was that three or six at the end? Somebody's yelling across the aisle.",
+   "step": "identify_claim",
+   "at": "2026-12-02T15:34:22.050Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Six. Eight, four, six.",
+   "step": "identify_claim",
+   "at": "2026-12-02T15:34:25.050Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Eight four six, got it. Member's active. Claim number and date of service.",
+   "step": "identify_claim",
+   "at": "2026-12-02T15:34:30.150Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "The claim number is N F, two zero two six, dash, one two zero, three seven seven.",
+   "step": "identify_claim",
+   "at": "2026-12-02T15:34:36.950Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "November Foxtrot two zero two six, dash, one two zero three seven seven. Bear with me, the claim screen is crawling today.",
+   "step": "identify_claim",
+   "at": "2026-12-02T15:34:43.950Z"
+  },
+  {
+   "seq": 17,
+   "role": "caller",
+   "text": "Still spinning. Okay. There it is. Date of service?",
+   "step": "identify_claim",
+   "at": "2026-12-02T15:35:01.650Z"
+  },
+  {
+   "seq": 18,
+   "role": "agent",
+   "text": "The date of service is November fourteenth, twenty twenty six.",
+   "step": "identify_claim",
+   "at": "2026-12-02T15:35:06.150Z"
+  },
+  {
+   "seq": 19,
+   "role": "caller",
+   "text": "Eleven fourteen, office visit, billed two forty. Yep. I have NF2026-120377 open.",
+   "step": "identify_claim",
+   "at": "2026-12-02T15:35:12.750Z"
+  },
+  {
+   "seq": 20,
+   "role": "agent",
+   "text": "Great, thank you. What is the current status of that claim? Is it paid, denied, or still pending?",
+   "step": "get_status",
+   "at": "2026-12-02T15:35:19.300Z"
+  },
+  {
+   "seq": 21,
+   "role": "caller",
+   "text": "It's pending. It's sitting in medical review.",
+   "step": "get_status",
+   "at": "2026-12-02T15:35:23.300Z"
+  },
+  {
+   "seq": 22,
+   "role": "agent",
+   "text": "Thank you. What is the claim waiting on, and when do you expect a decision?",
+   "step": "pending_details",
+   "at": "2026-12-02T15:35:29.250Z"
+  },
+  {
+   "seq": 23,
+   "role": "caller",
+   "text": "Medical review pended it for itemized records. Request went out to the practice on the twentieth. Nothing received. Target decision date on the system is December sixteenth, but that only holds if records come in this week. Fourteen days from receipt otherwise.",
+   "step": "pending_details",
+   "at": "2026-12-02T15:35:40.450Z"
+  },
+  {
+   "seq": 24,
+   "role": "agent",
+   "text": "Understood. A target date of December sixteenth, if the records arrive this week. Is there anything else the practice needs to send, and where should the records go?",
+   "step": "pending_details",
+   "at": "2026-12-02T15:35:49.050Z"
+  },
+  {
+   "seq": 25,
+   "role": "caller",
+   "text": "Just the itemized. Fax to medical review, eight seven seven, five five five, zero one six two, attention medical review. Claim number and your TIN on the cover sheet. No TIN, intake kicks it back, no exceptions.",
+   "step": "pending_details",
+   "at": "2026-12-02T15:35:59.850Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "Now, has your office already faxed these? If so I need the fax confirmation, date, time and page count, so I can have intake go find it. If not, read me the itemized line items now and I'll put a note on the claim.",
+   "step": "pending_details",
+   "at": "2026-12-02T15:36:09.850Z"
+  },
+  {
+   "seq": 27,
+   "role": "agent",
+   "text": "I'm sorry, I don't have that information on hand. I don't have a fax confirmation, the itemized line items, or the tax ID with me on this call. Let me repeat what you need so it's logged.",
+   "step": "callback_promised",
+   "at": "2026-12-02T15:36:19.700Z"
+  },
+  {
+   "seq": 28,
+   "role": "caller",
+   "text": "Go ahead.",
+   "step": "callback_promised",
+   "at": "2026-12-02T15:36:21.200Z"
+  },
+  {
+   "seq": 29,
+   "role": "agent",
+   "text": "Itemized records for claim N F, two zero two six, dash, one two zero, three seven seven, faxed to eight seven seven, five five five, zero one six two, attention medical review, with the claim number and the tax ID on the cover sheet.",
+   "step": "callback_promised",
+   "at": "2026-12-02T15:36:30.100Z"
+  },
+  {
+   "seq": 30,
+   "role": "caller",
+   "text": "Mm-hm.",
+   "step": "callback_promised",
+   "at": "2026-12-02T15:36:31.000Z"
+  },
+  {
+   "seq": 31,
+   "role": "agent",
+   "text": "And if they were already sent, the fax confirmation with the date, time and page count. Is that right?",
+   "step": "callback_promised",
+   "at": "2026-12-02T15:36:36.200Z"
+  },
+  {
+   "seq": 32,
+   "role": "caller",
+   "text": "That's it. And tell them sooner is better, that sixteenth won't hold otherwise.",
+   "step": "callback_promised",
+   "at": "2026-12-02T15:36:41.400Z"
+  },
+  {
+   "seq": 33,
+   "role": "agent",
+   "text": "Understood. Someone from Lakeside Family Clinic will call back with that. Do you have a callback reference number for this call?",
+   "step": "callback_promised",
+   "at": "2026-12-02T15:36:47.900Z"
+  },
+  {
+   "seq": 34,
+   "role": "caller",
+   "text": "Hang on, it's generating. Slow as molasses today.",
+   "step": "callback_promised",
+   "at": "2026-12-02T15:36:51.600Z"
+  },
+  {
+   "seq": 35,
+   "role": "caller",
+   "text": "Okay. Romeo Foxtrot, two six, one two zero two, dash, four four one.",
+   "step": "callback_promised",
+   "at": "2026-12-02T15:37:06.500Z"
+  },
+  {
+   "seq": 36,
+   "role": "agent",
+   "text": "Thank you. That's R F, two six, one two zero two, dash, four four one.",
+   "step": "callback_promised",
+   "at": "2026-12-02T15:37:12.700Z"
+  },
+  {
+   "seq": 37,
+   "role": "caller",
+   "text": "Correct.",
+   "step": "callback_promised",
+   "at": "2026-12-02T15:37:14.100Z"
+  },
+  {
+   "seq": 38,
+   "role": "agent",
+   "text": "Thank you for your help, Gretchen. Have a good afternoon. Goodbye.",
+   "step": "callback_promised",
+   "at": "2026-12-02T15:37:18.500Z"
+  },
+  {
+   "seq": 39,
+   "role": "caller",
+   "text": "Yep, bye now.",
+   "step": "callback_promised",
+   "at": "2026-12-02T15:37:20.000Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T15:33:06.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Gretchen"
+    },
+    "global": false
+   },
+   "at": "2026-12-02T15:33:41.800Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T15:33:41.850Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "NF2026-120377"
+    },
+    "global": false
+   },
+   "at": "2026-12-02T15:35:13.350Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T15:35:13.400Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "pending_details",
+    "function": "status_pending",
+    "transition_id": "tr_e4dafb43",
+    "fields": {
+     "status": "pending"
+    },
+    "global": false
+   },
+   "at": "2026-12-02T15:35:23.900Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "pending_details",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T15:35:23.950Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "pending_details",
+   "data": {
+    "from": "pending_details",
+    "to": "callback_promised",
+    "function": "rep_asks_for_unknown_info",
+    "transition_id": "tr_bcf7276b",
+    "fields": {
+     "requested_info": "Itemized records for claim NF2026-120377 faxed to Northfield medical review at 877-555-0162, attention medical review, with the claim number and the practice tax ID on the cover sheet; a fax confirmation (date, time, page count) if already sent, or the itemized line items read now"
+    },
+    "global": true
+   },
+   "at": "2026-12-02T15:36:10.450Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "callback_promised",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-02T15:36:10.500Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-028",
+   "variant": {
+    "id": "pending_records_callback",
+    "description": "Pending claim; rep asks the practice to fax itemized records and wants a fax confirmation or document now; agent logs it and promises callback.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "pending_details",
+     "callback_promised"
+    ],
+    "weight": 0.03
+   },
+   "defects": [],
+   "persona": {
+    "rep_temperament": "brisk and scripted",
+    "rep_experience": "supervisor or escalation desk",
+    "speech_style": "phonetic alphabet user",
+    "english_accent": "native US Midwest",
+    "line_quality": "busy call floor background",
+    "verification_strictness": "strict, demands tax ID",
+    "system_latency": "slow system with short holds"
+   },
+   "record_hint": "claim-bc-7720-40288",
+   "started_at": "2026-12-02T15:33:06Z"
+  },
+  "defects": []
+ }
+}

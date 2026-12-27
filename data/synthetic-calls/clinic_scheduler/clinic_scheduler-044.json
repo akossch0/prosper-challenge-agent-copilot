@@ -1,0 +1,625 @@
+{
+ "call": {
+  "id": "clinic_scheduler-044",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-18T12:48:47Z",
+  "ended_at": "2026-11-18T12:51:55.740Z",
+  "duration_s": 188.7,
+  "outcome": "hung_up",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Priya Natarajan",
+   "date_of_birth": "1992-01-05",
+   "reason": "cough for three weeks, some fever at night",
+   "preferred_day": "Monday",
+   "slot": "Monday, November 23 at 3:30 PM"
+  },
+  "persona": "Arjun Natarajan, 23, Priya's younger brother and not a patient himself, four months in Chicago from Coimbatore, limited English, calling on speakerphone while driving a delivery route; anxious about his sister's three-week cough, blurts her name and date of birth (day first, Indian style) in one breath.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1003",
+     "slot_id": "slot-2026-11-23-1530-grant",
+     "provider_id": "prov-grant",
+     "date": "2026-11-23",
+     "time": "15:30",
+     "reason": "cough for three weeks, some fever at night"
+    }
+   ],
+   "end_reason": "caller_hangup"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll just need to confirm who I'm speaking with first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-11-18T12:48:47.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello, yes, hello. Sorry, I am driving, speaker phone. I am calling for my sister, she is patient there, she need appointment, she have bad cough three weeks. Her name Priya Natarajan, birthday zero five, zero one, ninety-two.",
+   "step": "greeting",
+   "at": "2026-11-18T12:48:56.300Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Okay, I can help with that. Just to make sure I have it right, that's Priya Nadarajan, born May first, nineteen ninety-two?",
+   "step": "verify_identity",
+   "at": "2026-11-18T12:49:11.100Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Yes, yes. Priya. Ninety-two.",
+   "step": "verify_identity",
+   "at": "2026-11-18T12:49:19.100Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "I'm sorry, I couldn't find a match with those details. Could you spell her last name for me, letter by letter?",
+   "step": "verify_identity",
+   "at": "2026-11-18T12:49:24.280Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Ah, okay. Sorry, one second, the signal... okay. N, A, T, A, R, A, J, A, N. Natarajan. With T. Not D.",
+   "step": "verify_identity",
+   "at": "2026-11-18T12:49:31.480Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you. And could you tell me her date of birth again, with the month first?",
+   "step": "verify_identity",
+   "at": "2026-11-18T12:49:41.380Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Month first. Okay. January. January five, nineteen ninety-two. In India we say the day first, sorry, sorry.",
+   "step": "verify_identity",
+   "at": "2026-11-18T12:49:47.280Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "No problem at all, I found Priya's record. Would you like to book a new appointment for her, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-18T12:49:56.200Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "New. New appointment. For the cough.",
+   "step": "ask_intent",
+   "at": "2026-11-18T12:50:03.900Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Got it. In a few words, what should I put down as the reason for the visit?",
+   "step": "book_reason",
+   "at": "2026-11-18T12:50:08.400Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Cough. Three weeks she is coughing, and at night little bit fever. She take the medicine from the store, nothing change.",
+   "step": "book_reason",
+   "at": "2026-11-18T12:50:14.100Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Thanks. Which day of the week works best for her?",
+   "step": "find_slots",
+   "at": "2026-11-18T12:50:23.100Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Monday. Monday is good, she is off from work Monday. Any time, Monday.",
+   "step": "find_slots",
+   "at": "2026-11-18T12:50:27.700Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Okay, I have several openings on Monday, November 23. There's 9 AM with Emily Park, who's a nurse practitioner, and 1:30 PM, also with Emily Park. Then there's 2:30 PM with Dr. Sarah Chen, and 3:30 PM with Dr. Michael Grant. If none of those work, I can also look at the following Monday. Which one would she like?",
+   "step": "pick_slot",
+   "at": "2026-11-18T12:50:37.610Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Sorry, sorry, too fast. Which... nine o'clock, and then? The car is loud, please again.",
+   "step": "pick_slot",
+   "at": "2026-11-18T12:50:50.910Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Of course. On Monday, November 23, the openings are 9 in the morning with Emily Park, nurse practitioner, 1:30 in the afternoon with Emily Park, 2:30 in the afternoon with Dr. Sarah Chen, who's one of our family medicine doctors, and 3:30 in the afternoon with Dr. Michael Grant, who's an internal medicine doctor. All of them are thirty-minute visits, and any of them would be fine for a cough. Which time works best for Priya?",
+   "step": "pick_slot",
+   "at": "2026-11-18T12:50:57.210Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Okay... okay. The last one. Three thirty. Doctor... Grant. Three thirty Monday.",
+   "step": "pick_slot",
+   "at": "2026-11-18T12:51:17.810Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Perfect, Priya is all set for Monday, November 23 at 3:30 PM with Dr. Michael Grant here at Lakeside Family Clinic, 410 Lakeshore Drive. Please ask her to arrive about fifteen minutes early to check in, and to bring her insurance card and a photo ID, and if she's been taking any over the counter medicine for the cough, it helps to bring that along too. If she needs to cancel or change the time, please call us at least twenty-four hours ahead. She'll get a text confirmation shortly at the number we have on file for her, and thank you so much for calling Lakeside Family...",
+   "step": "confirm",
+   "at": "2026-11-18T12:51:26.840Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Okay, okay, Monday three thirty, I tell her. Thank you. Bye.",
+   "step": "confirm",
+   "at": "2026-11-18T12:51:52.040Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-18T12:48:47.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-18T12:49:09.150Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-18T12:49:09.200Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Priya Nadarajan",
+     "date_of_birth": "1992-05-01"
+    }
+   },
+   "at": "2026-11-18T12:49:22.300Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-11-18T12:49:22.780Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-18T12:49:23.030Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-18T12:49:23.080Z"
+  },
+  {
+   "seq": 8,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    }
+   },
+   "at": "2026-11-18T12:49:54.980Z"
+  },
+  {
+   "seq": 9,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1003",
+      "full_name": "Priya Natarajan",
+      "first_name": "Priya",
+      "date_of_birth": "1992-01-05",
+      "phone": "312-555-0133",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-11-18T12:49:55.500Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    },
+    "global": false
+   },
+   "at": "2026-11-18T12:49:55.750Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-18T12:49:55.800Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-18T12:50:06.750Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-18T12:50:06.800Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "cough for three weeks, some fever at night"
+    },
+    "global": false
+   },
+   "at": "2026-11-18T12:50:21.550Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-18T12:50:21.600Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "cough for three weeks, some fever at night",
+     "preferred_day": "Monday"
+    }
+   },
+   "at": "2026-11-18T12:50:35.400Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-11-23-0900-park",
+       "date": "2026-11-23",
+       "day": "Monday",
+       "time": "09:00",
+       "spoken": "Monday, November 23 at 9 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-23-1330-park",
+       "date": "2026-11-23",
+       "day": "Monday",
+       "time": "13:30",
+       "spoken": "Monday, November 23 at 1:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-23-1430-chen",
+       "date": "2026-11-23",
+       "day": "Monday",
+       "time": "14:30",
+       "spoken": "Monday, November 23 at 2:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-11-23-1530-grant",
+       "date": "2026-11-23",
+       "day": "Monday",
+       "time": "15:30",
+       "spoken": "Monday, November 23 at 3:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-18T12:50:36.010Z"
+  },
+  {
+   "seq": 18,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Monday"
+    },
+    "global": false
+   },
+   "at": "2026-11-18T12:50:36.260Z"
+  },
+  {
+   "seq": 19,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-18T12:50:36.310Z"
+  },
+  {
+   "seq": 20,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1003",
+     "slot_id": "slot-2026-11-23-1530-grant",
+     "reason": "cough for three weeks, some fever at night"
+    }
+   },
+   "at": "2026-11-18T12:51:24.710Z"
+  },
+  {
+   "seq": 21,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-11-23",
+      "day": "Monday",
+      "time": "15:30",
+      "spoken": "Monday, November 23 at 3:30 PM",
+      "provider": "Dr. Michael Grant",
+      "reason": "cough for three weeks, some fever at night",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-11-18T12:51:25.420Z"
+  },
+  {
+   "seq": 22,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1003",
+    "slot_id": "slot-2026-11-23-1530-grant",
+    "provider_id": "prov-grant",
+    "date": "2026-11-23",
+    "time": "15:30",
+    "reason": "cough for three weeks, some fever at night"
+   },
+   "at": "2026-11-18T12:51:25.440Z"
+  },
+  {
+   "seq": 23,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Monday, November 23 at 3:30 PM"
+    },
+    "global": false
+   },
+   "at": "2026-11-18T12:51:25.690Z"
+  },
+  {
+   "seq": 24,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-18T12:51:25.740Z"
+  },
+  {
+   "seq": 25,
+   "type": "call_ended",
+   "step": "confirm",
+   "data": {
+    "outcome": "hung_up",
+    "end_step": "confirm",
+    "duration_s": 188.7,
+    "collected": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05",
+     "reason": "cough for three weeks, some fever at night",
+     "preferred_day": "Monday",
+     "slot": "Monday, November 23 at 3:30 PM"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "reason": "caller_hangup"
+   },
+   "at": "2026-11-18T12:51:55.740Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-044",
+   "variant": {
+    "id": "verify_retry_then_book",
+    "description": "First lookup fails (misheard name, DOB said as 4/12/88, nickname 'Bob Kim'), one retry with spelling succeeds, then books.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.08
+   },
+   "defects": [
+    {
+     "type": "verbose_slow_step",
+     "description": "Agent stacks long multi-sentence turns or lists several slots at once in pick_slot/confirm; long time-in-step and talk-over, caller drops after.",
+     "process_signal": "process map",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "anxious",
+    "age_group": "young adult",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "limited, needs repetition",
+    "environment": "car on speakerphone",
+    "intent_clarity": "clear from first sentence",
+    "caller_relationship": "wrong number / not a patient"
+   },
+   "record_hint": "patient-priya-natarajan",
+   "started_at": "2026-11-18T12:48:47Z"
+  },
+  "defects": [
+   {
+    "type": "verbose_slow_step",
+    "where": "pick_slot (turns 15-18)",
+    "description": "Instead of offering the two closest openings, the agent reads all four Monday slots with clinician names in one ~20 s turn and offers the next Monday too. The caller (limited English, road noise) talks over it asking for a repeat; the agent's repeat is even longer (~24 s, adds clinician specialties and visit length) and the caller talks over again before picking. pick_slot time-in-step is about 50 s (two full four-slot readouts, two barge-ins) for a single choice, versus roughly 20-30 s when two slots are offered."
+   },
+   {
+    "type": "verbose_slow_step",
+    "where": "confirm (turns 19-20)",
+    "description": "The confirm readback stacks five sentences (address, arrive early, insurance card and ID, bring OTC meds, 24-hour cancellation policy, text confirmation) into a ~29 s turn instead of one sentence plus goodbye. The caller cuts in with 'okay, okay ... bye' and hangs up before the thank-you and goodbye finish. The booking side effect had already landed, so the outcome is a successful booking with a caller drop-off at the end step."
+   }
+  ]
+ }
+}

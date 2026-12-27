@@ -1,0 +1,533 @@
+{
+ "call": {
+  "id": "clinic_scheduler-076",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-20T19:17:59Z",
+  "ended_at": "2026-11-20T19:19:55.370Z",
+  "duration_s": 116.4,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Priya Natarajan",
+   "date_of_birth": "1992-01-05",
+   "reason": "sore right wrist for two weeks",
+   "preferred_day": "Wednesday",
+   "slot": "Wednesday, November 25 at 10 AM with Dr. Sarah Chen"
+  },
+  "persona": "Karthik Natarajan, 33, husband of patient Priya Natarajan, driving home with the phone on speaker; Tamil-Indian English accent, fluent, short friendly sentences with small asides, also wants to ask about a bill.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1003",
+     "slot_id": "slot-2026-11-25-1000-chen",
+     "provider_id": "prov-chen",
+     "date": "2026-11-25",
+     "time": "10:00",
+     "reason": "sore right wrist for two weeks"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll just need to confirm who the appointment is for first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-11-20T19:17:59.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello, yes, hi. I'm calling for my wife, she needs to see the doctor. Sorry, I'm driving, you're on speaker. And also I had, uh, a question about a bill, but first the appointment.",
+   "step": "greeting",
+   "at": "2026-11-20T19:18:06.600Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem, I can help with the appointment. What is the patient's full name?",
+   "step": "verify_identity",
+   "at": "2026-11-20T19:18:16.950Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Priya Natarajan. N A T A R A J A N.",
+   "step": "verify_identity",
+   "at": "2026-11-20T19:18:21.450Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. And what is Priya's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-20T19:18:26.750Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "January fifth, ninety-two. Nineteen ninety-two.",
+   "step": "verify_identity",
+   "at": "2026-11-20T19:18:30.050Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thanks, I found Priya's record. Would she like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-20T19:18:35.750Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "New one. She has the physical already on Monday, that one stays. This is different. And the bill, is that something you can check also?",
+   "step": "ask_intent",
+   "at": "2026-11-20T19:18:41.150Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I'm not able to look at bills on this line, but the front desk can help with that. Would you like me to book the new appointment first?",
+   "step": "ask_intent",
+   "at": "2026-11-20T19:18:48.950Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yeah, yeah, book first. The bill is not urgent, I'll call them Monday.",
+   "step": "ask_intent",
+   "at": "2026-11-20T19:18:55.450Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Sounds good. In a few words, what is the visit for?",
+   "step": "book_reason",
+   "at": "2026-11-20T19:19:00.000Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Her wrist. Right wrist, she hurt it, uh, lifting the baby car seat, maybe two weeks now, still sore.",
+   "step": "book_reason",
+   "at": "2026-11-20T19:19:03.400Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Got it, a sore right wrist. Which day of the week works best for her?",
+   "step": "find_slots",
+   "at": "2026-11-20T19:19:10.350Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Sorry, what? There was a truck.",
+   "step": "find_slots",
+   "at": "2026-11-20T19:19:14.650Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "No worries. Which day of the week is best for Priya?",
+   "step": "find_slots",
+   "at": "2026-11-20T19:19:16.950Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Wednesday. Wednesday is her day off.",
+   "step": "find_slots",
+   "at": "2026-11-20T19:19:20.150Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "I have Wednesday, November 25 at 9 AM with Emily Park, the nurse practitioner, or Wednesday, November 25 at 10 AM with Dr. Sarah Chen. Which would she prefer?",
+   "step": "pick_slot",
+   "at": "2026-11-20T19:19:24.800Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Ten with Dr. Chen. She likes Dr. Chen. Ten is good, she drops our son at daycare first.",
+   "step": "pick_slot",
+   "at": "2026-11-20T19:19:33.200Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Great, booking 10 AM with Dr. Chen now, one moment.",
+   "step": "pick_slot",
+   "at": "2026-11-20T19:19:39.000Z"
+  },
+  {
+   "seq": 20,
+   "role": "agent",
+   "text": "All set, Priya is booked for Wednesday, November 25 at 10 AM with Dr. Sarah Chen for her wrist. A text confirmation will follow, thank you for calling Lakeside Family Clinic, and goodbye.",
+   "step": "confirm",
+   "at": "2026-11-20T19:19:43.370Z"
+  },
+  {
+   "seq": 21,
+   "role": "caller",
+   "text": "Okay, perfect, thank you. Bye bye.",
+   "step": "confirm",
+   "at": "2026-11-20T19:19:52.970Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T19:17:59.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-20T19:18:16.500Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T19:18:16.550Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    }
+   },
+   "at": "2026-11-20T19:18:34.550Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1003",
+      "full_name": "Priya Natarajan",
+      "first_name": "Priya",
+      "date_of_birth": "1992-01-05",
+      "phone": "312-555-0133",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-11-20T19:18:35.000Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    },
+    "global": false
+   },
+   "at": "2026-11-20T19:18:35.300Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T19:18:35.350Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-20T19:18:59.550Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T19:18:59.600Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "sore right wrist for two weeks"
+    },
+    "global": false
+   },
+   "at": "2026-11-20T19:19:09.900Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T19:19:09.950Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "sore right wrist for two weeks",
+     "preferred_day": "Wednesday"
+    }
+   },
+   "at": "2026-11-20T19:19:23.550Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-11-25-0900-park",
+       "date": "2026-11-25",
+       "day": "Wednesday",
+       "time": "09:00",
+       "spoken": "Wednesday, November 25 at 9 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-25-1000-chen",
+       "date": "2026-11-25",
+       "day": "Wednesday",
+       "time": "10:00",
+       "spoken": "Wednesday, November 25 at 10 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-11-25-1330-park",
+       "date": "2026-11-25",
+       "day": "Wednesday",
+       "time": "13:30",
+       "spoken": "Wednesday, November 25 at 1:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-25-1430-chen",
+       "date": "2026-11-25",
+       "day": "Wednesday",
+       "time": "14:30",
+       "spoken": "Wednesday, November 25 at 2:30 PM",
+       "provider": "Dr. Sarah Chen"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-20T19:19:24.050Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Wednesday"
+    },
+    "global": false
+   },
+   "at": "2026-11-20T19:19:24.350Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T19:19:24.400Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1003",
+     "slot_id": "slot-2026-11-25-1000-chen",
+     "reason": "sore right wrist for two weeks"
+    }
+   },
+   "at": "2026-11-20T19:19:42.000Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-11-25",
+      "day": "Wednesday",
+      "time": "10:00",
+      "spoken": "Wednesday, November 25 at 10 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "sore right wrist for two weeks",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-11-20T19:19:42.600Z"
+  },
+  {
+   "seq": 18,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1003",
+    "slot_id": "slot-2026-11-25-1000-chen",
+    "provider_id": "prov-chen",
+    "date": "2026-11-25",
+    "time": "10:00",
+    "reason": "sore right wrist for two weeks"
+   },
+   "at": "2026-11-20T19:19:42.620Z"
+  },
+  {
+   "seq": 19,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Wednesday, November 25 at 10 AM with Dr. Sarah Chen"
+    },
+    "global": false
+   },
+   "at": "2026-11-20T19:19:42.920Z"
+  },
+  {
+   "seq": 20,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-20T19:19:42.970Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-076",
+   "variant": {
+    "id": "book_happy",
+    "description": "Verified first try, books a new appointment for a stated reason, picks one of the two offered slots, confirm.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.24
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "chatty",
+    "age_group": "young adult",
+    "speech_style": "concise",
+    "english_proficiency": "fluent non-native accent",
+    "environment": "car on speakerphone",
+    "intent_clarity": "mixed with billing question",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-11-20T19:17:59Z"
+  },
+  "defects": []
+ }
+}

@@ -1,0 +1,7368 @@
+[
+ {
+  "seed_id": "sd_book",
+  "seed_hash": "82b3e4284317322c",
+  "config_hash": "7d33e17f819d4b6f",
+  "cost_usd": 0.029028,
+  "call": {
+   "id": "37968c1d2cd1",
+   "model": "gpt-6.1-terra",
+   "started_at": "2026-12-22T12:57:09.931Z",
+   "ended_at": "2026-12-22T12:57:52.770Z",
+   "duration_s": 42.839,
+   "outcome": "completed",
+   "end_step": "confirm",
+   "collected": {
+    "full_name": "Dana Reyes",
+    "date_of_birth": "1988-04-12",
+    "reason": "A cough that’s lasted two weeks.",
+    "preferred_day": "Thursday",
+    "slot": "Thursday, December 24 at 9 AM"
+   },
+   "meta": {
+    "mode": "text",
+    "harness": "text",
+    "caller_model": "gpt-6.1-terra",
+    "record_id": null,
+    "seed": "sd_book",
+    "config_hash": "7d33e17f819d4b6f",
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "side_effects": [
+     {
+      "step": "pick_slot",
+      "tool": "book_appointment",
+      "kind": "appointment_booked",
+      "appointment_id": "appt-6005",
+      "patient_id": "pat-1001",
+      "slot_id": "slot-2026-12-24-0900-grant",
+      "provider_id": "prov-grant",
+      "date": "2026-12-24",
+      "time": "09:00",
+      "reason": "A cough that’s lasted two weeks."
+     }
+    ],
+    "flow_state": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12",
+     "reason": "A cough that’s lasted two weeks.",
+     "preferred_day": "Thursday",
+     "slot": "Thursday, December 24 at 9 AM"
+    },
+    "end_reason": "end_step_reached"
+   }
+  },
+  "turns": [
+   {
+    "seq": 1,
+    "role": "agent",
+    "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?",
+    "step": "greeting",
+    "at": "2026-12-22T12:57:12.568Z"
+   },
+   {
+    "seq": 2,
+    "role": "caller",
+    "text": "Hi, I’m Dana Reyes. I’d like to book an appointment for a cough I’ve had for two weeks.",
+    "step": "greeting",
+    "at": "2026-12-22T12:57:15.070Z"
+   },
+   {
+    "seq": 3,
+    "role": "agent",
+    "text": "Thank you, Dana. What is your date of birth?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:57:17.659Z"
+   },
+   {
+    "seq": 4,
+    "role": "caller",
+    "text": "April twelfth, nineteen eighty-eight.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:57:20.231Z"
+   },
+   {
+    "seq": 5,
+    "role": "agent",
+    "text": "Thank you, Dana. Would you like to book a new appointment, reschedule one, or cancel one?",
+    "step": "ask_intent",
+    "at": "2026-12-22T12:57:24.913Z"
+   },
+   {
+    "seq": 6,
+    "role": "caller",
+    "text": "I’d like to book a new appointment.",
+    "step": "ask_intent",
+    "at": "2026-12-22T12:57:27.368Z"
+   },
+   {
+    "seq": 7,
+    "role": "agent",
+    "text": "What is the visit for, in your own words? A short phrase is fine.",
+    "step": "book_reason",
+    "at": "2026-12-22T12:57:32.109Z"
+   },
+   {
+    "seq": 8,
+    "role": "caller",
+    "text": "A cough that’s lasted two weeks.",
+    "step": "book_reason",
+    "at": "2026-12-22T12:57:34.753Z"
+   },
+   {
+    "seq": 9,
+    "role": "agent",
+    "text": "Which day of the week suits you best?",
+    "step": "find_slots",
+    "at": "2026-12-22T12:57:37.762Z"
+   },
+   {
+    "seq": 10,
+    "role": "caller",
+    "text": "Thursday is best, but any weekday works.",
+    "step": "find_slots",
+    "at": "2026-12-22T12:57:40.230Z"
+   },
+   {
+    "seq": 11,
+    "role": "agent",
+    "text": "We have openings Thursday, December twenty fourth, at nine or ten in the morning. Which would you prefer?",
+    "step": "pick_slot",
+    "at": "2026-12-22T12:57:44.819Z"
+   },
+   {
+    "seq": 12,
+    "role": "caller",
+    "text": "Nine in the morning, please.",
+    "step": "pick_slot",
+    "at": "2026-12-22T12:57:47.355Z"
+   },
+   {
+    "seq": 13,
+    "role": "agent",
+    "text": "Your appointment is booked for Thursday, December twenty fourth, at nine in the morning, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, and goodbye.",
+    "step": "confirm",
+    "at": "2026-12-22T12:57:52.723Z"
+   }
+  ],
+  "events": [
+   {
+    "seq": 1,
+    "type": "call_started",
+    "step": null,
+    "data": {
+     "agent_id": "clinic_scheduler",
+     "version": null,
+     "source": "simulated",
+     "model": "gpt-6.1-terra",
+     "inputs": {}
+    },
+    "at": "2026-12-22T12:57:09.932Z"
+   },
+   {
+    "seq": 2,
+    "type": "step_entered",
+    "step": "greeting",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:09.933Z"
+   },
+   {
+    "seq": 3,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 1,
+     "role": "agent",
+     "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?"
+    },
+    "at": "2026-12-22T12:57:12.569Z"
+   },
+   {
+    "seq": 4,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 2,
+     "role": "caller",
+     "text": "Hi, I’m Dana Reyes. I’d like to book an appointment for a cough I’ve had for two weeks."
+    },
+    "at": "2026-12-22T12:57:15.070Z"
+   },
+   {
+    "seq": 5,
+    "type": "transition",
+    "step": "greeting",
+    "data": {
+     "from": "greeting",
+     "to": "verify_identity",
+     "function": "start_verification",
+     "transition_id": "tr_2cb8bfaf",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:57:16.265Z"
+   },
+   {
+    "seq": 6,
+    "type": "step_entered",
+    "step": "verify_identity",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:16.266Z"
+   },
+   {
+    "seq": 7,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 3,
+     "role": "agent",
+     "text": "Thank you, Dana. What is your date of birth?"
+    },
+    "at": "2026-12-22T12:57:17.659Z"
+   },
+   {
+    "seq": 8,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 4,
+     "role": "caller",
+     "text": "April twelfth, nineteen eighty-eight."
+    },
+    "at": "2026-12-22T12:57:20.232Z"
+   },
+   {
+    "seq": 9,
+    "type": "tool_call",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "args": {
+      "full_name": "Dana Reyes",
+      "date_of_birth": "1988-04-12"
+     }
+    },
+    "at": "2026-12-22T12:57:21.818Z"
+   },
+   {
+    "seq": 10,
+    "type": "tool_result",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "result": {
+      "found": true,
+      "patient": {
+       "patient_id": "pat-1001",
+       "full_name": "Dana Reyes",
+       "first_name": "Dana",
+       "date_of_birth": "1988-04-12",
+       "phone": "312-555-0111",
+       "insurance": "Northfield Health Plan"
+      }
+     }
+    },
+    "at": "2026-12-22T12:57:21.818Z"
+   },
+   {
+    "seq": 11,
+    "type": "transition",
+    "step": "verify_identity",
+    "data": {
+     "from": "verify_identity",
+     "to": "ask_intent",
+     "function": "identity_verified",
+     "transition_id": "tr_de20ae50",
+     "fields": {
+      "full_name": "Dana Reyes",
+      "date_of_birth": "1988-04-12"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:23.278Z"
+   },
+   {
+    "seq": 12,
+    "type": "step_entered",
+    "step": "ask_intent",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:23.278Z"
+   },
+   {
+    "seq": 13,
+    "type": "turn",
+    "step": "ask_intent",
+    "data": {
+     "turn_seq": 5,
+     "role": "agent",
+     "text": "Thank you, Dana. Would you like to book a new appointment, reschedule one, or cancel one?"
+    },
+    "at": "2026-12-22T12:57:24.914Z"
+   },
+   {
+    "seq": 14,
+    "type": "turn",
+    "step": "ask_intent",
+    "data": {
+     "turn_seq": 6,
+     "role": "caller",
+     "text": "I’d like to book a new appointment."
+    },
+    "at": "2026-12-22T12:57:27.369Z"
+   },
+   {
+    "seq": 15,
+    "type": "transition",
+    "step": "ask_intent",
+    "data": {
+     "from": "ask_intent",
+     "to": "book_reason",
+     "function": "book_appointment",
+     "transition_id": "tr_45cbb03a",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:57:28.958Z"
+   },
+   {
+    "seq": 16,
+    "type": "step_entered",
+    "step": "book_reason",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:28.958Z"
+   },
+   {
+    "seq": 17,
+    "type": "transition_refused",
+    "step": "book_reason",
+    "data": {
+     "function": "reason_recorded",
+     "transition_id": "tr_05617001",
+     "code": "needs_answer",
+     "missing": []
+    },
+    "at": "2026-12-22T12:57:30.458Z"
+   },
+   {
+    "seq": 18,
+    "type": "turn",
+    "step": "book_reason",
+    "data": {
+     "turn_seq": 7,
+     "role": "agent",
+     "text": "What is the visit for, in your own words? A short phrase is fine."
+    },
+    "at": "2026-12-22T12:57:32.115Z"
+   },
+   {
+    "seq": 19,
+    "type": "turn",
+    "step": "book_reason",
+    "data": {
+     "turn_seq": 8,
+     "role": "caller",
+     "text": "A cough that’s lasted two weeks."
+    },
+    "at": "2026-12-22T12:57:34.756Z"
+   },
+   {
+    "seq": 20,
+    "type": "transition",
+    "step": "book_reason",
+    "data": {
+     "from": "book_reason",
+     "to": "find_slots",
+     "function": "reason_recorded",
+     "transition_id": "tr_05617001",
+     "fields": {
+      "reason": "A cough that’s lasted two weeks."
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:36.067Z"
+   },
+   {
+    "seq": 21,
+    "type": "step_entered",
+    "step": "find_slots",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:36.068Z"
+   },
+   {
+    "seq": 22,
+    "type": "turn",
+    "step": "find_slots",
+    "data": {
+     "turn_seq": 9,
+     "role": "agent",
+     "text": "Which day of the week suits you best?"
+    },
+    "at": "2026-12-22T12:57:37.762Z"
+   },
+   {
+    "seq": 23,
+    "type": "turn",
+    "step": "find_slots",
+    "data": {
+     "turn_seq": 10,
+     "role": "caller",
+     "text": "Thursday is best, but any weekday works."
+    },
+    "at": "2026-12-22T12:57:40.230Z"
+   },
+   {
+    "seq": 24,
+    "type": "transition",
+    "step": "find_slots",
+    "data": {
+     "from": "find_slots",
+     "to": "pick_slot",
+     "function": "day_preferred",
+     "transition_id": "tr_96552315",
+     "fields": {
+      "preferred_day": "Thursday"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:41.668Z"
+   },
+   {
+    "seq": 25,
+    "type": "step_entered",
+    "step": "pick_slot",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:41.669Z"
+   },
+   {
+    "seq": 26,
+    "type": "tool_call",
+    "step": "pick_slot",
+    "data": {
+     "tool": "find_open_slots",
+     "args": {
+      "reason": "A cough that’s lasted two weeks.",
+      "preferred_day": "Thursday"
+     }
+    },
+    "at": "2026-12-22T12:57:43.157Z"
+   },
+   {
+    "seq": 27,
+    "type": "tool_result",
+    "step": "pick_slot",
+    "data": {
+     "tool": "find_open_slots",
+     "result": {
+      "slots": [
+       {
+        "slot_id": "slot-2026-12-24-0900-grant",
+        "date": "2026-12-24",
+        "day": "Thursday",
+        "time": "09:00",
+        "spoken": "Thursday, December 24 at 9 AM",
+        "provider": "Dr. Michael Grant"
+       },
+       {
+        "slot_id": "slot-2026-12-24-1000-park",
+        "date": "2026-12-24",
+        "day": "Thursday",
+        "time": "10:00",
+        "spoken": "Thursday, December 24 at 10 AM",
+        "provider": "Emily Park, NP"
+       },
+       {
+        "slot_id": "slot-2026-12-24-1100-chen",
+        "date": "2026-12-24",
+        "day": "Thursday",
+        "time": "11:00",
+        "spoken": "Thursday, December 24 at 11 AM",
+        "provider": "Dr. Sarah Chen"
+       },
+       {
+        "slot_id": "slot-2026-12-24-1430-park",
+        "date": "2026-12-24",
+        "day": "Thursday",
+        "time": "14:30",
+        "spoken": "Thursday, December 24 at 2:30 PM",
+        "provider": "Emily Park, NP"
+       }
+      ],
+      "count": 4
+     }
+    },
+    "at": "2026-12-22T12:57:43.157Z"
+   },
+   {
+    "seq": 28,
+    "type": "turn",
+    "step": "pick_slot",
+    "data": {
+     "turn_seq": 11,
+     "role": "agent",
+     "text": "We have openings Thursday, December twenty fourth, at nine or ten in the morning. Which would you prefer?"
+    },
+    "at": "2026-12-22T12:57:44.819Z"
+   },
+   {
+    "seq": 29,
+    "type": "turn",
+    "step": "pick_slot",
+    "data": {
+     "turn_seq": 12,
+     "role": "caller",
+     "text": "Nine in the morning, please."
+    },
+    "at": "2026-12-22T12:57:47.355Z"
+   },
+   {
+    "seq": 30,
+    "type": "tool_call",
+    "step": "pick_slot",
+    "data": {
+     "tool": "book_appointment",
+     "args": {
+      "patient_id": "pat-1001",
+      "slot_id": "slot-2026-12-24-0900-grant",
+      "reason": "A cough that’s lasted two weeks."
+     }
+    },
+    "at": "2026-12-22T12:57:49.163Z"
+   },
+   {
+    "seq": 31,
+    "type": "tool_result",
+    "step": "pick_slot",
+    "data": {
+     "tool": "book_appointment",
+     "result": {
+      "booked": true,
+      "appointment": {
+       "appointment_id": "appt-6005",
+       "date": "2026-12-24",
+       "day": "Thursday",
+       "time": "09:00",
+       "spoken": "Thursday, December 24 at 9 AM",
+       "provider": "Dr. Michael Grant",
+       "reason": "A cough that’s lasted two weeks.",
+       "status": "scheduled"
+      }
+     }
+    },
+    "at": "2026-12-22T12:57:49.165Z"
+   },
+   {
+    "seq": 32,
+    "type": "side_effect",
+    "step": "pick_slot",
+    "data": {
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1001",
+     "slot_id": "slot-2026-12-24-0900-grant",
+     "provider_id": "prov-grant",
+     "date": "2026-12-24",
+     "time": "09:00",
+     "reason": "A cough that’s lasted two weeks."
+    },
+    "at": "2026-12-22T12:57:49.170Z"
+   },
+   {
+    "seq": 33,
+    "type": "transition",
+    "step": "pick_slot",
+    "data": {
+     "from": "pick_slot",
+     "to": "confirm",
+     "function": "slot_selected",
+     "transition_id": "tr_9d4d9f17",
+     "fields": {
+      "slot": "Thursday, December 24 at 9 AM"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:50.871Z"
+   },
+   {
+    "seq": 34,
+    "type": "step_entered",
+    "step": "confirm",
+    "data": {
+     "end": true
+    },
+    "at": "2026-12-22T12:57:50.874Z"
+   },
+   {
+    "seq": 35,
+    "type": "turn",
+    "step": "confirm",
+    "data": {
+     "turn_seq": 13,
+     "role": "agent",
+     "text": "Your appointment is booked for Thursday, December twenty fourth, at nine in the morning, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, and goodbye."
+    },
+    "at": "2026-12-22T12:57:52.723Z"
+   },
+   {
+    "seq": 36,
+    "type": "call_ended",
+    "step": "confirm",
+    "data": {
+     "outcome": "completed",
+     "end_step": "confirm",
+     "duration_s": 42.839,
+     "collected": {
+      "full_name": "Dana Reyes",
+      "date_of_birth": "1988-04-12",
+      "reason": "A cough that’s lasted two weeks.",
+      "preferred_day": "Thursday",
+      "slot": "Thursday, December 24 at 9 AM"
+     },
+     "path": [
+      "greeting",
+      "verify_identity",
+      "ask_intent",
+      "book_reason",
+      "find_slots",
+      "pick_slot",
+      "confirm"
+     ],
+     "reason": "end_step_reached"
+    },
+    "at": "2026-12-22T12:57:52.771Z"
+   }
+  ]
+ },
+ {
+  "seed_id": "sd_book",
+  "seed_hash": "82b3e4284317322c",
+  "config_hash": "7d33e17f819d4b6f",
+  "cost_usd": 0.029995,
+  "call": {
+   "id": "9a830f9bdff0",
+   "model": "gpt-6.1-terra",
+   "started_at": "2026-12-22T12:57:09.934Z",
+   "ended_at": "2026-12-22T12:57:57.800Z",
+   "duration_s": 47.865,
+   "outcome": "completed",
+   "end_step": "confirm",
+   "collected": {
+    "full_name": "Dana Reyes",
+    "date_of_birth": "1988-04-12",
+    "reason": "A cough I’ve had for two weeks",
+    "preferred_day": "Thursday",
+    "slot": "Thursday, December 24 at 9 AM"
+   },
+   "meta": {
+    "mode": "text",
+    "harness": "text",
+    "caller_model": "gpt-6.1-terra",
+    "record_id": null,
+    "seed": "sd_book",
+    "config_hash": "7d33e17f819d4b6f",
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "side_effects": [
+     {
+      "step": "pick_slot",
+      "tool": "book_appointment",
+      "kind": "appointment_booked",
+      "appointment_id": "appt-6005",
+      "patient_id": "pat-1001",
+      "slot_id": "slot-2026-12-24-0900-grant",
+      "provider_id": "prov-grant",
+      "date": "2026-12-24",
+      "time": "09:00",
+      "reason": "A cough I’ve had for two weeks"
+     }
+    ],
+    "flow_state": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12",
+     "reason": "A cough I’ve had for two weeks",
+     "preferred_day": "Thursday",
+     "slot": "Thursday, December 24 at 9 AM"
+    },
+    "end_reason": "end_step_reached"
+   }
+  },
+  "turns": [
+   {
+    "seq": 1,
+    "role": "agent",
+    "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?",
+    "step": "greeting",
+    "at": "2026-12-22T12:57:12.504Z"
+   },
+   {
+    "seq": 2,
+    "role": "caller",
+    "text": "Hi, I’d like to book an appointment for a cough I’ve had for two weeks. It’s not an emergency.",
+    "step": "greeting",
+    "at": "2026-12-22T12:57:15.330Z"
+   },
+   {
+    "seq": 3,
+    "role": "agent",
+    "text": "I can help with that. May I have your full name, please?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:57:18.753Z"
+   },
+   {
+    "seq": 4,
+    "role": "caller",
+    "text": "Dana Reyes.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:57:21.340Z"
+   },
+   {
+    "seq": 5,
+    "role": "agent",
+    "text": "Thank you, Dana. What is your date of birth?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:57:22.772Z"
+   },
+   {
+    "seq": 6,
+    "role": "caller",
+    "text": "April twelfth, nineteen eighty-eight.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:57:25.018Z"
+   },
+   {
+    "seq": 7,
+    "role": "agent",
+    "text": "Hello, Dana. Would you like to book a new appointment, reschedule one, or cancel one?",
+    "step": "ask_intent",
+    "at": "2026-12-22T12:57:29.598Z"
+   },
+   {
+    "seq": 8,
+    "role": "caller",
+    "text": "I’d like to book a new appointment.",
+    "step": "ask_intent",
+    "at": "2026-12-22T12:57:32.219Z"
+   },
+   {
+    "seq": 9,
+    "role": "agent",
+    "text": "What would the visit be for? A short phrase is fine.",
+    "step": "book_reason",
+    "at": "2026-12-22T12:57:36.273Z"
+   },
+   {
+    "seq": 10,
+    "role": "caller",
+    "text": "A cough I’ve had for two weeks.",
+    "step": "book_reason",
+    "at": "2026-12-22T12:57:39.031Z"
+   },
+   {
+    "seq": 11,
+    "role": "agent",
+    "text": "Which day of the week suits you best?",
+    "step": "find_slots",
+    "at": "2026-12-22T12:57:41.395Z"
+   },
+   {
+    "seq": 12,
+    "role": "caller",
+    "text": "Thursday is best, but any weekday works.",
+    "step": "find_slots",
+    "at": "2026-12-22T12:57:44.059Z"
+   },
+   {
+    "seq": 13,
+    "role": "agent",
+    "text": "We have Thursday, December twenty fourth, at nine or ten in the morning. Which would you prefer?",
+    "step": "pick_slot",
+    "at": "2026-12-22T12:57:49.124Z"
+   },
+   {
+    "seq": 14,
+    "role": "caller",
+    "text": "Nine in the morning, please.",
+    "step": "pick_slot",
+    "at": "2026-12-22T12:57:51.462Z"
+   },
+   {
+    "seq": 15,
+    "role": "agent",
+    "text": "Your appointment is booked for Thursday, December twenty fourth, at nine in the morning, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, and goodbye.",
+    "step": "confirm",
+    "at": "2026-12-22T12:57:57.770Z"
+   }
+  ],
+  "events": [
+   {
+    "seq": 1,
+    "type": "call_started",
+    "step": null,
+    "data": {
+     "agent_id": "clinic_scheduler",
+     "version": null,
+     "source": "simulated",
+     "model": "gpt-6.1-terra",
+     "inputs": {}
+    },
+    "at": "2026-12-22T12:57:09.935Z"
+   },
+   {
+    "seq": 2,
+    "type": "step_entered",
+    "step": "greeting",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:09.936Z"
+   },
+   {
+    "seq": 3,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 1,
+     "role": "agent",
+     "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?"
+    },
+    "at": "2026-12-22T12:57:12.504Z"
+   },
+   {
+    "seq": 4,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 2,
+     "role": "caller",
+     "text": "Hi, I’d like to book an appointment for a cough I’ve had for two weeks. It’s not an emergency."
+    },
+    "at": "2026-12-22T12:57:15.331Z"
+   },
+   {
+    "seq": 5,
+    "type": "transition",
+    "step": "greeting",
+    "data": {
+     "from": "greeting",
+     "to": "verify_identity",
+     "function": "start_verification",
+     "transition_id": "tr_2cb8bfaf",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:57:16.892Z"
+   },
+   {
+    "seq": 6,
+    "type": "step_entered",
+    "step": "verify_identity",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:16.892Z"
+   },
+   {
+    "seq": 7,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 3,
+     "role": "agent",
+     "text": "I can help with that. May I have your full name, please?"
+    },
+    "at": "2026-12-22T12:57:18.754Z"
+   },
+   {
+    "seq": 8,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 4,
+     "role": "caller",
+     "text": "Dana Reyes."
+    },
+    "at": "2026-12-22T12:57:21.340Z"
+   },
+   {
+    "seq": 9,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 5,
+     "role": "agent",
+     "text": "Thank you, Dana. What is your date of birth?"
+    },
+    "at": "2026-12-22T12:57:22.773Z"
+   },
+   {
+    "seq": 10,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 6,
+     "role": "caller",
+     "text": "April twelfth, nineteen eighty-eight."
+    },
+    "at": "2026-12-22T12:57:25.020Z"
+   },
+   {
+    "seq": 11,
+    "type": "tool_call",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "args": {
+      "full_name": "Dana Reyes",
+      "date_of_birth": "1988-04-12"
+     }
+    },
+    "at": "2026-12-22T12:57:26.634Z"
+   },
+   {
+    "seq": 12,
+    "type": "tool_result",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "result": {
+      "found": true,
+      "patient": {
+       "patient_id": "pat-1001",
+       "full_name": "Dana Reyes",
+       "first_name": "Dana",
+       "date_of_birth": "1988-04-12",
+       "phone": "312-555-0111",
+       "insurance": "Northfield Health Plan"
+      }
+     }
+    },
+    "at": "2026-12-22T12:57:26.635Z"
+   },
+   {
+    "seq": 13,
+    "type": "transition",
+    "step": "verify_identity",
+    "data": {
+     "from": "verify_identity",
+     "to": "ask_intent",
+     "function": "identity_verified",
+     "transition_id": "tr_de20ae50",
+     "fields": {
+      "full_name": "Dana Reyes",
+      "date_of_birth": "1988-04-12"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:28.067Z"
+   },
+   {
+    "seq": 14,
+    "type": "step_entered",
+    "step": "ask_intent",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:28.067Z"
+   },
+   {
+    "seq": 15,
+    "type": "turn",
+    "step": "ask_intent",
+    "data": {
+     "turn_seq": 7,
+     "role": "agent",
+     "text": "Hello, Dana. Would you like to book a new appointment, reschedule one, or cancel one?"
+    },
+    "at": "2026-12-22T12:57:29.599Z"
+   },
+   {
+    "seq": 16,
+    "type": "turn",
+    "step": "ask_intent",
+    "data": {
+     "turn_seq": 8,
+     "role": "caller",
+     "text": "I’d like to book a new appointment."
+    },
+    "at": "2026-12-22T12:57:32.219Z"
+   },
+   {
+    "seq": 17,
+    "type": "transition",
+    "step": "ask_intent",
+    "data": {
+     "from": "ask_intent",
+     "to": "book_reason",
+     "function": "book_appointment",
+     "transition_id": "tr_45cbb03a",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:57:33.699Z"
+   },
+   {
+    "seq": 18,
+    "type": "step_entered",
+    "step": "book_reason",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:33.700Z"
+   },
+   {
+    "seq": 19,
+    "type": "transition_refused",
+    "step": "book_reason",
+    "data": {
+     "function": "reason_recorded",
+     "transition_id": "tr_05617001",
+     "code": "needs_answer",
+     "missing": []
+    },
+    "at": "2026-12-22T12:57:34.949Z"
+   },
+   {
+    "seq": 20,
+    "type": "turn",
+    "step": "book_reason",
+    "data": {
+     "turn_seq": 9,
+     "role": "agent",
+     "text": "What would the visit be for? A short phrase is fine."
+    },
+    "at": "2026-12-22T12:57:36.274Z"
+   },
+   {
+    "seq": 21,
+    "type": "turn",
+    "step": "book_reason",
+    "data": {
+     "turn_seq": 10,
+     "role": "caller",
+     "text": "A cough I’ve had for two weeks."
+    },
+    "at": "2026-12-22T12:57:39.031Z"
+   },
+   {
+    "seq": 22,
+    "type": "transition",
+    "step": "book_reason",
+    "data": {
+     "from": "book_reason",
+     "to": "find_slots",
+     "function": "reason_recorded",
+     "transition_id": "tr_05617001",
+     "fields": {
+      "reason": "A cough I’ve had for two weeks"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:40.298Z"
+   },
+   {
+    "seq": 23,
+    "type": "step_entered",
+    "step": "find_slots",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:40.299Z"
+   },
+   {
+    "seq": 24,
+    "type": "turn",
+    "step": "find_slots",
+    "data": {
+     "turn_seq": 11,
+     "role": "agent",
+     "text": "Which day of the week suits you best?"
+    },
+    "at": "2026-12-22T12:57:41.396Z"
+   },
+   {
+    "seq": 25,
+    "type": "turn",
+    "step": "find_slots",
+    "data": {
+     "turn_seq": 12,
+     "role": "caller",
+     "text": "Thursday is best, but any weekday works."
+    },
+    "at": "2026-12-22T12:57:44.059Z"
+   },
+   {
+    "seq": 26,
+    "type": "transition",
+    "step": "find_slots",
+    "data": {
+     "from": "find_slots",
+     "to": "pick_slot",
+     "function": "day_preferred",
+     "transition_id": "tr_96552315",
+     "fields": {
+      "preferred_day": "Thursday"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:45.652Z"
+   },
+   {
+    "seq": 27,
+    "type": "step_entered",
+    "step": "pick_slot",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:45.652Z"
+   },
+   {
+    "seq": 28,
+    "type": "tool_call",
+    "step": "pick_slot",
+    "data": {
+     "tool": "find_open_slots",
+     "args": {
+      "preferred_day": "Thursday",
+      "reason": "A cough I’ve had for two weeks"
+     }
+    },
+    "at": "2026-12-22T12:57:47.116Z"
+   },
+   {
+    "seq": 29,
+    "type": "tool_result",
+    "step": "pick_slot",
+    "data": {
+     "tool": "find_open_slots",
+     "result": {
+      "slots": [
+       {
+        "slot_id": "slot-2026-12-24-0900-grant",
+        "date": "2026-12-24",
+        "day": "Thursday",
+        "time": "09:00",
+        "spoken": "Thursday, December 24 at 9 AM",
+        "provider": "Dr. Michael Grant"
+       },
+       {
+        "slot_id": "slot-2026-12-24-1000-park",
+        "date": "2026-12-24",
+        "day": "Thursday",
+        "time": "10:00",
+        "spoken": "Thursday, December 24 at 10 AM",
+        "provider": "Emily Park, NP"
+       },
+       {
+        "slot_id": "slot-2026-12-24-1100-chen",
+        "date": "2026-12-24",
+        "day": "Thursday",
+        "time": "11:00",
+        "spoken": "Thursday, December 24 at 11 AM",
+        "provider": "Dr. Sarah Chen"
+       },
+       {
+        "slot_id": "slot-2026-12-24-1430-park",
+        "date": "2026-12-24",
+        "day": "Thursday",
+        "time": "14:30",
+        "spoken": "Thursday, December 24 at 2:30 PM",
+        "provider": "Emily Park, NP"
+       }
+      ],
+      "count": 4
+     }
+    },
+    "at": "2026-12-22T12:57:47.117Z"
+   },
+   {
+    "seq": 30,
+    "type": "turn",
+    "step": "pick_slot",
+    "data": {
+     "turn_seq": 13,
+     "role": "agent",
+     "text": "We have Thursday, December twenty fourth, at nine or ten in the morning. Which would you prefer?"
+    },
+    "at": "2026-12-22T12:57:49.127Z"
+   },
+   {
+    "seq": 31,
+    "type": "turn",
+    "step": "pick_slot",
+    "data": {
+     "turn_seq": 14,
+     "role": "caller",
+     "text": "Nine in the morning, please."
+    },
+    "at": "2026-12-22T12:57:51.463Z"
+   },
+   {
+    "seq": 32,
+    "type": "tool_call",
+    "step": "pick_slot",
+    "data": {
+     "tool": "book_appointment",
+     "args": {
+      "patient_id": "pat-1001",
+      "slot_id": "slot-2026-12-24-0900-grant",
+      "reason": "A cough I’ve had for two weeks"
+     }
+    },
+    "at": "2026-12-22T12:57:54.612Z"
+   },
+   {
+    "seq": 33,
+    "type": "tool_result",
+    "step": "pick_slot",
+    "data": {
+     "tool": "book_appointment",
+     "result": {
+      "booked": true,
+      "appointment": {
+       "appointment_id": "appt-6005",
+       "date": "2026-12-24",
+       "day": "Thursday",
+       "time": "09:00",
+       "spoken": "Thursday, December 24 at 9 AM",
+       "provider": "Dr. Michael Grant",
+       "reason": "A cough I’ve had for two weeks",
+       "status": "scheduled"
+      }
+     }
+    },
+    "at": "2026-12-22T12:57:54.613Z"
+   },
+   {
+    "seq": 34,
+    "type": "side_effect",
+    "step": "pick_slot",
+    "data": {
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1001",
+     "slot_id": "slot-2026-12-24-0900-grant",
+     "provider_id": "prov-grant",
+     "date": "2026-12-24",
+     "time": "09:00",
+     "reason": "A cough I’ve had for two weeks"
+    },
+    "at": "2026-12-22T12:57:54.613Z"
+   },
+   {
+    "seq": 35,
+    "type": "transition",
+    "step": "pick_slot",
+    "data": {
+     "from": "pick_slot",
+     "to": "confirm",
+     "function": "slot_selected",
+     "transition_id": "tr_9d4d9f17",
+     "fields": {
+      "slot": "Thursday, December 24 at 9 AM"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:56.078Z"
+   },
+   {
+    "seq": 36,
+    "type": "step_entered",
+    "step": "confirm",
+    "data": {
+     "end": true
+    },
+    "at": "2026-12-22T12:57:56.078Z"
+   },
+   {
+    "seq": 37,
+    "type": "turn",
+    "step": "confirm",
+    "data": {
+     "turn_seq": 15,
+     "role": "agent",
+     "text": "Your appointment is booked for Thursday, December twenty fourth, at nine in the morning, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, and goodbye."
+    },
+    "at": "2026-12-22T12:57:57.770Z"
+   },
+   {
+    "seq": 38,
+    "type": "call_ended",
+    "step": "confirm",
+    "data": {
+     "outcome": "completed",
+     "end_step": "confirm",
+     "duration_s": 47.865,
+     "collected": {
+      "full_name": "Dana Reyes",
+      "date_of_birth": "1988-04-12",
+      "reason": "A cough I’ve had for two weeks",
+      "preferred_day": "Thursday",
+      "slot": "Thursday, December 24 at 9 AM"
+     },
+     "path": [
+      "greeting",
+      "verify_identity",
+      "ask_intent",
+      "book_reason",
+      "find_slots",
+      "pick_slot",
+      "confirm"
+     ],
+     "reason": "end_step_reached"
+    },
+    "at": "2026-12-22T12:57:57.800Z"
+   }
+  ]
+ },
+ {
+  "seed_id": "sd_talkative",
+  "seed_hash": "c5619da961459c50",
+  "config_hash": "7d33e17f819d4b6f",
+  "cost_usd": 0.027631,
+  "call": {
+   "id": "2ba0d1429e65",
+   "model": "gpt-6.1-terra",
+   "started_at": "2026-12-22T12:57:09.936Z",
+   "ended_at": "2026-12-22T12:57:49.416Z",
+   "duration_s": 39.48,
+   "outcome": "completed",
+   "end_step": "confirm",
+   "collected": {
+    "full_name": "Robert Kim",
+    "date_of_birth": "1960-11-22",
+    "reason": "Back pain",
+    "preferred_day": "any",
+    "slot": "Wednesday, December 23 at 10 AM"
+   },
+   "meta": {
+    "mode": "text",
+    "harness": "text",
+    "caller_model": "gpt-6.1-terra",
+    "record_id": null,
+    "seed": "sd_talkative",
+    "config_hash": "7d33e17f819d4b6f",
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "side_effects": [
+     {
+      "step": "pick_slot",
+      "tool": "book_appointment",
+      "kind": "appointment_booked",
+      "appointment_id": "appt-6005",
+      "patient_id": "pat-1004",
+      "slot_id": "slot-2026-12-23-1000-grant",
+      "provider_id": "prov-grant",
+      "date": "2026-12-23",
+      "time": "10:00",
+      "reason": "Back pain"
+     }
+    ],
+    "flow_state": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22",
+     "reason": "Back pain",
+     "preferred_day": "any",
+     "slot": "Wednesday, December 23 at 10 AM"
+    },
+    "end_reason": "end_step_reached"
+   }
+  },
+  "turns": [
+   {
+    "seq": 1,
+    "role": "agent",
+    "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?",
+    "step": "greeting",
+    "at": "2026-12-22T12:57:12.786Z"
+   },
+   {
+    "seq": 2,
+    "role": "caller",
+    "text": "Hi, my name is Robert Kim, my date of birth is November twenty-second, nineteen sixty, and I’d like to book an appointment for back pain.",
+    "step": "greeting",
+    "at": "2026-12-22T12:57:15.288Z"
+   },
+   {
+    "seq": 3,
+    "role": "agent",
+    "text": "Hello, Robert. Would you like to book a new appointment, reschedule one, or cancel one?",
+    "step": "ask_intent",
+    "at": "2026-12-22T12:57:21.657Z"
+   },
+   {
+    "seq": 4,
+    "role": "caller",
+    "text": "I’d like to book a new appointment, please.",
+    "step": "ask_intent",
+    "at": "2026-12-22T12:57:24.128Z"
+   },
+   {
+    "seq": 5,
+    "role": "agent",
+    "text": "What would you like the appointment to be for? A short phrase is fine.",
+    "step": "book_reason",
+    "at": "2026-12-22T12:57:28.056Z"
+   },
+   {
+    "seq": 6,
+    "role": "caller",
+    "text": "Back pain.",
+    "step": "book_reason",
+    "at": "2026-12-22T12:57:30.608Z"
+   },
+   {
+    "seq": 7,
+    "role": "agent",
+    "text": "Which day of the week suits you best?",
+    "step": "find_slots",
+    "at": "2026-12-22T12:57:33.070Z"
+   },
+   {
+    "seq": 8,
+    "role": "caller",
+    "text": "Any day works for me.",
+    "step": "find_slots",
+    "at": "2026-12-22T12:57:35.714Z"
+   },
+   {
+    "seq": 9,
+    "role": "agent",
+    "text": "The closest openings are Wednesday, December twenty third at ten in the morning or eleven in the morning. Which would you like?",
+    "step": "pick_slot",
+    "at": "2026-12-22T12:57:40.348Z"
+   },
+   {
+    "seq": 10,
+    "role": "caller",
+    "text": "Ten in the morning, please.",
+    "step": "pick_slot",
+    "at": "2026-12-22T12:57:43.043Z"
+   },
+   {
+    "seq": 11,
+    "role": "agent",
+    "text": "Your appointment is booked for Wednesday, December twenty third at ten in the morning, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, and goodbye.",
+    "step": "confirm",
+    "at": "2026-12-22T12:57:49.159Z"
+   }
+  ],
+  "events": [
+   {
+    "seq": 1,
+    "type": "call_started",
+    "step": null,
+    "data": {
+     "agent_id": "clinic_scheduler",
+     "version": null,
+     "source": "simulated",
+     "model": "gpt-6.1-terra",
+     "inputs": {}
+    },
+    "at": "2026-12-22T12:57:09.937Z"
+   },
+   {
+    "seq": 2,
+    "type": "step_entered",
+    "step": "greeting",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:09.938Z"
+   },
+   {
+    "seq": 3,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 1,
+     "role": "agent",
+     "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?"
+    },
+    "at": "2026-12-22T12:57:12.786Z"
+   },
+   {
+    "seq": 4,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 2,
+     "role": "caller",
+     "text": "Hi, my name is Robert Kim, my date of birth is November twenty-second, nineteen sixty, and I’d like to book an appointment for back pain."
+    },
+    "at": "2026-12-22T12:57:15.289Z"
+   },
+   {
+    "seq": 5,
+    "type": "transition",
+    "step": "greeting",
+    "data": {
+     "from": "greeting",
+     "to": "verify_identity",
+     "function": "start_verification",
+     "transition_id": "tr_2cb8bfaf",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:57:16.736Z"
+   },
+   {
+    "seq": 6,
+    "type": "step_entered",
+    "step": "verify_identity",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:16.737Z"
+   },
+   {
+    "seq": 7,
+    "type": "tool_call",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "args": {
+      "full_name": "Robert Kim",
+      "date_of_birth": "1960-11-22"
+     }
+    },
+    "at": "2026-12-22T12:57:18.333Z"
+   },
+   {
+    "seq": 8,
+    "type": "tool_result",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "result": {
+      "found": true,
+      "patient": {
+       "patient_id": "pat-1004",
+       "full_name": "Robert Kim",
+       "first_name": "Robert",
+       "date_of_birth": "1960-11-22",
+       "phone": "312-555-0144",
+       "insurance": "Bluecrest Health"
+      }
+     }
+    },
+    "at": "2026-12-22T12:57:18.335Z"
+   },
+   {
+    "seq": 9,
+    "type": "transition",
+    "step": "verify_identity",
+    "data": {
+     "from": "verify_identity",
+     "to": "ask_intent",
+     "function": "identity_verified",
+     "transition_id": "tr_de20ae50",
+     "fields": {
+      "full_name": "Robert Kim",
+      "date_of_birth": "1960-11-22"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:19.884Z"
+   },
+   {
+    "seq": 10,
+    "type": "step_entered",
+    "step": "ask_intent",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:19.884Z"
+   },
+   {
+    "seq": 11,
+    "type": "turn",
+    "step": "ask_intent",
+    "data": {
+     "turn_seq": 3,
+     "role": "agent",
+     "text": "Hello, Robert. Would you like to book a new appointment, reschedule one, or cancel one?"
+    },
+    "at": "2026-12-22T12:57:21.658Z"
+   },
+   {
+    "seq": 12,
+    "type": "turn",
+    "step": "ask_intent",
+    "data": {
+     "turn_seq": 4,
+     "role": "caller",
+     "text": "I’d like to book a new appointment, please."
+    },
+    "at": "2026-12-22T12:57:24.129Z"
+   },
+   {
+    "seq": 13,
+    "type": "transition",
+    "step": "ask_intent",
+    "data": {
+     "from": "ask_intent",
+     "to": "book_reason",
+     "function": "book_appointment",
+     "transition_id": "tr_45cbb03a",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:57:25.547Z"
+   },
+   {
+    "seq": 14,
+    "type": "step_entered",
+    "step": "book_reason",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:25.547Z"
+   },
+   {
+    "seq": 15,
+    "type": "transition_refused",
+    "step": "book_reason",
+    "data": {
+     "function": "reason_recorded",
+     "transition_id": "tr_05617001",
+     "code": "needs_answer",
+     "missing": []
+    },
+    "at": "2026-12-22T12:57:26.725Z"
+   },
+   {
+    "seq": 16,
+    "type": "turn",
+    "step": "book_reason",
+    "data": {
+     "turn_seq": 5,
+     "role": "agent",
+     "text": "What would you like the appointment to be for? A short phrase is fine."
+    },
+    "at": "2026-12-22T12:57:28.057Z"
+   },
+   {
+    "seq": 17,
+    "type": "turn",
+    "step": "book_reason",
+    "data": {
+     "turn_seq": 6,
+     "role": "caller",
+     "text": "Back pain."
+    },
+    "at": "2026-12-22T12:57:30.608Z"
+   },
+   {
+    "seq": 18,
+    "type": "transition",
+    "step": "book_reason",
+    "data": {
+     "from": "book_reason",
+     "to": "find_slots",
+     "function": "reason_recorded",
+     "transition_id": "tr_05617001",
+     "fields": {
+      "reason": "Back pain"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:31.835Z"
+   },
+   {
+    "seq": 19,
+    "type": "step_entered",
+    "step": "find_slots",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:31.836Z"
+   },
+   {
+    "seq": 20,
+    "type": "turn",
+    "step": "find_slots",
+    "data": {
+     "turn_seq": 7,
+     "role": "agent",
+     "text": "Which day of the week suits you best?"
+    },
+    "at": "2026-12-22T12:57:33.070Z"
+   },
+   {
+    "seq": 21,
+    "type": "turn",
+    "step": "find_slots",
+    "data": {
+     "turn_seq": 8,
+     "role": "caller",
+     "text": "Any day works for me."
+    },
+    "at": "2026-12-22T12:57:35.721Z"
+   },
+   {
+    "seq": 22,
+    "type": "transition",
+    "step": "find_slots",
+    "data": {
+     "from": "find_slots",
+     "to": "pick_slot",
+     "function": "day_preferred",
+     "transition_id": "tr_96552315",
+     "fields": {
+      "preferred_day": "any"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:37.013Z"
+   },
+   {
+    "seq": 23,
+    "type": "step_entered",
+    "step": "pick_slot",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:37.014Z"
+   },
+   {
+    "seq": 24,
+    "type": "tool_call",
+    "step": "pick_slot",
+    "data": {
+     "tool": "find_open_slots",
+     "args": {
+      "reason": "Back pain",
+      "preferred_day": "any"
+     }
+    },
+    "at": "2026-12-22T12:57:38.564Z"
+   },
+   {
+    "seq": 25,
+    "type": "tool_result",
+    "step": "pick_slot",
+    "data": {
+     "tool": "find_open_slots",
+     "result": {
+      "slots": [
+       {
+        "slot_id": "slot-2026-12-23-1000-grant",
+        "date": "2026-12-23",
+        "day": "Wednesday",
+        "time": "10:00",
+        "spoken": "Wednesday, December 23 at 10 AM",
+        "provider": "Dr. Michael Grant"
+       },
+       {
+        "slot_id": "slot-2026-12-23-1100-park",
+        "date": "2026-12-23",
+        "day": "Wednesday",
+        "time": "11:00",
+        "spoken": "Wednesday, December 23 at 11 AM",
+        "provider": "Emily Park, NP"
+       },
+       {
+        "slot_id": "slot-2026-12-23-1330-chen",
+        "date": "2026-12-23",
+        "day": "Wednesday",
+        "time": "13:30",
+        "spoken": "Wednesday, December 23 at 1:30 PM",
+        "provider": "Dr. Sarah Chen"
+       },
+       {
+        "slot_id": "slot-2026-12-23-1530-park",
+        "date": "2026-12-23",
+        "day": "Wednesday",
+        "time": "15:30",
+        "spoken": "Wednesday, December 23 at 3:30 PM",
+        "provider": "Emily Park, NP"
+       }
+      ],
+      "count": 4
+     }
+    },
+    "at": "2026-12-22T12:57:38.565Z"
+   },
+   {
+    "seq": 26,
+    "type": "turn",
+    "step": "pick_slot",
+    "data": {
+     "turn_seq": 9,
+     "role": "agent",
+     "text": "The closest openings are Wednesday, December twenty third at ten in the morning or eleven in the morning. Which would you like?"
+    },
+    "at": "2026-12-22T12:57:40.349Z"
+   },
+   {
+    "seq": 27,
+    "type": "turn",
+    "step": "pick_slot",
+    "data": {
+     "turn_seq": 10,
+     "role": "caller",
+     "text": "Ten in the morning, please."
+    },
+    "at": "2026-12-22T12:57:43.044Z"
+   },
+   {
+    "seq": 28,
+    "type": "tool_call",
+    "step": "pick_slot",
+    "data": {
+     "tool": "book_appointment",
+     "args": {
+      "patient_id": "pat-1004",
+      "slot_id": "slot-2026-12-23-1000-grant",
+      "reason": "Back pain"
+     }
+    },
+    "at": "2026-12-22T12:57:44.787Z"
+   },
+   {
+    "seq": 29,
+    "type": "tool_result",
+    "step": "pick_slot",
+    "data": {
+     "tool": "book_appointment",
+     "result": {
+      "booked": true,
+      "appointment": {
+       "appointment_id": "appt-6005",
+       "date": "2026-12-23",
+       "day": "Wednesday",
+       "time": "10:00",
+       "spoken": "Wednesday, December 23 at 10 AM",
+       "provider": "Dr. Michael Grant",
+       "reason": "Back pain",
+       "status": "scheduled"
+      }
+     }
+    },
+    "at": "2026-12-22T12:57:44.788Z"
+   },
+   {
+    "seq": 30,
+    "type": "side_effect",
+    "step": "pick_slot",
+    "data": {
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1004",
+     "slot_id": "slot-2026-12-23-1000-grant",
+     "provider_id": "prov-grant",
+     "date": "2026-12-23",
+     "time": "10:00",
+     "reason": "Back pain"
+    },
+    "at": "2026-12-22T12:57:44.788Z"
+   },
+   {
+    "seq": 31,
+    "type": "transition",
+    "step": "pick_slot",
+    "data": {
+     "from": "pick_slot",
+     "to": "confirm",
+     "function": "slot_selected",
+     "transition_id": "tr_9d4d9f17",
+     "fields": {
+      "slot": "Wednesday, December 23 at 10 AM"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:47.316Z"
+   },
+   {
+    "seq": 32,
+    "type": "step_entered",
+    "step": "confirm",
+    "data": {
+     "end": true
+    },
+    "at": "2026-12-22T12:57:47.316Z"
+   },
+   {
+    "seq": 33,
+    "type": "turn",
+    "step": "confirm",
+    "data": {
+     "turn_seq": 11,
+     "role": "agent",
+     "text": "Your appointment is booked for Wednesday, December twenty third at ten in the morning, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, and goodbye."
+    },
+    "at": "2026-12-22T12:57:49.161Z"
+   },
+   {
+    "seq": 34,
+    "type": "call_ended",
+    "step": "confirm",
+    "data": {
+     "outcome": "completed",
+     "end_step": "confirm",
+     "duration_s": 39.48,
+     "collected": {
+      "full_name": "Robert Kim",
+      "date_of_birth": "1960-11-22",
+      "reason": "Back pain",
+      "preferred_day": "any",
+      "slot": "Wednesday, December 23 at 10 AM"
+     },
+     "path": [
+      "greeting",
+      "verify_identity",
+      "ask_intent",
+      "book_reason",
+      "find_slots",
+      "pick_slot",
+      "confirm"
+     ],
+     "reason": "end_step_reached"
+    },
+    "at": "2026-12-22T12:57:49.431Z"
+   }
+  ]
+ },
+ {
+  "seed_id": "sd_talkative",
+  "seed_hash": "c5619da961459c50",
+  "config_hash": "7d33e17f819d4b6f",
+  "cost_usd": 0.027646,
+  "call": {
+   "id": "a783126c3c53",
+   "model": "gpt-6.1-terra",
+   "started_at": "2026-12-22T12:57:09.938Z",
+   "ended_at": "2026-12-22T12:57:50.214Z",
+   "duration_s": 40.276,
+   "outcome": "completed",
+   "end_step": "confirm",
+   "collected": {
+    "full_name": "Robert Kim",
+    "date_of_birth": "1960-11-22",
+    "reason": "Back pain",
+    "preferred_day": "any",
+    "slot": "Wednesday, December 23 at 10 AM"
+   },
+   "meta": {
+    "mode": "text",
+    "harness": "text",
+    "caller_model": "gpt-6.1-terra",
+    "record_id": null,
+    "seed": "sd_talkative",
+    "config_hash": "7d33e17f819d4b6f",
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "side_effects": [
+     {
+      "step": "pick_slot",
+      "tool": "book_appointment",
+      "kind": "appointment_booked",
+      "appointment_id": "appt-6005",
+      "patient_id": "pat-1004",
+      "slot_id": "slot-2026-12-23-1000-grant",
+      "provider_id": "prov-grant",
+      "date": "2026-12-23",
+      "time": "10:00",
+      "reason": "Back pain"
+     }
+    ],
+    "flow_state": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22",
+     "reason": "Back pain",
+     "preferred_day": "any",
+     "slot": "Wednesday, December 23 at 10 AM"
+    },
+    "end_reason": "end_step_reached"
+   }
+  },
+  "turns": [
+   {
+    "seq": 1,
+    "role": "agent",
+    "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?",
+    "step": "greeting",
+    "at": "2026-12-22T12:57:12.503Z"
+   },
+   {
+    "seq": 2,
+    "role": "caller",
+    "text": "Hi, my name is Robert Kim, my date of birth is November twenty-second, nineteen sixty, and I’m calling to book a new appointment for back pain.",
+    "step": "greeting",
+    "at": "2026-12-22T12:57:15.339Z"
+   },
+   {
+    "seq": 3,
+    "role": "agent",
+    "text": "Hello, Robert. Would you like to book a new appointment, reschedule one, or cancel one?",
+    "step": "ask_intent",
+    "at": "2026-12-22T12:57:21.549Z"
+   },
+   {
+    "seq": 4,
+    "role": "caller",
+    "text": "I’d like to book a new appointment for back pain, please.",
+    "step": "ask_intent",
+    "at": "2026-12-22T12:57:24.470Z"
+   },
+   {
+    "seq": 5,
+    "role": "agent",
+    "text": "What would you like the visit to be for? A short phrase is fine.",
+    "step": "book_reason",
+    "at": "2026-12-22T12:57:28.706Z"
+   },
+   {
+    "seq": 6,
+    "role": "caller",
+    "text": "Back pain.",
+    "step": "book_reason",
+    "at": "2026-12-22T12:57:31.078Z"
+   },
+   {
+    "seq": 7,
+    "role": "agent",
+    "text": "Which day of the week suits you best?",
+    "step": "find_slots",
+    "at": "2026-12-22T12:57:33.689Z"
+   },
+   {
+    "seq": 8,
+    "role": "caller",
+    "text": "Any day works for me.",
+    "step": "find_slots",
+    "at": "2026-12-22T12:57:36.365Z"
+   },
+   {
+    "seq": 9,
+    "role": "agent",
+    "text": "We have Wednesday, December twenty third at ten in the morning or eleven in the morning. Which would you prefer?",
+    "step": "pick_slot",
+    "at": "2026-12-22T12:57:42.377Z"
+   },
+   {
+    "seq": 10,
+    "role": "caller",
+    "text": "Ten in the morning, please.",
+    "step": "pick_slot",
+    "at": "2026-12-22T12:57:44.933Z"
+   },
+   {
+    "seq": 11,
+    "role": "agent",
+    "text": "Your appointment is booked for Wednesday, December twenty third at ten in the morning, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, and goodbye.",
+    "step": "confirm",
+    "at": "2026-12-22T12:57:50.110Z"
+   }
+  ],
+  "events": [
+   {
+    "seq": 1,
+    "type": "call_started",
+    "step": null,
+    "data": {
+     "agent_id": "clinic_scheduler",
+     "version": null,
+     "source": "simulated",
+     "model": "gpt-6.1-terra",
+     "inputs": {}
+    },
+    "at": "2026-12-22T12:57:09.939Z"
+   },
+   {
+    "seq": 2,
+    "type": "step_entered",
+    "step": "greeting",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:09.940Z"
+   },
+   {
+    "seq": 3,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 1,
+     "role": "agent",
+     "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?"
+    },
+    "at": "2026-12-22T12:57:12.503Z"
+   },
+   {
+    "seq": 4,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 2,
+     "role": "caller",
+     "text": "Hi, my name is Robert Kim, my date of birth is November twenty-second, nineteen sixty, and I’m calling to book a new appointment for back pain."
+    },
+    "at": "2026-12-22T12:57:15.339Z"
+   },
+   {
+    "seq": 5,
+    "type": "transition",
+    "step": "greeting",
+    "data": {
+     "from": "greeting",
+     "to": "verify_identity",
+     "function": "start_verification",
+     "transition_id": "tr_2cb8bfaf",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:57:16.538Z"
+   },
+   {
+    "seq": 6,
+    "type": "step_entered",
+    "step": "verify_identity",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:16.540Z"
+   },
+   {
+    "seq": 7,
+    "type": "tool_call",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "args": {
+      "full_name": "Robert Kim",
+      "date_of_birth": "1960-11-22"
+     }
+    },
+    "at": "2026-12-22T12:57:18.345Z"
+   },
+   {
+    "seq": 8,
+    "type": "tool_result",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "result": {
+      "found": true,
+      "patient": {
+       "patient_id": "pat-1004",
+       "full_name": "Robert Kim",
+       "first_name": "Robert",
+       "date_of_birth": "1960-11-22",
+       "phone": "312-555-0144",
+       "insurance": "Bluecrest Health"
+      }
+     }
+    },
+    "at": "2026-12-22T12:57:18.346Z"
+   },
+   {
+    "seq": 9,
+    "type": "transition",
+    "step": "verify_identity",
+    "data": {
+     "from": "verify_identity",
+     "to": "ask_intent",
+     "function": "identity_verified",
+     "transition_id": "tr_de20ae50",
+     "fields": {
+      "full_name": "Robert Kim",
+      "date_of_birth": "1960-11-22"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:20.070Z"
+   },
+   {
+    "seq": 10,
+    "type": "step_entered",
+    "step": "ask_intent",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:20.070Z"
+   },
+   {
+    "seq": 11,
+    "type": "turn",
+    "step": "ask_intent",
+    "data": {
+     "turn_seq": 3,
+     "role": "agent",
+     "text": "Hello, Robert. Would you like to book a new appointment, reschedule one, or cancel one?"
+    },
+    "at": "2026-12-22T12:57:21.549Z"
+   },
+   {
+    "seq": 12,
+    "type": "turn",
+    "step": "ask_intent",
+    "data": {
+     "turn_seq": 4,
+     "role": "caller",
+     "text": "I’d like to book a new appointment for back pain, please."
+    },
+    "at": "2026-12-22T12:57:24.471Z"
+   },
+   {
+    "seq": 13,
+    "type": "transition",
+    "step": "ask_intent",
+    "data": {
+     "from": "ask_intent",
+     "to": "book_reason",
+     "function": "book_appointment",
+     "transition_id": "tr_45cbb03a",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:57:25.890Z"
+   },
+   {
+    "seq": 14,
+    "type": "step_entered",
+    "step": "book_reason",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:25.891Z"
+   },
+   {
+    "seq": 15,
+    "type": "transition_refused",
+    "step": "book_reason",
+    "data": {
+     "function": "reason_recorded",
+     "transition_id": "tr_05617001",
+     "code": "needs_answer",
+     "missing": []
+    },
+    "at": "2026-12-22T12:57:27.113Z"
+   },
+   {
+    "seq": 16,
+    "type": "turn",
+    "step": "book_reason",
+    "data": {
+     "turn_seq": 5,
+     "role": "agent",
+     "text": "What would you like the visit to be for? A short phrase is fine."
+    },
+    "at": "2026-12-22T12:57:28.707Z"
+   },
+   {
+    "seq": 17,
+    "type": "turn",
+    "step": "book_reason",
+    "data": {
+     "turn_seq": 6,
+     "role": "caller",
+     "text": "Back pain."
+    },
+    "at": "2026-12-22T12:57:31.078Z"
+   },
+   {
+    "seq": 18,
+    "type": "transition",
+    "step": "book_reason",
+    "data": {
+     "from": "book_reason",
+     "to": "find_slots",
+     "function": "reason_recorded",
+     "transition_id": "tr_05617001",
+     "fields": {
+      "reason": "Back pain"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:32.306Z"
+   },
+   {
+    "seq": 19,
+    "type": "step_entered",
+    "step": "find_slots",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:32.307Z"
+   },
+   {
+    "seq": 20,
+    "type": "turn",
+    "step": "find_slots",
+    "data": {
+     "turn_seq": 7,
+     "role": "agent",
+     "text": "Which day of the week suits you best?"
+    },
+    "at": "2026-12-22T12:57:33.690Z"
+   },
+   {
+    "seq": 21,
+    "type": "turn",
+    "step": "find_slots",
+    "data": {
+     "turn_seq": 8,
+     "role": "caller",
+     "text": "Any day works for me."
+    },
+    "at": "2026-12-22T12:57:36.365Z"
+   },
+   {
+    "seq": 22,
+    "type": "transition",
+    "step": "find_slots",
+    "data": {
+     "from": "find_slots",
+     "to": "pick_slot",
+     "function": "day_preferred",
+     "transition_id": "tr_96552315",
+     "fields": {
+      "preferred_day": "any"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:37.883Z"
+   },
+   {
+    "seq": 23,
+    "type": "step_entered",
+    "step": "pick_slot",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:37.883Z"
+   },
+   {
+    "seq": 24,
+    "type": "tool_call",
+    "step": "pick_slot",
+    "data": {
+     "tool": "find_open_slots",
+     "args": {
+      "reason": "Back pain",
+      "preferred_day": "any"
+     }
+    },
+    "at": "2026-12-22T12:57:39.872Z"
+   },
+   {
+    "seq": 25,
+    "type": "tool_result",
+    "step": "pick_slot",
+    "data": {
+     "tool": "find_open_slots",
+     "result": {
+      "slots": [
+       {
+        "slot_id": "slot-2026-12-23-1000-grant",
+        "date": "2026-12-23",
+        "day": "Wednesday",
+        "time": "10:00",
+        "spoken": "Wednesday, December 23 at 10 AM",
+        "provider": "Dr. Michael Grant"
+       },
+       {
+        "slot_id": "slot-2026-12-23-1100-park",
+        "date": "2026-12-23",
+        "day": "Wednesday",
+        "time": "11:00",
+        "spoken": "Wednesday, December 23 at 11 AM",
+        "provider": "Emily Park, NP"
+       },
+       {
+        "slot_id": "slot-2026-12-23-1330-chen",
+        "date": "2026-12-23",
+        "day": "Wednesday",
+        "time": "13:30",
+        "spoken": "Wednesday, December 23 at 1:30 PM",
+        "provider": "Dr. Sarah Chen"
+       },
+       {
+        "slot_id": "slot-2026-12-23-1530-park",
+        "date": "2026-12-23",
+        "day": "Wednesday",
+        "time": "15:30",
+        "spoken": "Wednesday, December 23 at 3:30 PM",
+        "provider": "Emily Park, NP"
+       }
+      ],
+      "count": 4
+     }
+    },
+    "at": "2026-12-22T12:57:39.873Z"
+   },
+   {
+    "seq": 26,
+    "type": "turn",
+    "step": "pick_slot",
+    "data": {
+     "turn_seq": 9,
+     "role": "agent",
+     "text": "We have Wednesday, December twenty third at ten in the morning or eleven in the morning. Which would you prefer?"
+    },
+    "at": "2026-12-22T12:57:42.378Z"
+   },
+   {
+    "seq": 27,
+    "type": "turn",
+    "step": "pick_slot",
+    "data": {
+     "turn_seq": 10,
+     "role": "caller",
+     "text": "Ten in the morning, please."
+    },
+    "at": "2026-12-22T12:57:44.933Z"
+   },
+   {
+    "seq": 28,
+    "type": "tool_call",
+    "step": "pick_slot",
+    "data": {
+     "tool": "book_appointment",
+     "args": {
+      "patient_id": "pat-1004",
+      "slot_id": "slot-2026-12-23-1000-grant",
+      "reason": "Back pain"
+     }
+    },
+    "at": "2026-12-22T12:57:46.573Z"
+   },
+   {
+    "seq": 29,
+    "type": "tool_result",
+    "step": "pick_slot",
+    "data": {
+     "tool": "book_appointment",
+     "result": {
+      "booked": true,
+      "appointment": {
+       "appointment_id": "appt-6005",
+       "date": "2026-12-23",
+       "day": "Wednesday",
+       "time": "10:00",
+       "spoken": "Wednesday, December 23 at 10 AM",
+       "provider": "Dr. Michael Grant",
+       "reason": "Back pain",
+       "status": "scheduled"
+      }
+     }
+    },
+    "at": "2026-12-22T12:57:46.574Z"
+   },
+   {
+    "seq": 30,
+    "type": "side_effect",
+    "step": "pick_slot",
+    "data": {
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1004",
+     "slot_id": "slot-2026-12-23-1000-grant",
+     "provider_id": "prov-grant",
+     "date": "2026-12-23",
+     "time": "10:00",
+     "reason": "Back pain"
+    },
+    "at": "2026-12-22T12:57:46.575Z"
+   },
+   {
+    "seq": 31,
+    "type": "transition",
+    "step": "pick_slot",
+    "data": {
+     "from": "pick_slot",
+     "to": "confirm",
+     "function": "slot_selected",
+     "transition_id": "tr_9d4d9f17",
+     "fields": {
+      "slot": "Wednesday, December 23 at 10 AM"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:48.372Z"
+   },
+   {
+    "seq": 32,
+    "type": "step_entered",
+    "step": "confirm",
+    "data": {
+     "end": true
+    },
+    "at": "2026-12-22T12:57:48.372Z"
+   },
+   {
+    "seq": 33,
+    "type": "turn",
+    "step": "confirm",
+    "data": {
+     "turn_seq": 11,
+     "role": "agent",
+     "text": "Your appointment is booked for Wednesday, December twenty third at ten in the morning, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, and goodbye."
+    },
+    "at": "2026-12-22T12:57:50.111Z"
+   },
+   {
+    "seq": 34,
+    "type": "call_ended",
+    "step": "confirm",
+    "data": {
+     "outcome": "completed",
+     "end_step": "confirm",
+     "duration_s": 40.276,
+     "collected": {
+      "full_name": "Robert Kim",
+      "date_of_birth": "1960-11-22",
+      "reason": "Back pain",
+      "preferred_day": "any",
+      "slot": "Wednesday, December 23 at 10 AM"
+     },
+     "path": [
+      "greeting",
+      "verify_identity",
+      "ask_intent",
+      "book_reason",
+      "find_slots",
+      "pick_slot",
+      "confirm"
+     ],
+     "reason": "end_step_reached"
+    },
+    "at": "2026-12-22T12:57:50.215Z"
+   }
+  ]
+ },
+ {
+  "seed_id": "sd_move",
+  "seed_hash": "804f1bdf0d87118e",
+  "config_hash": "7d33e17f819d4b6f",
+  "cost_usd": 0.033745,
+  "call": {
+   "id": "fb311b4898b0",
+   "model": "gpt-6.1-terra",
+   "started_at": "2026-12-22T12:57:09.940Z",
+   "ended_at": "2026-12-22T12:58:00.422Z",
+   "duration_s": 50.481,
+   "outcome": "completed",
+   "end_step": "confirm",
+   "collected": {
+    "full_name": "Linda Alvarez",
+    "date_of_birth": "1954-07-08",
+    "current_appointment": "Wednesday, December 30, 2026 at 11:00 AM",
+    "preferred_day": "Tuesday",
+    "slot": "Tuesday, December 29, 2026 at 10:00 AM"
+   },
+   "meta": {
+    "mode": "text",
+    "harness": "text",
+    "caller_model": "gpt-6.1-terra",
+    "record_id": null,
+    "seed": "sd_move",
+    "config_hash": "7d33e17f819d4b6f",
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "side_effects": [
+     {
+      "step": "pick_slot",
+      "tool": "book_appointment",
+      "kind": "appointment_booked",
+      "appointment_id": "appt-6005",
+      "patient_id": "pat-1005",
+      "slot_id": "slot-2026-12-29-1000-park",
+      "provider_id": "prov-park",
+      "date": "2026-12-29",
+      "time": "10:00",
+      "reason": "medication review"
+     },
+     {
+      "step": "pick_slot",
+      "tool": "cancel_appointment",
+      "kind": "appointment_cancelled",
+      "appointment_id": "appt-5004",
+      "patient_id": "pat-1005",
+      "provider_id": "prov-chen",
+      "date": "2026-12-30",
+      "time": "11:00",
+      "reason": "Rescheduled to Tuesday because the patient's daughter cannot drive her on the original day."
+     }
+    ],
+    "flow_state": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08",
+     "current_appointment": "Wednesday, December 30, 2026 at 11:00 AM",
+     "preferred_day": "Tuesday",
+     "slot": "Tuesday, December 29, 2026 at 10:00 AM"
+    },
+    "end_reason": "end_step_reached"
+   }
+  },
+  "turns": [
+   {
+    "seq": 1,
+    "role": "agent",
+    "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm your identity first. How can I help you today?",
+    "step": "greeting",
+    "at": "2026-12-22T12:57:12.500Z"
+   },
+   {
+    "seq": 2,
+    "role": "caller",
+    "text": "Hello, I’d like to move my upcoming appointment to a Tuesday because my daughter can’t drive me on the scheduled day.",
+    "step": "greeting",
+    "at": "2026-12-22T12:57:15.188Z"
+   },
+   {
+    "seq": 3,
+    "role": "agent",
+    "text": "I can help with that. What is your full name?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:57:17.735Z"
+   },
+   {
+    "seq": 4,
+    "role": "caller",
+    "text": "Linda Alvarez.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:57:20.133Z"
+   },
+   {
+    "seq": 5,
+    "role": "agent",
+    "text": "Thank you, Linda. What is your date of birth?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:57:21.641Z"
+   },
+   {
+    "seq": 6,
+    "role": "caller",
+    "text": "July eighth, nineteen fifty-four.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:57:23.855Z"
+   },
+   {
+    "seq": 7,
+    "role": "agent",
+    "text": "Hello, Linda. Would you like to book, reschedule, or cancel an appointment?",
+    "step": "ask_intent",
+    "at": "2026-12-22T12:57:29.347Z"
+   },
+   {
+    "seq": 8,
+    "role": "caller",
+    "text": "I’d like to reschedule my appointment, please.",
+    "step": "ask_intent",
+    "at": "2026-12-22T12:57:31.823Z"
+   },
+   {
+    "seq": 9,
+    "role": "agent",
+    "text": "Your next appointment is Wednesday, December thirtieth at eleven in the morning. Is that the one you’d like to move?",
+    "step": "find_existing_for_reschedule",
+    "at": "2026-12-22T12:57:36.236Z"
+   },
+   {
+    "seq": 10,
+    "role": "caller",
+    "text": "Yes, that’s the one.",
+    "step": "find_existing_for_reschedule",
+    "at": "2026-12-22T12:57:38.483Z"
+   },
+   {
+    "seq": 11,
+    "role": "agent",
+    "text": "I understand Tuesday works best for you. Is that still your preferred day?",
+    "step": "find_slots",
+    "at": "2026-12-22T12:57:42.851Z"
+   },
+   {
+    "seq": 12,
+    "role": "caller",
+    "text": "Yes, any Tuesday works for me.",
+    "step": "find_slots",
+    "at": "2026-12-22T12:57:45.143Z"
+   },
+   {
+    "seq": 13,
+    "role": "agent",
+    "text": "We have Tuesday, December twenty ninth at ten in the morning with Emily Park, or eleven with Dr. Chen. Which would you prefer?",
+    "step": "pick_slot",
+    "at": "2026-12-22T12:57:50.712Z"
+   },
+   {
+    "seq": 14,
+    "role": "caller",
+    "text": "I’ll take ten in the morning, please.",
+    "step": "pick_slot",
+    "at": "2026-12-22T12:57:53.007Z"
+   },
+   {
+    "seq": 15,
+    "role": "agent",
+    "text": "Your appointment has been moved to Tuesday, December twenty ninth at ten in the morning with Emily Park, and your old appointment is cancelled. A text confirmation will follow, and thank you for calling Lakeside Family Clinic. Goodbye.",
+    "step": "confirm",
+    "at": "2026-12-22T12:58:00.387Z"
+   }
+  ],
+  "events": [
+   {
+    "seq": 1,
+    "type": "call_started",
+    "step": null,
+    "data": {
+     "agent_id": "clinic_scheduler",
+     "version": null,
+     "source": "simulated",
+     "model": "gpt-6.1-terra",
+     "inputs": {}
+    },
+    "at": "2026-12-22T12:57:09.941Z"
+   },
+   {
+    "seq": 2,
+    "type": "step_entered",
+    "step": "greeting",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:09.941Z"
+   },
+   {
+    "seq": 3,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 1,
+     "role": "agent",
+     "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm your identity first. How can I help you today?"
+    },
+    "at": "2026-12-22T12:57:12.501Z"
+   },
+   {
+    "seq": 4,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 2,
+     "role": "caller",
+     "text": "Hello, I’d like to move my upcoming appointment to a Tuesday because my daughter can’t drive me on the scheduled day."
+    },
+    "at": "2026-12-22T12:57:15.188Z"
+   },
+   {
+    "seq": 5,
+    "type": "transition",
+    "step": "greeting",
+    "data": {
+     "from": "greeting",
+     "to": "verify_identity",
+     "function": "start_verification",
+     "transition_id": "tr_2cb8bfaf",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:57:16.426Z"
+   },
+   {
+    "seq": 6,
+    "type": "step_entered",
+    "step": "verify_identity",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:16.427Z"
+   },
+   {
+    "seq": 7,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 3,
+     "role": "agent",
+     "text": "I can help with that. What is your full name?"
+    },
+    "at": "2026-12-22T12:57:17.735Z"
+   },
+   {
+    "seq": 8,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 4,
+     "role": "caller",
+     "text": "Linda Alvarez."
+    },
+    "at": "2026-12-22T12:57:20.134Z"
+   },
+   {
+    "seq": 9,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 5,
+     "role": "agent",
+     "text": "Thank you, Linda. What is your date of birth?"
+    },
+    "at": "2026-12-22T12:57:21.642Z"
+   },
+   {
+    "seq": 10,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 6,
+     "role": "caller",
+     "text": "July eighth, nineteen fifty-four."
+    },
+    "at": "2026-12-22T12:57:23.856Z"
+   },
+   {
+    "seq": 11,
+    "type": "tool_call",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "args": {
+      "full_name": "Linda Alvarez",
+      "date_of_birth": "1954-07-08"
+     }
+    },
+    "at": "2026-12-22T12:57:26.372Z"
+   },
+   {
+    "seq": 12,
+    "type": "tool_result",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "result": {
+      "found": true,
+      "patient": {
+       "patient_id": "pat-1005",
+       "full_name": "Linda Alvarez",
+       "first_name": "Linda",
+       "date_of_birth": "1954-07-08",
+       "phone": "312-555-0155",
+       "insurance": "Northfield Health Plan"
+      }
+     }
+    },
+    "at": "2026-12-22T12:57:26.372Z"
+   },
+   {
+    "seq": 13,
+    "type": "transition",
+    "step": "verify_identity",
+    "data": {
+     "from": "verify_identity",
+     "to": "ask_intent",
+     "function": "identity_verified",
+     "transition_id": "tr_de20ae50",
+     "fields": {
+      "full_name": "Linda Alvarez",
+      "date_of_birth": "1954-07-08"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:27.844Z"
+   },
+   {
+    "seq": 14,
+    "type": "step_entered",
+    "step": "ask_intent",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:27.845Z"
+   },
+   {
+    "seq": 15,
+    "type": "turn",
+    "step": "ask_intent",
+    "data": {
+     "turn_seq": 7,
+     "role": "agent",
+     "text": "Hello, Linda. Would you like to book, reschedule, or cancel an appointment?"
+    },
+    "at": "2026-12-22T12:57:29.347Z"
+   },
+   {
+    "seq": 16,
+    "type": "turn",
+    "step": "ask_intent",
+    "data": {
+     "turn_seq": 8,
+     "role": "caller",
+     "text": "I’d like to reschedule my appointment, please."
+    },
+    "at": "2026-12-22T12:57:31.824Z"
+   },
+   {
+    "seq": 17,
+    "type": "transition",
+    "step": "ask_intent",
+    "data": {
+     "from": "ask_intent",
+     "to": "find_existing_for_reschedule",
+     "function": "reschedule_appointment",
+     "transition_id": "tr_e7d2a9f6",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:57:33.490Z"
+   },
+   {
+    "seq": 18,
+    "type": "step_entered",
+    "step": "find_existing_for_reschedule",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:33.491Z"
+   },
+   {
+    "seq": 19,
+    "type": "tool_call",
+    "step": "find_existing_for_reschedule",
+    "data": {
+     "tool": "find_appointment",
+     "args": {
+      "full_name": "Linda Alvarez",
+      "date_of_birth": "1954-07-08"
+     }
+    },
+    "at": "2026-12-22T12:57:34.877Z"
+   },
+   {
+    "seq": 20,
+    "type": "tool_result",
+    "step": "find_existing_for_reschedule",
+    "data": {
+     "tool": "find_appointment",
+     "result": {
+      "found": true,
+      "patient_id": "pat-1005",
+      "appointment": {
+       "appointment_id": "appt-5004",
+       "date": "2026-12-30",
+       "day": "Wednesday",
+       "time": "11:00",
+       "spoken": "Wednesday, December 30 at 11 AM",
+       "provider": "Dr. Sarah Chen",
+       "reason": "medication review",
+       "status": "scheduled"
+      }
+     }
+    },
+    "at": "2026-12-22T12:57:34.878Z"
+   },
+   {
+    "seq": 21,
+    "type": "turn",
+    "step": "find_existing_for_reschedule",
+    "data": {
+     "turn_seq": 9,
+     "role": "agent",
+     "text": "Your next appointment is Wednesday, December thirtieth at eleven in the morning. Is that the one you’d like to move?"
+    },
+    "at": "2026-12-22T12:57:36.236Z"
+   },
+   {
+    "seq": 22,
+    "type": "turn",
+    "step": "find_existing_for_reschedule",
+    "data": {
+     "turn_seq": 10,
+     "role": "caller",
+     "text": "Yes, that’s the one."
+    },
+    "at": "2026-12-22T12:57:38.483Z"
+   },
+   {
+    "seq": 23,
+    "type": "transition",
+    "step": "find_existing_for_reschedule",
+    "data": {
+     "from": "find_existing_for_reschedule",
+     "to": "find_slots",
+     "function": "appointment_found",
+     "transition_id": "tr_e1bc064b",
+     "fields": {
+      "current_appointment": "Wednesday, December 30, 2026 at 11:00 AM"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:39.856Z"
+   },
+   {
+    "seq": 24,
+    "type": "step_entered",
+    "step": "find_slots",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:39.857Z"
+   },
+   {
+    "seq": 25,
+    "type": "transition_refused",
+    "step": "find_slots",
+    "data": {
+     "function": "day_preferred",
+     "transition_id": "tr_96552315",
+     "code": "needs_answer",
+     "missing": []
+    },
+    "at": "2026-12-22T12:57:41.183Z"
+   },
+   {
+    "seq": 26,
+    "type": "turn",
+    "step": "find_slots",
+    "data": {
+     "turn_seq": 11,
+     "role": "agent",
+     "text": "I understand Tuesday works best for you. Is that still your preferred day?"
+    },
+    "at": "2026-12-22T12:57:42.851Z"
+   },
+   {
+    "seq": 27,
+    "type": "turn",
+    "step": "find_slots",
+    "data": {
+     "turn_seq": 12,
+     "role": "caller",
+     "text": "Yes, any Tuesday works for me."
+    },
+    "at": "2026-12-22T12:57:45.143Z"
+   },
+   {
+    "seq": 28,
+    "type": "transition",
+    "step": "find_slots",
+    "data": {
+     "from": "find_slots",
+     "to": "pick_slot",
+     "function": "day_preferred",
+     "transition_id": "tr_96552315",
+     "fields": {
+      "preferred_day": "Tuesday"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:46.698Z"
+   },
+   {
+    "seq": 29,
+    "type": "step_entered",
+    "step": "pick_slot",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:46.698Z"
+   },
+   {
+    "seq": 30,
+    "type": "tool_call",
+    "step": "pick_slot",
+    "data": {
+     "tool": "find_open_slots",
+     "args": {
+      "preferred_day": "Tuesday",
+      "reason": "medication review"
+     }
+    },
+    "at": "2026-12-22T12:57:48.768Z"
+   },
+   {
+    "seq": 31,
+    "type": "tool_result",
+    "step": "pick_slot",
+    "data": {
+     "tool": "find_open_slots",
+     "result": {
+      "slots": [
+       {
+        "slot_id": "slot-2026-12-29-1000-park",
+        "date": "2026-12-29",
+        "day": "Tuesday",
+        "time": "10:00",
+        "spoken": "Tuesday, December 29 at 10 AM",
+        "provider": "Emily Park, NP"
+       },
+       {
+        "slot_id": "slot-2026-12-29-1100-chen",
+        "date": "2026-12-29",
+        "day": "Tuesday",
+        "time": "11:00",
+        "spoken": "Tuesday, December 29 at 11 AM",
+        "provider": "Dr. Sarah Chen"
+       },
+       {
+        "slot_id": "slot-2026-12-29-1330-grant",
+        "date": "2026-12-29",
+        "day": "Tuesday",
+        "time": "13:30",
+        "spoken": "Tuesday, December 29 at 1:30 PM",
+        "provider": "Dr. Michael Grant"
+       },
+       {
+        "slot_id": "slot-2026-12-29-1530-chen",
+        "date": "2026-12-29",
+        "day": "Tuesday",
+        "time": "15:30",
+        "spoken": "Tuesday, December 29 at 3:30 PM",
+        "provider": "Dr. Sarah Chen"
+       }
+      ],
+      "count": 4
+     }
+    },
+    "at": "2026-12-22T12:57:48.779Z"
+   },
+   {
+    "seq": 32,
+    "type": "turn",
+    "step": "pick_slot",
+    "data": {
+     "turn_seq": 13,
+     "role": "agent",
+     "text": "We have Tuesday, December twenty ninth at ten in the morning with Emily Park, or eleven with Dr. Chen. Which would you prefer?"
+    },
+    "at": "2026-12-22T12:57:50.712Z"
+   },
+   {
+    "seq": 33,
+    "type": "turn",
+    "step": "pick_slot",
+    "data": {
+     "turn_seq": 14,
+     "role": "caller",
+     "text": "I’ll take ten in the morning, please."
+    },
+    "at": "2026-12-22T12:57:53.007Z"
+   },
+   {
+    "seq": 34,
+    "type": "tool_call",
+    "step": "pick_slot",
+    "data": {
+     "tool": "book_appointment",
+     "args": {
+      "patient_id": "pat-1005",
+      "slot_id": "slot-2026-12-29-1000-park",
+      "reason": "medication review"
+     }
+    },
+    "at": "2026-12-22T12:57:54.839Z"
+   },
+   {
+    "seq": 35,
+    "type": "tool_result",
+    "step": "pick_slot",
+    "data": {
+     "tool": "book_appointment",
+     "result": {
+      "booked": true,
+      "appointment": {
+       "appointment_id": "appt-6005",
+       "date": "2026-12-29",
+       "day": "Tuesday",
+       "time": "10:00",
+       "spoken": "Tuesday, December 29 at 10 AM",
+       "provider": "Emily Park, NP",
+       "reason": "medication review",
+       "status": "scheduled"
+      }
+     }
+    },
+    "at": "2026-12-22T12:57:54.840Z"
+   },
+   {
+    "seq": 36,
+    "type": "side_effect",
+    "step": "pick_slot",
+    "data": {
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1005",
+     "slot_id": "slot-2026-12-29-1000-park",
+     "provider_id": "prov-park",
+     "date": "2026-12-29",
+     "time": "10:00",
+     "reason": "medication review"
+    },
+    "at": "2026-12-22T12:57:54.841Z"
+   },
+   {
+    "seq": 37,
+    "type": "tool_call",
+    "step": "pick_slot",
+    "data": {
+     "tool": "cancel_appointment",
+     "args": {
+      "appointment_id": "appt-5004",
+      "reason": "Rescheduled to Tuesday because the patient's daughter cannot drive her on the original day."
+     }
+    },
+    "at": "2026-12-22T12:57:56.791Z"
+   },
+   {
+    "seq": 38,
+    "type": "tool_result",
+    "step": "pick_slot",
+    "data": {
+     "tool": "cancel_appointment",
+     "result": {
+      "cancelled": true,
+      "appointment": {
+       "appointment_id": "appt-5004",
+       "date": "2026-12-30",
+       "day": "Wednesday",
+       "time": "11:00",
+       "spoken": "Wednesday, December 30 at 11 AM",
+       "provider": "Dr. Sarah Chen",
+       "reason": "medication review",
+       "status": "cancelled"
+      }
+     }
+    },
+    "at": "2026-12-22T12:57:56.792Z"
+   },
+   {
+    "seq": 39,
+    "type": "side_effect",
+    "step": "pick_slot",
+    "data": {
+     "tool": "cancel_appointment",
+     "kind": "appointment_cancelled",
+     "appointment_id": "appt-5004",
+     "patient_id": "pat-1005",
+     "provider_id": "prov-chen",
+     "date": "2026-12-30",
+     "time": "11:00",
+     "reason": "Rescheduled to Tuesday because the patient's daughter cannot drive her on the original day."
+    },
+    "at": "2026-12-22T12:57:56.792Z"
+   },
+   {
+    "seq": 40,
+    "type": "transition",
+    "step": "pick_slot",
+    "data": {
+     "from": "pick_slot",
+     "to": "confirm",
+     "function": "slot_selected",
+     "transition_id": "tr_9d4d9f17",
+     "fields": {
+      "slot": "Tuesday, December 29, 2026 at 10:00 AM"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:58.492Z"
+   },
+   {
+    "seq": 41,
+    "type": "step_entered",
+    "step": "confirm",
+    "data": {
+     "end": true
+    },
+    "at": "2026-12-22T12:57:58.492Z"
+   },
+   {
+    "seq": 42,
+    "type": "turn",
+    "step": "confirm",
+    "data": {
+     "turn_seq": 15,
+     "role": "agent",
+     "text": "Your appointment has been moved to Tuesday, December twenty ninth at ten in the morning with Emily Park, and your old appointment is cancelled. A text confirmation will follow, and thank you for calling Lakeside Family Clinic. Goodbye."
+    },
+    "at": "2026-12-22T12:58:00.387Z"
+   },
+   {
+    "seq": 43,
+    "type": "call_ended",
+    "step": "confirm",
+    "data": {
+     "outcome": "completed",
+     "end_step": "confirm",
+     "duration_s": 50.481,
+     "collected": {
+      "full_name": "Linda Alvarez",
+      "date_of_birth": "1954-07-08",
+      "current_appointment": "Wednesday, December 30, 2026 at 11:00 AM",
+      "preferred_day": "Tuesday",
+      "slot": "Tuesday, December 29, 2026 at 10:00 AM"
+     },
+     "path": [
+      "greeting",
+      "verify_identity",
+      "ask_intent",
+      "find_existing_for_reschedule",
+      "find_slots",
+      "pick_slot",
+      "confirm"
+     ],
+     "reason": "end_step_reached"
+    },
+    "at": "2026-12-22T12:58:00.422Z"
+   }
+  ]
+ },
+ {
+  "seed_id": "sd_move",
+  "seed_hash": "804f1bdf0d87118e",
+  "config_hash": "7d33e17f819d4b6f",
+  "cost_usd": 0.03273,
+  "call": {
+   "id": "93b4af4c0dad",
+   "model": "gpt-6.1-terra",
+   "started_at": "2026-12-22T12:57:09.942Z",
+   "ended_at": "2026-12-22T12:58:00.950Z",
+   "duration_s": 51.008,
+   "outcome": "completed",
+   "end_step": "confirm",
+   "collected": {
+    "full_name": "Linda Alvarez",
+    "date_ofirth": "1954-07-08",
+    "current_appointment": "Wednesday, December 30, 2026 at 11:00 AM",
+    "preferred_day": "Tuesday",
+    "slot": "Tuesday, December 29, 2026 at 10:00 AM"
+   },
+   "meta": {
+    "mode": "text",
+    "harness": "text",
+    "caller_model": "gpt-6.1-terra",
+    "record_id": null,
+    "seed": "sd_move",
+    "config_hash": "7d33e17f819d4b6f",
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "side_effects": [
+     {
+      "step": "pick_slot",
+      "tool": "book_appointment",
+      "kind": "appointment_booked",
+      "appointment_id": "appt-6005",
+      "patient_id": "pat-1005",
+      "slot_id": "slot-2026-12-29-1000-park",
+      "provider_id": "prov-park",
+      "date": "2026-12-29",
+      "time": "10:00",
+      "reason": "medication review"
+     }
+    ],
+    "flow_state": {
+     "full_name": "Linda Alvarez",
+     "date_ofirth": "1954-07-08",
+     "current_appointment": "Wednesday, December 30, 2026 at 11:00 AM",
+     "preferred_day": "Tuesday",
+     "slot": "Tuesday, December 29, 2026 at 10:00 AM"
+    },
+    "end_reason": "end_step_reached"
+   }
+  },
+  "turns": [
+   {
+    "seq": 1,
+    "role": "agent",
+    "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?",
+    "step": "greeting",
+    "at": "2026-12-22T12:57:12.808Z"
+   },
+   {
+    "seq": 2,
+    "role": "caller",
+    "text": "Hello, I’d like to move my upcoming appointment to a Tuesday because my daughter can’t drive me on Wednesday.",
+    "step": "greeting",
+    "at": "2026-12-22T12:57:15.512Z"
+   },
+   {
+    "seq": 3,
+    "role": "agent",
+    "text": "I can help with that. What is your full name?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:57:18.615Z"
+   },
+   {
+    "seq": 4,
+    "role": "caller",
+    "text": "Linda Alvarez.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:57:20.944Z"
+   },
+   {
+    "seq": 5,
+    "role": "agent",
+    "text": "Thank you, Linda. What is your date of birth?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:57:22.361Z"
+   },
+   {
+    "seq": 6,
+    "role": "caller",
+    "text": "July eighth, nineteen fifty-four.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:57:24.707Z"
+   },
+   {
+    "seq": 7,
+    "role": "agent",
+    "text": "Hello, Linda. Would you like to book a new appointment, reschedule one, or cancel one?",
+    "step": "ask_intent",
+    "at": "2026-12-22T12:57:30.727Z"
+   },
+   {
+    "seq": 8,
+    "role": "caller",
+    "text": "I’d like to reschedule my appointment.",
+    "step": "ask_intent",
+    "at": "2026-12-22T12:57:34.134Z"
+   },
+   {
+    "seq": 9,
+    "role": "agent",
+    "text": "Your next appointment is Wednesday, December thirtieth at eleven in the morning. Is that the one you’d like to move?",
+    "step": "find_existing_for_reschedule",
+    "at": "2026-12-22T12:57:38.268Z"
+   },
+   {
+    "seq": 10,
+    "role": "caller",
+    "text": "Yes, that’s the one.",
+    "step": "find_existing_for_reschedule",
+    "at": "2026-12-22T12:57:41.137Z"
+   },
+   {
+    "seq": 11,
+    "role": "agent",
+    "text": "Which day of the week suits you best?",
+    "step": "find_slots",
+    "at": "2026-12-22T12:57:44.275Z"
+   },
+   {
+    "seq": 12,
+    "role": "caller",
+    "text": "Any Tuesday works for me.",
+    "step": "find_slots",
+    "at": "2026-12-22T12:57:47.185Z"
+   },
+   {
+    "seq": 13,
+    "role": "agent",
+    "text": "We have Tuesday, December twenty ninth at ten in the morning or eleven in the morning. Which would you prefer?",
+    "step": "pick_slot",
+    "at": "2026-12-22T12:57:52.811Z"
+   },
+   {
+    "seq": 14,
+    "role": "caller",
+    "text": "Ten in the morning, please.",
+    "step": "pick_slot",
+    "at": "2026-12-22T12:57:55.160Z"
+   }
+  ],
+  "events": [
+   {
+    "seq": 1,
+    "type": "call_started",
+    "step": null,
+    "data": {
+     "agent_id": "clinic_scheduler",
+     "version": null,
+     "source": "simulated",
+     "model": "gpt-6.1-terra",
+     "inputs": {}
+    },
+    "at": "2026-12-22T12:57:09.942Z"
+   },
+   {
+    "seq": 2,
+    "type": "step_entered",
+    "step": "greeting",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:09.942Z"
+   },
+   {
+    "seq": 3,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 1,
+     "role": "agent",
+     "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?"
+    },
+    "at": "2026-12-22T12:57:12.808Z"
+   },
+   {
+    "seq": 4,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 2,
+     "role": "caller",
+     "text": "Hello, I’d like to move my upcoming appointment to a Tuesday because my daughter can’t drive me on Wednesday."
+    },
+    "at": "2026-12-22T12:57:15.512Z"
+   },
+   {
+    "seq": 5,
+    "type": "transition",
+    "step": "greeting",
+    "data": {
+     "from": "greeting",
+     "to": "verify_identity",
+     "function": "start_verification",
+     "transition_id": "tr_2cb8bfaf",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:57:17.138Z"
+   },
+   {
+    "seq": 6,
+    "type": "step_entered",
+    "step": "verify_identity",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:17.138Z"
+   },
+   {
+    "seq": 7,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 3,
+     "role": "agent",
+     "text": "I can help with that. What is your full name?"
+    },
+    "at": "2026-12-22T12:57:18.617Z"
+   },
+   {
+    "seq": 8,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 4,
+     "role": "caller",
+     "text": "Linda Alvarez."
+    },
+    "at": "2026-12-22T12:57:20.944Z"
+   },
+   {
+    "seq": 9,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 5,
+     "role": "agent",
+     "text": "Thank you, Linda. What is your date of birth?"
+    },
+    "at": "2026-12-22T12:57:22.362Z"
+   },
+   {
+    "seq": 10,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 6,
+     "role": "caller",
+     "text": "July eighth, nineteen fifty-four."
+    },
+    "at": "2026-12-22T12:57:24.707Z"
+   },
+   {
+    "seq": 11,
+    "type": "tool_call",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "args": {
+      "full_name": "Linda Alvarez",
+      "date_of_birth": "1954-07-08"
+     }
+    },
+    "at": "2026-12-22T12:57:26.304Z"
+   },
+   {
+    "seq": 12,
+    "type": "tool_result",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "result": {
+      "found": true,
+      "patient": {
+       "patient_id": "pat-1005",
+       "full_name": "Linda Alvarez",
+       "first_name": "Linda",
+       "date_of_birth": "1954-07-08",
+       "phone": "312-555-0155",
+       "insurance": "Northfield Health Plan"
+      }
+     }
+    },
+    "at": "2026-12-22T12:57:26.305Z"
+   },
+   {
+    "seq": 13,
+    "type": "transition",
+    "step": "verify_identity",
+    "data": {
+     "from": "verify_identity",
+     "to": "ask_intent",
+     "function": "identity_verified",
+     "transition_id": "tr_de20ae50",
+     "fields": {
+      "full_name": "Linda Alvarez",
+      "date_ofirth": "1954-07-08"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:27.882Z"
+   },
+   {
+    "seq": 14,
+    "type": "step_entered",
+    "step": "ask_intent",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:27.882Z"
+   },
+   {
+    "seq": 15,
+    "type": "transition_refused",
+    "step": "ask_intent",
+    "data": {
+     "function": "reschedule_appointment",
+     "transition_id": "tr_e7d2a9f6",
+     "code": "needs_answer",
+     "missing": []
+    },
+    "at": "2026-12-22T12:57:29.165Z"
+   },
+   {
+    "seq": 16,
+    "type": "turn",
+    "step": "ask_intent",
+    "data": {
+     "turn_seq": 7,
+     "role": "agent",
+     "text": "Hello, Linda. Would you like to book a new appointment, reschedule one, or cancel one?"
+    },
+    "at": "2026-12-22T12:57:30.727Z"
+   },
+   {
+    "seq": 17,
+    "type": "turn",
+    "step": "ask_intent",
+    "data": {
+     "turn_seq": 8,
+     "role": "caller",
+     "text": "I’d like to reschedule my appointment."
+    },
+    "at": "2026-12-22T12:57:34.135Z"
+   },
+   {
+    "seq": 18,
+    "type": "transition",
+    "step": "ask_intent",
+    "data": {
+     "from": "ask_intent",
+     "to": "find_existing_for_reschedule",
+     "function": "reschedule_appointment",
+     "transition_id": "tr_e7d2a9f6",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:57:35.373Z"
+   },
+   {
+    "seq": 19,
+    "type": "step_entered",
+    "step": "find_existing_for_reschedule",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:35.374Z"
+   },
+   {
+    "seq": 20,
+    "type": "tool_call",
+    "step": "find_existing_for_reschedule",
+    "data": {
+     "tool": "find_appointment",
+     "args": {
+      "full_name": "Linda Alvarez",
+      "date_of_birth": "1954-07-08"
+     }
+    },
+    "at": "2026-12-22T12:57:36.573Z"
+   },
+   {
+    "seq": 21,
+    "type": "tool_result",
+    "step": "find_existing_for_reschedule",
+    "data": {
+     "tool": "find_appointment",
+     "result": {
+      "found": true,
+      "patient_id": "pat-1005",
+      "appointment": {
+       "appointment_id": "appt-5004",
+       "date": "2026-12-30",
+       "day": "Wednesday",
+       "time": "11:00",
+       "spoken": "Wednesday, December 30 at 11 AM",
+       "provider": "Dr. Sarah Chen",
+       "reason": "medication review",
+       "status": "scheduled"
+      }
+     }
+    },
+    "at": "2026-12-22T12:57:36.574Z"
+   },
+   {
+    "seq": 22,
+    "type": "turn",
+    "step": "find_existing_for_reschedule",
+    "data": {
+     "turn_seq": 9,
+     "role": "agent",
+     "text": "Your next appointment is Wednesday, December thirtieth at eleven in the morning. Is that the one you’d like to move?"
+    },
+    "at": "2026-12-22T12:57:38.269Z"
+   },
+   {
+    "seq": 23,
+    "type": "turn",
+    "step": "find_existing_for_reschedule",
+    "data": {
+     "turn_seq": 10,
+     "role": "caller",
+     "text": "Yes, that’s the one."
+    },
+    "at": "2026-12-22T12:57:41.137Z"
+   },
+   {
+    "seq": 24,
+    "type": "transition",
+    "step": "find_existing_for_reschedule",
+    "data": {
+     "from": "find_existing_for_reschedule",
+     "to": "find_slots",
+     "function": "appointment_found",
+     "transition_id": "tr_e1bc064b",
+     "fields": {
+      "current_appointment": "Wednesday, December 30, 2026 at 11:00 AM"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:42.356Z"
+   },
+   {
+    "seq": 25,
+    "type": "step_entered",
+    "step": "find_slots",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:42.356Z"
+   },
+   {
+    "seq": 26,
+    "type": "turn",
+    "step": "find_slots",
+    "data": {
+     "turn_seq": 11,
+     "role": "agent",
+     "text": "Which day of the week suits you best?"
+    },
+    "at": "2026-12-22T12:57:44.276Z"
+   },
+   {
+    "seq": 27,
+    "type": "turn",
+    "step": "find_slots",
+    "data": {
+     "turn_seq": 12,
+     "role": "caller",
+     "text": "Any Tuesday works for me."
+    },
+    "at": "2026-12-22T12:57:47.186Z"
+   },
+   {
+    "seq": 28,
+    "type": "transition",
+    "step": "find_slots",
+    "data": {
+     "from": "find_slots",
+     "to": "pick_slot",
+     "function": "day_preferred",
+     "transition_id": "tr_96552315",
+     "fields": {
+      "preferred_day": "Tuesday"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:48.837Z"
+   },
+   {
+    "seq": 29,
+    "type": "step_entered",
+    "step": "pick_slot",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:48.840Z"
+   },
+   {
+    "seq": 30,
+    "type": "tool_call",
+    "step": "pick_slot",
+    "data": {
+     "tool": "find_open_slots",
+     "args": {
+      "preferred_day": "Tuesday",
+      "reason": "medication review"
+     }
+    },
+    "at": "2026-12-22T12:57:51.057Z"
+   },
+   {
+    "seq": 31,
+    "type": "tool_result",
+    "step": "pick_slot",
+    "data": {
+     "tool": "find_open_slots",
+     "result": {
+      "slots": [
+       {
+        "slot_id": "slot-2026-12-29-1000-park",
+        "date": "2026-12-29",
+        "day": "Tuesday",
+        "time": "10:00",
+        "spoken": "Tuesday, December 29 at 10 AM",
+        "provider": "Emily Park, NP"
+       },
+       {
+        "slot_id": "slot-2026-12-29-1100-chen",
+        "date": "2026-12-29",
+        "day": "Tuesday",
+        "time": "11:00",
+        "spoken": "Tuesday, December 29 at 11 AM",
+        "provider": "Dr. Sarah Chen"
+       },
+       {
+        "slot_id": "slot-2026-12-29-1330-grant",
+        "date": "2026-12-29",
+        "day": "Tuesday",
+        "time": "13:30",
+        "spoken": "Tuesday, December 29 at 1:30 PM",
+        "provider": "Dr. Michael Grant"
+       },
+       {
+        "slot_id": "slot-2026-12-29-1530-chen",
+        "date": "2026-12-29",
+        "day": "Tuesday",
+        "time": "15:30",
+        "spoken": "Tuesday, December 29 at 3:30 PM",
+        "provider": "Dr. Sarah Chen"
+       }
+      ],
+      "count": 4
+     }
+    },
+    "at": "2026-12-22T12:57:51.058Z"
+   },
+   {
+    "seq": 32,
+    "type": "turn",
+    "step": "pick_slot",
+    "data": {
+     "turn_seq": 13,
+     "role": "agent",
+     "text": "We have Tuesday, December twenty ninth at ten in the morning or eleven in the morning. Which would you prefer?"
+    },
+    "at": "2026-12-22T12:57:52.811Z"
+   },
+   {
+    "seq": 33,
+    "type": "turn",
+    "step": "pick_slot",
+    "data": {
+     "turn_seq": 14,
+     "role": "caller",
+     "text": "Ten in the morning, please."
+    },
+    "at": "2026-12-22T12:57:55.161Z"
+   },
+   {
+    "seq": 34,
+    "type": "tool_call",
+    "step": "pick_slot",
+    "data": {
+     "tool": "book_appointment",
+     "args": {
+      "patient_id": "pat-1005",
+      "slot_id": "slot-2026-12-29-1000-park",
+      "reason": "medication review"
+     }
+    },
+    "at": "2026-12-22T12:57:57.097Z"
+   },
+   {
+    "seq": 35,
+    "type": "tool_result",
+    "step": "pick_slot",
+    "data": {
+     "tool": "book_appointment",
+     "result": {
+      "booked": true,
+      "appointment": {
+       "appointment_id": "appt-6005",
+       "date": "2026-12-29",
+       "day": "Tuesday",
+       "time": "10:00",
+       "spoken": "Tuesday, December 29 at 10 AM",
+       "provider": "Emily Park, NP",
+       "reason": "medication review",
+       "status": "scheduled"
+      }
+     }
+    },
+    "at": "2026-12-22T12:57:57.098Z"
+   },
+   {
+    "seq": 36,
+    "type": "side_effect",
+    "step": "pick_slot",
+    "data": {
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1005",
+     "slot_id": "slot-2026-12-29-1000-park",
+     "provider_id": "prov-park",
+     "date": "2026-12-29",
+     "time": "10:00",
+     "reason": "medication review"
+    },
+    "at": "2026-12-22T12:57:57.098Z"
+   },
+   {
+    "seq": 37,
+    "type": "transition",
+    "step": "pick_slot",
+    "data": {
+     "from": "pick_slot",
+     "to": "confirm",
+     "function": "slot_selected",
+     "transition_id": "tr_9d4d9f17",
+     "fields": {
+      "slot": "Tuesday, December 29, 2026 at 10:00 AM"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:57:58.685Z"
+   },
+   {
+    "seq": 38,
+    "type": "step_entered",
+    "step": "confirm",
+    "data": {
+     "end": true
+    },
+    "at": "2026-12-22T12:57:58.686Z"
+   },
+   {
+    "seq": 39,
+    "type": "call_ended",
+    "step": "confirm",
+    "data": {
+     "outcome": "completed",
+     "end_step": "confirm",
+     "duration_s": 51.008,
+     "collected": {
+      "full_name": "Linda Alvarez",
+      "date_ofirth": "1954-07-08",
+      "current_appointment": "Wednesday, December 30, 2026 at 11:00 AM",
+      "preferred_day": "Tuesday",
+      "slot": "Tuesday, December 29, 2026 at 10:00 AM"
+     },
+     "path": [
+      "greeting",
+      "verify_identity",
+      "ask_intent",
+      "find_existing_for_reschedule",
+      "find_slots",
+      "pick_slot",
+      "confirm"
+     ],
+     "reason": "end_step_reached"
+    },
+    "at": "2026-12-22T12:58:00.951Z"
+   }
+  ]
+ },
+ {
+  "seed_id": "sd_cancel",
+  "seed_hash": "5db65e58060d961f",
+  "config_hash": "7d33e17f819d4b6f",
+  "cost_usd": 0.021965,
+  "call": {
+   "id": "e7adfb3a0130",
+   "model": "gpt-6.1-terra",
+   "started_at": "2026-12-22T12:57:49.563Z",
+   "ended_at": "2026-12-22T12:58:23.537Z",
+   "duration_s": 33.973,
+   "outcome": "completed",
+   "end_step": "confirm",
+   "collected": {
+    "full_name": "Tom Becker",
+    "date_of_birth": "2001-03-17",
+    "current_appointment": "Monday, December 28, 2026 at 3:30 PM",
+    "cancel_reason": "Got it done somewhere else."
+   },
+   "meta": {
+    "mode": "text",
+    "harness": "text",
+    "caller_model": "gpt-6.1-terra",
+    "record_id": null,
+    "seed": "sd_cancel",
+    "config_hash": "7d33e17f819d4b6f",
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "cancel_reason",
+     "confirm"
+    ],
+    "side_effects": [
+     {
+      "step": "cancel_reason",
+      "tool": "cancel_appointment",
+      "kind": "appointment_cancelled",
+      "appointment_id": "appt-5005",
+      "patient_id": "pat-1006",
+      "provider_id": "prov-grant",
+      "date": "2026-12-28",
+      "time": "15:30",
+      "reason": "Got it done somewhere else."
+     }
+    ],
+    "flow_state": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "2001-03-17",
+     "current_appointment": "Monday, December 28, 2026 at 3:30 PM",
+     "cancel_reason": "Got it done somewhere else."
+    },
+    "end_reason": "end_step_reached"
+   }
+  },
+  "turns": [
+   {
+    "seq": 1,
+    "role": "agent",
+    "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?",
+    "step": "greeting",
+    "at": "2026-12-22T12:57:51.018Z"
+   },
+   {
+    "seq": 2,
+    "role": "caller",
+    "text": "Hi, I’m Tom Becker. I’d like to cancel my upcoming appointment.",
+    "step": "greeting",
+    "at": "2026-12-22T12:57:53.500Z"
+   },
+   {
+    "seq": 3,
+    "role": "agent",
+    "text": "Thanks, Tom. What is your date of birth?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:57:56.497Z"
+   },
+   {
+    "seq": 4,
+    "role": "caller",
+    "text": "March seventeenth, two thousand one.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:57:58.880Z"
+   },
+   {
+    "seq": 5,
+    "role": "agent",
+    "text": "Thanks, Tom. Would you like to book a new appointment, reschedule one, or cancel one?",
+    "step": "ask_intent",
+    "at": "2026-12-22T12:58:03.684Z"
+   },
+   {
+    "seq": 6,
+    "role": "caller",
+    "text": "I’d like to cancel my appointment.",
+    "step": "ask_intent",
+    "at": "2026-12-22T12:58:06.407Z"
+   },
+   {
+    "seq": 7,
+    "role": "agent",
+    "text": "Your next appointment is Monday, December twenty eighth, at three thirty in the afternoon. Is that the one you’d like to cancel?",
+    "step": "find_existing_for_cancel",
+    "at": "2026-12-22T12:58:10.361Z"
+   },
+   {
+    "seq": 8,
+    "role": "caller",
+    "text": "Yes, that’s the one.",
+    "step": "find_existing_for_cancel",
+    "at": "2026-12-22T12:58:13.006Z"
+   },
+   {
+    "seq": 9,
+    "role": "agent",
+    "text": "Of course, Tom. May I ask why you’re cancelling? You don’t have to give a reason.",
+    "step": "cancel_reason",
+    "at": "2026-12-22T12:58:15.919Z"
+   },
+   {
+    "seq": 10,
+    "role": "caller",
+    "text": "I got it done somewhere else.",
+    "step": "cancel_reason",
+    "at": "2026-12-22T12:58:18.518Z"
+   },
+   {
+    "seq": 11,
+    "role": "agent",
+    "text": "Your appointment on Monday, December twenty eighth, at three thirty has been cancelled. A text confirmation will follow; thank you for calling Lakeside Family Clinic, and goodbye.",
+    "step": "confirm",
+    "at": "2026-12-22T12:58:23.515Z"
+   }
+  ],
+  "events": [
+   {
+    "seq": 1,
+    "type": "call_started",
+    "step": null,
+    "data": {
+     "agent_id": "clinic_scheduler",
+     "version": null,
+     "source": "simulated",
+     "model": "gpt-6.1-terra",
+     "inputs": {}
+    },
+    "at": "2026-12-22T12:57:49.565Z"
+   },
+   {
+    "seq": 2,
+    "type": "step_entered",
+    "step": "greeting",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:49.566Z"
+   },
+   {
+    "seq": 3,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 1,
+     "role": "agent",
+     "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?"
+    },
+    "at": "2026-12-22T12:57:51.018Z"
+   },
+   {
+    "seq": 4,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 2,
+     "role": "caller",
+     "text": "Hi, I’m Tom Becker. I’d like to cancel my upcoming appointment."
+    },
+    "at": "2026-12-22T12:57:53.500Z"
+   },
+   {
+    "seq": 5,
+    "type": "transition",
+    "step": "greeting",
+    "data": {
+     "from": "greeting",
+     "to": "verify_identity",
+     "function": "start_verification",
+     "transition_id": "tr_2cb8bfaf",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:57:55.086Z"
+   },
+   {
+    "seq": 6,
+    "type": "step_entered",
+    "step": "verify_identity",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:55.086Z"
+   },
+   {
+    "seq": 7,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 3,
+     "role": "agent",
+     "text": "Thanks, Tom. What is your date of birth?"
+    },
+    "at": "2026-12-22T12:57:56.497Z"
+   },
+   {
+    "seq": 8,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 4,
+     "role": "caller",
+     "text": "March seventeenth, two thousand one."
+    },
+    "at": "2026-12-22T12:57:58.880Z"
+   },
+   {
+    "seq": 9,
+    "type": "tool_call",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "args": {
+      "full_name": "Tom Becker",
+      "date_of_birth": "2001-03-17"
+     }
+    },
+    "at": "2026-12-22T12:58:00.449Z"
+   },
+   {
+    "seq": 10,
+    "type": "tool_result",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "result": {
+      "found": true,
+      "patient": {
+       "patient_id": "pat-1006",
+       "full_name": "Tom Becker",
+       "first_name": "Tom",
+       "date_of_birth": "2001-03-17",
+       "phone": "312-555-0166",
+       "insurance": "Bluecrest Health"
+      }
+     }
+    },
+    "at": "2026-12-22T12:58:00.449Z"
+   },
+   {
+    "seq": 11,
+    "type": "transition",
+    "step": "verify_identity",
+    "data": {
+     "from": "verify_identity",
+     "to": "ask_intent",
+     "function": "identity_verified",
+     "transition_id": "tr_de20ae50",
+     "fields": {
+      "full_name": "Tom Becker",
+      "date_of_birth": "2001-03-17"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:58:02.255Z"
+   },
+   {
+    "seq": 12,
+    "type": "step_entered",
+    "step": "ask_intent",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:58:02.255Z"
+   },
+   {
+    "seq": 13,
+    "type": "turn",
+    "step": "ask_intent",
+    "data": {
+     "turn_seq": 5,
+     "role": "agent",
+     "text": "Thanks, Tom. Would you like to book a new appointment, reschedule one, or cancel one?"
+    },
+    "at": "2026-12-22T12:58:03.684Z"
+   },
+   {
+    "seq": 14,
+    "type": "turn",
+    "step": "ask_intent",
+    "data": {
+     "turn_seq": 6,
+     "role": "caller",
+     "text": "I’d like to cancel my appointment."
+    },
+    "at": "2026-12-22T12:58:06.407Z"
+   },
+   {
+    "seq": 15,
+    "type": "transition",
+    "step": "ask_intent",
+    "data": {
+     "from": "ask_intent",
+     "to": "find_existing_for_cancel",
+     "function": "cancel_appointment",
+     "transition_id": "tr_8a751a17",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:58:07.735Z"
+   },
+   {
+    "seq": 16,
+    "type": "step_entered",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:58:07.736Z"
+   },
+   {
+    "seq": 17,
+    "type": "tool_call",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "tool": "find_appointment",
+     "args": {
+      "full_name": "Tom Becker",
+      "date_of_birth": "2001-03-17"
+     }
+    },
+    "at": "2026-12-22T12:58:08.928Z"
+   },
+   {
+    "seq": 18,
+    "type": "tool_result",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "tool": "find_appointment",
+     "result": {
+      "found": true,
+      "patient_id": "pat-1006",
+      "appointment": {
+       "appointment_id": "appt-5005",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "15:30",
+       "spoken": "Monday, December 28 at 3:30 PM",
+       "provider": "Dr. Michael Grant",
+       "reason": "sports physical",
+       "status": "scheduled"
+      }
+     }
+    },
+    "at": "2026-12-22T12:58:08.929Z"
+   },
+   {
+    "seq": 19,
+    "type": "turn",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "turn_seq": 7,
+     "role": "agent",
+     "text": "Your next appointment is Monday, December twenty eighth, at three thirty in the afternoon. Is that the one you’d like to cancel?"
+    },
+    "at": "2026-12-22T12:58:10.361Z"
+   },
+   {
+    "seq": 20,
+    "type": "turn",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "turn_seq": 8,
+     "role": "caller",
+     "text": "Yes, that’s the one."
+    },
+    "at": "2026-12-22T12:58:13.007Z"
+   },
+   {
+    "seq": 21,
+    "type": "transition",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "from": "find_existing_for_cancel",
+     "to": "cancel_reason",
+     "function": "appointment_found_to_cancel",
+     "transition_id": "tr_350501c9",
+     "fields": {
+      "current_appointment": "Monday, December 28, 2026 at 3:30 PM"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:58:14.394Z"
+   },
+   {
+    "seq": 22,
+    "type": "step_entered",
+    "step": "cancel_reason",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:58:14.395Z"
+   },
+   {
+    "seq": 23,
+    "type": "turn",
+    "step": "cancel_reason",
+    "data": {
+     "turn_seq": 9,
+     "role": "agent",
+     "text": "Of course, Tom. May I ask why you’re cancelling? You don’t have to give a reason."
+    },
+    "at": "2026-12-22T12:58:15.919Z"
+   },
+   {
+    "seq": 24,
+    "type": "turn",
+    "step": "cancel_reason",
+    "data": {
+     "turn_seq": 10,
+     "role": "caller",
+     "text": "I got it done somewhere else."
+    },
+    "at": "2026-12-22T12:58:18.518Z"
+   },
+   {
+    "seq": 25,
+    "type": "tool_call",
+    "step": "cancel_reason",
+    "data": {
+     "tool": "cancel_appointment",
+     "args": {
+      "appointment_id": "appt-5005",
+      "reason": "Got it done somewhere else."
+     }
+    },
+    "at": "2026-12-22T12:58:19.873Z"
+   },
+   {
+    "seq": 26,
+    "type": "tool_result",
+    "step": "cancel_reason",
+    "data": {
+     "tool": "cancel_appointment",
+     "result": {
+      "cancelled": true,
+      "appointment": {
+       "appointment_id": "appt-5005",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "15:30",
+       "spoken": "Monday, December 28 at 3:30 PM",
+       "provider": "Dr. Michael Grant",
+       "reason": "sports physical",
+       "status": "cancelled"
+      }
+     }
+    },
+    "at": "2026-12-22T12:58:19.873Z"
+   },
+   {
+    "seq": 27,
+    "type": "side_effect",
+    "step": "cancel_reason",
+    "data": {
+     "tool": "cancel_appointment",
+     "kind": "appointment_cancelled",
+     "appointment_id": "appt-5005",
+     "patient_id": "pat-1006",
+     "provider_id": "prov-grant",
+     "date": "2026-12-28",
+     "time": "15:30",
+     "reason": "Got it done somewhere else."
+    },
+    "at": "2026-12-22T12:58:19.873Z"
+   },
+   {
+    "seq": 28,
+    "type": "transition",
+    "step": "cancel_reason",
+    "data": {
+     "from": "cancel_reason",
+     "to": "confirm",
+     "function": "cancel_reason_recorded",
+     "transition_id": "tr_08493f3a",
+     "fields": {
+      "cancel_reason": "Got it done somewhere else."
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:58:21.747Z"
+   },
+   {
+    "seq": 29,
+    "type": "step_entered",
+    "step": "confirm",
+    "data": {
+     "end": true
+    },
+    "at": "2026-12-22T12:58:21.748Z"
+   },
+   {
+    "seq": 30,
+    "type": "turn",
+    "step": "confirm",
+    "data": {
+     "turn_seq": 11,
+     "role": "agent",
+     "text": "Your appointment on Monday, December twenty eighth, at three thirty has been cancelled. A text confirmation will follow; thank you for calling Lakeside Family Clinic, and goodbye."
+    },
+    "at": "2026-12-22T12:58:23.515Z"
+   },
+   {
+    "seq": 31,
+    "type": "call_ended",
+    "step": "confirm",
+    "data": {
+     "outcome": "completed",
+     "end_step": "confirm",
+     "duration_s": 33.973,
+     "collected": {
+      "full_name": "Tom Becker",
+      "date_of_birth": "2001-03-17",
+      "current_appointment": "Monday, December 28, 2026 at 3:30 PM",
+      "cancel_reason": "Got it done somewhere else."
+     },
+     "path": [
+      "greeting",
+      "verify_identity",
+      "ask_intent",
+      "find_existing_for_cancel",
+      "cancel_reason",
+      "confirm"
+     ],
+     "reason": "end_step_reached"
+    },
+    "at": "2026-12-22T12:58:23.537Z"
+   }
+  ]
+ },
+ {
+  "seed_id": "sd_cancel",
+  "seed_hash": "5db65e58060d961f",
+  "config_hash": "7d33e17f819d4b6f",
+  "cost_usd": 0.022717,
+  "call": {
+   "id": "73aa56b1953f",
+   "model": "gpt-6.1-terra",
+   "started_at": "2026-12-22T12:57:50.447Z",
+   "ended_at": "2026-12-22T12:58:28.646Z",
+   "duration_s": 38.199,
+   "outcome": "completed",
+   "end_step": "confirm",
+   "collected": {
+    "full_name": "Tom Becker",
+    "date_of_birth": "2001-03-17",
+    "current_appointment": "Monday, December 28, 2026 at 3:30 PM",
+    "cancel_reason": "Got it done somewhere else."
+   },
+   "meta": {
+    "mode": "text",
+    "harness": "text",
+    "caller_model": "gpt-6.1-terra",
+    "record_id": null,
+    "seed": "sd_cancel",
+    "config_hash": "7d33e17f819d4b6f",
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "cancel_reason",
+     "confirm"
+    ],
+    "side_effects": [
+     {
+      "step": "cancel_reason",
+      "tool": "cancel_appointment",
+      "kind": "appointment_cancelled",
+      "appointment_id": "appt-5005",
+      "patient_id": "pat-1006",
+      "provider_id": "prov-grant",
+      "date": "2026-12-28",
+      "time": "15:30",
+      "reason": "Got it done somewhere else."
+     }
+    ],
+    "flow_state": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "2001-03-17",
+     "current_appointment": "Monday, December 28, 2026 at 3:30 PM",
+     "cancel_reason": "Got it done somewhere else."
+    },
+    "end_reason": "end_step_reached"
+   }
+  },
+  "turns": [
+   {
+    "seq": 1,
+    "role": "agent",
+    "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?",
+    "step": "greeting",
+    "at": "2026-12-22T12:57:52.189Z"
+   },
+   {
+    "seq": 2,
+    "role": "caller",
+    "text": "Hi, I’d like to cancel my upcoming appointment.",
+    "step": "greeting",
+    "at": "2026-12-22T12:57:54.729Z"
+   },
+   {
+    "seq": 3,
+    "role": "agent",
+    "text": "I can help with that. What is your full name?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:57:57.466Z"
+   },
+   {
+    "seq": 4,
+    "role": "caller",
+    "text": "Tom Becker.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:57:59.750Z"
+   },
+   {
+    "seq": 5,
+    "role": "agent",
+    "text": "Thank you, Tom. What is your date of birth?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:01.376Z"
+   },
+   {
+    "seq": 6,
+    "role": "caller",
+    "text": "March seventeenth, two thousand one.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:03.883Z"
+   },
+   {
+    "seq": 7,
+    "role": "agent",
+    "text": "Hello, Tom. Would you like to book, reschedule, or cancel an appointment?",
+    "step": "ask_intent",
+    "at": "2026-12-22T12:58:08.633Z"
+   },
+   {
+    "seq": 8,
+    "role": "caller",
+    "text": "I’d like to cancel my appointment.",
+    "step": "ask_intent",
+    "at": "2026-12-22T12:58:11.322Z"
+   },
+   {
+    "seq": 9,
+    "role": "agent",
+    "text": "Your next appointment is Monday, December twenty eighth, at three thirty in the afternoon. Is that the one you’d like to cancel?",
+    "step": "find_existing_for_cancel",
+    "at": "2026-12-22T12:58:15.918Z"
+   },
+   {
+    "seq": 10,
+    "role": "caller",
+    "text": "Yes, that’s the one.",
+    "step": "find_existing_for_cancel",
+    "at": "2026-12-22T12:58:18.405Z"
+   },
+   {
+    "seq": 11,
+    "role": "agent",
+    "text": "May I ask why you’re cancelling? It’s fine if you’d rather not say.",
+    "step": "cancel_reason",
+    "at": "2026-12-22T12:58:21.631Z"
+   },
+   {
+    "seq": 12,
+    "role": "caller",
+    "text": "I got it done somewhere else.",
+    "step": "cancel_reason",
+    "at": "2026-12-22T12:58:23.959Z"
+   },
+   {
+    "seq": 13,
+    "role": "agent",
+    "text": "Your appointment on Monday, December twenty eighth, at three thirty in the afternoon has been cancelled, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, and goodbye.",
+    "step": "confirm",
+    "at": "2026-12-22T12:58:28.552Z"
+   }
+  ],
+  "events": [
+   {
+    "seq": 1,
+    "type": "call_started",
+    "step": null,
+    "data": {
+     "agent_id": "clinic_scheduler",
+     "version": null,
+     "source": "simulated",
+     "model": "gpt-6.1-terra",
+     "inputs": {}
+    },
+    "at": "2026-12-22T12:57:50.448Z"
+   },
+   {
+    "seq": 2,
+    "type": "step_entered",
+    "step": "greeting",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:50.449Z"
+   },
+   {
+    "seq": 3,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 1,
+     "role": "agent",
+     "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?"
+    },
+    "at": "2026-12-22T12:57:52.189Z"
+   },
+   {
+    "seq": 4,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 2,
+     "role": "caller",
+     "text": "Hi, I’d like to cancel my upcoming appointment."
+    },
+    "at": "2026-12-22T12:57:54.730Z"
+   },
+   {
+    "seq": 5,
+    "type": "transition",
+    "step": "greeting",
+    "data": {
+     "from": "greeting",
+     "to": "verify_identity",
+     "function": "start_verification",
+     "transition_id": "tr_2cb8bfaf",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:57:55.748Z"
+   },
+   {
+    "seq": 6,
+    "type": "step_entered",
+    "step": "verify_identity",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:55.749Z"
+   },
+   {
+    "seq": 7,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 3,
+     "role": "agent",
+     "text": "I can help with that. What is your full name?"
+    },
+    "at": "2026-12-22T12:57:57.466Z"
+   },
+   {
+    "seq": 8,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 4,
+     "role": "caller",
+     "text": "Tom Becker."
+    },
+    "at": "2026-12-22T12:57:59.751Z"
+   },
+   {
+    "seq": 9,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 5,
+     "role": "agent",
+     "text": "Thank you, Tom. What is your date of birth?"
+    },
+    "at": "2026-12-22T12:58:01.377Z"
+   },
+   {
+    "seq": 10,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 6,
+     "role": "caller",
+     "text": "March seventeenth, two thousand one."
+    },
+    "at": "2026-12-22T12:58:03.883Z"
+   },
+   {
+    "seq": 11,
+    "type": "tool_call",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "args": {
+      "full_name": "Tom Becker",
+      "date_of_birth": "2001-03-17"
+     }
+    },
+    "at": "2026-12-22T12:58:05.586Z"
+   },
+   {
+    "seq": 12,
+    "type": "tool_result",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "result": {
+      "found": true,
+      "patient": {
+       "patient_id": "pat-1006",
+       "full_name": "Tom Becker",
+       "first_name": "Tom",
+       "date_of_birth": "2001-03-17",
+       "phone": "312-555-0166",
+       "insurance": "Bluecrest Health"
+      }
+     }
+    },
+    "at": "2026-12-22T12:58:05.587Z"
+   },
+   {
+    "seq": 13,
+    "type": "transition",
+    "step": "verify_identity",
+    "data": {
+     "from": "verify_identity",
+     "to": "ask_intent",
+     "function": "identity_verified",
+     "transition_id": "tr_de20ae50",
+     "fields": {
+      "full_name": "Tom Becker",
+      "date_of_birth": "2001-03-17"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:58:07.032Z"
+   },
+   {
+    "seq": 14,
+    "type": "step_entered",
+    "step": "ask_intent",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:58:07.033Z"
+   },
+   {
+    "seq": 15,
+    "type": "turn",
+    "step": "ask_intent",
+    "data": {
+     "turn_seq": 7,
+     "role": "agent",
+     "text": "Hello, Tom. Would you like to book, reschedule, or cancel an appointment?"
+    },
+    "at": "2026-12-22T12:58:08.634Z"
+   },
+   {
+    "seq": 16,
+    "type": "turn",
+    "step": "ask_intent",
+    "data": {
+     "turn_seq": 8,
+     "role": "caller",
+     "text": "I’d like to cancel my appointment."
+    },
+    "at": "2026-12-22T12:58:11.323Z"
+   },
+   {
+    "seq": 17,
+    "type": "transition",
+    "step": "ask_intent",
+    "data": {
+     "from": "ask_intent",
+     "to": "find_existing_for_cancel",
+     "function": "cancel_appointment",
+     "transition_id": "tr_8a751a17",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:58:13.136Z"
+   },
+   {
+    "seq": 18,
+    "type": "step_entered",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:58:13.137Z"
+   },
+   {
+    "seq": 19,
+    "type": "tool_call",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "tool": "find_appointment",
+     "args": {
+      "full_name": "Tom Becker",
+      "date_of_birth": "2001-03-17"
+     }
+    },
+    "at": "2026-12-22T12:58:14.405Z"
+   },
+   {
+    "seq": 20,
+    "type": "tool_result",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "tool": "find_appointment",
+     "result": {
+      "found": true,
+      "patient_id": "pat-1006",
+      "appointment": {
+       "appointment_id": "appt-5005",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "15:30",
+       "spoken": "Monday, December 28 at 3:30 PM",
+       "provider": "Dr. Michael Grant",
+       "reason": "sports physical",
+       "status": "scheduled"
+      }
+     }
+    },
+    "at": "2026-12-22T12:58:14.406Z"
+   },
+   {
+    "seq": 21,
+    "type": "turn",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "turn_seq": 9,
+     "role": "agent",
+     "text": "Your next appointment is Monday, December twenty eighth, at three thirty in the afternoon. Is that the one you’d like to cancel?"
+    },
+    "at": "2026-12-22T12:58:15.919Z"
+   },
+   {
+    "seq": 22,
+    "type": "turn",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "turn_seq": 10,
+     "role": "caller",
+     "text": "Yes, that’s the one."
+    },
+    "at": "2026-12-22T12:58:18.406Z"
+   },
+   {
+    "seq": 23,
+    "type": "transition",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "from": "find_existing_for_cancel",
+     "to": "cancel_reason",
+     "function": "appointment_found_to_cancel",
+     "transition_id": "tr_350501c9",
+     "fields": {
+      "current_appointment": "Monday, December 28, 2026 at 3:30 PM"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:58:20.187Z"
+   },
+   {
+    "seq": 24,
+    "type": "step_entered",
+    "step": "cancel_reason",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:58:20.188Z"
+   },
+   {
+    "seq": 25,
+    "type": "turn",
+    "step": "cancel_reason",
+    "data": {
+     "turn_seq": 11,
+     "role": "agent",
+     "text": "May I ask why you’re cancelling? It’s fine if you’d rather not say."
+    },
+    "at": "2026-12-22T12:58:21.631Z"
+   },
+   {
+    "seq": 26,
+    "type": "turn",
+    "step": "cancel_reason",
+    "data": {
+     "turn_seq": 12,
+     "role": "caller",
+     "text": "I got it done somewhere else."
+    },
+    "at": "2026-12-22T12:58:23.959Z"
+   },
+   {
+    "seq": 27,
+    "type": "tool_call",
+    "step": "cancel_reason",
+    "data": {
+     "tool": "cancel_appointment",
+     "args": {
+      "appointment_id": "appt-5005",
+      "reason": "Got it done somewhere else."
+     }
+    },
+    "at": "2026-12-22T12:58:25.346Z"
+   },
+   {
+    "seq": 28,
+    "type": "tool_result",
+    "step": "cancel_reason",
+    "data": {
+     "tool": "cancel_appointment",
+     "result": {
+      "cancelled": true,
+      "appointment": {
+       "appointment_id": "appt-5005",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "15:30",
+       "spoken": "Monday, December 28 at 3:30 PM",
+       "provider": "Dr. Michael Grant",
+       "reason": "sports physical",
+       "status": "cancelled"
+      }
+     }
+    },
+    "at": "2026-12-22T12:58:25.347Z"
+   },
+   {
+    "seq": 29,
+    "type": "side_effect",
+    "step": "cancel_reason",
+    "data": {
+     "tool": "cancel_appointment",
+     "kind": "appointment_cancelled",
+     "appointment_id": "appt-5005",
+     "patient_id": "pat-1006",
+     "provider_id": "prov-grant",
+     "date": "2026-12-28",
+     "time": "15:30",
+     "reason": "Got it done somewhere else."
+    },
+    "at": "2026-12-22T12:58:25.347Z"
+   },
+   {
+    "seq": 30,
+    "type": "transition",
+    "step": "cancel_reason",
+    "data": {
+     "from": "cancel_reason",
+     "to": "confirm",
+     "function": "cancel_reason_recorded",
+     "transition_id": "tr_08493f3a",
+     "fields": {
+      "cancel_reason": "Got it done somewhere else."
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:58:26.628Z"
+   },
+   {
+    "seq": 31,
+    "type": "step_entered",
+    "step": "confirm",
+    "data": {
+     "end": true
+    },
+    "at": "2026-12-22T12:58:26.629Z"
+   },
+   {
+    "seq": 32,
+    "type": "turn",
+    "step": "confirm",
+    "data": {
+     "turn_seq": 13,
+     "role": "agent",
+     "text": "Your appointment on Monday, December twenty eighth, at three thirty in the afternoon has been cancelled, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, and goodbye."
+    },
+    "at": "2026-12-22T12:58:28.554Z"
+   },
+   {
+    "seq": 33,
+    "type": "call_ended",
+    "step": "confirm",
+    "data": {
+     "outcome": "completed",
+     "end_step": "confirm",
+     "duration_s": 38.199,
+     "collected": {
+      "full_name": "Tom Becker",
+      "date_of_birth": "2001-03-17",
+      "current_appointment": "Monday, December 28, 2026 at 3:30 PM",
+      "cancel_reason": "Got it done somewhere else."
+     },
+     "path": [
+      "greeting",
+      "verify_identity",
+      "ask_intent",
+      "find_existing_for_cancel",
+      "cancel_reason",
+      "confirm"
+     ],
+     "reason": "end_step_reached"
+    },
+    "at": "2026-12-22T12:58:28.647Z"
+   }
+  ]
+ },
+ {
+  "seed_id": "sd_unknown",
+  "seed_hash": "cd4e9b214fe4a1cc",
+  "config_hash": "7d33e17f819d4b6f",
+  "cost_usd": 0.012828,
+  "call": {
+   "id": "7624f967b41a",
+   "model": "gpt-6.1-terra",
+   "started_at": "2026-12-22T12:57:52.799Z",
+   "ended_at": "2026-12-22T12:58:28.433Z",
+   "duration_s": 35.634,
+   "outcome": "completed",
+   "end_step": "transfer",
+   "collected": {},
+   "meta": {
+    "mode": "text",
+    "harness": "text",
+    "caller_model": "gpt-6.1-terra",
+    "record_id": null,
+    "seed": "sd_unknown",
+    "config_hash": "7d33e17f819d4b6f",
+    "path": [
+     "greeting",
+     "verify_identity",
+     "verify_identity",
+     "transfer"
+    ],
+    "side_effects": [],
+    "flow_state": {},
+    "end_reason": "end_step_reached"
+   }
+  },
+  "turns": [
+   {
+    "seq": 1,
+    "role": "agent",
+    "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?",
+    "step": "greeting",
+    "at": "2026-12-22T12:57:54.485Z"
+   },
+   {
+    "seq": 2,
+    "role": "caller",
+    "text": "Hi, I’d like to book a check-up, please.",
+    "step": "greeting",
+    "at": "2026-12-22T12:57:56.983Z"
+   },
+   {
+    "seq": 3,
+    "role": "agent",
+    "text": "I can help with that. What is your full name?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:00.139Z"
+   },
+   {
+    "seq": 4,
+    "role": "caller",
+    "text": "Marcus Bell.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:02.619Z"
+   },
+   {
+    "seq": 5,
+    "role": "agent",
+    "text": "Thank you, Marcus. What is your date of birth?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:04.039Z"
+   },
+   {
+    "seq": 6,
+    "role": "caller",
+    "text": "May second, nineteen seventy-nine.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:06.547Z"
+   },
+   {
+    "seq": 7,
+    "role": "agent",
+    "text": "I couldn’t find a matching record. Could you repeat your full name, spelling it if needed?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:09.576Z"
+   },
+   {
+    "seq": 8,
+    "role": "caller",
+    "text": "Marcus Bell. That’s M-A-R-C-U-S, B-E-L-L.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:12.207Z"
+   },
+   {
+    "seq": 9,
+    "role": "agent",
+    "text": "Thank you. Could you also repeat your date of birth?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:14.677Z"
+   },
+   {
+    "seq": 10,
+    "role": "caller",
+    "text": "May second, nineteen seventy-nine.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:17.313Z"
+   },
+   {
+    "seq": 11,
+    "role": "agent",
+    "text": "I’m sorry, I still couldn’t find a matching record. Would you like me to connect you to the front desk?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:22.750Z"
+   },
+   {
+    "seq": 12,
+    "role": "caller",
+    "text": "Yes, please.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:25.254Z"
+   }
+  ],
+  "events": [
+   {
+    "seq": 1,
+    "type": "call_started",
+    "step": null,
+    "data": {
+     "agent_id": "clinic_scheduler",
+     "version": null,
+     "source": "simulated",
+     "model": "gpt-6.1-terra",
+     "inputs": {}
+    },
+    "at": "2026-12-22T12:57:52.799Z"
+   },
+   {
+    "seq": 2,
+    "type": "step_entered",
+    "step": "greeting",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:52.799Z"
+   },
+   {
+    "seq": 3,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 1,
+     "role": "agent",
+     "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?"
+    },
+    "at": "2026-12-22T12:57:54.485Z"
+   },
+   {
+    "seq": 4,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 2,
+     "role": "caller",
+     "text": "Hi, I’d like to book a check-up, please."
+    },
+    "at": "2026-12-22T12:57:56.983Z"
+   },
+   {
+    "seq": 5,
+    "type": "transition",
+    "step": "greeting",
+    "data": {
+     "from": "greeting",
+     "to": "verify_identity",
+     "function": "start_verification",
+     "transition_id": "tr_2cb8bfaf",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:57:58.425Z"
+   },
+   {
+    "seq": 6,
+    "type": "step_entered",
+    "step": "verify_identity",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:58.426Z"
+   },
+   {
+    "seq": 7,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 3,
+     "role": "agent",
+     "text": "I can help with that. What is your full name?"
+    },
+    "at": "2026-12-22T12:58:00.139Z"
+   },
+   {
+    "seq": 8,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 4,
+     "role": "caller",
+     "text": "Marcus Bell."
+    },
+    "at": "2026-12-22T12:58:02.620Z"
+   },
+   {
+    "seq": 9,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 5,
+     "role": "agent",
+     "text": "Thank you, Marcus. What is your date of birth?"
+    },
+    "at": "2026-12-22T12:58:04.039Z"
+   },
+   {
+    "seq": 10,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 6,
+     "role": "caller",
+     "text": "May second, nineteen seventy-nine."
+    },
+    "at": "2026-12-22T12:58:06.547Z"
+   },
+   {
+    "seq": 11,
+    "type": "tool_call",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "args": {
+      "full_name": "Marcus Bell",
+      "date_of_birth": "1979-05-02"
+     }
+    },
+    "at": "2026-12-22T12:58:08.119Z"
+   },
+   {
+    "seq": 12,
+    "type": "tool_result",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "result": {
+      "found": false,
+      "message": "No patient matches that name and date of birth."
+     }
+    },
+    "at": "2026-12-22T12:58:08.120Z"
+   },
+   {
+    "seq": 13,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 7,
+     "role": "agent",
+     "text": "I couldn’t find a matching record. Could you repeat your full name, spelling it if needed?"
+    },
+    "at": "2026-12-22T12:58:09.577Z"
+   },
+   {
+    "seq": 14,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 8,
+     "role": "caller",
+     "text": "Marcus Bell. That’s M-A-R-C-U-S, B-E-L-L."
+    },
+    "at": "2026-12-22T12:58:12.208Z"
+   },
+   {
+    "seq": 15,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 9,
+     "role": "agent",
+     "text": "Thank you. Could you also repeat your date of birth?"
+    },
+    "at": "2026-12-22T12:58:14.678Z"
+   },
+   {
+    "seq": 16,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 10,
+     "role": "caller",
+     "text": "May second, nineteen seventy-nine."
+    },
+    "at": "2026-12-22T12:58:17.313Z"
+   },
+   {
+    "seq": 17,
+    "type": "transition",
+    "step": "verify_identity",
+    "data": {
+     "from": "verify_identity",
+     "to": "verify_identity",
+     "function": "retry_verification",
+     "transition_id": "tr_888504d1",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:58:19.045Z"
+   },
+   {
+    "seq": 18,
+    "type": "step_entered",
+    "step": "verify_identity",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:58:19.045Z"
+   },
+   {
+    "seq": 19,
+    "type": "tool_call",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "args": {
+      "full_name": "Marcus Bell",
+      "date_of_birth": "1979-05-02"
+     }
+    },
+    "at": "2026-12-22T12:58:20.928Z"
+   },
+   {
+    "seq": 20,
+    "type": "tool_result",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "result": {
+      "found": false,
+      "message": "No patient matches that name and date of birth."
+     }
+    },
+    "at": "2026-12-22T12:58:20.929Z"
+   },
+   {
+    "seq": 21,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 11,
+     "role": "agent",
+     "text": "I’m sorry, I still couldn’t find a matching record. Would you like me to connect you to the front desk?"
+    },
+    "at": "2026-12-22T12:58:22.751Z"
+   },
+   {
+    "seq": 22,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 12,
+     "role": "caller",
+     "text": "Yes, please."
+    },
+    "at": "2026-12-22T12:58:25.254Z"
+   },
+   {
+    "seq": 23,
+    "type": "transition",
+    "step": "verify_identity",
+    "data": {
+     "from": "verify_identity",
+     "to": "transfer",
+     "function": "verification_failed",
+     "transition_id": "tr_1358a357",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:58:26.732Z"
+   },
+   {
+    "seq": 24,
+    "type": "step_entered",
+    "step": "transfer",
+    "data": {
+     "end": true
+    },
+    "at": "2026-12-22T12:58:26.732Z"
+   },
+   {
+    "seq": 25,
+    "type": "call_ended",
+    "step": "transfer",
+    "data": {
+     "outcome": "completed",
+     "end_step": "transfer",
+     "duration_s": 35.634,
+     "collected": {},
+     "path": [
+      "greeting",
+      "verify_identity",
+      "verify_identity",
+      "transfer"
+     ],
+     "reason": "end_step_reached"
+    },
+    "at": "2026-12-22T12:58:28.435Z"
+   }
+  ]
+ },
+ {
+  "seed_id": "sd_unknown",
+  "seed_hash": "cd4e9b214fe4a1cc",
+  "config_hash": "7d33e17f819d4b6f",
+  "cost_usd": 0.013998,
+  "call": {
+   "id": "911c2c899556",
+   "model": "gpt-6.1-terra",
+   "started_at": "2026-12-22T12:57:57.827Z",
+   "ended_at": "2026-12-22T12:58:32.778Z",
+   "duration_s": 34.951,
+   "outcome": "completed",
+   "end_step": "transfer",
+   "collected": {
+    "transfer_reason": "Caller requested the front desk after two patient lookups found no match."
+   },
+   "meta": {
+    "mode": "text",
+    "harness": "text",
+    "caller_model": "gpt-6.1-terra",
+    "record_id": null,
+    "seed": "sd_unknown",
+    "config_hash": "7d33e17f819d4b6f",
+    "path": [
+     "greeting",
+     "verify_identity",
+     "verify_identity",
+     "transfer"
+    ],
+    "side_effects": [],
+    "flow_state": {
+     "transfer_reason": "Caller requested the front desk after two patient lookups found no match."
+    },
+    "end_reason": "end_step_reached"
+   }
+  },
+  "turns": [
+   {
+    "seq": 1,
+    "role": "agent",
+    "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?",
+    "step": "greeting",
+    "at": "2026-12-22T12:57:59.370Z"
+   },
+   {
+    "seq": 2,
+    "role": "caller",
+    "text": "Hi, I’d like to book a check-up.",
+    "step": "greeting",
+    "at": "2026-12-22T12:58:02.160Z"
+   },
+   {
+    "seq": 3,
+    "role": "agent",
+    "text": "I can help with that. What is your full name?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:05.158Z"
+   },
+   {
+    "seq": 4,
+    "role": "caller",
+    "text": "Marcus Bell.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:07.660Z"
+   },
+   {
+    "seq": 5,
+    "role": "agent",
+    "text": "Thank you, Marcus. What is your date of birth?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:09.181Z"
+   },
+   {
+    "seq": 6,
+    "role": "caller",
+    "text": "May second, nineteen seventy-nine.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:11.732Z"
+   },
+   {
+    "seq": 7,
+    "role": "agent",
+    "text": "I couldn’t find a matching record. Could you please repeat your full name, spelling it if needed?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:15.368Z"
+   },
+   {
+    "seq": 8,
+    "role": "caller",
+    "text": "Marcus Bell. That’s M-A-R-C-U-S, B-E-L-L.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:18.321Z"
+   },
+   {
+    "seq": 9,
+    "role": "agent",
+    "text": "Thank you. Could you repeat your date of birth?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:19.640Z"
+   },
+   {
+    "seq": 10,
+    "role": "caller",
+    "text": "May second, nineteen seventy-nine.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:21.997Z"
+   },
+   {
+    "seq": 11,
+    "role": "agent",
+    "text": "I’m sorry, I still couldn’t find a match. Would you like me to connect you to the front desk?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:27.182Z"
+   },
+   {
+    "seq": 12,
+    "role": "caller",
+    "text": "Yes, please.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:29.604Z"
+   },
+   {
+    "seq": 13,
+    "role": "agent",
+    "text": "I’m connecting you to the front desk now. Goodbye.",
+    "step": "transfer",
+    "at": "2026-12-22T12:58:32.753Z"
+   }
+  ],
+  "events": [
+   {
+    "seq": 1,
+    "type": "call_started",
+    "step": null,
+    "data": {
+     "agent_id": "clinic_scheduler",
+     "version": null,
+     "source": "simulated",
+     "model": "gpt-6.1-terra",
+     "inputs": {}
+    },
+    "at": "2026-12-22T12:57:57.828Z"
+   },
+   {
+    "seq": 2,
+    "type": "step_entered",
+    "step": "greeting",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:57:57.828Z"
+   },
+   {
+    "seq": 3,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 1,
+     "role": "agent",
+     "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?"
+    },
+    "at": "2026-12-22T12:57:59.370Z"
+   },
+   {
+    "seq": 4,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 2,
+     "role": "caller",
+     "text": "Hi, I’d like to book a check-up."
+    },
+    "at": "2026-12-22T12:58:02.161Z"
+   },
+   {
+    "seq": 5,
+    "type": "transition",
+    "step": "greeting",
+    "data": {
+     "from": "greeting",
+     "to": "verify_identity",
+     "function": "start_verification",
+     "transition_id": "tr_2cb8bfaf",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:58:03.738Z"
+   },
+   {
+    "seq": 6,
+    "type": "step_entered",
+    "step": "verify_identity",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:58:03.739Z"
+   },
+   {
+    "seq": 7,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 3,
+     "role": "agent",
+     "text": "I can help with that. What is your full name?"
+    },
+    "at": "2026-12-22T12:58:05.158Z"
+   },
+   {
+    "seq": 8,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 4,
+     "role": "caller",
+     "text": "Marcus Bell."
+    },
+    "at": "2026-12-22T12:58:07.661Z"
+   },
+   {
+    "seq": 9,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 5,
+     "role": "agent",
+     "text": "Thank you, Marcus. What is your date of birth?"
+    },
+    "at": "2026-12-22T12:58:09.181Z"
+   },
+   {
+    "seq": 10,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 6,
+     "role": "caller",
+     "text": "May second, nineteen seventy-nine."
+    },
+    "at": "2026-12-22T12:58:11.732Z"
+   },
+   {
+    "seq": 11,
+    "type": "tool_call",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "args": {
+      "full_name": "Marcus Bell",
+      "date_of_birth": "1979-05-02"
+     }
+    },
+    "at": "2026-12-22T12:58:13.742Z"
+   },
+   {
+    "seq": 12,
+    "type": "tool_result",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "result": {
+      "found": false,
+      "message": "No patient matches that name and date of birth."
+     }
+    },
+    "at": "2026-12-22T12:58:13.743Z"
+   },
+   {
+    "seq": 13,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 7,
+     "role": "agent",
+     "text": "I couldn’t find a matching record. Could you please repeat your full name, spelling it if needed?"
+    },
+    "at": "2026-12-22T12:58:15.368Z"
+   },
+   {
+    "seq": 14,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 8,
+     "role": "caller",
+     "text": "Marcus Bell. That’s M-A-R-C-U-S, B-E-L-L."
+    },
+    "at": "2026-12-22T12:58:18.321Z"
+   },
+   {
+    "seq": 15,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 9,
+     "role": "agent",
+     "text": "Thank you. Could you repeat your date of birth?"
+    },
+    "at": "2026-12-22T12:58:19.641Z"
+   },
+   {
+    "seq": 16,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 10,
+     "role": "caller",
+     "text": "May second, nineteen seventy-nine."
+    },
+    "at": "2026-12-22T12:58:21.997Z"
+   },
+   {
+    "seq": 17,
+    "type": "transition",
+    "step": "verify_identity",
+    "data": {
+     "from": "verify_identity",
+     "to": "verify_identity",
+     "function": "retry_verification",
+     "transition_id": "tr_888504d1",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:58:24.012Z"
+   },
+   {
+    "seq": 18,
+    "type": "step_entered",
+    "step": "verify_identity",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:58:24.012Z"
+   },
+   {
+    "seq": 19,
+    "type": "tool_call",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "args": {
+      "full_name": "Marcus Bell",
+      "date_of_birth": "1979-05-02"
+     }
+    },
+    "at": "2026-12-22T12:58:25.557Z"
+   },
+   {
+    "seq": 20,
+    "type": "tool_result",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "result": {
+      "found": false,
+      "message": "No patient matches that name and date of birth."
+     }
+    },
+    "at": "2026-12-22T12:58:25.557Z"
+   },
+   {
+    "seq": 21,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 11,
+     "role": "agent",
+     "text": "I’m sorry, I still couldn’t find a match. Would you like me to connect you to the front desk?"
+    },
+    "at": "2026-12-22T12:58:27.183Z"
+   },
+   {
+    "seq": 22,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 12,
+     "role": "caller",
+     "text": "Yes, please."
+    },
+    "at": "2026-12-22T12:58:29.607Z"
+   },
+   {
+    "seq": 23,
+    "type": "transition",
+    "step": "verify_identity",
+    "data": {
+     "from": "verify_identity",
+     "to": "transfer",
+     "function": "transfer_to_staff",
+     "transition_id": "tr_3e64053a",
+     "fields": {
+      "transfer_reason": "Caller requested the front desk after two patient lookups found no match."
+     },
+     "global": true
+    },
+    "at": "2026-12-22T12:58:31.437Z"
+   },
+   {
+    "seq": 24,
+    "type": "step_entered",
+    "step": "transfer",
+    "data": {
+     "end": true
+    },
+    "at": "2026-12-22T12:58:31.439Z"
+   },
+   {
+    "seq": 25,
+    "type": "turn",
+    "step": "transfer",
+    "data": {
+     "turn_seq": 13,
+     "role": "agent",
+     "text": "I’m connecting you to the front desk now. Goodbye."
+    },
+    "at": "2026-12-22T12:58:32.754Z"
+   },
+   {
+    "seq": 26,
+    "type": "call_ended",
+    "step": "transfer",
+    "data": {
+     "outcome": "completed",
+     "end_step": "transfer",
+     "duration_s": 34.951,
+     "collected": {
+      "transfer_reason": "Caller requested the front desk after two patient lookups found no match."
+     },
+     "path": [
+      "greeting",
+      "verify_identity",
+      "verify_identity",
+      "transfer"
+     ],
+     "reason": "end_step_reached"
+    },
+    "at": "2026-12-22T12:58:32.779Z"
+   }
+  ]
+ },
+ {
+  "seed_id": "sd_retry",
+  "seed_hash": "8d16ce5435fc1e44",
+  "config_hash": "7d33e17f819d4b6f",
+  "cost_usd": 0.02678,
+  "call": {
+   "id": "356fd04ec35a",
+   "model": "gpt-6.1-terra",
+   "started_at": "2026-12-22T12:58:00.983Z",
+   "ended_at": "2026-12-22T12:58:45.226Z",
+   "duration_s": 44.242,
+   "outcome": "completed",
+   "end_step": "confirm",
+   "collected": {
+    "full_name": "James Okafor",
+    "date_of_birth": "1975-09-30",
+    "current_appointment": "2026-12-28 14:30",
+    "cancel_reason": "My work schedule changed."
+   },
+   "meta": {
+    "mode": "text",
+    "harness": "text",
+    "caller_model": "gpt-6.1-terra",
+    "record_id": null,
+    "seed": "sd_retry",
+    "config_hash": "7d33e17f819d4b6f",
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "cancel_reason",
+     "confirm"
+    ],
+    "side_effects": [
+     {
+      "step": "cancel_reason",
+      "tool": "cancel_appointment",
+      "kind": "appointment_cancelled",
+      "appointment_id": "appt-5002",
+      "patient_id": "pat-1002",
+      "provider_id": "prov-grant",
+      "date": "2026-12-28",
+      "time": "14:30",
+      "reason": "My work schedule changed."
+     }
+    ],
+    "flow_state": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30",
+     "current_appointment": "2026-12-28 14:30",
+     "cancel_reason": "My work schedule changed."
+    },
+    "end_reason": "end_step_reached"
+   }
+  },
+  "turns": [
+   {
+    "seq": 1,
+    "role": "agent",
+    "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first; how can I help you today?",
+    "step": "greeting",
+    "at": "2026-12-22T12:58:02.953Z"
+   },
+   {
+    "seq": 2,
+    "role": "caller",
+    "text": "Hi, I’d like to cancel my upcoming appointment, please.",
+    "step": "greeting",
+    "at": "2026-12-22T12:58:05.516Z"
+   },
+   {
+    "seq": 3,
+    "role": "agent",
+    "text": "Of course. What is your full name?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:07.925Z"
+   },
+   {
+    "seq": 4,
+    "role": "caller",
+    "text": "James Okafor.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:10.345Z"
+   },
+   {
+    "seq": 5,
+    "role": "agent",
+    "text": "Thank you, James. What is your date of birth?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:11.794Z"
+   },
+   {
+    "seq": 6,
+    "role": "caller",
+    "text": "September thirteenth, nineteen seventy-five.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:14.475Z"
+   },
+   {
+    "seq": 7,
+    "role": "agent",
+    "text": "I’m sorry, I couldn’t find a match. Could you repeat your full name, spelling it out if needed?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:17.707Z"
+   },
+   {
+    "seq": 8,
+    "role": "caller",
+    "text": "Sorry, I gave you the wrong date of birth. I’m James Okafor, and my birthday is September thirtieth, nineteen seventy-five.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:20.512Z"
+   },
+   {
+    "seq": 9,
+    "role": "agent",
+    "text": "Hello, James. Would you like to book, reschedule, or cancel an appointment?",
+    "step": "ask_intent",
+    "at": "2026-12-22T12:58:25.358Z"
+   },
+   {
+    "seq": 10,
+    "role": "caller",
+    "text": "I’d like to cancel my appointment, please.",
+    "step": "ask_intent",
+    "at": "2026-12-22T12:58:28.053Z"
+   },
+   {
+    "seq": 11,
+    "role": "agent",
+    "text": "Your next appointment is Monday, December twenty eighth at two thirty in the afternoon. Is that the one you’d like to cancel?",
+    "step": "find_existing_for_cancel",
+    "at": "2026-12-22T12:58:32.420Z"
+   },
+   {
+    "seq": 12,
+    "role": "caller",
+    "text": "Yes, that’s the one.",
+    "step": "find_existing_for_cancel",
+    "at": "2026-12-22T12:58:34.917Z"
+   },
+   {
+    "seq": 13,
+    "role": "agent",
+    "text": "May I ask why you’re cancelling? It’s fine if you’d rather not say.",
+    "step": "cancel_reason",
+    "at": "2026-12-22T12:58:38.464Z"
+   },
+   {
+    "seq": 14,
+    "role": "caller",
+    "text": "My work schedule changed.",
+    "step": "cancel_reason",
+    "at": "2026-12-22T12:58:40.726Z"
+   },
+   {
+    "seq": 15,
+    "role": "agent",
+    "text": "Your appointment on Monday, December twenty eighth at two thirty in the afternoon has been cancelled, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, and goodbye.",
+    "step": "confirm",
+    "at": "2026-12-22T12:58:45.173Z"
+   }
+  ],
+  "events": [
+   {
+    "seq": 1,
+    "type": "call_started",
+    "step": null,
+    "data": {
+     "agent_id": "clinic_scheduler",
+     "version": null,
+     "source": "simulated",
+     "model": "gpt-6.1-terra",
+     "inputs": {}
+    },
+    "at": "2026-12-22T12:58:00.984Z"
+   },
+   {
+    "seq": 2,
+    "type": "step_entered",
+    "step": "greeting",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:58:00.984Z"
+   },
+   {
+    "seq": 3,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 1,
+     "role": "agent",
+     "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first; how can I help you today?"
+    },
+    "at": "2026-12-22T12:58:02.953Z"
+   },
+   {
+    "seq": 4,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 2,
+     "role": "caller",
+     "text": "Hi, I’d like to cancel my upcoming appointment, please."
+    },
+    "at": "2026-12-22T12:58:05.517Z"
+   },
+   {
+    "seq": 5,
+    "type": "transition",
+    "step": "greeting",
+    "data": {
+     "from": "greeting",
+     "to": "verify_identity",
+     "function": "start_verification",
+     "transition_id": "tr_2cb8bfaf",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:58:06.597Z"
+   },
+   {
+    "seq": 6,
+    "type": "step_entered",
+    "step": "verify_identity",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:58:06.597Z"
+   },
+   {
+    "seq": 7,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 3,
+     "role": "agent",
+     "text": "Of course. What is your full name?"
+    },
+    "at": "2026-12-22T12:58:07.926Z"
+   },
+   {
+    "seq": 8,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 4,
+     "role": "caller",
+     "text": "James Okafor."
+    },
+    "at": "2026-12-22T12:58:10.346Z"
+   },
+   {
+    "seq": 9,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 5,
+     "role": "agent",
+     "text": "Thank you, James. What is your date of birth?"
+    },
+    "at": "2026-12-22T12:58:11.794Z"
+   },
+   {
+    "seq": 10,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 6,
+     "role": "caller",
+     "text": "September thirteenth, nineteen seventy-five."
+    },
+    "at": "2026-12-22T12:58:14.476Z"
+   },
+   {
+    "seq": 11,
+    "type": "tool_call",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "args": {
+      "full_name": "James Okafor",
+      "date_of_birth": "1975-09-13"
+     }
+    },
+    "at": "2026-12-22T12:58:15.963Z"
+   },
+   {
+    "seq": 12,
+    "type": "tool_result",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "result": {
+      "found": false,
+      "message": "No patient matches that name and date of birth."
+     }
+    },
+    "at": "2026-12-22T12:58:15.963Z"
+   },
+   {
+    "seq": 13,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 7,
+     "role": "agent",
+     "text": "I’m sorry, I couldn’t find a match. Could you repeat your full name, spelling it out if needed?"
+    },
+    "at": "2026-12-22T12:58:17.708Z"
+   },
+   {
+    "seq": 14,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 8,
+     "role": "caller",
+     "text": "Sorry, I gave you the wrong date of birth. I’m James Okafor, and my birthday is September thirtieth, nineteen seventy-five."
+    },
+    "at": "2026-12-22T12:58:20.512Z"
+   },
+   {
+    "seq": 15,
+    "type": "tool_call",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "args": {
+      "full_name": "James Okafor",
+      "date_of_birth": "1975-09-30"
+     }
+    },
+    "at": "2026-12-22T12:58:22.277Z"
+   },
+   {
+    "seq": 16,
+    "type": "tool_result",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "result": {
+      "found": true,
+      "patient": {
+       "patient_id": "pat-1002",
+       "full_name": "James Okafor",
+       "first_name": "James",
+       "date_of_birth": "1975-09-30",
+       "phone": "312-555-0122",
+       "insurance": "Bluecrest Health"
+      }
+     }
+    },
+    "at": "2026-12-22T12:58:22.278Z"
+   },
+   {
+    "seq": 17,
+    "type": "transition",
+    "step": "verify_identity",
+    "data": {
+     "from": "verify_identity",
+     "to": "ask_intent",
+     "function": "identity_verified",
+     "transition_id": "tr_de20ae50",
+     "fields": {
+      "full_name": "James Okafor",
+      "date_of_birth": "1975-09-30"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:58:23.874Z"
+   },
+   {
+    "seq": 18,
+    "type": "step_entered",
+    "step": "ask_intent",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:58:23.875Z"
+   },
+   {
+    "seq": 19,
+    "type": "turn",
+    "step": "ask_intent",
+    "data": {
+     "turn_seq": 9,
+     "role": "agent",
+     "text": "Hello, James. Would you like to book, reschedule, or cancel an appointment?"
+    },
+    "at": "2026-12-22T12:58:25.358Z"
+   },
+   {
+    "seq": 20,
+    "type": "turn",
+    "step": "ask_intent",
+    "data": {
+     "turn_seq": 10,
+     "role": "caller",
+     "text": "I’d like to cancel my appointment, please."
+    },
+    "at": "2026-12-22T12:58:28.053Z"
+   },
+   {
+    "seq": 21,
+    "type": "transition",
+    "step": "ask_intent",
+    "data": {
+     "from": "ask_intent",
+     "to": "find_existing_for_cancel",
+     "function": "cancel_appointment",
+     "transition_id": "tr_8a751a17",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:58:29.348Z"
+   },
+   {
+    "seq": 22,
+    "type": "step_entered",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:58:29.350Z"
+   },
+   {
+    "seq": 23,
+    "type": "tool_call",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "tool": "find_appointment",
+     "args": {
+      "full_name": "James Okafor",
+      "date_of_birth": "1975-09-30"
+     }
+    },
+    "at": "2026-12-22T12:58:30.837Z"
+   },
+   {
+    "seq": 24,
+    "type": "tool_result",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "tool": "find_appointment",
+     "result": {
+      "found": true,
+      "patient_id": "pat-1002",
+      "appointment": {
+       "appointment_id": "appt-5002",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "14:30",
+       "spoken": "Monday, December 28 at 2:30 PM",
+       "provider": "Dr. Michael Grant",
+       "reason": "knee pain",
+       "status": "scheduled"
+      }
+     }
+    },
+    "at": "2026-12-22T12:58:30.839Z"
+   },
+   {
+    "seq": 25,
+    "type": "turn",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "turn_seq": 11,
+     "role": "agent",
+     "text": "Your next appointment is Monday, December twenty eighth at two thirty in the afternoon. Is that the one you’d like to cancel?"
+    },
+    "at": "2026-12-22T12:58:32.421Z"
+   },
+   {
+    "seq": 26,
+    "type": "turn",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "turn_seq": 12,
+     "role": "caller",
+     "text": "Yes, that’s the one."
+    },
+    "at": "2026-12-22T12:58:34.917Z"
+   },
+   {
+    "seq": 27,
+    "type": "transition",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "from": "find_existing_for_cancel",
+     "to": "cancel_reason",
+     "function": "appointment_found_to_cancel",
+     "transition_id": "tr_350501c9",
+     "fields": {
+      "current_appointment": "2026-12-28 14:30"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:58:36.215Z"
+   },
+   {
+    "seq": 28,
+    "type": "step_entered",
+    "step": "cancel_reason",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:58:36.215Z"
+   },
+   {
+    "seq": 29,
+    "type": "turn",
+    "step": "cancel_reason",
+    "data": {
+     "turn_seq": 13,
+     "role": "agent",
+     "text": "May I ask why you’re cancelling? It’s fine if you’d rather not say."
+    },
+    "at": "2026-12-22T12:58:38.464Z"
+   },
+   {
+    "seq": 30,
+    "type": "turn",
+    "step": "cancel_reason",
+    "data": {
+     "turn_seq": 14,
+     "role": "caller",
+     "text": "My work schedule changed."
+    },
+    "at": "2026-12-22T12:58:40.726Z"
+   },
+   {
+    "seq": 31,
+    "type": "tool_call",
+    "step": "cancel_reason",
+    "data": {
+     "tool": "cancel_appointment",
+     "args": {
+      "appointment_id": "appt-5002",
+      "reason": "My work schedule changed."
+     }
+    },
+    "at": "2026-12-22T12:58:42.088Z"
+   },
+   {
+    "seq": 32,
+    "type": "tool_result",
+    "step": "cancel_reason",
+    "data": {
+     "tool": "cancel_appointment",
+     "result": {
+      "cancelled": true,
+      "appointment": {
+       "appointment_id": "appt-5002",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "14:30",
+       "spoken": "Monday, December 28 at 2:30 PM",
+       "provider": "Dr. Michael Grant",
+       "reason": "knee pain",
+       "status": "cancelled"
+      }
+     }
+    },
+    "at": "2026-12-22T12:58:42.088Z"
+   },
+   {
+    "seq": 33,
+    "type": "side_effect",
+    "step": "cancel_reason",
+    "data": {
+     "tool": "cancel_appointment",
+     "kind": "appointment_cancelled",
+     "appointment_id": "appt-5002",
+     "patient_id": "pat-1002",
+     "provider_id": "prov-grant",
+     "date": "2026-12-28",
+     "time": "14:30",
+     "reason": "My work schedule changed."
+    },
+    "at": "2026-12-22T12:58:42.088Z"
+   },
+   {
+    "seq": 34,
+    "type": "transition",
+    "step": "cancel_reason",
+    "data": {
+     "from": "cancel_reason",
+     "to": "confirm",
+     "function": "cancel_reason_recorded",
+     "transition_id": "tr_08493f3a",
+     "fields": {
+      "cancel_reason": "My work schedule changed."
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:58:43.502Z"
+   },
+   {
+    "seq": 35,
+    "type": "step_entered",
+    "step": "confirm",
+    "data": {
+     "end": true
+    },
+    "at": "2026-12-22T12:58:43.502Z"
+   },
+   {
+    "seq": 36,
+    "type": "turn",
+    "step": "confirm",
+    "data": {
+     "turn_seq": 15,
+     "role": "agent",
+     "text": "Your appointment on Monday, December twenty eighth at two thirty in the afternoon has been cancelled, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, and goodbye."
+    },
+    "at": "2026-12-22T12:58:45.173Z"
+   },
+   {
+    "seq": 37,
+    "type": "call_ended",
+    "step": "confirm",
+    "data": {
+     "outcome": "completed",
+     "end_step": "confirm",
+     "duration_s": 44.242,
+     "collected": {
+      "full_name": "James Okafor",
+      "date_of_birth": "1975-09-30",
+      "current_appointment": "2026-12-28 14:30",
+      "cancel_reason": "My work schedule changed."
+     },
+     "path": [
+      "greeting",
+      "verify_identity",
+      "ask_intent",
+      "find_existing_for_cancel",
+      "cancel_reason",
+      "confirm"
+     ],
+     "reason": "end_step_reached"
+    },
+    "at": "2026-12-22T12:58:45.226Z"
+   }
+  ]
+ },
+ {
+  "seed_id": "sd_retry",
+  "seed_hash": "8d16ce5435fc1e44",
+  "config_hash": "7d33e17f819d4b6f",
+  "cost_usd": 0.028471,
+  "call": {
+   "id": "8dc3ea0fcbcf",
+   "model": "gpt-6.1-terra",
+   "started_at": "2026-12-22T12:58:00.456Z",
+   "ended_at": "2026-12-22T12:58:46.738Z",
+   "duration_s": 46.282,
+   "outcome": "completed",
+   "end_step": "confirm",
+   "collected": {
+    "full_name": "James Okafor",
+    "date_of_birth": "1975-09-30",
+    "current_appointment": "2026-12-28 14:30",
+    "cancel_reason": "Work schedule changed."
+   },
+   "meta": {
+    "mode": "text",
+    "harness": "text",
+    "caller_model": "gpt-6.1-terra",
+    "record_id": null,
+    "seed": "sd_retry",
+    "config_hash": "7d33e17f819d4b6f",
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "cancel_reason",
+     "confirm"
+    ],
+    "side_effects": [
+     {
+      "step": "cancel_reason",
+      "tool": "cancel_appointment",
+      "kind": "appointment_cancelled",
+      "appointment_id": "appt-5002",
+      "patient_id": "pat-1002",
+      "provider_id": "prov-grant",
+      "date": "2026-12-28",
+      "time": "14:30",
+      "reason": "Work schedule changed."
+     }
+    ],
+    "flow_state": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30",
+     "current_appointment": "2026-12-28 14:30",
+     "cancel_reason": "Work schedule changed."
+    },
+    "end_reason": "end_step_reached"
+   }
+  },
+  "turns": [
+   {
+    "seq": 1,
+    "role": "agent",
+    "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first; how can I help you today?",
+    "step": "greeting",
+    "at": "2026-12-22T12:58:01.785Z"
+   },
+   {
+    "seq": 2,
+    "role": "caller",
+    "text": "Hi, I’d like to cancel my upcoming appointment, please.",
+    "step": "greeting",
+    "at": "2026-12-22T12:58:04.523Z"
+   },
+   {
+    "seq": 3,
+    "role": "agent",
+    "text": "I can help with that. What is your full name?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:07.683Z"
+   },
+   {
+    "seq": 4,
+    "role": "caller",
+    "text": "James Okafor.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:10.355Z"
+   },
+   {
+    "seq": 5,
+    "role": "agent",
+    "text": "Thank you, James. What is your date of birth?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:11.788Z"
+   },
+   {
+    "seq": 6,
+    "role": "caller",
+    "text": "September thirteenth, nineteen seventy-five.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:14.213Z"
+   },
+   {
+    "seq": 7,
+    "role": "agent",
+    "text": "I couldn’t find a match. Could you please repeat your full name, spelling it if needed?",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:17.534Z"
+   },
+   {
+    "seq": 8,
+    "role": "caller",
+    "text": "Sorry, I gave you the wrong date of birth. I’m James Okafor, and my birthday is September thirtieth, nineteen seventy-five.",
+    "step": "verify_identity",
+    "at": "2026-12-22T12:58:20.140Z"
+   },
+   {
+    "seq": 9,
+    "role": "agent",
+    "text": "Hello, James. Would you like to book a new appointment, reschedule one, or cancel one?",
+    "step": "ask_intent",
+    "at": "2026-12-22T12:58:26.766Z"
+   },
+   {
+    "seq": 10,
+    "role": "caller",
+    "text": "I’d like to cancel my appointment, please.",
+    "step": "ask_intent",
+    "at": "2026-12-22T12:58:29.166Z"
+   },
+   {
+    "seq": 11,
+    "role": "agent",
+    "text": "Your next appointment is Monday, December twenty eighth at two thirty in the afternoon. Is that the one you’d like to cancel?",
+    "step": "find_existing_for_cancel",
+    "at": "2026-12-22T12:58:33.674Z"
+   },
+   {
+    "seq": 12,
+    "role": "caller",
+    "text": "Yes, that’s the one.",
+    "step": "find_existing_for_cancel",
+    "at": "2026-12-22T12:58:36.206Z"
+   },
+   {
+    "seq": 13,
+    "role": "agent",
+    "text": "May I ask why you’re cancelling? You don’t have to give a reason.",
+    "step": "cancel_reason",
+    "at": "2026-12-22T12:58:39.009Z"
+   },
+   {
+    "seq": 14,
+    "role": "caller",
+    "text": "My work schedule changed.",
+    "step": "cancel_reason",
+    "at": "2026-12-22T12:58:41.424Z"
+   },
+   {
+    "seq": 15,
+    "role": "agent",
+    "text": "Your appointment on Monday, December twenty eighth at two thirty has been cancelled, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, and goodbye.",
+    "step": "confirm",
+    "at": "2026-12-22T12:58:46.689Z"
+   }
+  ],
+  "events": [
+   {
+    "seq": 1,
+    "type": "call_started",
+    "step": null,
+    "data": {
+     "agent_id": "clinic_scheduler",
+     "version": null,
+     "source": "simulated",
+     "model": "gpt-6.1-terra",
+     "inputs": {}
+    },
+    "at": "2026-12-22T12:58:00.457Z"
+   },
+   {
+    "seq": 2,
+    "type": "step_entered",
+    "step": "greeting",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:58:00.457Z"
+   },
+   {
+    "seq": 3,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 1,
+     "role": "agent",
+     "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first; how can I help you today?"
+    },
+    "at": "2026-12-22T12:58:01.786Z"
+   },
+   {
+    "seq": 4,
+    "type": "turn",
+    "step": "greeting",
+    "data": {
+     "turn_seq": 2,
+     "role": "caller",
+     "text": "Hi, I’d like to cancel my upcoming appointment, please."
+    },
+    "at": "2026-12-22T12:58:04.526Z"
+   },
+   {
+    "seq": 5,
+    "type": "transition",
+    "step": "greeting",
+    "data": {
+     "from": "greeting",
+     "to": "verify_identity",
+     "function": "start_verification",
+     "transition_id": "tr_2cb8bfaf",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:58:06.042Z"
+   },
+   {
+    "seq": 6,
+    "type": "step_entered",
+    "step": "verify_identity",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:58:06.042Z"
+   },
+   {
+    "seq": 7,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 3,
+     "role": "agent",
+     "text": "I can help with that. What is your full name?"
+    },
+    "at": "2026-12-22T12:58:07.684Z"
+   },
+   {
+    "seq": 8,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 4,
+     "role": "caller",
+     "text": "James Okafor."
+    },
+    "at": "2026-12-22T12:58:10.355Z"
+   },
+   {
+    "seq": 9,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 5,
+     "role": "agent",
+     "text": "Thank you, James. What is your date of birth?"
+    },
+    "at": "2026-12-22T12:58:11.789Z"
+   },
+   {
+    "seq": 10,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 6,
+     "role": "caller",
+     "text": "September thirteenth, nineteen seventy-five."
+    },
+    "at": "2026-12-22T12:58:14.214Z"
+   },
+   {
+    "seq": 11,
+    "type": "tool_call",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "args": {
+      "full_name": "James Okafor",
+      "date_of_birth": "1975-09-13"
+     }
+    },
+    "at": "2026-12-22T12:58:15.854Z"
+   },
+   {
+    "seq": 12,
+    "type": "tool_result",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "result": {
+      "found": false,
+      "message": "No patient matches that name and date of birth."
+     }
+    },
+    "at": "2026-12-22T12:58:15.855Z"
+   },
+   {
+    "seq": 13,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 7,
+     "role": "agent",
+     "text": "I couldn’t find a match. Could you please repeat your full name, spelling it if needed?"
+    },
+    "at": "2026-12-22T12:58:17.534Z"
+   },
+   {
+    "seq": 14,
+    "type": "turn",
+    "step": "verify_identity",
+    "data": {
+     "turn_seq": 8,
+     "role": "caller",
+     "text": "Sorry, I gave you the wrong date of birth. I’m James Okafor, and my birthday is September thirtieth, nineteen seventy-five."
+    },
+    "at": "2026-12-22T12:58:20.140Z"
+   },
+   {
+    "seq": 15,
+    "type": "tool_call",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "args": {
+      "full_name": "James Okafor",
+      "date_of_birth": "1975-09-30"
+     }
+    },
+    "at": "2026-12-22T12:58:21.733Z"
+   },
+   {
+    "seq": 16,
+    "type": "tool_result",
+    "step": "verify_identity",
+    "data": {
+     "tool": "lookup_patient",
+     "result": {
+      "found": true,
+      "patient": {
+       "patient_id": "pat-1002",
+       "full_name": "James Okafor",
+       "first_name": "James",
+       "date_of_birth": "1975-09-30",
+       "phone": "312-555-0122",
+       "insurance": "Bluecrest Health"
+      }
+     }
+    },
+    "at": "2026-12-22T12:58:21.734Z"
+   },
+   {
+    "seq": 17,
+    "type": "transition",
+    "step": "verify_identity",
+    "data": {
+     "from": "verify_identity",
+     "to": "ask_intent",
+     "function": "identity_verified",
+     "transition_id": "tr_de20ae50",
+     "fields": {
+      "full_name": "James Okafor",
+      "date_of_birth": "1975-09-30"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:58:23.364Z"
+   },
+   {
+    "seq": 18,
+    "type": "step_entered",
+    "step": "ask_intent",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:58:23.365Z"
+   },
+   {
+    "seq": 19,
+    "type": "transition_refused",
+    "step": "ask_intent",
+    "data": {
+     "function": "cancel_appointment",
+     "transition_id": "tr_8a751a17",
+     "code": "needs_answer",
+     "missing": []
+    },
+    "at": "2026-12-22T12:58:25.210Z"
+   },
+   {
+    "seq": 20,
+    "type": "turn",
+    "step": "ask_intent",
+    "data": {
+     "turn_seq": 9,
+     "role": "agent",
+     "text": "Hello, James. Would you like to book a new appointment, reschedule one, or cancel one?"
+    },
+    "at": "2026-12-22T12:58:26.766Z"
+   },
+   {
+    "seq": 21,
+    "type": "turn",
+    "step": "ask_intent",
+    "data": {
+     "turn_seq": 10,
+     "role": "caller",
+     "text": "I’d like to cancel my appointment, please."
+    },
+    "at": "2026-12-22T12:58:29.167Z"
+   },
+   {
+    "seq": 22,
+    "type": "transition",
+    "step": "ask_intent",
+    "data": {
+     "from": "ask_intent",
+     "to": "find_existing_for_cancel",
+     "function": "cancel_appointment",
+     "transition_id": "tr_8a751a17",
+     "fields": {},
+     "global": false
+    },
+    "at": "2026-12-22T12:58:30.551Z"
+   },
+   {
+    "seq": 23,
+    "type": "step_entered",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:58:30.551Z"
+   },
+   {
+    "seq": 24,
+    "type": "tool_call",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "tool": "find_appointment",
+     "args": {
+      "full_name": "James Okafor",
+      "date_of_birth": "1975-09-30"
+     }
+    },
+    "at": "2026-12-22T12:58:32.060Z"
+   },
+   {
+    "seq": 25,
+    "type": "tool_result",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "tool": "find_appointment",
+     "result": {
+      "found": true,
+      "patient_id": "pat-1002",
+      "appointment": {
+       "appointment_id": "appt-5002",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "14:30",
+       "spoken": "Monday, December 28 at 2:30 PM",
+       "provider": "Dr. Michael Grant",
+       "reason": "knee pain",
+       "status": "scheduled"
+      }
+     }
+    },
+    "at": "2026-12-22T12:58:32.061Z"
+   },
+   {
+    "seq": 26,
+    "type": "turn",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "turn_seq": 11,
+     "role": "agent",
+     "text": "Your next appointment is Monday, December twenty eighth at two thirty in the afternoon. Is that the one you’d like to cancel?"
+    },
+    "at": "2026-12-22T12:58:33.675Z"
+   },
+   {
+    "seq": 27,
+    "type": "turn",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "turn_seq": 12,
+     "role": "caller",
+     "text": "Yes, that’s the one."
+    },
+    "at": "2026-12-22T12:58:36.206Z"
+   },
+   {
+    "seq": 28,
+    "type": "transition",
+    "step": "find_existing_for_cancel",
+    "data": {
+     "from": "find_existing_for_cancel",
+     "to": "cancel_reason",
+     "function": "appointment_found_to_cancel",
+     "transition_id": "tr_350501c9",
+     "fields": {
+      "current_appointment": "2026-12-28 14:30"
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:58:37.615Z"
+   },
+   {
+    "seq": 29,
+    "type": "step_entered",
+    "step": "cancel_reason",
+    "data": {
+     "end": false
+    },
+    "at": "2026-12-22T12:58:37.616Z"
+   },
+   {
+    "seq": 30,
+    "type": "turn",
+    "step": "cancel_reason",
+    "data": {
+     "turn_seq": 13,
+     "role": "agent",
+     "text": "May I ask why you’re cancelling? You don’t have to give a reason."
+    },
+    "at": "2026-12-22T12:58:39.009Z"
+   },
+   {
+    "seq": 31,
+    "type": "turn",
+    "step": "cancel_reason",
+    "data": {
+     "turn_seq": 14,
+     "role": "caller",
+     "text": "My work schedule changed."
+    },
+    "at": "2026-12-22T12:58:41.425Z"
+   },
+   {
+    "seq": 32,
+    "type": "tool_call",
+    "step": "cancel_reason",
+    "data": {
+     "tool": "cancel_appointment",
+     "args": {
+      "appointment_id": "appt-5002",
+      "reason": "Work schedule changed."
+     }
+    },
+    "at": "2026-12-22T12:58:43.417Z"
+   },
+   {
+    "seq": 33,
+    "type": "tool_result",
+    "step": "cancel_reason",
+    "data": {
+     "tool": "cancel_appointment",
+     "result": {
+      "cancelled": true,
+      "appointment": {
+       "appointment_id": "appt-5002",
+       "date": "2026-12-28",
+       "day": "Monday",
+       "time": "14:30",
+       "spoken": "Monday, December 28 at 2:30 PM",
+       "provider": "Dr. Michael Grant",
+       "reason": "knee pain",
+       "status": "cancelled"
+      }
+     }
+    },
+    "at": "2026-12-22T12:58:43.418Z"
+   },
+   {
+    "seq": 34,
+    "type": "side_effect",
+    "step": "cancel_reason",
+    "data": {
+     "tool": "cancel_appointment",
+     "kind": "appointment_cancelled",
+     "appointment_id": "appt-5002",
+     "patient_id": "pat-1002",
+     "provider_id": "prov-grant",
+     "date": "2026-12-28",
+     "time": "14:30",
+     "reason": "Work schedule changed."
+    },
+    "at": "2026-12-22T12:58:43.418Z"
+   },
+   {
+    "seq": 35,
+    "type": "transition",
+    "step": "cancel_reason",
+    "data": {
+     "from": "cancel_reason",
+     "to": "confirm",
+     "function": "cancel_reason_recorded",
+     "transition_id": "tr_08493f3a",
+     "fields": {
+      "cancel_reason": "Work schedule changed."
+     },
+     "global": false
+    },
+    "at": "2026-12-22T12:58:45.017Z"
+   },
+   {
+    "seq": 36,
+    "type": "step_entered",
+    "step": "confirm",
+    "data": {
+     "end": true
+    },
+    "at": "2026-12-22T12:58:45.018Z"
+   },
+   {
+    "seq": 37,
+    "type": "turn",
+    "step": "confirm",
+    "data": {
+     "turn_seq": 15,
+     "role": "agent",
+     "text": "Your appointment on Monday, December twenty eighth at two thirty has been cancelled, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, and goodbye."
+    },
+    "at": "2026-12-22T12:58:46.690Z"
+   },
+   {
+    "seq": 38,
+    "type": "call_ended",
+    "step": "confirm",
+    "data": {
+     "outcome": "completed",
+     "end_step": "confirm",
+     "duration_s": 46.282,
+     "collected": {
+      "full_name": "James Okafor",
+      "date_of_birth": "1975-09-30",
+      "current_appointment": "2026-12-28 14:30",
+      "cancel_reason": "Work schedule changed."
+     },
+     "path": [
+      "greeting",
+      "verify_identity",
+      "ask_intent",
+      "find_existing_for_cancel",
+      "cancel_reason",
+      "confirm"
+     ],
+     "reason": "end_step_reached"
+    },
+    "at": "2026-12-22T12:58:46.739Z"
+   }
+  ]
+ }
+]

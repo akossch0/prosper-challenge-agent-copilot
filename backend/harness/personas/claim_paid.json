@@ -1,0 +1,33 @@
+{
+  "id": "claim_paid",
+  "agent": "claim_status_caller",
+  "name": "Paid claim, rep gives amount and date",
+  "record_id": "claim-nf2026-118804",
+  "description": "Payer rep finds a paid claim and gives the amount, date and a reference number.",
+  "brief": "You are Marcus, a claims representative at {{record.fields.payer_name}}. A clinic is calling you about a claim. Give your first name when asked. Let them read you the claim details; when they have given the claim number, say you have claim {{record.facts.claim_number}} open. Only answer what they ask. The claim status is paid. If asked for payment details: the paid amount is {{record.facts.paid_amount}} dollars and it was paid on {{record.facts.paid_date}} (say the date as month, day and year). If asked for a call reference number, give {{record.facts.reference_number}} and spell it out; confirm it if they read it back correctly. Do not ask them for anything else. When they thank you and say goodbye, say goodbye and hang up.",
+  "max_turns": 16,
+  "expect": {
+    "path_includes": [
+      "introduce",
+      "identify_claim",
+      "get_status",
+      "paid_details",
+      "get_reference",
+      "wrap_up"
+    ],
+    "path_excludes": [
+      "denied_details",
+      "pending_details",
+      "callback_promised"
+    ],
+    "fields": {
+      "rep_name": "Marcus",
+      "status": "paid",
+      "paid_amount": "{{record.facts.paid_amount}}",
+      "paid_date": "{{record.facts.paid_date}}",
+      "reference_number": "{{record.facts.reference_number}}"
+    },
+    "outcome": "completed",
+    "end_step": "wrap_up"
+  }
+}

@@ -1,0 +1,587 @@
+{
+ "call": {
+  "id": "claim_status_caller-015",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Northfield Health Plan",
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "member_id": "NFH482913307",
+   "claim_number": "NF2026-118804",
+   "date_of_service": "2026-10-25",
+   "billed_amount": "185.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-05T10:35:23Z",
+  "ended_at": "2026-12-05T10:42:03Z",
+  "duration_s": 400.0,
+  "outcome": "completed",
+  "end_step": "wrap_up",
+  "collected": {
+   "rep_name": "Oksana",
+   "claim_number_on_file": "NF2026-118804",
+   "status": "paid",
+   "paid_amount": "142.60",
+   "paid_date": "2026-11-23",
+   "reference_number": "NF1205-88316"
+  },
+  "persona": "Northfield Health Plan: Kevin, a quick front-line rep, finds the claim but cannot open a reprocessed adjustment and transfers to the escalation desk; Oksana, an escalation supervisor near the end of her shift, second-language fluent and slow and deliberate, on a loud call floor, asks for the practice tax ID with member verification as her fallback, and already has the claim open from Kevin's notes.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, good morning. This is the billing assistant calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-12-05T10:35:23.850Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Morning, this is Kevin. One two three four five six seven eight nine three, okay, Lakeside Family Clinic, Chicago, got you. Go ahead with the member.",
+   "step": "introduce",
+   "at": "2026-12-05T10:35:32.950Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you, Kevin. The patient's name is Dana Reyes.",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:35:40.050Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Dana Reyes, and date of birth?",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:35:43.750Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Her date of birth is April twelfth, nineteen eighty eight.",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:35:46.350Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Mm-hm.",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:35:50.350Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Her member ID is N F H, four eight two, nine one three, three zero seven.",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:35:51.750Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Yep, that's her. Pulled her up. Claim number?",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:35:58.650Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "The claim number is N F two zero two six, dash, one one eight, eight zero four.",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:36:01.850Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yep, one one eight eight zero four.",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:36:07.350Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "And the date of service is October twenty fifth, twenty twenty six. Could you confirm you've found the claim?",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:36:09.650Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Yeah, I got it, NF2026-118804, date of service ten twenty five, billed one eighty five.",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:36:16.850Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Great, thank you. What's the current status of that claim? Is it paid, denied, or still pending?",
+   "step": "get_status",
+   "at": "2026-12-05T10:36:22.750Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "So. Okay, this one's, um. It was finalized and then there's an adjustment on it, it got reprocessed, and the adjusted line I can't open on my end, it's locked to the escalation queue. I'm gonna transfer you over to escalation, they can see the reprocessed amount. I'm putting my notes on the claim so they'll have it up. Hang on for me.",
+   "step": "get_status",
+   "at": "2026-12-05T10:36:28.750Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Okay, thank you Kevin, I'll hold.",
+   "step": "get_status",
+   "at": "2026-12-05T10:36:44.050Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Escalation desk, my name is Oksana. Yes. I have the claim from Kevin, it is open on my screen. Dana Reyes. Who is calling, please? It is very loud here, sorry, speak up.",
+   "step": "restate_context",
+   "at": "2026-12-05T10:39:21.450Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Hi Oksana, thank you for picking up. This is the billing assistant calling from Lakeside Family Clinic. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. I'm calling about the status of one claim.",
+   "step": "restate_context",
+   "at": "2026-12-05T10:39:32.050Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Okay. For escalation desk I must verify the provider. Normally with the tax ID, the NPI is not enough for me. You have the tax ID of the practice? If no, then I verify by the member, full details.",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:39:41.950Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "I'm sorry, I don't have the practice's tax ID with me, so let's verify by the member. The patient's name is Dana Reyes.",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:39:50.950Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Okay. By the member then, I will put a note. But I tell you, I have the claim open already, Kevin sent it. Just tell me what you need.",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:39:59.250Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Of course. Her date of birth is April twelfth, nineteen eighty eight.",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:40:09.650Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Yes. Is correct.",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:40:14.350Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "Thank you. Her member ID is N F H, four eight two, nine one three, three zero seven.",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:40:16.750Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "Yes. Is matching. Please. What is the question?",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:40:23.650Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "Thank you. The claim number is N F two zero two six, dash, one one eight, eight zero four.",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:40:27.750Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "Yes. Same claim. It is the claim I have open.",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:40:34.950Z"
+  },
+  {
+   "seq": 27,
+   "role": "agent",
+   "text": "And the date of service is October twenty fifth, twenty twenty six.",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:40:39.150Z"
+  },
+  {
+   "seq": 28,
+   "role": "caller",
+   "text": "Yes. October twenty five.",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:40:44.350Z"
+  },
+  {
+   "seq": 29,
+   "role": "agent",
+   "text": "Thank you. Could you please confirm that you've found the claim?",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:40:47.050Z"
+  },
+  {
+   "seq": 30,
+   "role": "caller",
+   "text": "Yes. I found it. It is open since Kevin transferred. I am at the end of my shift, so please, what you want to know about it?",
+   "step": "identify_claim",
+   "at": "2026-12-05T10:40:51.450Z"
+  },
+  {
+   "seq": 31,
+   "role": "agent",
+   "text": "Thank you, Oksana, and sorry for the repetition. What is the current status of the claim? Paid, denied, or still pending?",
+   "step": "get_status",
+   "at": "2026-12-05T10:40:59.450Z"
+  },
+  {
+   "seq": 32,
+   "role": "caller",
+   "text": "It is paid. It was reprocessed after the adjustment, and now it is paid. Final.",
+   "step": "get_status",
+   "at": "2026-12-05T10:41:05.850Z"
+  },
+  {
+   "seq": 33,
+   "role": "agent",
+   "text": "Thank you. What was the paid amount, and what was the payment date?",
+   "step": "paid_details",
+   "at": "2026-12-05T10:41:11.450Z"
+  },
+  {
+   "seq": 34,
+   "role": "caller",
+   "text": "Paid amount is one hundred forty two dollars and sixty cents. Payment date, November twenty three, two thousand twenty six.",
+   "step": "paid_details",
+   "at": "2026-12-05T10:41:16.250Z"
+  },
+  {
+   "seq": 35,
+   "role": "agent",
+   "text": "Let me read that back. One hundred forty two dollars and sixty cents, paid on November twenty third, twenty twenty six. Is that right?",
+   "step": "paid_details",
+   "at": "2026-12-05T10:41:23.950Z"
+  },
+  {
+   "seq": 36,
+   "role": "caller",
+   "text": "Yes. Correct.",
+   "step": "paid_details",
+   "at": "2026-12-05T10:41:30.750Z"
+  },
+  {
+   "seq": 37,
+   "role": "agent",
+   "text": "Thank you. Could I get a reference number for this call, please?",
+   "step": "get_reference",
+   "at": "2026-12-05T10:41:32.950Z"
+  },
+  {
+   "seq": 38,
+   "role": "caller",
+   "text": "Reference. Okay. N F, one two zero five, dash, eight eight three one six.",
+   "step": "get_reference",
+   "at": "2026-12-05T10:41:38.350Z"
+  },
+  {
+   "seq": 39,
+   "role": "agent",
+   "text": "Let me read it back character by character. N, F, one, two, zero, five, dash, eight, eight, three, one, six. Is that correct?",
+   "step": "get_reference",
+   "at": "2026-12-05T10:41:44.650Z"
+  },
+  {
+   "seq": 40,
+   "role": "caller",
+   "text": "Yes. Correct. Is that all?",
+   "step": "get_reference",
+   "at": "2026-12-05T10:41:53.050Z"
+  },
+  {
+   "seq": 41,
+   "role": "agent",
+   "text": "Yes, that's everything. Thank you so much, Oksana, I have what I need. Have a good rest of your day, goodbye.",
+   "step": "wrap_up",
+   "at": "2026-12-05T10:41:55.850Z"
+  },
+  {
+   "seq": 42,
+   "role": "caller",
+   "text": "Bye bye.",
+   "step": "wrap_up",
+   "at": "2026-12-05T10:42:01.350Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-05T10:35:23.450Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Kevin"
+    },
+    "global": false
+   },
+   "at": "2026-12-05T10:35:39.100Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-05T10:35:39.150Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "NF2026-118804"
+    },
+    "global": false
+   },
+   "at": "2026-12-05T10:36:21.800Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-05T10:36:21.850Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "restate_context",
+    "function": "transferred_or_on_hold",
+    "transition_id": "tr_cdc6e5be",
+    "fields": {},
+    "global": true
+   },
+   "at": "2026-12-05T10:36:46.100Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "restate_context",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-05T10:36:46.150Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "restate_context",
+   "data": {
+    "from": "restate_context",
+    "to": "identify_claim",
+    "function": "new_rep_ready",
+    "transition_id": "tr_14f7061e",
+    "fields": {
+     "rep_name": "Oksana"
+    },
+    "global": false
+   },
+   "at": "2026-12-05T10:39:40.700Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-05T10:39:40.750Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "NF2026-118804"
+    },
+    "global": false
+   },
+   "at": "2026-12-05T10:40:58.500Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-05T10:40:58.550Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "paid_details",
+    "function": "status_paid",
+    "transition_id": "tr_b013aa03",
+    "fields": {
+     "status": "paid"
+    },
+    "global": false
+   },
+   "at": "2026-12-05T10:41:10.500Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "paid_details",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-05T10:41:10.550Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "paid_details",
+   "data": {
+    "from": "paid_details",
+    "to": "get_reference",
+    "function": "paid_recorded",
+    "transition_id": "tr_27fc9e00",
+    "fields": {
+     "paid_amount": "142.60",
+     "paid_date": "2026-11-23"
+    },
+    "global": false
+   },
+   "at": "2026-12-05T10:41:32.000Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "get_reference",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-05T10:41:32.050Z"
+  },
+  {
+   "seq": 16,
+   "type": "transition",
+   "step": "get_reference",
+   "data": {
+    "from": "get_reference",
+    "to": "wrap_up",
+    "function": "reference_recorded",
+    "transition_id": "tr_5da5107e",
+    "fields": {
+     "reference_number": "NF1205-88316"
+    },
+    "global": false
+   },
+   "at": "2026-12-05T10:41:55.000Z"
+  },
+  {
+   "seq": 17,
+   "type": "step_entered",
+   "step": "wrap_up",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-05T10:41:55.050Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-015",
+   "variant": {
+    "id": "happy_paid",
+    "description": "Rep gives name, finds claim on first pass, claim paid; amount and date read back, reference confirmed.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "paid_details",
+     "get_reference",
+     "wrap_up"
+    ],
+    "weight": 0.2
+   },
+   "defects": [
+    {
+     "type": "restate_rework_loop",
+     "description": "After a transfer the agent re-reads every identifier one at a time even though the new rep already has the claim open, or loops identify_claim repeatedly; inflated time-in-step and turn count.",
+     "process_signal": "process map",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "rep_temperament": "impatient end-of-shift",
+    "rep_experience": "supervisor or escalation desk",
+    "speech_style": "slow deliberate",
+    "english_accent": "second-language fluent",
+    "line_quality": "busy call floor background",
+    "verification_strictness": "strict, demands tax ID",
+    "system_latency": "instant lookup"
+   },
+   "record_hint": "claim-nf2026-120377",
+   "started_at": "2026-12-05T10:35:23Z"
+  },
+  "defects": [
+   {
+    "type": "restate_rework_loop",
+    "where": "identify_claim (second visit), turns 19-30",
+    "description": "After the transfer to the escalation desk, Oksana says twice that she already has the claim open from Kevin's notes and asks the agent to just say what it needs. The agent still re-reads every identifier one at a time (name, DOB, member ID, claim number, date of service) and then asks her to confirm she found the claim, waiting after each item as the identify_claim instruction says. Oksana's replies get shorter and more irritated. The result is a second identify_claim visit about as long as the first, with more turns, and a second get_status visit. The visit happens only because of the global transfer edge, but the slow, item-by-item re-read is the defect: the agent should have confirmed the claim number once and moved on."
+   }
+  ]
+ }
+}

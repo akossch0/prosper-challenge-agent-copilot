@@ -1,0 +1,169 @@
+{
+ "call": {
+  "id": "clinic_scheduler-026",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-09T11:07:17Z",
+  "ended_at": "2026-12-09T11:08:10.400Z",
+  "duration_s": 53.4,
+  "outcome": "completed",
+  "end_step": "emergency",
+  "collected": {},
+  "persona": "Mateo Ruiz, 29, husband of patient Priya Natarajan, calling on speakerphone from the car before dawn with her in the passenger seat; anxious, short clipped sentences, Mexican-American and slips into Spanish when scared, opens vaguely about 'her appointment' before saying she is bleeding heavily and has passed out.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "emergency"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-12-09T11:07:17.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, yeah. Hi. It's, uh, about my wife's appointment? Sorry, I'm in the car, you're on speaker.",
+   "step": "greeting",
+   "at": "2026-12-09T11:07:25.100Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem, I can hear you. What is the patient's full name?",
+   "step": "verify_identity",
+   "at": "2026-12-09T11:07:31.800Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Priya Natarajan. N, A, T, A, R, A, J, A, N.",
+   "step": "verify_identity",
+   "at": "2026-12-09T11:07:37.400Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. And what is Priya's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-09T11:07:45.200Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "January fifth, ninety-two. And she's, she's been bleeding since like four, a lot, it won't stop, and she just, she went out. She's not answering me. Priya. ¡Priya! Mi amor, despierta, mírame.",
+   "step": "verify_identity",
+   "at": "2026-12-09T11:07:50.300Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "If this is a medical emergency, please hang up and call 9 1 1 right now. Goodbye.",
+   "step": "emergency",
+   "at": "2026-12-09T11:08:01.600Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Okay. Okay, nine one one. Sí, sí.",
+   "step": "emergency",
+   "at": "2026-12-09T11:08:07.900Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-09T11:07:17Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-09T11:07:31Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-09T11:07:31.050Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "emergency",
+    "function": "medical_emergency",
+    "transition_id": "tr_a0a40aef",
+    "fields": {},
+    "global": true
+   },
+   "at": "2026-12-09T11:08:00.900Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "emergency",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-09T11:08:00.950Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-026",
+   "variant": {
+    "id": "emergency_at_greeting",
+    "description": "Caller opens with an emergency (spouse collapsed, heavy bleeding); routed to emergency from greeting or verify_identity.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "emergency"
+    ],
+    "weight": 0.01
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "anxious",
+    "age_group": "young adult",
+    "speech_style": "concise",
+    "english_proficiency": "code-switches Spanish",
+    "environment": "car on speakerphone",
+    "intent_clarity": "vague ('about my appointment')",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-12-09T11:07:17Z"
+  },
+  "defects": []
+ }
+}

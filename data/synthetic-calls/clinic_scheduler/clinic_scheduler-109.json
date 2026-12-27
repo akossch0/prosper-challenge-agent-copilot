@@ -1,0 +1,659 @@
+{
+ "call": {
+  "id": "clinic_scheduler-109",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-27T20:18:59Z",
+  "ended_at": "2026-11-27T20:21:38.090Z",
+  "duration_s": 159.1,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Robert Kim",
+   "date_of_birth": "1960-11-22",
+   "reason": "cough that won't go away",
+   "preferred_day": "Thursday",
+   "slot": "Thursday, December 3 at 9 AM with Dr. Sarah Chen"
+  },
+  "persona": "Robert Kim, 66, Korean-born owner of a dry cleaner on Lawrence Avenue, calling from the counter between customers with the steam press hissing and a delivery truck arriving; warm and laughs easily, limited English so he asks for things to be repeated, packs his name, the doctor, the date and a confusing $111 bill into one breath, and believes Dr. Chen's front desk already booked his cough follow-up.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_reschedule",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1004",
+     "slot_id": "slot-2026-12-03-0900-chen",
+     "provider_id": "prov-chen",
+     "date": "2026-12-03",
+     "time": "09:00",
+     "reason": "cough that won't go away"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first. How can I help you today?",
+   "step": "greeting",
+   "at": "2026-11-27T20:19:04.650Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Ah, yes, hello. Robert Kim. I want change my appointment, the one with doctor, uh, Dr. Chen, next week maybe? And also I get the letter, the bill, hundred eleven dollar, I don't understand this one.",
+   "step": "greeting",
+   "at": "2026-11-27T20:19:15.050Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thanks, I can help with that. Just to confirm, can you tell me your full name, first and last?",
+   "step": "verify_identity",
+   "at": "2026-11-27T20:19:19.500Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Sorry? It's loud here, the machine. Again please?",
+   "step": "verify_identity",
+   "at": "2026-11-27T20:19:23.300Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Of course. Your full name, please. First name and last name.",
+   "step": "verify_identity",
+   "at": "2026-11-27T20:19:26.700Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Ah, name. Robert. Kim. K, I, M.",
+   "step": "verify_identity",
+   "at": "2026-11-27T20:19:30.800Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, Robert. And what is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-27T20:19:34.000Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "November twenty-two. Nineteen sixty. Five days ago, my birthday, ha. Sixty-six now.",
+   "step": "verify_identity",
+   "at": "2026-11-27T20:19:40.300Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Happy belated birthday, Robert, I found your record. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-27T20:19:48.180Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Reschedule. Change. The appointment with Dr. Chen, I need move it, because the shop, I have the delivery. And the bill, the letter, also.",
+   "step": "ask_intent",
+   "at": "2026-11-27T20:19:56.380Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Okay. I can't answer billing questions myself, but the front desk can. Should I look at your appointment first, and you can ask the front desk about the bill after?",
+   "step": "ask_intent",
+   "at": "2026-11-27T20:20:02.780Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Yes, yes. Appointment first. The bill, my wife, she call them tomorrow, she have the letter. Okay.",
+   "step": "ask_intent",
+   "at": "2026-11-27T20:20:09.480Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I checked, and I don't see any upcoming appointment for you right now. What would you like to do instead?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-11-27T20:20:16.260Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "No appointment? Dr. Chen, last time, October, she say come back, check the cough again. I think the girl, she make it already.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-11-27T20:20:24.860Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "I'm sorry, there's nothing booked on my side. I can make a new appointment for you now, if you like.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-11-27T20:20:29.860Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Ah. Okay, okay. New one then. Make new.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-11-27T20:20:33.560Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Sure, Robert. So you'd like to book a new appointment, is that right?",
+   "step": "ask_intent",
+   "at": "2026-11-27T20:20:37.710Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Yes. New appointment. Book.",
+   "step": "ask_intent",
+   "at": "2026-11-27T20:20:40.310Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Got it. In a few words, what is the visit for?",
+   "step": "book_reason",
+   "at": "2026-11-27T20:20:43.910Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "The cough. Still cough, long time, it doesn't go away. Dr. Chen, she want see again. And Thursday is better for me, Thursday the shop is slow, morning.",
+   "step": "book_reason",
+   "at": "2026-11-27T20:20:53.310Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Thanks. You mentioned Thursday, so Thursday is the day that works best for you, right?",
+   "step": "find_slots",
+   "at": "2026-11-27T20:20:58.060Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Thursday, yes. Thursday.",
+   "step": "find_slots",
+   "at": "2026-11-27T20:21:00.460Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "I have Thursday, December 3 at 9 AM with Dr. Sarah Chen, or Thursday, December 3 at 11 AM with Emily Park, a nurse practitioner. Which one would you like?",
+   "step": "pick_slot",
+   "at": "2026-11-27T20:21:09.870Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "Sorry, sorry, the truck is here. Nine or eleven? Again please, slow.",
+   "step": "pick_slot",
+   "at": "2026-11-27T20:21:14.770Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "No problem. Nine in the morning with Dr. Chen. Or eleven in the morning with Emily Park.",
+   "step": "pick_slot",
+   "at": "2026-11-27T20:21:19.870Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "Nine. Nine o'clock, Dr. Chen. Before shop open, good.",
+   "step": "pick_slot",
+   "at": "2026-11-27T20:21:23.870Z"
+  },
+  {
+   "seq": 27,
+   "role": "agent",
+   "text": "You're all set, Robert, for Thursday, December 3 at 9 AM with Dr. Chen. You'll get a text confirmation, and thank you for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-11-27T20:21:33.590Z"
+  },
+  {
+   "seq": 28,
+   "role": "caller",
+   "text": "Thursday, nine. Okay. Thank you, thank you. Bye-bye.",
+   "step": "confirm",
+   "at": "2026-11-27T20:21:36.890Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T20:18:59.050Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-27T20:19:15.550Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T20:19:15.600Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    }
+   },
+   "at": "2026-11-27T20:19:41.400Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1004",
+      "full_name": "Robert Kim",
+      "first_name": "Robert",
+      "date_of_birth": "1960-11-22",
+      "phone": "312-555-0144",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-11-27T20:19:41.780Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T20:19:42.230Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T20:19:42.280Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_reschedule",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_e7d2a9f6",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-27T20:20:09.980Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T20:20:10.030Z"
+  },
+  {
+   "seq": 10,
+   "type": "tool_call",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    }
+   },
+   "at": "2026-11-27T20:20:10.730Z"
+  },
+  {
+   "seq": 11,
+   "type": "tool_result",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": false,
+     "patient_id": "pat-1004",
+     "message": "The patient has no upcoming appointment."
+    }
+   },
+   "at": "2026-11-27T20:20:11.060Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "from": "find_existing_for_reschedule",
+    "to": "ask_intent",
+    "function": "no_appointment_to_move",
+    "transition_id": "tr_c40efa86",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-27T20:20:34.060Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T20:20:34.110Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-27T20:20:40.760Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T20:20:40.810Z"
+  },
+  {
+   "seq": 16,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "cough that won't go away"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T20:20:53.810Z"
+  },
+  {
+   "seq": 17,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T20:20:53.860Z"
+  },
+  {
+   "seq": 18,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "cough that won't go away",
+     "preferred_day": "Thursday"
+    }
+   },
+   "at": "2026-11-27T20:21:01.360Z"
+  },
+  {
+   "seq": 19,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-03-0900-chen",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "09:00",
+       "spoken": "Thursday, December 3 at 9 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-03-1100-park",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "11:00",
+       "spoken": "Thursday, December 3 at 11 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-03-1330-chen",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "13:30",
+       "spoken": "Thursday, December 3 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-03-1430-grant",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "14:30",
+       "spoken": "Thursday, December 3 at 2:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-27T20:21:01.770Z"
+  },
+  {
+   "seq": 20,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Thursday"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T20:21:02.220Z"
+  },
+  {
+   "seq": 21,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T20:21:02.270Z"
+  },
+  {
+   "seq": 22,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1004",
+     "slot_id": "slot-2026-12-03-0900-chen",
+     "reason": "cough that won't go away"
+    }
+   },
+   "at": "2026-11-27T20:21:24.870Z"
+  },
+  {
+   "seq": 23,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-12-03",
+      "day": "Thursday",
+      "time": "09:00",
+      "spoken": "Thursday, December 3 at 9 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "cough that won't go away",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-11-27T20:21:25.330Z"
+  },
+  {
+   "seq": 24,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1004",
+    "slot_id": "slot-2026-12-03-0900-chen",
+    "provider_id": "prov-chen",
+    "date": "2026-12-03",
+    "time": "09:00",
+    "reason": "cough that won't go away"
+   },
+   "at": "2026-11-27T20:21:25.340Z"
+  },
+  {
+   "seq": 25,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Thursday, December 3 at 9 AM with Dr. Sarah Chen"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T20:21:25.740Z"
+  },
+  {
+   "seq": 26,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-27T20:21:25.790Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-109",
+   "variant": {
+    "id": "no_appt_reschedule_to_book",
+    "description": "Patient (often Robert Kim) asks to reschedule but has no upcoming appointment; loops back to ask_intent and books new instead.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.04
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "patient and friendly",
+    "age_group": "young adult",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "limited, needs repetition",
+    "environment": "busy workplace",
+    "intent_clarity": "mixed with billing question",
+    "caller_relationship": "the patient"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-11-27T20:18:59Z"
+  },
+  "defects": []
+ }
+}

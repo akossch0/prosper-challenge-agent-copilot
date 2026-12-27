@@ -1,0 +1,345 @@
+{
+ "call": {
+  "id": "clinic_scheduler-163",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-11T08:26:23Z",
+  "ended_at": "2026-12-11T08:28:11.600Z",
+  "duration_s": 108.6,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {},
+  "persona": "Gloria Mendez, 71, hard of hearing and irritated, minding her grandkids who are yelling in the background; code-switches to Spanish and rambles; calls for her 94-year-old mother Esperanza Ruiz about a follow-up after a physical and a bill she got in the mail. The mother is not in the clinic's records under any name she tries.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Thank you for calling Lakeside Family Clinic, this is the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you're calling about.",
+   "step": "greeting",
+   "at": "2026-12-11T08:26:23.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Yes, hello. Sorry, the kids are... Mateo, ya, ya basta, give it to your sister! Sorry. Okay. I'm calling for my mother, she had the, the checkup, the physical, and the doctor said she has to come back, and also there's a letter that came to the house, a bill, and nobody explains me anything about this bill.",
+   "step": "greeting",
+   "at": "2026-12-11T08:26:31.100Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I'm sorry for the trouble, I'll do my best to help. Could I have the patient's full name, please?",
+   "step": "verify_identity",
+   "at": "2026-12-11T08:26:41.700Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Eh? What? You have to talk louder, mija, I don't hear so good, and these kids are screaming.",
+   "step": "verify_identity",
+   "at": "2026-12-11T08:26:47.600Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Of course. What is the patient's full name?",
+   "step": "verify_identity",
+   "at": "2026-12-11T08:26:52.600Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "The name. Esperanza Ruiz. My mother, Esperanza Ruiz.",
+   "step": "verify_identity",
+   "at": "2026-12-11T08:26:56.700Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you. And what is her date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-11T08:27:01.200Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "March nineteen, nineteen thirty-two. She's ninety-four, imagínate, and still she wants to take the bus by herself to everywhere. I tell her no, Mami, I drive you, but no, she's very stubborn, my mother.",
+   "step": "verify_identity",
+   "at": "2026-12-11T08:27:05.400Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I wasn't able to find a match with those details. Could you say the full name and date of birth again, and spell the name for me if you can?",
+   "step": "verify_identity",
+   "at": "2026-12-11T08:27:16.700Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "No match? She goes there for years! Ay, Dios mío. Okay... wait, maybe they have her with the married name. Mendez. Esperanza Mendez, M-E-N-D-E-Z. Same birthday, March nineteen, nineteen thirty-two. Gabriela, take the baby, por favor, I'm on the phone!",
+   "step": "verify_identity",
+   "at": "2026-12-11T08:27:24.300Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I'm sorry, I still couldn't find a match. Could you give me the full name and date of birth one more time?",
+   "step": "verify_identity",
+   "at": "2026-12-11T08:27:36.400Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "One more time? I already said it two times! What, you're a machine? ...You know what, maybe they put everything under me, because I'm the one who calls always, I make the appointments. Gloria Mendez. G-L-O-R-I-A. And her birthday is March nineteen, nineteen thirty-two.",
+   "step": "verify_identity",
+   "at": "2026-12-11T08:27:42.500Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I'm sorry, I couldn't find a match with those details either. Would you like me to connect you to our front desk so someone can help you directly?",
+   "step": "verify_identity",
+   "at": "2026-12-11T08:27:54.100Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Yes! A person, please. And they can look at this bill too, because I'm not paying something I don't understand.",
+   "step": "verify_identity",
+   "at": "2026-12-11T08:28:00.900Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "I'm connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-11T08:28:06.900Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Gracias. Finally.",
+   "step": "transfer",
+   "at": "2026-12-11T08:28:10.300Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-11T08:26:23Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-11T08:26:41Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-11T08:26:41.200Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Esperanza Ruiz",
+     "date_of_birth": "1932-03-19"
+    }
+   },
+   "at": "2026-12-11T08:27:15Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-12-11T08:27:15.700Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-11T08:27:16Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-11T08:27:16.200Z"
+  },
+  {
+   "seq": 8,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Esperanza Mendez",
+     "date_of_birth": "1932-03-19"
+    }
+   },
+   "at": "2026-12-11T08:27:34.700Z"
+  },
+  {
+   "seq": 9,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-12-11T08:27:35.400Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-11T08:27:35.700Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-11T08:27:35.900Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Gloria Mendez",
+     "date_of_birth": "1932-03-19"
+    }
+   },
+   "at": "2026-12-11T08:27:52.900Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-12-11T08:27:53.600Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "transfer",
+    "function": "verification_failed",
+    "transition_id": "tr_1358a357",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-11T08:28:06.200Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-11T08:28:06.400Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-163",
+   "variant": {
+    "id": "verify_fail_transfer",
+    "description": "Two retries used, still no match (caller not a patient, or calling for a relative under own name), handed to front desk.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "verify_identity",
+     "verify_identity",
+     "transfer"
+    ],
+    "weight": 0.05
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "irritated",
+    "age_group": "elderly caller with hearing difficulty",
+    "speech_style": "rambling with backstory",
+    "english_proficiency": "code-switches Spanish",
+    "environment": "crying kids in background",
+    "intent_clarity": "mixed with billing question",
+    "caller_relationship": "adult child calling for elderly parent"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-12-11T08:26:23Z"
+  },
+  "defects": []
+ }
+}

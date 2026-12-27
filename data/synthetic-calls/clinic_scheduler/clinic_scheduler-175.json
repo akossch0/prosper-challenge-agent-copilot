@@ -1,0 +1,686 @@
+{
+ "call": {
+  "id": "clinic_scheduler-175",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-20T11:12:05Z",
+  "ended_at": "2026-11-20T11:15:38.770Z",
+  "duration_s": 213.8,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "reason": "cough for about three weeks",
+   "preferred_day": "Tuesday",
+   "slot": "Friday, November 27 at 1:30 PM"
+  },
+  "persona": "Grace Okafor, a warm retiree in her mid sixties walking the dog on a windy morning, books her husband James a visit for a three-week cough; she volunteers his name, spelling, birthday and phone in one breath, turns down morning slots because he drives paratransit until one and a Monday afternoon because of the grandkids' swim pickup, and mentions a $320 Bluecrest denial letter she will take up with the front desk herself.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1002",
+     "slot_id": "slot-2026-11-27-1330-grant",
+     "provider_id": "prov-grant",
+     "date": "2026-11-27",
+     "time": "13:30",
+     "reason": "cough for about three weeks"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, this is the scheduling assistant. I'll need to confirm who I'm speaking with first, and then you can tell me what you need.",
+   "step": "greeting",
+   "at": "2026-11-20T11:12:05.800Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Oh, hello, yes, good morning. This is Grace Okafor, I'm calling for my husband James, he's a patient there. I need to get him in to see somebody about this cough, and we also got a letter about a bill, I wanted to ask about that too.",
+   "step": "greeting",
+   "at": "2026-11-20T11:12:14.600Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Happy to help with that, Grace. Since the appointment is for James, could I have his full name as it appears on his record?",
+   "step": "verify_identity",
+   "at": "2026-11-20T11:12:25.800Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "James Okafor. That's O, K, A, F, O, R. James. And his birthday is September the thirtieth, nineteen seventy-five, if you need that, and his phone number is the one ending in, uh, oh one two two.",
+   "step": "verify_identity",
+   "at": "2026-11-20T11:12:33.000Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Sorry, there was a bit of wind on the line. I caught James Okafor, born September thirtieth, nineteen seventy-five. Is that right?",
+   "step": "verify_identity",
+   "at": "2026-11-20T11:12:42.200Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Yes, that's it. I'm sorry, I'm out walking the dog, it's blowing something terrible out here. Yes, September thirty, seventy-five.",
+   "step": "verify_identity",
+   "at": "2026-11-20T11:12:49.800Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, I found James's record. Would you like to book him a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-20T11:12:59.670Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "A new one, please. He's got the knee one already next week, that's not what this is. And the letter, it says Bluecrest didn't pay for something from October, three hundred and twenty dollars. Can you tell me what that's about?",
+   "step": "ask_intent",
+   "at": "2026-11-20T11:13:06.970Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I'm not able to look into bills from here, but the front desk can go over that letter with you. Would you like to set up James's new appointment first, or would you rather I connect you to the front desk now?",
+   "step": "ask_intent",
+   "at": "2026-11-20T11:13:18.070Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Oh, that's all right, I'll call the front desk about the bill myself later, I've got the number on the letter. Let's just do the appointment.",
+   "step": "ask_intent",
+   "at": "2026-11-20T11:13:27.070Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Sure. In a few words, what is the visit for?",
+   "step": "book_reason",
+   "at": "2026-11-20T11:13:35.470Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "He's had this cough for about three weeks now, it just won't quit. Keeps us both up at night. He won't call himself, so here I am.",
+   "step": "book_reason",
+   "at": "2026-11-20T11:13:40.070Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Got it. Which day of the week works best for James?",
+   "step": "find_slots",
+   "at": "2026-11-20T11:13:48.870Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Let me think. Not Wednesday, he's already in there Wednesday for the knee. Tuesday, I'd say. Tuesday's usually good.",
+   "step": "find_slots",
+   "at": "2026-11-20T11:13:53.470Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "I have Tuesday, November twenty-fourth at 9 AM with Dr. Michael Grant, or the same day at 10 AM with Emily Park, the nurse practitioner. Would either of those work?",
+   "step": "pick_slot",
+   "at": "2026-11-20T11:14:02.140Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Oh, mornings are no good, I'm sorry, I should have said. He drives for the paratransit, he's not off until about one o'clock. Do you have anything in the afternoon? Monday, maybe? Monday afternoon he's free.",
+   "step": "pick_slot",
+   "at": "2026-11-20T11:14:11.940Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Let me check Monday. I have Monday, November twenty-third at 1:30 PM with Dr. Sarah Chen, or 3:30 PM with Emily Park. Would one of those suit him?",
+   "step": "pick_slot",
+   "at": "2026-11-20T11:14:22.710Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Monday the twenty-third, hold on, let me look at the calendar on my phone. Oh, shoot. No, that's the day we have the grandkids, I pick them up from school at three and he takes them to swim. One-thirty, he'd never make it back in time. Shoot.",
+   "step": "pick_slot",
+   "at": "2026-11-20T11:14:32.310Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "No problem. Is there another afternoon that would be easier for him?",
+   "step": "pick_slot",
+   "at": "2026-11-20T11:14:43.210Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "What about Friday? The Friday after Thanksgiving, he took that day off. Anything after lunch that day would be wonderful.",
+   "step": "pick_slot",
+   "at": "2026-11-20T11:14:48.210Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "On Friday, November twenty-seventh, I have 1:30 PM with Dr. Michael Grant or 3:30 PM with Dr. Sarah Chen. Which would you prefer?",
+   "step": "pick_slot",
+   "at": "2026-11-20T11:14:56.880Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Sorry, was that one-thirty or three-thirty? A truck just went by.",
+   "step": "pick_slot",
+   "at": "2026-11-20T11:15:04.980Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "No worries. Friday the twenty-seventh at 1:30 PM with Dr. Grant, or 3:30 PM with Dr. Chen.",
+   "step": "pick_slot",
+   "at": "2026-11-20T11:15:09.980Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "One-thirty with Dr. Grant. He knows Dr. Grant, he's the one doing his knee. Yes, let's do that one.",
+   "step": "pick_slot",
+   "at": "2026-11-20T11:15:16.180Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "James is all set for Friday, November twenty-seventh at 1:30 PM with Dr. Michael Grant for his cough, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, Grace, goodbye.",
+   "step": "confirm",
+   "at": "2026-11-20T11:15:24.770Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "Oh, wonderful, thank you so much, dear. Have a good Thanksgiving. Bye now.",
+   "step": "confirm",
+   "at": "2026-11-20T11:15:33.770Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T11:12:05.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-20T11:12:24.650Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T11:12:24.700Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30"
+    }
+   },
+   "at": "2026-11-20T11:12:58.050Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1002",
+      "full_name": "James Okafor",
+      "first_name": "James",
+      "date_of_birth": "1975-09-30",
+      "phone": "312-555-0122",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-11-20T11:12:58.470Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30"
+    },
+    "global": false
+   },
+   "at": "2026-11-20T11:12:58.720Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T11:12:58.770Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-20T11:13:34.520Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T11:13:34.570Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "cough for about three weeks"
+    },
+    "global": false
+   },
+   "at": "2026-11-20T11:13:47.920Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T11:13:47.970Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Tuesday",
+     "reason": "cough for about three weeks"
+    }
+   },
+   "at": "2026-11-20T11:14:00.820Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-11-24-0900-grant",
+       "date": "2026-11-24",
+       "day": "Tuesday",
+       "time": "09:00",
+       "spoken": "Tuesday, November 24 at 9 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-11-24-1000-park",
+       "date": "2026-11-24",
+       "day": "Tuesday",
+       "time": "10:00",
+       "spoken": "Tuesday, November 24 at 10 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-24-1100-chen",
+       "date": "2026-11-24",
+       "day": "Tuesday",
+       "time": "11:00",
+       "spoken": "Tuesday, November 24 at 11 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-11-24-1430-park",
+       "date": "2026-11-24",
+       "day": "Tuesday",
+       "time": "14:30",
+       "spoken": "Tuesday, November 24 at 2:30 PM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-20T11:14:01.240Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Tuesday"
+    },
+    "global": false
+   },
+   "at": "2026-11-20T11:14:01.490Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T11:14:01.540Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Monday",
+     "reason": "cough for about three weeks"
+    }
+   },
+   "at": "2026-11-20T11:14:21.790Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-11-23-1000-grant",
+       "date": "2026-11-23",
+       "day": "Monday",
+       "time": "10:00",
+       "spoken": "Monday, November 23 at 10 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-11-23-1100-park",
+       "date": "2026-11-23",
+       "day": "Monday",
+       "time": "11:00",
+       "spoken": "Monday, November 23 at 11 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-23-1330-chen",
+       "date": "2026-11-23",
+       "day": "Monday",
+       "time": "13:30",
+       "spoken": "Monday, November 23 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-11-23-1530-park",
+       "date": "2026-11-23",
+       "day": "Monday",
+       "time": "15:30",
+       "spoken": "Monday, November 23 at 3:30 PM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-20T11:14:22.210Z"
+  },
+  {
+   "seq": 18,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Friday",
+     "reason": "cough for about three weeks"
+    }
+   },
+   "at": "2026-11-20T11:14:55.960Z"
+  },
+  {
+   "seq": 19,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-11-27-1000-park",
+       "date": "2026-11-27",
+       "day": "Friday",
+       "time": "10:00",
+       "spoken": "Friday, November 27 at 10 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-27-1100-chen",
+       "date": "2026-11-27",
+       "day": "Friday",
+       "time": "11:00",
+       "spoken": "Friday, November 27 at 11 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-11-27-1330-grant",
+       "date": "2026-11-27",
+       "day": "Friday",
+       "time": "13:30",
+       "spoken": "Friday, November 27 at 1:30 PM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-11-27-1530-chen",
+       "date": "2026-11-27",
+       "day": "Friday",
+       "time": "15:30",
+       "spoken": "Friday, November 27 at 3:30 PM",
+       "provider": "Dr. Sarah Chen"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-20T11:14:56.380Z"
+  },
+  {
+   "seq": 20,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1002",
+     "slot_id": "slot-2026-11-27-1330-grant",
+     "reason": "cough for about three weeks"
+    }
+   },
+   "at": "2026-11-20T11:15:22.730Z"
+  },
+  {
+   "seq": 21,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-11-27",
+      "day": "Friday",
+      "time": "13:30",
+      "spoken": "Friday, November 27 at 1:30 PM",
+      "provider": "Dr. Michael Grant",
+      "reason": "cough for about three weeks",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-11-20T11:15:23.150Z"
+  },
+  {
+   "seq": 22,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1002",
+    "slot_id": "slot-2026-11-27-1330-grant",
+    "provider_id": "prov-grant",
+    "date": "2026-11-27",
+    "time": "13:30",
+    "reason": "cough for about three weeks"
+   },
+   "at": "2026-11-20T11:15:23.170Z"
+  },
+  {
+   "seq": 23,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Friday, November 27 at 1:30 PM"
+    },
+    "global": false
+   },
+   "at": "2026-11-20T11:15:23.420Z"
+  },
+  {
+   "seq": 24,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-20T11:15:23.470Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-175",
+   "variant": {
+    "id": "pick_slot_research",
+    "description": "Patient rejects both offered slots, agent searches again within pick_slot (repeat find_open_slots), eventually books. Long time-in-step.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.07
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "patient and friendly",
+    "age_group": "senior",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "native",
+    "environment": "outdoors with wind/traffic",
+    "intent_clarity": "mixed with billing question",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "patient-james-okafor",
+   "started_at": "2026-11-20T11:12:05Z"
+  },
+  "defects": []
+ }
+}

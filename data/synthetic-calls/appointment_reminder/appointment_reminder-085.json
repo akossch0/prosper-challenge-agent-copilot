@@ -1,0 +1,343 @@
+{
+ "call": {
+  "id": "appointment_reminder-085",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "appointment_date": "Friday, November 27",
+   "appointment_time": "11 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Monday, November 30 at 9 AM",
+   "alt_slot_2": "Tuesday, December 1 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-19T11:45:56Z",
+  "ended_at": "2026-11-19T11:48:25Z",
+  "duration_s": 149.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1954-07-08",
+   "outcome": "confirmed"
+  },
+  "persona": "Linda Alvarez, 72, retired, Spanish-dominant and switching mid-sentence; curt and busy cooking ahead of her son's family arriving from Houston for Thanksgiving; mumbles and trails off; asks about video visit, parking, fasting, insurance card and visit length, briefly weighs Monday, keeps Friday because she is nearly out of her pills",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5004"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Linda Alvarez. Am I speaking with Linda?",
+   "step": "right_party_check",
+   "at": "2026-11-19T11:45:57Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Sí, yes. This is Linda. What is it.",
+   "step": "right_party_check",
+   "at": "2026-11-19T11:46:03Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you, Linda. Before I go on, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T11:46:07Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Ay. July... el ocho de julio, del cincuenta y... mm.",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T11:46:13Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Sorry, I didn't catch the end of that. Could you tell me the year you were born?",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T11:46:19Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Fifty-four. Nineteen fifty-four. July eight.",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T11:46:24Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, that matches. I'm calling to remind you of your appointment on Friday, November 27 at 11 AM with Dr. Sarah Chen. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-19T11:46:28Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Friday the... that's after Thanksgiving, no? The day after.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T11:46:36Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Yes, that's right, it's the Friday right after Thanksgiving.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T11:46:41Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Mm. My son comes from Houston, they stay with me. Bueno. Is it, eh... is it on the computer? The video?",
+   "step": "remind_appointment",
+   "at": "2026-11-19T11:46:45Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I only have the date, the time and the doctor here, so I can't see if it's set up as a video visit. The front desk could tell you that.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T11:46:52Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "No, no, I go there. Always I go there. The parking, it's still the, la parte de atrás, in the back?",
+   "step": "remind_appointment",
+   "at": "2026-11-19T11:46:59Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I'm sorry, I don't have parking details in front of me. The clinic's main number is 312-555-0148 if you'd like to check.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T11:47:05Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Okay. And I don't eat before? In the morning?",
+   "step": "remind_appointment",
+   "at": "2026-11-19T11:47:12Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "I don't have any instructions about eating beforehand on my end. If you're not sure, the front desk can check with Dr. Chen's team for you.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T11:47:16Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Hm. Last time they say nothing, so... I eat. Do I bring the card? The insurance card.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T11:47:23Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "It's always a good idea to bring your insurance card and a photo ID to your visit.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T11:47:29Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Yeah, okay. How long it takes? Because I have to cook, they come Thursday, and Friday... ay, no sé.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T11:47:34Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "I don't know exactly how long the visit will be. Would you like to keep the appointment on Friday, or would another day be easier?",
+   "step": "remind_appointment",
+   "at": "2026-11-19T11:47:41Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "What other day you have.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T11:47:48Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "If you'd like to move it, there's Monday, November 30 at 9 AM, or Tuesday, December 1 at 9 AM.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T11:47:51Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Monday nine... no. Nine is too early, the bus... no. And my pills, I'm almost out, I need to see her before. No, leave it. Friday. Leave it Friday.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T11:47:57Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "Okay, so you'd like to keep Friday, November 27 at 11 AM?",
+   "step": "remind_appointment",
+   "at": "2026-11-19T11:48:06Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "Sí. Friday, eleven. Keep it.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T11:48:11Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "Perfect, you're all set for Monday, November 30 at 9 AM with Dr. Sarah Chen. Thank you for your time, Linda, and goodbye.",
+   "step": "closing",
+   "at": "2026-11-19T11:48:14Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "Okay, bye bye, gracias... eh, Friday, the...",
+   "step": "closing",
+   "at": "2026-11-19T11:48:21Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T11:45:56Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-19T11:46:06Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T11:46:06Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1954-07-08"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T11:46:27Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T11:46:27Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T11:48:13Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-19T11:48:13Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-085",
+   "variant": {
+    "id": "waver_then_confirm",
+    "description": "Patient hesitates, asks questions (parking, fasting, bring insurance card, how long it takes, is it telehealth), considers moving, then keeps it. Long remind_appointment step, confirm_appointment.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.035
+   },
+   "defects": [
+    {
+     "type": "closing_outcome_mismatch",
+     "description": "Closing sentence contradicts the decision: says 'you're all set for the new time' after neither_slot_works, 'see you Tuesday' after a cancel, or omits the waitlist spot that join_waitlist=yes recorded.",
+     "process_signal": "outcome check (closing text vs last transition fields)",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "busy and curt",
+    "age_group": "70s+ retiree",
+    "speech_style": "mumbles or trails off",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "quiet home",
+    "who_answers": "the patient",
+    "intent_clarity": "knows exactly what they want"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-11-19T11:45:56Z"
+  },
+  "defects": [
+   {
+    "type": "closing_outcome_mismatch",
+    "where": "closing, agent turn 25 (after confirm_appointment transition event seq 6 with outcome=confirmed)",
+    "description": "Patient kept the original Friday, November 27 at 11 AM appointment and the agent recorded confirm_appointment(outcome=confirmed), but the closing sentence says she is all set for Monday, November 30 at 9 AM, the first alternative slot the agent had read out at turn 21. No reschedule transition was taken and no slot changed. The patient trails off at turn 26 ('Friday, the...') but the call ends before anything is corrected, so she may show up on the wrong day or think it moved."
+   }
+  ]
+ }
+}

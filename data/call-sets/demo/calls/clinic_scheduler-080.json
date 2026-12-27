@@ -1,0 +1,582 @@
+{
+ "call": {
+  "id": "clinic_scheduler-080",
+  "agent": "clinic_scheduler",
+  "version_number": 2,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-18T19:25:54.000+00:00",
+  "ended_at": "2026-12-18T19:27:33.500+00:00",
+  "duration_s": 99.5,
+  "outcome": "completed",
+  "end_step": "goodbye",
+  "collected": {
+   "full_name": "Yesenia Arroyo",
+   "date_of_birth": "2007-05-16",
+   "current_appointment": "Monday, December 28, 2026 at 4 PM",
+   "preferred_day": "Tuesday",
+   "slot": "Tuesday, December 22, 2026 at 10 AM"
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_reschedule",
+    "find_slots",
+    "pick_slot",
+    "confirm",
+    "goodbye"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6801",
+     "patient_id": "pat-2058",
+     "slot_id": "slot-2026-12-22-1000-grant",
+     "provider_id": "prov-grant",
+     "date": "2026-12-22",
+     "time": "10:00",
+     "reason": "college immunization review"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Thank you for calling Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-18T19:25:54.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, I need to reschedule my immunization review because a work shift got scheduled over it.",
+   "step": "greeting",
+   "at": "2026-12-18T19:26:04.114+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help with that. May I have your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-12-18T19:26:11.771+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Yesenia Arroyo.",
+   "step": "verify_identity",
+   "at": "2026-12-18T19:26:17.450+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Yesenia. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-18T19:26:19.835+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "May sixteenth, two thousand seven.",
+   "step": "verify_identity",
+   "at": "2026-12-18T19:26:24.324+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Hi, Yesenia. Would you like to book, reschedule, cancel, or hear when your next appointment is?",
+   "step": "ask_intent",
+   "at": "2026-12-18T19:26:28.762+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "I’d like to reschedule my appointment.",
+   "step": "ask_intent",
+   "at": "2026-12-18T19:26:35.719+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Your next appointment is Monday, December twenty eighth at four in the afternoon. Is that the one you’d like to reschedule?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-18T19:26:40.074+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yes, that’s the one.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-18T19:26:47.927+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Which day of the week works best for you?",
+   "step": "find_slots",
+   "at": "2026-12-18T19:26:51.677+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Tuesday morning would be ideal. My laptop calendar is open.",
+   "step": "find_slots",
+   "at": "2026-12-18T19:26:56.046+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "We have Tuesday, December twenty second at ten in the morning or one thirty in the afternoon. Which would you like?",
+   "step": "pick_slot",
+   "at": "2026-12-18T19:27:01.933+00:00"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Ten in the morning, please.",
+   "step": "pick_slot",
+   "at": "2026-12-18T19:27:10.452+00:00"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Your new appointment is booked for Tuesday, December twenty second at ten in the morning, and a text confirmation will follow. Is there anything else I can help with?",
+   "step": "confirm",
+   "at": "2026-12-18T19:27:14.740+00:00"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "No, that’s all. Thank you!",
+   "step": "confirm",
+   "at": "2026-12-18T19:27:26.033+00:00"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Thank you for calling Lakeside Family Clinic. Goodbye!",
+   "step": "goodbye",
+   "at": "2026-12-18T19:27:29.608+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-18T19:25:54.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-18T19:25:54.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-18T19:26:10.831+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-18T19:26:10.851+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Yesenia Arroyo",
+     "date_of_birth": "2007-05-16"
+    }
+   },
+   "at": "2026-12-18T19:26:26.507+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2058",
+      "full_name": "Yesenia Arroyo",
+      "first_name": "Yesenia",
+      "date_of_birth": "2007-05-16",
+      "phone": "312-555-0123",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-18T19:26:26.928+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Yesenia Arroyo",
+     "date_of_birth": "2007-05-16"
+    },
+    "global": false
+   },
+   "at": "2026-12-18T19:26:26.948+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-18T19:26:26.968+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_reschedule",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_e7d2a9f6",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-18T19:26:38.151+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-18T19:26:38.171+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "tool_call",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Yesenia Arroyo",
+     "date_of_birth": "2007-05-16"
+    }
+   },
+   "at": "2026-12-18T19:26:38.191+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "tool_result",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-2058",
+     "appointment": {
+      "appointment_id": "appt-7058",
+      "date": "2026-12-28",
+      "day": "Monday",
+      "time": "16:00",
+      "spoken": "Monday, December 28 at 4 PM",
+      "provider": "Dr. Michael Grant",
+      "reason": "college immunization review",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-18T19:26:38.667+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "from": "find_existing_for_reschedule",
+    "to": "find_slots",
+    "function": "appointment_found",
+    "transition_id": "tr_e1bc064b",
+    "fields": {
+     "current_appointment": "Monday, December 28, 2026 at 4 PM"
+    },
+    "global": false
+   },
+   "at": "2026-12-18T19:26:49.765+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-18T19:26:49.785+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Tuesday"
+    },
+    "global": false
+   },
+   "at": "2026-12-18T19:27:00.120+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-18T19:27:00.140+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Tuesday",
+     "reason": "college immunization review"
+    }
+   },
+   "at": "2026-12-18T19:27:00.160+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-22-1000-grant",
+       "date": "2026-12-22",
+       "day": "Tuesday",
+       "time": "10:00",
+       "spoken": "Tuesday, December 22 at 10 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-22-1330-grant",
+       "date": "2026-12-22",
+       "day": "Tuesday",
+       "time": "13:30",
+       "spoken": "Tuesday, December 22 at 1:30 PM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-22-1600-park",
+       "date": "2026-12-22",
+       "day": "Tuesday",
+       "time": "16:00",
+       "spoken": "Tuesday, December 22 at 4 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-29-0900-grant",
+       "date": "2026-12-29",
+       "day": "Tuesday",
+       "time": "09:00",
+       "spoken": "Tuesday, December 29 at 9 AM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-18T19:27:00.835+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-2058",
+     "slot_id": "slot-2026-12-22-1000-grant",
+     "reason": "college immunization review"
+    }
+   },
+   "at": "2026-12-18T19:27:12.402+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6801",
+      "date": "2026-12-22",
+      "day": "Tuesday",
+      "time": "10:00",
+      "spoken": "Tuesday, December 22 at 10 AM",
+      "provider": "Dr. Michael Grant",
+      "reason": "college immunization review",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-18T19:27:12.903+00:00"
+  },
+  {
+   "seq": 21,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6801",
+    "patient_id": "pat-2058",
+    "slot_id": "slot-2026-12-22-1000-grant",
+    "provider_id": "prov-grant",
+    "date": "2026-12-22",
+    "time": "10:00",
+    "reason": "college immunization review"
+   },
+   "at": "2026-12-18T19:27:12.923+00:00"
+  },
+  {
+   "seq": 22,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Tuesday, December 22, 2026 at 10 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-18T19:27:12.943+00:00"
+  },
+  {
+   "seq": 23,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-18T19:27:12.963+00:00"
+  },
+  {
+   "seq": 24,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "goodbye",
+    "function": "all_done",
+    "transition_id": "tr_all_done",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-18T19:27:28.194+00:00"
+  },
+  {
+   "seq": 25,
+   "type": "step_entered",
+   "step": "goodbye",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-18T19:27:28.214+00:00"
+  },
+  {
+   "seq": 26,
+   "type": "call_ended",
+   "step": "goodbye",
+   "data": {
+    "outcome": "completed",
+    "end_step": "goodbye",
+    "duration_s": 99.5,
+    "collected": {
+     "full_name": "Yesenia Arroyo",
+     "date_of_birth": "2007-05-16",
+     "current_appointment": "Monday, December 28, 2026 at 4 PM",
+     "preferred_day": "Tuesday",
+     "slot": "Tuesday, December 22, 2026 at 10 AM"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "find_slots",
+     "pick_slot",
+     "confirm",
+     "goodbye"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-18T19:27:33.027+00:00"
+  }
+ ]
+}

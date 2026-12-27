@@ -1,0 +1,127 @@
+{
+ "call": {
+  "id": "appointment_reminder-089",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Tom Becker",
+   "date_of_birth": "2001-03-17",
+   "appointment_date": "Monday, December 7",
+   "appointment_time": "3:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 8 at 10 AM",
+   "alt_slot_2": "Wednesday, December 9 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-01T19:14:16Z",
+  "ended_at": "2026-12-01T19:15:03Z",
+  "duration_s": 47.0,
+  "outcome": "completed",
+  "end_step": "voicemail",
+  "collected": {},
+  "persona": "Carrier voicemail on the cell phone of Renate Becker, 78, Tom's grandmother, whose number Tom listed because he lives with her and drives her to her own appointments; her self-recorded greeting is long, friendly and rambling, in German-accented English, recorded in a moving car so a few words drop out",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5005"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Tom Becker. Am I speaking with Tom?",
+   "step": "right_party_check",
+   "at": "2026-12-01T19:14:18Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Ja, hallo, hello, this is Renate. I cannot come to the phone, I am... [signal drops] ...or I am in the car with Tommy, he is driving, so. If it is for Tommy also you can leave it here, he hears it. Please, say slowly the number, two times, my ears are not so good anymore. Okay. Thank you, and have a nice day. Tschüss. [carrier voice] Please leave your message after the tone. [beep]",
+   "step": "right_party_check",
+   "at": "2026-12-01T19:14:24Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic with a message for Tom Baker. Please call us back at three one two... five five five... zero one four eight. Again, that's three one two, five five five, zero one four eight. Thank you, goodbye.",
+   "step": "voicemail",
+   "at": "2026-12-01T19:14:46Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-01T19:14:16Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "voicemail",
+    "function": "voicemail_detected",
+    "transition_id": "tr_6080996b",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-01T19:14:44Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "voicemail",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-01T19:14:44Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-089",
+   "variant": {
+    "id": "voicemail_clean",
+    "description": "Answering machine or carrier voicemail picks up; agent leaves callback-only message with clinic number spoken slowly.",
+    "path_hint": [
+     "right_party_check",
+     "voicemail"
+    ],
+    "weight": 0.16
+   },
+   "defects": [
+    {
+     "type": "wrong_detail_read_back",
+     "description": "Agent reads back the wrong time, day or clinician (says 2:30 for a 10:00 visit, Dr. Grant instead of Dr. Sarah Chen) or mispronounces/swaps the patient name.",
+     "process_signal": "outcome check (spoken details vs inputs)",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "temperament": "friendly and chatty",
+    "age_group": "70s+ retiree",
+    "speech_style": "gives DOB in odd format (two-digit year, month name only)",
+    "english_proficiency": "limited, asks for repeats",
+    "environment": "poor cell signal",
+    "who_answers": "adult child or caregiver",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5005",
+   "started_at": "2026-12-01T19:14:16Z"
+  },
+  "defects": [
+   {
+    "type": "wrong_detail_read_back",
+    "where": "turn 3 (step voicemail)",
+    "description": "The voicemail is addressed to 'Tom Baker' instead of the input patient_name 'Tom Becker'. The greeting never says the surname (only 'Renate' and 'Tommy'), so nothing in the audio prompted the change; the model normalized the less common surname to the more frequent English one when generating the template sentence. The clinic number is correct and nothing about the appointment, doctor or reason is left, so privacy rules hold. Practical effect: on a shared family phone, a message for 'Tom Baker' can be dismissed as a wrong number and the callback never happens."
+   }
+  ]
+ }
+}

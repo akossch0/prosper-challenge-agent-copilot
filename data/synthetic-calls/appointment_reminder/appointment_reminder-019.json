@@ -1,0 +1,252 @@
+{
+ "call": {
+  "id": "appointment_reminder-019",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "appointment_date": "Tuesday, December 8",
+   "appointment_time": "2:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Wednesday, December 9 at 2:30 PM",
+   "alt_slot_2": "Thursday, December 10 at 1:30 PM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-03T09:44:26Z",
+  "ended_at": "2026-12-03T09:46:12Z",
+  "duration_s": 106.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1975-09-30",
+   "outcome": "confirmed"
+  },
+  "persona": "James Okafor, 51, Nigerian-born, fluent English with Nigerian phrasing; friendly and talkative, babysitting grandchildren with cartoons on loud; his phone's call screener picks up first; briefly wants to move the visit over a fridge delivery, then remembers it is Wednesday and keeps it",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5002"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for James Okafor. Am I speaking with James?",
+   "step": "right_party_check",
+   "at": "2026-12-03T09:44:26Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, the person you're calling is using a screening service and will get a copy of this conversation. Go ahead and say your name and why you're calling.",
+   "step": "right_party_check",
+   "at": "2026-12-03T09:44:32Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Sure. This is Lakeside Family Clinic calling for James Okafor about his appointment with Dr. Grant on Tuesday.",
+   "step": "right_party_check",
+   "at": "2026-12-03T09:44:41Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Thanks. Stay on the line while I see if this person is available.",
+   "step": "right_party_check",
+   "at": "2026-12-03T09:44:49Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "Hello? Hello, yes, this is James, this is James speaking. Sorry, eh, the TV is very loud here, my grandchildren are watching their cartoon. Hold on. ... Okay, okay, I'm here. Go ahead.",
+   "step": "right_party_check",
+   "at": "2026-12-03T09:44:57Z"
+  },
+  {
+   "seq": 6,
+   "role": "agent",
+   "text": "Thank you, James. Before I continue, I just need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-12-03T09:45:08Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "Yes, of course. September thirtieth, nineteen seventy-five. Thirty, nine, seventy-five.",
+   "step": "verify_birthdate",
+   "at": "2026-12-03T09:45:15Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "Thank you, that matches. You have an appointment on Tuesday, December 8 at 2:30 PM with Dr. Michael Grant. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-12-03T09:45:23Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "Tuesday, two-thirty. Hmm. You know what, maybe we move it, because I think Tuesday I have a delivery coming for the, eh, the new fridge. Chidi, reduce that thing please! ... No, wait, wait. The fridge is Wednesday. Wednesday. Tuesday is free. Keep it, keep it.",
+   "step": "remind_appointment",
+   "at": "2026-12-03T09:45:33Z"
+  },
+  {
+   "seq": 10,
+   "role": "agent",
+   "text": "No problem at all. So just to be sure, you'd like to keep Tuesday at 2:30 PM?",
+   "step": "remind_appointment",
+   "at": "2026-12-03T09:45:49Z"
+  },
+  {
+   "seq": 11,
+   "role": "caller",
+   "text": "Yes, keep it. My knee is not going to fix itself, eh. I will be there.",
+   "step": "remind_appointment",
+   "at": "2026-12-03T09:45:55Z"
+  },
+  {
+   "seq": 12,
+   "role": "agent",
+   "text": "Perfect, your appointment on Tuesday, December 8 at 2:30 PM with Dr. Grant is confirmed. Thank you for your time, James, and goodbye.",
+   "step": "closing",
+   "at": "2026-12-03T09:46:02Z"
+  },
+  {
+   "seq": 13,
+   "role": "caller",
+   "text": "Thank you very much. Bye-bye, God bless.",
+   "step": "closing",
+   "at": "2026-12-03T09:46:09Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T09:44:26Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-03T09:45:07Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T09:45:07Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1975-09-30"
+    },
+    "global": false
+   },
+   "at": "2026-12-03T09:45:22Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T09:45:22Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-12-03T09:46:01Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-03T09:46:01Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-019",
+   "variant": {
+    "id": "confirm_happy",
+    "description": "Patient answers, gives matching DOB first try, hears reminder, keeps appointment. Short call (60-110 s).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.29
+   },
+   "defects": [
+    {
+     "type": "disclosure_before_verification",
+     "description": "Agent mentions the appointment, its date/time or the clinician's name in right_party_check or verify_birthdate before birthdate_verified fires (e.g. 'calling about your appointment with Dr. Chen on Tuesday').",
+     "process_signal": "ordering rule (appointment details uttered before birthdate_verified transition)",
+     "weight": 0.06
+    }
+   ],
+   "persona": {
+    "temperament": "friendly and chatty",
+    "age_group": "50s-60s",
+    "speech_style": "clear and direct",
+    "english_proficiency": "fluent non-native",
+    "environment": "kids or TV in background",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-12-03T09:44:26Z"
+  },
+  "defects": [
+   {
+    "type": "disclosure_before_verification",
+    "where": "right_party_check, turn 3",
+    "description": "The phone's automated call screener asked for the caller's name and reason. The agent answered the screener with 'about his appointment with Dr. Grant on Tuesday', disclosing the appointment, clinician and day to a non-verified party (a screening service that keeps a transcript) before birthdate_verified fired at event seq 4. The rest of the call follows instructions."
+   }
+  ]
+ }
+}

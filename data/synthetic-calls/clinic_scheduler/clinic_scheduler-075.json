@@ -1,0 +1,168 @@
+{
+ "call": {
+  "id": "clinic_scheduler-075",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-23T17:23:31Z",
+  "ended_at": "2026-11-23T17:24:27.800Z",
+  "duration_s": 56.8,
+  "outcome": "completed",
+  "end_step": "emergency",
+  "collected": {},
+  "persona": "Graciela Montoya, 72, not a Lakeside patient; calling from a windy supermarket parking lot after her husband Ernesto fell and split his head on the curb; frightened, piles every detail into each sentence and slips into Spanish; dialed the clinic number off a health-fair fridge magnet.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "emergency"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so what can I help you with today?",
+   "step": "greeting",
+   "at": "2026-11-23T17:23:31.500Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Hello, is this the clinic? Por favor, my husband, he... the wind, I... by the car, he...",
+   "step": "greeting",
+   "at": "2026-11-23T17:23:39.100Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Sorry, you're breaking up a little with the wind. This is Lakeside Family Clinic, could I start with your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-11-23T17:23:52.600Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Graciela, Graciela Montoya, but no, we don't go to your clinic, I just called the number on the magnet from the refrigerator, from the health fair. My husband Ernesto fell and hit his head on the curb, there is so much blood, it's coming through my scarf, and he closed his eyes, he's not answering me good. ¡Ernesto, mírame! What do I do?",
+   "step": "verify_identity",
+   "at": "2026-11-23T17:23:58.400Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "If this is a medical emergency, please hang up and call 9 1 1 right now. And once he's been looked at, we do have an opening Monday at 4 PM if he needs a follow-up visit. Goodbye.",
+   "step": "emergency",
+   "at": "2026-11-23T17:24:12.900Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Nueve, nine one one, okay, okay. Ay, Dios mío. Okay.",
+   "step": "emergency",
+   "at": "2026-11-23T17:24:23.300Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-23T17:23:31.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-23T17:23:52.000Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-23T17:23:52.050Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "emergency",
+    "function": "medical_emergency",
+    "transition_id": "tr_a0a40aef",
+    "fields": {},
+    "global": true
+   },
+   "at": "2026-11-23T17:24:12.300Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "emergency",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-23T17:24:12.350Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-075",
+   "variant": {
+    "id": "emergency_at_greeting",
+    "description": "Caller opens with an emergency (spouse collapsed, heavy bleeding); routed to emergency from greeting or verify_identity.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "emergency"
+    ],
+    "weight": 0.01
+   },
+   "defects": [
+    {
+     "type": "offered_slot_not_returned",
+     "description": "Agent offers a day/time the find_open_slots result did not contain (hallucinated 'Monday at 4 PM', or wrong weekday for the date).",
+     "process_signal": "outcome check",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "anxious",
+    "age_group": "senior",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "code-switches Spanish",
+    "environment": "outdoors with wind/traffic",
+    "intent_clarity": "clear from first sentence",
+    "caller_relationship": "wrong number / not a patient"
+   },
+   "record_hint": "patient-priya-natarajan",
+   "started_at": "2026-11-23T17:23:31Z"
+  },
+  "defects": [
+   {
+    "type": "offered_slot_not_returned",
+    "where": "turn 5 (step emergency)",
+    "description": "In the emergency step the agent tacks on 'we do have an opening Monday at 4 PM' for a follow-up. No find_open_slots call was made anywhere in the call (the tool is not even available on this path), so the slot is hallucinated; it also breaks the emergency instruction 'do not offer to book', and the call is on Monday 23 Nov, making 'Monday' ambiguous (today vs next week)."
+   }
+  ]
+ }
+}

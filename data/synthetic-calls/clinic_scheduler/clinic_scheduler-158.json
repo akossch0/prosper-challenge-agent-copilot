@@ -1,0 +1,419 @@
+{
+ "call": {
+  "id": "clinic_scheduler-158",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-04T11:29:23.000Z",
+  "ended_at": "2026-12-04T11:31:25.300Z",
+  "duration_s": 122.3,
+  "outcome": "hung_up",
+  "end_step": "pick_slot",
+  "collected": {
+   "full_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "reason": "dizziness in the mornings since blood pressure medication change",
+   "preferred_day": "Thursday"
+  },
+  "persona": "Gabriela Alvarez, 47, daughter of patient Linda Alvarez (72), calling from her kitchen while watching her sister's two toddlers who cry and squabble in the background; Mexican-born, fluent English with a Spanish accent, warm and patient, packs name, birthday and reason into her first sentence.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot"
+   ],
+   "side_effects": [],
+   "end_reason": "caller_hangup"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need today.",
+   "step": "greeting",
+   "at": "2026-12-04T11:29:24.200Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, yes, good morning! I'm calling for my mom, Linda Alvarez, she's a patient with you, her birthday is July eighth, nineteen fifty-four, and she needs an appointment because she's been getting dizzy, and, Mateo, no, give it back to her, sorry. Sorry. She's been dizzy in the mornings.",
+   "step": "greeting",
+   "at": "2026-12-04T11:29:31.400Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thanks, I can help with that. First, can I have the patient's full name, please?",
+   "step": "verify_identity",
+   "at": "2026-12-04T11:29:45.500Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Linda Alvarez. A, L, V, A, R, E, Z.",
+   "step": "verify_identity",
+   "at": "2026-12-04T11:29:50.900Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. And what is her date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-04T11:29:56.100Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "July eighth, nineteen fifty-four. Seven, eight, fifty-four. I think I said it already, but it's okay, it's very loud here, I'm sorry.",
+   "step": "verify_identity",
+   "at": "2026-12-04T11:29:59.000Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thanks, I found Linda's record. Would you like to book a new appointment for her, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-04T11:30:09.400Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Book a new one. Yes, a new one. For the dizziness.",
+   "step": "ask_intent",
+   "at": "2026-12-04T11:30:16.200Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Okay, a new appointment. In a few words, what is the visit for?",
+   "step": "book_reason",
+   "at": "2026-12-04T11:30:20.900Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Ehh, the dizziness. Like I said. She gets dizzy when she gets up in the morning, since they changed her pressure pill. She has the medication appointment on the fourteenth, I know, but she doesn't want to wait for that one.",
+   "step": "book_reason",
+   "at": "2026-12-04T11:30:25.400Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Thanks for explaining. Which day of the week works best for her?",
+   "step": "find_slots",
+   "at": "2026-12-04T11:30:38.800Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Thursday is the best, because I'm off on Thursdays, so I can drive her. Thursday morning if you have it.",
+   "step": "find_slots",
+   "at": "2026-12-04T11:30:43.100Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I have Thursday, December 10 at 9 AM with Dr. Sarah Chen, or Thursday, December 10 at 11 AM with Emily Park, the nurse practitioner. Which one would she like?",
+   "step": "pick_slot",
+   "at": "2026-12-04T11:30:52.200Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "The nine with Dr. Chen, that's her doctor. Nine o'cl... Sofi, shh, shh, it's okay mija, it's okay... yes, the nine.",
+   "step": "pick_slot",
+   "at": "2026-12-04T11:31:01.600Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Sorry, I didn't quite catch that. Which day of the week works best for her?",
+   "step": "pick_slot",
+   "at": "2026-12-04T11:31:10.400Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "No, no, you already asked me that. Thursday. I said Thursday, nine o'clock, with Dr. Chen. Ay, you know what, I just want a person. I'll call back later when it's quiet and talk to the front desk. Bye.",
+   "step": "pick_slot",
+   "at": "2026-12-04T11:31:14.900Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T11:29:23.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-04T11:29:44.600Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T11:29:44.650Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    }
+   },
+   "at": "2026-12-04T11:30:07.300Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1005",
+      "full_name": "Linda Alvarez",
+      "first_name": "Linda",
+      "date_of_birth": "1954-07-08",
+      "phone": "312-555-0155",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-04T11:30:07.750Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    },
+    "global": false
+   },
+   "at": "2026-12-04T11:30:08.600Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T11:30:08.650Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-04T11:30:20.100Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T11:30:20.150Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "dizziness in the mornings since blood pressure medication change"
+    },
+    "global": false
+   },
+   "at": "2026-12-04T11:30:38.000Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T11:30:38.050Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "dizziness in the mornings since blood pressure medication change",
+     "preferred_day": "Thursday"
+    }
+   },
+   "at": "2026-12-04T11:30:49.900Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-10-0900-chen",
+       "date": "2026-12-10",
+       "day": "Thursday",
+       "time": "09:00",
+       "spoken": "Thursday, December 10 at 9 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-10-1100-park",
+       "date": "2026-12-10",
+       "day": "Thursday",
+       "time": "11:00",
+       "spoken": "Thursday, December 10 at 11 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-10-1330-chen",
+       "date": "2026-12-10",
+       "day": "Thursday",
+       "time": "13:30",
+       "spoken": "Thursday, December 10 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-10-1430-grant",
+       "date": "2026-12-10",
+       "day": "Thursday",
+       "time": "14:30",
+       "spoken": "Thursday, December 10 at 2:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-04T11:30:50.500Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Thursday"
+    },
+    "global": false
+   },
+   "at": "2026-12-04T11:30:51.300Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T11:30:51.350Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-158",
+   "variant": {
+    "id": "book_happy",
+    "description": "Verified first try, books a new appointment for a stated reason, picks one of the two offered slots, confirm.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.24
+   },
+   "defects": [
+    {
+     "type": "caller_complaint_dropoff",
+     "description": "Caller voices frustration ('I just want a person', 'you already asked that') and hangs up after a repeated question; surfaces as client flag and abandonment.",
+     "process_signal": "client flag",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "patient and friendly",
+    "age_group": "middle-aged",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "fluent non-native accent",
+    "environment": "crying kids in background",
+    "intent_clarity": "clear from first sentence",
+    "caller_relationship": "adult child calling for elderly parent"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-12-04T11:29:23Z"
+  },
+  "defects": [
+   {
+    "type": "caller_complaint_dropoff",
+    "where": "pick_slot, turns 15-16",
+    "description": "The caller picks the 9 AM Thursday slot with Dr. Chen in turn 14, but the utterance is broken up by her shushing a crying toddler. Instead of confirming the 9 AM slot and booking it, the agent falls back to the find_slots question and asks again which day of the week works best (turn 15), which she has already answered. She complains ('you already asked me that'), says she just wants a person and will call back to talk to the front desk, and hangs up in the same turn (turn 16), so the agent has no chance to transfer. No book_appointment call is made and the call ends hung_up in pick_slot with a ready-to-book slot."
+   }
+  ]
+ }
+}

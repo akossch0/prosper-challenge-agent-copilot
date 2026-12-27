@@ -1,0 +1,114 @@
+{
+ "call": {
+  "id": "appointment_reminder-047",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Tom Becker",
+   "date_of_birth": "2001-03-17",
+   "appointment_date": "Thursday, December 17",
+   "appointment_time": "3:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Friday, December 18 at 10 AM",
+   "alt_slot_2": "Monday, December 21 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-11T10:43:25Z",
+  "ended_at": "2026-12-11T10:44:07Z",
+  "duration_s": 42.0,
+  "outcome": "completed",
+  "end_step": "voicemail",
+  "collected": {},
+  "persona": "Tomás 'Tom' Becker, Spanish-dominant dad who coaches his kids' Saturday soccer; does not pick up, his own bilingual voicemail greeting (recorded with kids and cartoons in the background, asks callers about the game schedule to text instead) plays before the carrier tone",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5005"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Tom Becker. Am I speak-",
+   "step": "right_party_check",
+   "at": "2026-12-11T10:43:25.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "[recorded greeting, cartoon TV and kids in the background] Hey, you got Tom, Tomás Becker. No puedo contestar ahorita, I'm probably at work o en el carro con los niños... Sofi, ya, give it back to your brother. Sorry. Uh, if this is about the Saturday game, el horario or which field, just text me, it's faster, okay? Everybody else, deja tu mensaje and I call you back. Gracias, bye. [carrier voice] At the tone, please record your message. When you have finished recording, you may hang up. [beep]",
+   "step": "right_party_check",
+   "at": "2026-12-11T10:43:28.900Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic with a message for Tom Becker. Please call us back at three, one, two... five, five, five... zero, one, four, eight. Thank you, goodbye.",
+   "step": "voicemail",
+   "at": "2026-12-11T10:43:53.300Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-11T10:43:25.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "voicemail",
+    "function": "voicemail_detected",
+    "transition_id": "tr_6080996b",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-11T10:43:52.400Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "voicemail",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-11T10:43:52.450Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-047",
+   "variant": {
+    "id": "voicemail_clean",
+    "description": "Answering machine or carrier voicemail picks up; agent leaves callback-only message with clinic number spoken slowly.",
+    "path_hint": [
+     "right_party_check",
+     "voicemail"
+    ],
+    "weight": 0.16
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "friendly and chatty",
+    "age_group": "30s-40s working parent",
+    "speech_style": "gives DOB in odd format (two-digit year, month name only)",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "kids or TV in background",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5005",
+   "started_at": "2026-12-11T10:43:25Z"
+  },
+  "defects": []
+ }
+}

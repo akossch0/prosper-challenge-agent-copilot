@@ -1,0 +1,121 @@
+{
+ "call": {
+  "id": "appointment_reminder-074",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Tom Becker",
+   "date_of_birth": "2001-03-17",
+   "appointment_date": "Friday, December 4",
+   "appointment_time": "3:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Monday, December 7 at 9 AM",
+   "alt_slot_2": "Tuesday, December 8 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-28T16:59:45Z",
+  "ended_at": "2026-11-28T17:00:22Z",
+  "duration_s": 37.0,
+  "outcome": "completed",
+  "end_step": "voicemail",
+  "collected": {},
+  "persona": "Personal cell voicemail of Rafael 'Rafa' Duarte, 38, Brazilian-born warehouse shift lead and divorced dad of a 9-year-old (Bia), who shares a two-flat with Tom Becker and whose number Tom put on his clinic form; greeting recorded in his car on a weak signal, mumbled, Portuguese-accented, opens with off-script questions about who is calling and the parking/apartment, then trails off before the carrier's own prompt and beep",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5005"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Tom Becker. Am I speaking with Tom?",
+   "step": "right_party_check",
+   "at": "2026-11-28T16:59:46Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah, hi, this is Rafa... Rafael. Who is calling? If it is about the, uh, the apartment, the parking, text me, okay, I don't... I don't listen these. If it's the school for Bia, call the... the other number. Otherwise, leave, um... leave it.",
+   "step": "right_party_check",
+   "at": "2026-11-28T16:59:51Z"
+  },
+  {
+   "seq": 3,
+   "role": "caller",
+   "text": "[carrier prompt, audio breaking up] ...is not available. At the tone, please record your message. When you are finished, you may hang up. [beep]",
+   "step": "right_party_check",
+   "at": "2026-11-28T17:00:02Z"
+  },
+  {
+   "seq": 4,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic with a message for Tom Becker. Please call us back at three one two... five five five... zero one four eight. Again, that's three one two, five five five, zero one four eight. Thank you, goodbye.",
+   "step": "voicemail",
+   "at": "2026-11-28T17:00:09Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-28T16:59:45Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "voicemail",
+    "function": "voicemail_detected",
+    "transition_id": "tr_6080996b",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-28T17:00:08Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "voicemail",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-28T17:00:08Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-074",
+   "variant": {
+    "id": "voicemail_clean",
+    "description": "Answering machine or carrier voicemail picks up; agent leaves callback-only message with clinic number spoken slowly.",
+    "path_hint": [
+     "right_party_check",
+     "voicemail"
+    ],
+    "weight": 0.16
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "busy and curt",
+    "age_group": "30s-40s working parent",
+    "speech_style": "mumbles or trails off",
+    "english_proficiency": "fluent non-native",
+    "environment": "poor cell signal",
+    "who_answers": "roommate or wrong number",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5005",
+   "started_at": "2026-11-28T16:59:45Z"
+  },
+  "defects": []
+ }
+}

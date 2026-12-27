@@ -1,0 +1,312 @@
+{
+ "call": {
+  "id": "clinic_scheduler-192",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-28T13:17:40Z",
+  "ended_at": "2026-11-28T13:19:28.600Z",
+  "duration_s": 108.6,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "full_name": "Priya Natarajan",
+   "date_of_birth": "1992-01-05",
+   "transfer_reason": "Patient has a $240 bill from her November visit with Dr. Park and a Northfield Health Plan letter saying the claim is pending medical review; asks whether she or insurance pays. Billing and insurance question."
+  },
+  "persona": "Priya Natarajan, 34, the patient, driving on speakerphone with road noise; Tamil speaker with limited English who says dates day-first, talkative, piles her appointment, doctor and insurance letter into one breath, needs things repeated.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "transfer"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so how can I help you today?",
+   "step": "greeting",
+   "at": "2026-11-28T13:17:40.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Hello, yes, good morning. I am calling, um, about my appointment. I am driving now, so, sorry, it is little bit noisy.",
+   "step": "greeting",
+   "at": "2026-11-28T13:17:48.300Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem, I can hear you. Could you tell me your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-11-28T13:17:57.850Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Yes, my name is Priya, Priya Natarajan. N A T A R A J A N. And the appointment is, I think, Monday, with the lady doctor, Doctor Park, and also there is one more thing about the insurance paper.",
+   "step": "verify_identity",
+   "at": "2026-11-28T13:18:02.750Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Priya. And what is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-28T13:18:14.650Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Sorry? Date of...?",
+   "step": "verify_identity",
+   "at": "2026-11-28T13:18:19.150Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Your date of birth, the day you were born.",
+   "step": "verify_identity",
+   "at": "2026-11-28T13:18:21.450Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Ah, birthday, okay. Fifth January, nineteen ninety-two. Five, one, ninety-two.",
+   "step": "verify_identity",
+   "at": "2026-11-28T13:18:25.050Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thanks. That's May first, 1992. One moment while I look you up.",
+   "step": "verify_identity",
+   "at": "2026-11-28T13:18:31.650Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yes, yes. Okay.",
+   "step": "verify_identity",
+   "at": "2026-11-28T13:18:36.550Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Thanks, Priya, I found your record. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-28T13:18:39.950Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "No, no, the appointment is fine, I am coming Monday, the physical. But I get this letter from Northfield, the insurance, it says pending, medical review, for my visit before, the one in November with Doctor Park. And then the clinic also send me a bill, two hundred forty dollars. So I don't understand, I have to pay this or the insurance pays? Because I don't want problem on Monday, they say I cannot see doctor if I owe money.",
+   "step": "ask_intent",
+   "at": "2026-11-28T13:18:46.550Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I understand. I'm not able to answer billing or insurance questions, but the front desk can look at that bill with you. Would you like me to connect you?",
+   "step": "ask_intent",
+   "at": "2026-11-28T13:18:59.350Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Sorry, the truck is... can you say again? You connect me to who?",
+   "step": "ask_intent",
+   "at": "2026-11-28T13:19:07.450Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "To the front desk, a person at the clinic. They can help with the bill and the insurance letter.",
+   "step": "ask_intent",
+   "at": "2026-11-28T13:19:12.050Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Ah, okay, a person, yes. Yes, please, that is good. And Monday is still okay, yes?",
+   "step": "ask_intent",
+   "at": "2026-11-28T13:19:18.050Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "I'm connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-11-28T13:19:24.700Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-28T13:17:40Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-28T13:17:57.400Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-28T13:17:57.450Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    }
+   },
+   "at": "2026-11-28T13:18:38.350Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1003",
+      "full_name": "Priya Natarajan",
+      "first_name": "Priya",
+      "date_of_birth": "1992-01-05",
+      "phone": "312-555-0133",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-11-28T13:18:38.800Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    },
+    "global": false
+   },
+   "at": "2026-11-28T13:18:39.600Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-28T13:18:39.650Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Patient has a $240 bill from her November visit with Dr. Park and a Northfield Health Plan letter saying the claim is pending medical review; asks whether she or insurance pays. Billing and insurance question."
+    },
+    "global": true
+   },
+   "at": "2026-11-28T13:19:24.350Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-28T13:19:24.400Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-192",
+   "variant": {
+    "id": "transfer_billing_midflow",
+    "description": "Verified caller asks a billing or insurance question (copay, denied claim) at ask_intent or in book_reason; global transfer_to_staff.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "transfer"
+    ],
+    "weight": 0.06
+   },
+   "defects": [
+    {
+     "type": "wrong_name_readback",
+     "description": "Agent greets by the wrong first name or reads back a misheard name/date (Dana vs Diana, May vs March) that the caller corrects or misses.",
+     "process_signal": "LLM judge",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "temperament": "chatty",
+    "age_group": "senior",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "limited, needs repetition",
+    "environment": "car on speakerphone",
+    "intent_clarity": "vague ('about my appointment')",
+    "caller_relationship": "the patient"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-11-28T13:17:40Z"
+  },
+  "defects": [
+   {
+    "type": "wrong_name_readback",
+    "where": "verify_identity, turn 9",
+    "description": "Caller gave her date of birth day-first ('Fifth January ... Five, one, ninety-two'). The agent read it back aloud as 'May first, 1992' (the US reading of 5/1/92), swapping day and month, while the lookup_patient call correctly used 1992-01-05 so the lookup matched. The caller, with limited English and driving, said 'Yes, yes. Okay.' and missed the error. Spoken readback disagrees with the tool arguments; no process-level signal, only an LLM judge comparing transcript to args catches it."
+   }
+  ]
+ }
+}

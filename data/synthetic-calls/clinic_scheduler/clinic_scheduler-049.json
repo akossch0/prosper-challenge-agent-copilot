@@ -1,0 +1,176 @@
+{
+ "call": {
+  "id": "clinic_scheduler-049",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-02T12:46:12.000Z",
+  "ended_at": "2026-12-02T12:47:31.600Z",
+  "duration_s": 79.6,
+  "outcome": "hung_up",
+  "end_step": "verify_identity",
+  "collected": {},
+  "persona": "Tom Becker, 25, grew up in Hamburg and moved to Chicago for college, now plays in an amateur soccer league and works at a logistics startup; fluent English with a light German accent ('half past three'), calling from his quiet apartment on a lunch break; irritated from the start, packs name, appointment, reason and preferred days into his first sentence, resents repeating his name and refuses to give his date of birth for what he sees as a simple reschedule, then hangs up saying he will use the app.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity"
+   ],
+   "side_effects": [],
+   "end_reason": "caller hung up after declining to give date of birth"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, this is the scheduling assistant. I'll just need to confirm who you are first, so what can I help you with today?",
+   "step": "greeting",
+   "at": "2026-12-02T12:46:12.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah hi, it's Tom Becker, I have the sports physical with Dr. Grant next Tuesday, half past three, and I need to move it, I have a practice that day now. Ideally Thursday or Friday, also afternoon.",
+   "step": "greeting",
+   "at": "2026-12-02T12:46:20.400Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Got it, I can help with moving that. Can I get your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-12-02T12:46:33.900Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "I just said it. Tom Becker. B, E, C, K, E, R.",
+   "step": "verify_identity",
+   "at": "2026-12-02T12:46:38.800Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thanks, Tom, sorry about that. And what's your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-02T12:46:45.000Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Okay, why do you need that? You have my name, you have the appointment, it's the only one with Dr. Grant on Tuesday half past three. I'm not calling about anything medical, I just want a different day.",
+   "step": "verify_identity",
+   "at": "2026-12-02T12:46:49.600Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I understand, it's just how we confirm it's really you before I can see or change anything on your record. Could you tell me your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-02T12:47:02.100Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Every time with you guys. Last time I called it was the same, then I waited twenty minutes on the hold. You know what, forget it, I'll do it in the app tonight.",
+   "step": "verify_identity",
+   "at": "2026-12-02T12:47:10.900Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "No problem, you can reschedule in the patient portal too. If you'd still like me to do it now, I just need your date of birth.",
+   "step": "verify_identity",
+   "at": "2026-12-02T12:47:21.400Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "No. It's fine. Bye.",
+   "step": "verify_identity",
+   "at": "2026-12-02T12:47:28.200Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T12:46:12.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-02T12:46:33.300Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T12:46:33.350Z"
+  },
+  {
+   "seq": 4,
+   "type": "call_ended",
+   "step": "verify_identity",
+   "data": {
+    "outcome": "hung_up",
+    "end_step": "verify_identity",
+    "duration_s": 79.6,
+    "collected": {},
+    "path": [
+     "greeting",
+     "verify_identity"
+    ],
+    "reason": "caller hung up after declining to give date of birth"
+   },
+   "at": "2026-12-02T12:47:31.600Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-049",
+   "variant": {
+    "id": "hangup_during_verify",
+    "description": "Caller abandons during identity questions (unwilling to give DOB, bad line, robocall/wrong number).",
+    "path_hint": [
+     "greeting",
+     "verify_identity"
+    ],
+    "weight": 0.04
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "irritated",
+    "age_group": "young adult",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "fluent non-native accent",
+    "environment": "quiet home",
+    "intent_clarity": "clear from first sentence",
+    "caller_relationship": "the patient"
+   },
+   "record_hint": "appointment-appt-5005",
+   "started_at": "2026-12-02T12:46:12Z"
+  },
+  "defects": []
+ }
+}

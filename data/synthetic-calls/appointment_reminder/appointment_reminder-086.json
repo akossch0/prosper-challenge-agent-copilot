@@ -1,0 +1,114 @@
+{
+ "call": {
+  "id": "appointment_reminder-086",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Priya Natarajan",
+   "date_of_birth": "1992-01-05",
+   "appointment_date": "Tuesday, December 8",
+   "appointment_time": "9 AM",
+   "clinician": "Emily Park, NP",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Wednesday, December 9 at 9 AM",
+   "alt_slot_2": "Thursday, December 10 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-06T11:49:15Z",
+  "ended_at": "2026-12-06T11:49:49.600Z",
+  "duration_s": 34.6,
+  "outcome": "completed",
+  "end_step": "voicemail",
+  "collected": {},
+  "persona": "Carrier voicemail on a number that now belongs to Yesenia 'Yesi' Ruiz, 23, a community-college student who drives for a delivery app; Spanish-dominant, greeting recorded on speakerphone in her car, mumbled and trailing off, switching between Spanish and English",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5003"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Priya Natarajan. Am I speaking with Priya?",
+   "step": "right_party_check",
+   "at": "2026-12-06T11:49:16.100Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Ey, es Yesi... eh, no puedo contestar ahorita, I'm prob'ly, like, driving or... whatever. So, um, déjame un mensaje, or text me, es más rápido, honestly... okay, ya, bye. [beep]",
+   "step": "right_party_check",
+   "at": "2026-12-06T11:49:21.400Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic with a message for Priya Natarajan. Please call us back at three one two... five five five... zero one four eight. Again, that's three one two, five five five, zero one four eight. Thank you, goodbye.",
+   "step": "voicemail",
+   "at": "2026-12-06T11:49:33.200Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-06T11:49:15.300Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "voicemail",
+    "function": "voicemail_detected",
+    "transition_id": "tr_6080996b",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-06T11:49:32.500Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "voicemail",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-06T11:49:32.550Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-086",
+   "variant": {
+    "id": "voicemail_clean",
+    "description": "Answering machine or carrier voicemail picks up; agent leaves callback-only message with clinic number spoken slowly.",
+    "path_hint": [
+     "right_party_check",
+     "voicemail"
+    ],
+    "weight": 0.16
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "anxious about health",
+    "age_group": "20s student or young worker",
+    "speech_style": "mumbles or trails off",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "driving on speakerphone",
+    "who_answers": "roommate or wrong number",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-12-06T11:49:15Z"
+  },
+  "defects": []
+ }
+}

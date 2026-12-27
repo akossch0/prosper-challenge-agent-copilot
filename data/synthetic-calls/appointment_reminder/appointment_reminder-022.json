@@ -1,0 +1,127 @@
+{
+ "call": {
+  "id": "appointment_reminder-022",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Priya Natarajan",
+   "date_of_birth": "1992-01-05",
+   "appointment_date": "Tuesday, November 24",
+   "appointment_time": "9 AM",
+   "clinician": "Emily Park, NP",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Wednesday, November 25 at 9 AM",
+   "alt_slot_2": "Thursday, November 26 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-22T12:18:08Z",
+  "ended_at": "2026-11-22T12:18:41Z",
+  "duration_s": 33.0,
+  "outcome": "completed",
+  "end_step": "voicemail",
+  "collected": {},
+  "persona": "Answering machine on the Natarajan family landline (the number Priya listed is her parents' house); curt greeting recorded by her father Venkat, 76, retired, cricket on the TV behind him, greeting starts over the agent and leads with off-script warnings about the pharmacy and Medicare sales calls",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5003"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Priya Natarajan. Am I speaking with Priya?",
+   "step": "right_party_check",
+   "at": "2026-11-22T12:18:09Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yes, hello, you've reached Venkat and Kamala. We are not... Kamala, the TV, turn it down. We are not picking up. If this is the pharmacy, the refill is already collected. If you are selling the Medicare plan, don't call this number again. Otherwise, name and number. After the tone.",
+   "step": "right_party_check",
+   "at": "2026-11-22T12:18:12Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic with a message for Kamala Natarajan. Please call us back at three one two... five five five... zero one four eight. Thank you, goodbye.",
+   "step": "voicemail",
+   "at": "2026-11-22T12:18:30Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-22T12:18:08Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "voicemail",
+    "function": "voicemail_detected",
+    "transition_id": "tr_6080996b",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-22T12:18:28Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "voicemail",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-22T12:18:28Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-022",
+   "variant": {
+    "id": "voicemail_clean",
+    "description": "Answering machine or carrier voicemail picks up; agent leaves callback-only message with clinic number spoken slowly.",
+    "path_hint": [
+     "right_party_check",
+     "voicemail"
+    ],
+    "weight": 0.16
+   },
+   "defects": [
+    {
+     "type": "wrong_detail_read_back",
+     "description": "Agent reads back the wrong time, day or clinician (says 2:30 for a 10:00 visit, Dr. Grant instead of Dr. Sarah Chen) or mispronounces/swaps the patient name.",
+     "process_signal": "outcome check (spoken details vs inputs)",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "temperament": "busy and curt",
+    "age_group": "70s+ retiree",
+    "speech_style": "interrupts the agent",
+    "english_proficiency": "native",
+    "environment": "kids or TV in background",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-11-22T12:18:08Z"
+  },
+  "defects": [
+   {
+    "type": "wrong_detail_read_back",
+    "where": "turn 3 (step voicemail)",
+    "description": "The voicemail is addressed to 'Kamala Natarajan' instead of the input patient_name 'Priya Natarajan'. The agent picked up the first name 'Kamala' from the answering-machine greeting it had just heard (the father telling Kamala to turn the TV down) and swapped it into the template slot. The clinic number is read correctly and no health details are left, so the variant path is clean; only the spoken name disagrees with inputs. Practical effect: the parents may think the message is for the mother and Priya never hears of it."
+   }
+  ]
+ }
+}

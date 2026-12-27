@@ -1,0 +1,389 @@
+{
+ "call": {
+  "id": "claim_status_caller-051",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Northfield Health Plan",
+   "patient_name": "Priya Natarajan",
+   "date_of_birth": "1992-01-05",
+   "member_id": "NFH550128846",
+   "claim_number": "NF2026-120377",
+   "date_of_service": "2026-11-26",
+   "billed_amount": "240.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-14T09:27:03Z",
+  "ended_at": "2026-12-14T09:29:13.900Z",
+  "duration_s": 130.9,
+  "outcome": "completed",
+  "end_step": "wrap_up",
+  "collected": {
+   "rep_name": "Rowena",
+   "claim_number_on_file": "NF2026-120377",
+   "status": "paid",
+   "paid_amount": "178.35",
+   "paid_date": "2026-12-11",
+   "reference_number": "REF-120377-18"
+  },
+  "persona": "Rowena, a seasoned Northfield provider-services claims specialist working the offshore late shift in Manila, fluent second-language English with clipped phrasing, minutes from logging out, cuts the caller off as soon as she has what she needs and insists on full patient demographics before releasing anything, on a clean line with an instant claims system.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, good morning. I'm calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-12-14T09:27:10.900Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Northfield provider services, this is Rowena. Okay, N P I one two three four, five six seven, eight nine three... yes, Lakeside Family Clinic, Lakeshore Drive. For verification I normally need the tax ID also, but this is status only, so N P I is fine. But I need complete patient demographics and the billed charge, I don't skip anything, okay? Go ahead. Patient name.",
+   "step": "introduce",
+   "at": "2026-12-14T09:27:20.800Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you, Rowena. The patient's name is Priya Natarajan.",
+   "step": "identify_claim",
+   "at": "2026-12-14T09:27:25.600Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Spell the last name.",
+   "step": "identify_claim",
+   "at": "2026-12-14T09:27:27.400Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Of course. N, A, T, A, R, A, J, A, N. Natarajan.",
+   "step": "identify_claim",
+   "at": "2026-12-14T09:27:32.100Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Okay. Date of birth.",
+   "step": "identify_claim",
+   "at": "2026-12-14T09:27:34Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Her date of birth is January fifth, nineteen ninety-two.",
+   "step": "identify_claim",
+   "at": "2026-12-14T09:27:37.500Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Member ID.",
+   "step": "identify_claim",
+   "at": "2026-12-14T09:27:39Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "The member ID is N F H, five five zero, one two eight, eight—",
+   "step": "identify_claim",
+   "at": "2026-12-14T09:27:43.600Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Eight four six, yes, yes, the member pulled up already. Claim number please.",
+   "step": "identify_claim",
+   "at": "2026-12-14T09:27:47.900Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Sure. The claim number is N F two zero two six, dash, one two zero, three seven seven.",
+   "step": "identify_claim",
+   "at": "2026-12-14T09:27:54.400Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Date of service and the billed amount, then I confirm.",
+   "step": "identify_claim",
+   "at": "2026-12-14T09:27:57.800Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "The date of service is November twenty-sixth, twenty twenty-six, and the billed amount is two hundred forty dollars.",
+   "step": "identify_claim",
+   "at": "2026-12-14T09:28:04.900Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Okay, everything matches. I have the claim open, N F two zero two six, dash, one two zero three seven seven. What do you need?",
+   "step": "identify_claim",
+   "at": "2026-12-14T09:28:11.600Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Thank you. Could you tell me the current status of that claim? Is it paid, denied, or still pending?",
+   "step": "get_status",
+   "at": "2026-12-14T09:28:17.900Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "It's paid. Finalized, paid.",
+   "step": "get_status",
+   "at": "2026-12-14T09:28:20.300Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Great, thank you. What was the paid amount, and what was the payment—",
+   "step": "paid_details",
+   "at": "2026-12-14T09:28:25Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "One seventy-eight thirty-five. Paid December eleven, by EFT.",
+   "step": "paid_details",
+   "at": "2026-12-14T09:28:29.600Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Let me read that back. The paid amount was one hundred seventy-eight dollars and thirty-five cents, and the payment date was December eleventh, twenty twenty-six. Is that right?",
+   "step": "paid_details",
+   "at": "2026-12-14T09:28:37.400Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Yes, correct. The balance sixty-one sixty-five is patient coinsurance, it's on the remit already. Anything else? I'm about to log out.",
+   "step": "paid_details",
+   "at": "2026-12-14T09:28:45.200Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Just one more thing. Could I have a reference number for this call?",
+   "step": "get_reference",
+   "at": "2026-12-14T09:28:50.300Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Reference is R E F, dash, one two zero three seven seven, dash, one eight.",
+   "step": "get_reference",
+   "at": "2026-12-14T09:28:55.600Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "Thank you. Reading it back: R, E, F, dash, one, two, zero, three, seven, seven, dash, one, eight. Is that correct?",
+   "step": "get_reference",
+   "at": "2026-12-14T09:29:03.300Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "Correct, correct.",
+   "step": "get_reference",
+   "at": "2026-12-14T09:29:05Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "Thank you so much for your help, Rowena. That's everything I need. Have a good rest of your day. Goodbye.",
+   "step": "wrap_up",
+   "at": "2026-12-14T09:29:11.600Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "Okay, bye.",
+   "step": "wrap_up",
+   "at": "2026-12-14T09:29:13.200Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T09:27:03.100Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Rowena"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T09:27:21.700Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T09:27:21.800Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "NF2026-120377"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T09:28:12.400Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T09:28:12.500Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "paid_details",
+    "function": "status_paid",
+    "transition_id": "tr_b013aa03",
+    "fields": {
+     "status": "paid"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T09:28:21.100Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "paid_details",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T09:28:21.200Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "paid_details",
+   "data": {
+    "from": "paid_details",
+    "to": "get_reference",
+    "function": "paid_recorded",
+    "transition_id": "tr_27fc9e00",
+    "fields": {
+     "paid_amount": "178.35",
+     "paid_date": "2026-12-11"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T09:28:46Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "get_reference",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-14T09:28:46.100Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "get_reference",
+   "data": {
+    "from": "get_reference",
+    "to": "wrap_up",
+    "function": "reference_recorded",
+    "transition_id": "tr_5da5107e",
+    "fields": {
+     "reference_number": "REF-120377-18"
+    },
+    "global": false
+   },
+   "at": "2026-12-14T09:29:05.800Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "wrap_up",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-14T09:29:05.900Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-051",
+   "variant": {
+    "id": "happy_paid",
+    "description": "Rep gives name, finds claim on first pass, claim paid; amount and date read back, reference confirmed.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "paid_details",
+     "get_reference",
+     "wrap_up"
+    ],
+    "weight": 0.2
+   },
+   "defects": [],
+   "persona": {
+    "rep_temperament": "impatient end-of-shift",
+    "rep_experience": "seasoned claims specialist",
+    "speech_style": "interrupts mid-sentence",
+    "english_accent": "second-language fluent",
+    "line_quality": "clean",
+    "verification_strictness": "strict, demands tax ID",
+    "system_latency": "instant lookup"
+   },
+   "record_hint": "claim-nf2026-120377",
+   "started_at": "2026-12-14T09:27:03Z"
+  },
+  "defects": []
+ }
+}

@@ -1,0 +1,271 @@
+{
+ "call": {
+  "id": "clinic_scheduler-037",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-15T21:44:33.000+00:00",
+  "ended_at": "2026-12-15T21:45:32.800+00:00",
+  "duration_s": 59.8,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "full_name": "Dolores Wojtas",
+   "date_of_birth": "1946-11-15",
+   "transfer_reason": "Caller wants to know the date and time of her existing appointment."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "transfer"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is the scheduling assistant at Lakeside Family Clinic. I’ll need to confirm who you are first, but please tell me what you need.",
+   "step": "greeting",
+   "at": "2026-12-15T21:44:33.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello, dear. Could you please tell me when my blood pressure appointment is?",
+   "step": "greeting",
+   "at": "2026-12-15T21:44:43.026+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Of course. May I have your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-12-15T21:44:49.353+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "My name is Dolores Wojtas.",
+   "step": "verify_identity",
+   "at": "2026-12-15T21:44:53.615+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Dolores. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-15T21:44:56.946+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "November fifteenth, nineteen forty-six.",
+   "step": "verify_identity",
+   "at": "2026-12-15T21:45:01.276+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Hello, Dolores. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-15T21:45:04.449+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "I would just like to know when my blood pressure appointment is, please.",
+   "step": "ask_intent",
+   "at": "2026-12-15T21:45:11.393+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I’m sorry, I can’t check appointment times here. Would you like me to connect you to the front desk?",
+   "step": "ask_intent",
+   "at": "2026-12-15T21:45:17.621+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yes, please. Thank you, dear.",
+   "step": "ask_intent",
+   "at": "2026-12-15T21:45:25.029+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I’m connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-15T21:45:28.572+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-15T21:44:33.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-15T21:44:33.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-15T21:44:47.728+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-15T21:44:47.748+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Dolores Wojtas",
+     "date_of_birth": "1946-11-15"
+    }
+   },
+   "at": "2026-12-15T21:45:02.915+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2001",
+      "full_name": "Dolores Wojtas",
+      "first_name": "Dolores",
+      "date_of_birth": "1946-11-15",
+      "phone": "847-555-0136",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-15T21:45:03.381+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Dolores Wojtas",
+     "date_of_birth": "1946-11-15"
+    },
+    "global": false
+   },
+   "at": "2026-12-15T21:45:03.401+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-15T21:45:03.421+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Caller wants to know the date and time of her existing appointment."
+    },
+    "global": true
+   },
+   "at": "2026-12-15T21:45:27.136+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-15T21:45:27.156+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "call_ended",
+   "step": "transfer",
+   "data": {
+    "outcome": "completed",
+    "end_step": "transfer",
+    "duration_s": 59.8,
+    "collected": {
+     "full_name": "Dolores Wojtas",
+     "date_of_birth": "1946-11-15",
+     "transfer_reason": "Caller wants to know the date and time of her existing appointment."
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "transfer"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-15T21:45:32.302+00:00"
+  }
+ ]
+}

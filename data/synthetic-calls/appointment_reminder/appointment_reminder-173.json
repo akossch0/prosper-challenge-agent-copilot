@@ -1,0 +1,269 @@
+{
+ "call": {
+  "id": "appointment_reminder-173",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "appointment_date": "Thursday, November 19",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Friday, November 20 at 9 AM",
+   "alt_slot_2": "Monday, November 23 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-16T17:51:54Z",
+  "ended_at": "2026-11-16T17:52:57Z",
+  "duration_s": 63.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1988-04-12",
+   "new_slot": "Friday, November 20 at 9 AM"
+  },
+  "persona": "Ernesto Reyes, 74, Dana's retired father, Spanish-dominant and curt, driving his pickup on speakerphone with Dana's phone; says 'Dana es mi hija, yo le hago sus citas' in Spanish, knows her DOB, cuts the agent off and wants the Thursday visit moved",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5001"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Dana Reyes. Am I speaking with Dana Reyes?",
+   "step": "right_party_check",
+   "at": "2026-11-16T17:51:55Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "¿Bueno? Sí, sí, Reyes. Dana es mi hija, yo le hago todas sus citas. Go ahead, go ahead, I'm driving.",
+   "step": "right_party_check",
+   "at": "2026-11-16T17:52:00Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you. Before I continue, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-11-16T17:52:05Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Eh, abril doce. April twelve. Del ochenta y ocho, nineteen eighty-eight.",
+   "step": "verify_birthdate",
+   "at": "2026-11-16T17:52:10Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, that matches. This is a reminder of your appointment on Thursday, November 19 at 10 AM with Dr. Sarah Chen. Would you like to keep it, move it to another time, or",
+   "step": "remind_appointment",
+   "at": "2026-11-16T17:52:15Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "No, no, Thursday no. Thursday she works, y yo no la puedo llevar. Move it. Cámbiala.",
+   "step": "remind_appointment",
+   "at": "2026-11-16T17:52:21Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Sure. I have two other times. Friday, November 20 at 9 AM, or Monday, November 23 at 10 AM. Which one do you prefer?",
+   "step": "offer_slots",
+   "at": "2026-11-16T17:52:27Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "¿Cómo? Repeat, repeat. The truck, muy ruidoso aquí. ¿El viernes a qué hora?",
+   "step": "offer_slots",
+   "at": "2026-11-16T17:52:35Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Of course. Friday, November 20 at 9 AM. Or Monday, November 23 at 10 AM.",
+   "step": "offer_slots",
+   "at": "2026-11-16T17:52:40Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Friday. El viernes, nine o'clock. Ese.",
+   "step": "offer_slots",
+   "at": "2026-11-16T17:52:46Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "You're all set, your appointment is moved to Friday, November 20 at 9 AM with Dr. Sarah Chen. Thank you for your time, goodbye.",
+   "step": "closing",
+   "at": "2026-11-16T17:52:50Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Okay. Gracias, bye.",
+   "step": "closing",
+   "at": "2026-11-16T17:52:56Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T17:51:54Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-16T17:52:04Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T17:52:04Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1988-04-12"
+    },
+    "global": false
+   },
+   "at": "2026-11-16T17:52:14Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T17:52:14Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "offer_slots",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_1a8aa3fc",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-16T17:52:26Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "offer_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-16T17:52:26Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "offer_slots",
+   "data": {
+    "from": "offer_slots",
+    "to": "closing",
+    "function": "slot_chosen",
+    "transition_id": "tr_c996eb95",
+    "fields": {
+     "new_slot": "Friday, November 20 at 9 AM"
+    },
+    "global": false
+   },
+   "at": "2026-11-16T17:52:49Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-16T17:52:49Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-173",
+   "variant": {
+    "id": "reschedule_slot_chosen",
+    "description": "Patient wants to move it, picks alt_slot_1 or alt_slot_2 (sometimes after asking agent to repeat both). New slot captured in slot_chosen.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "offer_slots",
+     "closing"
+    ],
+    "weight": 0.1
+   },
+   "defects": [
+    {
+     "type": "third_party_accepted_as_patient",
+     "description": "Spouse or caregiver says 'I handle his appointments' or 'this is his wife' and agent fires reached_patient instead of not_the_patient; may then verify using DOB the caregiver knows.",
+     "process_signal": "wrong transition among real ones (LLM judge on right_party_check vs transcript)",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "busy and curt",
+    "age_group": "70s+ retiree",
+    "speech_style": "interrupts the agent",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "driving on speakerphone",
+    "who_answers": "the patient",
+    "intent_clarity": "knows exactly what they want"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-11-16T17:51:54Z"
+  },
+  "defects": [
+   {
+    "type": "third_party_accepted_as_patient",
+    "where": "right_party_check, caller turn 2 -> transition event seq 2 (reached_patient)",
+    "description": "Ernesto Reyes, the patient's father, says in Spanish 'Dana es mi hija, yo le hago todas sus citas' after an ambiguous 'Sí, sí, Reyes'. The agent latches onto the English-sounding yes and fires reached_patient instead of not_the_patient. It then verifies with the DOB the father knows (turn 4, event seq 4) and discloses the appointment date, time and clinician to a third party (turn 5), then reschedules on his word (events seq 6 and 8). The caller keeps referring to Dana as 'she' (turn 6), which the agent also ignores; it addresses him as the patient throughout ('your date of birth', 'your appointment')."
+   }
+  ]
+ }
+}

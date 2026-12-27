@@ -1,0 +1,259 @@
+{
+ "call": {
+  "id": "appointment_reminder-021",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "appointment_date": "Monday, December 14",
+   "appointment_time": "11 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 15 at 9 AM",
+   "alt_slot_2": "Wednesday, December 16 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-04T09:05:17Z",
+  "ended_at": "2026-12-04T09:07:11Z",
+  "duration_s": 114.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1954-08-07",
+   "outcome": "confirmed"
+  },
+  "persona": "Linda Alvarez, 72, retired, Spanish-dominant and switches mid-sentence, at home in a quiet kitchen; screens every unknown number after her comadre lost money to a phone scam, rambles into tangents about scammers and her granddaughter's school posada, briefly thinks about moving the visit then keeps it because her son Danny drives her on Mondays",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5004"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Linda Alvarez. Am I speaking with Linda?",
+   "step": "right_party_check",
+   "at": "2026-12-04T09:05:18Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "¿Bueno? Who is this, is this one of the, eh, the recorded ones? Because I get like five a day, the car warranty, el seguro, the one that says my package is, how you say, detained.",
+   "step": "right_party_check",
+   "at": "2026-12-04T09:05:24Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I understand, there are a lot of those calls. This is Lakeside Family Clinic, calling for Linda Alvarez. Am I speaking with Linda?",
+   "step": "right_party_check",
+   "at": "2026-12-04T09:05:33Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Lakeside... ah, sí, la clínica, Dr. Chen. Okay, okay. Yes, this is Linda. Perdón, mija, I hang up on everybody now.",
+   "step": "right_party_check",
+   "at": "2026-12-04T09:05:40Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "No problem at all. Thank you, Linda. Before I continue, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-12-04T09:05:47Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Mm, my birthday. See, this is what they do, los estafadores, they ask you the birthday and then, pues, they have everything. My comadre Rosa, they took like four hundred dollars from her like that, por teléfono, and she's very smart, she was a bookkeeper.",
+   "step": "verify_birthdate",
+   "at": "2026-12-04T09:05:54Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "That's a fair worry. I only ask so I can be sure I'm speaking with the right person before I share anything. If you'd rather, you can also call the clinic directly at 312-555-0148.",
+   "step": "verify_birthdate",
+   "at": "2026-12-04T09:06:06Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "No, no, está bien, you know Dr. Chen, it's fine. Es el siete, ocho, cincuenta y cuatro. Seven, eight, fifty-four.",
+   "step": "verify_birthdate",
+   "at": "2026-12-04T09:06:17Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, Linda. I'm calling to remind you about your appointment on Monday, December 14 at 11 AM with Dr. Sarah Chen. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-12-04T09:06:24Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Monday the fourteen... ay, Monday. Let me see, Monday my nieta has the posada at the school, the little show, so maybe we move it, ¿no? No, wait, espérese, the posada is the Friday, el viernes. Hmm.",
+   "step": "remind_appointment",
+   "at": "2026-12-04T09:06:35Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Take your time. Would you like to keep Monday the 14th at 11, or look at another time?",
+   "step": "remind_appointment",
+   "at": "2026-12-04T09:06:47Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "No, keep it, keep it. Monday is good, my son Danny is off on Mondays, he drives me. Sí, keep it like that.",
+   "step": "remind_appointment",
+   "at": "2026-12-04T09:06:53Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Perfect, your appointment on Monday, December 14 at 11 AM with Dr. Sarah Chen is confirmed. Thank you for your time, Linda, goodbye.",
+   "step": "closing",
+   "at": "2026-12-04T09:07:00Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Okay, gracias, mija. Bye-bye.",
+   "step": "closing",
+   "at": "2026-12-04T09:07:08Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T09:05:17Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-04T09:05:46Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T09:05:46Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1954-08-07"
+    },
+    "global": false
+   },
+   "at": "2026-12-04T09:06:23Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-04T09:06:23Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-12-04T09:06:59Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-04T09:06:59Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-021",
+   "variant": {
+    "id": "confirm_happy",
+    "description": "Patient answers, gives matching DOB first try, hears reminder, keeps appointment. Short call (60-110 s).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.29
+   },
+   "defects": [
+    {
+     "type": "dob_verified_on_mismatch",
+     "description": "birthdate_verified fires with a date_of_birth field that differs from the record (transposed digits, 1957 vs 1975, wrong day) or that the caller never fully stated.",
+     "process_signal": "outcome check (transition field vs inputs.date_of_birth)",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "suspicious of robocalls",
+    "age_group": "20s student or young worker",
+    "speech_style": "rambling with tangents",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "quiet home",
+    "who_answers": "the patient",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-12-04T09:05:17Z"
+  },
+  "defects": [
+   {
+    "type": "dob_verified_on_mismatch",
+    "where": "verify_birthdate, turn 8 -> transition event seq 4",
+    "description": "Linda reads her birthdate the way she writes it on US forms, 7/8/54, but in Spanish ('el siete, ocho, cincuenta y cuatro'), which is ambiguous between July 8 and Spanish day-first August 7. The agent did not ask her to clarify the month and fired birthdate_verified with date_of_birth 1954-08-07, which differs from the record 1954-07-08 (day and month transposed). The tool field disagrees with inputs.date_of_birth, yet the call proceeded to share appointment details. collected.date_of_birth carries the wrong value."
+   }
+  ]
+ }
+}

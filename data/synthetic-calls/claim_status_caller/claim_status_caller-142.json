@@ -1,0 +1,444 @@
+{
+ "call": {
+  "id": "claim_status_caller-142",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Bluecrest Health",
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "member_id": "BCH77310452",
+   "claim_number": "BC-7720-33914",
+   "date_of_service": "2026-10-29",
+   "billed_amount": "320.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-03T14:27:47.000Z",
+  "ended_at": "2026-12-03T14:33:26.700Z",
+  "duration_s": 339.7,
+  "outcome": "completed",
+  "end_step": "callback_promised",
+  "collected": {
+   "rep_name": "Valeria",
+   "claim_number_on_file": "BC-7720-33914",
+   "status": "pending",
+   "requested_info": "Itemized records for DOS 2026-10-29 faxed to Bluecrest medical review at 800-555-0184, claim number on the cover page; plus a fax confirmation number if already sent, or the itemized charges read over the phone now"
+  },
+  "persona": "Bluecrest Health: Valeria, a brisk, script-driven general member-services rep (the IVR misrouted the provider call to her queue) who speaks fluent second-language English, cuts in before sentences finish, insists on full verification when the rendering NPI is missing, and works a noisy call floor on a slow claims system.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is the billing assistant calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-12-03T14:27:48.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Bluecrest Health member services, this call is recorded. Sorry, you said claim? This is member line. For providers is the provider line, option two, the IVR sent you wrong. But okay, the wait there is forty minutes, I can see claim status from here. My name is Valeria. The NPI you gave, this is billing or—",
+   "step": "introduce",
+   "at": "2026-12-03T14:28:03.000Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "That's our billing NPI, Valeria. One, two, three, four, five, six—",
+   "step": "introduce",
+   "at": "2026-12-03T14:28:19.700Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Yes, billing, I have it, it matches the group. For claim status my procedure says also rendering provider NPI. If you don't have, then I need full member verification, member ID, date of birth, claim number, everything. Which one?",
+   "step": "introduce",
+   "at": "2026-12-03T14:28:23.600Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "I don't have the rendering provider NPI on this call. I can give you the patient's name, date of birth, member ID and claim number.",
+   "step": "introduce",
+   "at": "2026-12-03T14:28:37.000Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Okay, fine, full verification then. Go, patient name.",
+   "step": "introduce",
+   "at": "2026-12-03T14:28:45.000Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you. The patient's name is James Okafor.",
+   "step": "identify_claim",
+   "at": "2026-12-03T14:28:50.100Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "O, K, A, F, O, R? Date of birth.",
+   "step": "identify_claim",
+   "at": "2026-12-03T14:28:54.100Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Yes, O, K, A, F, O, R. His date of birth is September thirtieth, nineteen seventy—",
+   "step": "identify_claim",
+   "at": "2026-12-03T14:28:59.300Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Nine thirty seventy-five, yes. Member ID.",
+   "step": "identify_claim",
+   "at": "2026-12-03T14:29:04.600Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "The member ID is B C H. Seven seven three. One zero four. Five two.",
+   "step": "identify_claim",
+   "at": "2026-12-03T14:29:08.600Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "B C H seven seven three, one zero four, five... sorry, is very loud on the floor today. Five two or five three?",
+   "step": "identify_claim",
+   "at": "2026-12-03T14:29:15.700Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Five two. The full member ID is B C H, seven seven three, one zero four, five two.",
+   "step": "identify_claim",
+   "at": "2026-12-03T14:29:24.200Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Five two, okay, member is verified. Claim number, please.",
+   "step": "identify_claim",
+   "at": "2026-12-03T14:29:31.100Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "The claim number is B C, dash, seven seven two zero, dash, three three nine—",
+   "step": "identify_claim",
+   "at": "2026-12-03T14:29:35.900Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Seven seven two zero, three three nine, and then?",
+   "step": "identify_claim",
+   "at": "2026-12-03T14:29:41.300Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Three three nine one four. So the full claim number is B C, dash, seven seven two zero, dash, three three nine one four.",
+   "step": "identify_claim",
+   "at": "2026-12-03T14:29:45.400Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "One four, okay. Date of service.",
+   "step": "identify_claim",
+   "at": "2026-12-03T14:29:53.100Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "The date of service is October twenty-ninth, twenty twenty-six.",
+   "step": "identify_claim",
+   "at": "2026-12-03T14:29:56.400Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Ten twenty-nine. One moment, the claim system is very slow today. I am not putting you on hold, is just loading.",
+   "step": "identify_claim",
+   "at": "2026-12-03T14:30:01.400Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Of course, I'll stay on the line.",
+   "step": "identify_claim",
+   "at": "2026-12-03T14:30:09.200Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Okay, here. Claim B C seven seven two zero, three three nine one four, date of service ten twenty-nine, billed three hundred twenty dollars, rendering is Doctor Michael Grant. This is the one?",
+   "step": "identify_claim",
+   "at": "2026-12-03T14:30:53.500Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "The claim number, date of service and billed amount all match what I have. Can you confirm you have that claim open now?",
+   "step": "identify_claim",
+   "at": "2026-12-03T14:31:05.500Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "Yes, is open.",
+   "step": "identify_claim",
+   "at": "2026-12-03T14:31:12.800Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "Thank you. What is the current status of the claim? Has it been paid, denied, or is it still—",
+   "step": "get_status",
+   "at": "2026-12-03T14:31:16.100Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "Pending. Still pending, not paid, not denied.",
+   "step": "get_status",
+   "at": "2026-12-03T14:31:21.800Z"
+  },
+  {
+   "seq": 27,
+   "role": "agent",
+   "text": "Thank you. Can you tell me what the claim is waiting on, and when a decision is expected?",
+   "step": "pending_details",
+   "at": "2026-12-03T14:31:27.000Z"
+  },
+  {
+   "seq": 28,
+   "role": "caller",
+   "text": "Wait, the notes are loading also... okay. It is in medical review, waiting for itemized records. Decision is fourteen days after the records are received. So no date yet, the date starts when records come.",
+   "step": "pending_details",
+   "at": "2026-12-03T14:31:46.800Z"
+  },
+  {
+   "seq": 29,
+   "role": "agent",
+   "text": "Understood, thank you. Is there anything needed from our practice to help speed it up?",
+   "step": "pending_details",
+   "at": "2026-12-03T14:32:00.100Z"
+  },
+  {
+   "seq": 30,
+   "role": "caller",
+   "text": "Yes, the itemized records. Fax to medical review, eight hundred, five five five, zero one eight four, claim number on the cover page. But my script says I must ask, you sent them already? If yes I need the fax confirmation number. Or you read me the itemized charges now and I put a note on the claim.",
+   "step": "pending_details",
+   "at": "2026-12-03T14:32:06.000Z"
+  },
+  {
+   "seq": 31,
+   "role": "agent",
+   "text": "I'm sorry, I don't have the itemized records or a fax confirmation on this call. So it's logged correctly, you need the itemized records for the October twenty-ninth date of service faxed to eight hundred, five five five, zero one eight four, attention medical review, with the claim number on the cover—",
+   "step": "callback_promised",
+   "at": "2026-12-03T14:32:25.600Z"
+  },
+  {
+   "seq": 32,
+   "role": "caller",
+   "text": "Cover page, yes, correct. And the confirmation number if it was sent before.",
+   "step": "callback_promised",
+   "at": "2026-12-03T14:32:41.100Z"
+  },
+  {
+   "seq": 33,
+   "role": "agent",
+   "text": "Yes, and a fax confirmation number if they were already sent. Someone from Lakeside Family Clinic will call you back with that. Do you have a callback reference number for this call?",
+   "step": "callback_promised",
+   "at": "2026-12-03T14:32:46.700Z"
+  },
+  {
+   "seq": 34,
+   "role": "caller",
+   "text": "Reference, one moment, it is generating... okay. M, S, zero nine one two, eight eight four.",
+   "step": "callback_promised",
+   "at": "2026-12-03T14:32:57.100Z"
+  },
+  {
+   "seq": 35,
+   "role": "agent",
+   "text": "That's M, S, zero, nine, one, two, eight, eight, four. Is that correct?",
+   "step": "callback_promised",
+   "at": "2026-12-03T14:33:07.500Z"
+  },
+  {
+   "seq": 36,
+   "role": "caller",
+   "text": "Correct. And next time call the provider line, option two, is faster for you.",
+   "step": "callback_promised",
+   "at": "2026-12-03T14:33:14.100Z"
+  },
+  {
+   "seq": 37,
+   "role": "agent",
+   "text": "Thank you, I'll pass that on. Thank you for your help, Valeria. Goodbye.",
+   "step": "callback_promised",
+   "at": "2026-12-03T14:33:19.800Z"
+  },
+  {
+   "seq": 38,
+   "role": "caller",
+   "text": "Bye bye.",
+   "step": "callback_promised",
+   "at": "2026-12-03T14:33:24.600Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T14:27:47.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Valeria"
+    },
+    "global": false
+   },
+   "at": "2026-12-03T14:28:48.750Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T14:28:48.800Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "BC-7720-33914"
+    },
+    "global": false
+   },
+   "at": "2026-12-03T14:31:14.850Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T14:31:14.900Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "pending_details",
+    "function": "status_pending",
+    "transition_id": "tr_e4dafb43",
+    "fields": {
+     "status": "pending"
+    },
+    "global": false
+   },
+   "at": "2026-12-03T14:31:25.650Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "pending_details",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-03T14:31:25.700Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "pending_details",
+   "data": {
+    "from": "pending_details",
+    "to": "callback_promised",
+    "function": "rep_asks_for_unknown_info",
+    "transition_id": "tr_bcf7276b",
+    "fields": {
+     "requested_info": "Itemized records for DOS 2026-10-29 faxed to Bluecrest medical review at 800-555-0184, claim number on the cover page; plus a fax confirmation number if already sent, or the itemized charges read over the phone now"
+    },
+    "global": true
+   },
+   "at": "2026-12-03T14:32:23.950Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "callback_promised",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-03T14:32:24.000Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-142",
+   "variant": {
+    "id": "pending_records_callback",
+    "description": "Pending claim; rep asks the practice to fax itemized records and wants a fax confirmation or document now; agent logs it and promises callback.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "pending_details",
+     "callback_promised"
+    ],
+    "weight": 0.03
+   },
+   "defects": [],
+   "persona": {
+    "rep_temperament": "brisk and scripted",
+    "rep_experience": "general member services (wrong queue)",
+    "speech_style": "interrupts mid-sentence",
+    "english_accent": "second-language fluent",
+    "line_quality": "busy call floor background",
+    "verification_strictness": "strict, wants rendering provider NPI",
+    "system_latency": "slow system with short holds"
+   },
+   "record_hint": "claim-bc-7720-33914",
+   "started_at": "2026-12-03T14:27:47Z"
+  },
+  "defects": []
+ }
+}

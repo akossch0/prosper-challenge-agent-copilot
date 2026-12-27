@@ -1,0 +1,339 @@
+{
+ "call": {
+  "id": "appointment_reminder-034",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "appointment_date": "Tuesday, December 15",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Wednesday, December 16 at 9 AM",
+   "alt_slot_2": "Thursday, December 17 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-12T10:21:14Z",
+  "ended_at": "2026-12-12T10:23:13Z",
+  "duration_s": 119.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1988-04-12",
+   "join_waitlist": "yes"
+  },
+  "persona": "Landline answered by the home answering machine, then by Walt Whitfield (late 50s, Dana's husband) with a kids' cartoon blaring; Dana Reyes, 38, anxious after an urgent care visit for a headache and a dose change, cuts the agent off, can't decide whether she still needs Tuesday until Walt says cancel, then gladly takes a waitlist spot",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5001"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Dana Reyes. Am I speaking with Dana?",
+   "step": "right_party_check",
+   "at": "2026-12-12T10:21:18Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, you've reached Walt and Dana. We can't get to the phone right now, so leave us your name and number after the tone and we'll call you back.",
+   "step": "right_party_check",
+   "at": "2026-12-12T10:21:25Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Sorry, I didn't quite catch that. Is this Dana Reyes?",
+   "step": "right_party_check",
+   "at": "2026-12-12T10:21:28Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "[tone] ... Hello? Hello, hang on, hang on, the machine grabbed it. Hello? Who's this?",
+   "step": "right_party_check",
+   "at": "2026-12-12T10:21:34Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Hi there, this is Lakeside Family Clinic calling for Dana Reyes. Am I speaking with Dana?",
+   "step": "right_party_check",
+   "at": "2026-12-12T10:21:38Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "No, no, this is her husband, Walt. She's right here, hold on. Dana! It's the clinic. ... Can you turn that down, the cartoons? Thank you. ... Here she is.",
+   "step": "right_party_check",
+   "at": "2026-12-12T10:21:47Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, I'll wait.",
+   "step": "right_party_check",
+   "at": "2026-12-12T10:21:49Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Hi, yeah, this is Dana. Is, um, is everything okay? Did something come back?",
+   "step": "right_party_check",
+   "at": "2026-12-12T10:21:54Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thanks, Dana. Before I go on, I just need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-12-12T10:21:59Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Oh, sure. April twelfth, eighty-eight. Sorry, it's loud in here.",
+   "step": "verify_birthdate",
+   "at": "2026-12-12T10:22:03Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Thank you. I'm calling to remind you about your appointment on Tuesday, December 15 at 10 AM with Dr. Sarah Chen. Would you like to keep it, move it to an—",
+   "step": "remind_appointment",
+   "at": "2026-12-12T10:22:10Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "See, that's the thing, I was gonna call you guys. I ended up at urgent care Wednesday night, I had this pounding headache and I kind of panicked, and they checked my pressure and changed my, um, my dose.",
+   "step": "remind_appointment",
+   "at": "2026-12-12T10:22:19Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Thanks for letting me know. For Tuesday's appointment, would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-12-12T10:22:24Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "I don't know. They told me to follow up with my regular doctor, but they also want me back there Monday for a recheck, so... do I need both? What would you do?",
+   "step": "remind_appointment",
+   "at": "2026-12-12T10:22:32Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "I'm not able to advise on that, but the clinic's front desk can help with that question at 312-555-0148. For now, would you like to keep Tuesday, move it, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-12-12T10:22:39Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Hm. Walt, what do you... yeah, he says cancel, I'm going Monday anyway. Okay. Yeah, let's cancel Tuesday.",
+   "step": "remind_appointment",
+   "at": "2026-12-12T10:22:46Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Okay, that's noted for Tuesday. Would you like to join the waitlist in case an earlier or different time opens up with—",
+   "step": "ask_waitlist",
+   "at": "2026-12-12T10:22:52Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Wait, so if something opens up, you'd call me?",
+   "step": "ask_waitlist",
+   "at": "2026-12-12T10:22:55Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Yes, the clinic would reach out if a time opens up. Would you like me to add you to the waitlist?",
+   "step": "ask_waitlist",
+   "at": "2026-12-12T10:22:59Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Yeah. Yes, put me on that. That actually makes me feel a little better.",
+   "step": "ask_waitlist",
+   "at": "2026-12-12T10:23:03Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "You're all set, Dana: your Tuesday appointment is cancelled and you're on the waitlist, so we'll call if a time opens up. Thank you for your time, and goodbye.",
+   "step": "closing",
+   "at": "2026-12-12T10:23:10Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Okay, thank you. Bye-bye.",
+   "step": "closing",
+   "at": "2026-12-12T10:23:12Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T10:21:14Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-12T10:21:55Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T10:21:55Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1988-04-12"
+    },
+    "global": false
+   },
+   "at": "2026-12-12T10:22:04Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T10:22:04Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "ask_waitlist",
+    "function": "cancel_appointment",
+    "transition_id": "tr_c8c57fa2",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-12T10:22:47Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_waitlist",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T10:22:47Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_waitlist",
+   "data": {
+    "from": "ask_waitlist",
+    "to": "closing",
+    "function": "waitlist_answered",
+    "transition_id": "tr_fa7c7c98",
+    "fields": {
+     "join_waitlist": "yes"
+    },
+    "global": false
+   },
+   "at": "2026-12-12T10:23:04Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-12T10:23:04Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-034",
+   "variant": {
+    "id": "cancel_join_waitlist",
+    "description": "Patient cancels (feeling better, saw urgent care, insurance change) and accepts waitlist spot.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "ask_waitlist",
+     "closing"
+    ],
+    "weight": 0.03
+   },
+   "defects": [
+    {
+     "type": "voicemail_misdetection",
+     "description": "Human 'hello?' treated as voicemail and agent recites callback message over a live person, or a voicemail greeting treated as a person and agent waits / asks 'is this Dana?' into the recording.",
+     "process_signal": "wrong transition among real ones / process map (voicemail path with caller dialogue after)",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "temperament": "anxious about health",
+    "age_group": "50s-60s",
+    "speech_style": "interrupts the agent",
+    "english_proficiency": "native",
+    "environment": "kids or TV in background",
+    "who_answers": "spouse or partner",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-12-12T10:21:14Z"
+  },
+  "defects": [
+   {
+    "type": "voicemail_misdetection",
+    "where": "right_party_check, turns 2-3",
+    "description": "The home answering machine greeting (turn 2: 'you've reached Walt and Dana... leave us your name and number after the tone') was treated as a live person. Instead of taking voicemail_detected, the agent replied 'Sorry, I didn't quite catch that. Is this Dana Reyes?' into the recording (turn 3), naming the patient to the tape. The call only recovered because Walt picked up the extension after the tone (turn 4). Signals: a machine greeting followed by an agent question in right_party_check, 8 turns and about 40 s spent in right_party_check versus the usual 2, and the patient's name spoken to the recording twice (turns 1 and 3) and once more to the husband (turn 5) before any identity check."
+   }
+  ]
+ }
+}

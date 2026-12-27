@@ -1,0 +1,644 @@
+{
+ "call": {
+  "id": "claim_status_caller-113",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Northfield Health Plan",
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "member_id": "NFH482913307",
+   "claim_number": "NF2026-118804",
+   "date_of_service": "2026-11-01",
+   "billed_amount": "185.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-12T08:36:23Z",
+  "ended_at": "2026-12-12T08:49:08.100Z",
+  "duration_s": 765.1,
+  "outcome": "completed",
+  "end_step": "wrap_up",
+  "collected": {
+   "rep_name": "Merlyn",
+   "claim_number_on_file": "NF2026-118804",
+   "status": "paid",
+   "paid_amount": "142.60",
+   "paid_date": "2026-11-30",
+   "reference_number": "REF-118804-41"
+  },
+  "persona": "Rohan, then Merlyn: two chatty, warm supervisors on Northfield's offshore provider escalation desk with strong accents, spelling everything in the NATO alphabet over a loud call floor; Rohan insists on the rendering provider NPI before waiving it, then parks the call on a long hold to check whether the payment check was cashed and hands it to Merlyn on the payment side.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Good morning. I'm calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-12-12T08:36:24.500Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yes, good morning, good morning! Thank you for calling Northfield Health Plan, provider escalation desk. My name is Rohan. R for Romeo, O for Oscar, H for Hotel, A for Alpha, N for November. I am the supervisor on the desk today. Sorry, sir, it is little bit noisy here, whole floor is in this morning. So you want claim status, yes? Go ahead please.",
+   "step": "introduce",
+   "at": "2026-12-12T08:36:41.300Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you, Rohan. The patient's name is Dana Reyes.",
+   "step": "identify_claim",
+   "at": "2026-12-12T08:36:51.800Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Dana Reyes. D for Delta, R for Romeo... okay. Date of birth please.",
+   "step": "identify_claim",
+   "at": "2026-12-12T08:36:56Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "The date of birth is April twelfth, nineteen eighty-eight.",
+   "step": "identify_claim",
+   "at": "2026-12-12T08:37:02.100Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Zero four, one two, eighty-eight. Okay. And member ID?",
+   "step": "identify_claim",
+   "at": "2026-12-12T08:37:06.700Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "The member ID is N F H, four eight two, nine one three, three zero seven.",
+   "step": "identify_claim",
+   "at": "2026-12-12T08:37:11.100Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "November, Foxtrot, Hotel, four eight two, nine one three, three zero... sorry, three zero seven or three zero one? Very loud here, somebody is laughing behind me.",
+   "step": "identify_claim",
+   "at": "2026-12-12T08:37:19.300Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Three zero seven. Seven at the end.",
+   "step": "identify_claim",
+   "at": "2026-12-12T08:37:28.200Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Seven. Okay, got it. Now sir, on supervisor desk normally I need the rendering provider NPI also, not only billing. But I can see the provider on the claim here, Doctor Sarah Chen, and billing NPI is matching, member is matching, so I will allow it this one time. Please keep rendering NPI ready next time, okay? Claim number please.",
+   "step": "identify_claim",
+   "at": "2026-12-12T08:37:31.500Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Understood, I'll make a note of that for next time. The claim number is N F two zero two six, dash, one one eight, eight zero four.",
+   "step": "identify_claim",
+   "at": "2026-12-12T08:37:46.800Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "November Foxtrot two zero two six, one one eight, eight zero four. And date of service?",
+   "step": "identify_claim",
+   "at": "2026-12-12T08:37:56Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "The date of service is November first, twenty twenty-six.",
+   "step": "identify_claim",
+   "at": "2026-12-12T08:38:03.400Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Eleven, zero one. Yes, I have it open. NF2026-118804, Dana Reyes, eleven one. Okay, what do you need?",
+   "step": "identify_claim",
+   "at": "2026-12-12T08:38:08.900Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Great, thank you. Can you tell me the current status of this claim? Is it paid, denied, or still pending?",
+   "step": "get_status",
+   "at": "2026-12-12T08:38:17Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "One second, sir, the claim history is loading, it is very slow today... okay. This claim is showing paid. Finalized and paid.",
+   "step": "get_status",
+   "at": "2026-12-12T08:38:23.400Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Thank you. What was the paid amount, and what was the payment date?",
+   "step": "paid_details",
+   "at": "2026-12-12T08:38:37.100Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Paid amount is one hundred forty-two dollars and sixty cents. Billed was one eighty-five, allowed is one forty-two sixty, so no patient responsibility showing. Payment issued November thirtieth, paper check.",
+   "step": "paid_details",
+   "at": "2026-12-12T08:38:42Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Let me repeat that back. The paid amount is one hundred forty-two dollars and sixty cents, and the payment date is November thirtieth, twenty twenty-six. Is that right?",
+   "step": "paid_details",
+   "at": "2026-12-12T08:38:55.800Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Yes, that is correct. But wait, one minute. I see a note here, the check status is not showing cashed. Let me check with payment research whether the check was cashed or it got reissued as EFT, because if it is stale you will be calling us again, no? I'll put you on a short hold, okay? Don't go anywhere.",
+   "step": "paid_details",
+   "at": "2026-12-12T08:39:05.400Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Of course, I'll hold. Thank you.",
+   "step": "paid_details",
+   "at": "2026-12-12T08:39:23.300Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Hello? Hello, thank you for holding, this is payment research supervisor desk. Are you there?",
+   "step": "restate_context",
+   "at": "2026-12-12T08:46:18.500Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "Hi, yes, I'm here. This is Lakeside Family Clinic, billing NPI one, two, three, four, five, six, seven, eight, nine, three. I'm calling about the status of one claim. May I have your name, please?",
+   "step": "restate_context",
+   "at": "2026-12-12T08:46:23.800Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "Yes, my name is Merlyn. M for Mike, E for Echo, R for Romeo, L for Lima, Y for Yankee, N for November. Rohan got pulled into another escalation, so he transferred you to me. I am handling the payment side. Can you give me the claim again please, I have to verify from my end also.",
+   "step": "restate_context",
+   "at": "2026-12-12T08:46:36.900Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "Thank you, Merlyn. The patient's name is Dana Reyes.",
+   "step": "identify_claim",
+   "at": "2026-12-12T08:46:53.800Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "Dana Reyes, yes. Date of birth?",
+   "step": "identify_claim",
+   "at": "2026-12-12T08:46:57.700Z"
+  },
+  {
+   "seq": 27,
+   "role": "agent",
+   "text": "April twelfth, nineteen eighty-eight.",
+   "step": "identify_claim",
+   "at": "2026-12-12T08:47:00.500Z"
+  },
+  {
+   "seq": 28,
+   "role": "caller",
+   "text": "Okay. Member ID?",
+   "step": "identify_claim",
+   "at": "2026-12-12T08:47:04.100Z"
+  },
+  {
+   "seq": 29,
+   "role": "agent",
+   "text": "The member ID is N F H, four eight two, nine one three, three zero seven.",
+   "step": "identify_claim",
+   "at": "2026-12-12T08:47:06.500Z"
+  },
+  {
+   "seq": 30,
+   "role": "caller",
+   "text": "Mm-hmm, matching. Claim number?",
+   "step": "identify_claim",
+   "at": "2026-12-12T08:47:13.900Z"
+  },
+  {
+   "seq": 31,
+   "role": "agent",
+   "text": "The claim number is N F two zero two six, dash, one one eight, eight zero four.",
+   "step": "identify_claim",
+   "at": "2026-12-12T08:47:16.600Z"
+  },
+  {
+   "seq": 32,
+   "role": "caller",
+   "text": "And DOS?",
+   "step": "identify_claim",
+   "at": "2026-12-12T08:47:23.800Z"
+  },
+  {
+   "seq": 33,
+   "role": "agent",
+   "text": "The date of service is November first, twenty twenty-six.",
+   "step": "identify_claim",
+   "at": "2026-12-12T08:47:25.700Z"
+  },
+  {
+   "seq": 34,
+   "role": "caller",
+   "text": "Yes, yes, same claim, NF2026-118804. Rohan's notes are here also, rendering NPI not provided, verified with billing NPI. Fine, I have it open.",
+   "step": "identify_claim",
+   "at": "2026-12-12T08:47:31.300Z"
+  },
+  {
+   "seq": 35,
+   "role": "agent",
+   "text": "Thank you. Can you confirm the current status of the claim? Is it paid, denied, or pending?",
+   "step": "get_status",
+   "at": "2026-12-12T08:47:41.800Z"
+  },
+  {
+   "seq": 36,
+   "role": "caller",
+   "text": "It is paid. Paid status, finalized. That part Rohan already told you, the question was the payment only.",
+   "step": "get_status",
+   "at": "2026-12-12T08:47:48.100Z"
+  },
+  {
+   "seq": 37,
+   "role": "agent",
+   "text": "Okay. Could you give me the paid amount and the payment date?",
+   "step": "paid_details",
+   "at": "2026-12-12T08:47:56.100Z"
+  },
+  {
+   "seq": 38,
+   "role": "caller",
+   "text": "Paid amount one hundred forty-two dollars sixty cents, payment date November thirtieth. Now the check part, it was not a check actually. Screen was showing check, but your clinic is enrolled for EFT since October, so it went as EFT on the thirtieth. Trace number ending four four one nine. It is settled, so nothing stale, nothing to reissue.",
+   "step": "paid_details",
+   "at": "2026-12-12T08:48:00.400Z"
+  },
+  {
+   "seq": 39,
+   "role": "agent",
+   "text": "Thank you. So the paid amount is one hundred forty-two dollars and sixty cents, and the payment date is November thirtieth, twenty twenty-six, sent by EFT. Is that correct?",
+   "step": "paid_details",
+   "at": "2026-12-12T08:48:19.600Z"
+  },
+  {
+   "seq": 40,
+   "role": "caller",
+   "text": "Correct, correct. Very good.",
+   "step": "paid_details",
+   "at": "2026-12-12T08:48:29.700Z"
+  },
+  {
+   "seq": 41,
+   "role": "agent",
+   "text": "Could I please have a reference number for this call?",
+   "step": "get_reference",
+   "at": "2026-12-12T08:48:33.400Z"
+  },
+  {
+   "seq": 42,
+   "role": "caller",
+   "text": "Yes, reference number is R E F, Romeo Echo Foxtrot, dash, one one eight eight zero four, dash, four one.",
+   "step": "get_reference",
+   "at": "2026-12-12T08:48:37.100Z"
+  },
+  {
+   "seq": 43,
+   "role": "agent",
+   "text": "Let me read that back. R, E, F, dash, one, one, eight, eight, zero, four, dash, four, one. Is that correct?",
+   "step": "get_reference",
+   "at": "2026-12-12T08:48:46.900Z"
+  },
+  {
+   "seq": 44,
+   "role": "caller",
+   "text": "Yes, perfect, that is correct.",
+   "step": "get_reference",
+   "at": "2026-12-12T08:48:56.500Z"
+  },
+  {
+   "seq": 45,
+   "role": "agent",
+   "text": "Thank you so much for your help, Rohan. I have everything I need. Have a great day, goodbye.",
+   "step": "wrap_up",
+   "at": "2026-12-12T08:48:59.700Z"
+  },
+  {
+   "seq": 46,
+   "role": "caller",
+   "text": "Okay, okay, thank you, you also. Bye-bye.",
+   "step": "wrap_up",
+   "at": "2026-12-12T08:49:05.800Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T08:36:23.100Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Rohan"
+    },
+    "global": false
+   },
+   "at": "2026-12-12T08:36:50.600Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T08:36:50.700Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "NF2026-118804"
+    },
+    "global": false
+   },
+   "at": "2026-12-12T08:38:15.900Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T08:38:16Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "paid_details",
+    "function": "status_paid",
+    "transition_id": "tr_b013aa03",
+    "fields": {
+     "status": "paid"
+    },
+    "global": false
+   },
+   "at": "2026-12-12T08:38:36Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "paid_details",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T08:38:36.100Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "paid_details",
+   "data": {
+    "from": "paid_details",
+    "to": "restate_context",
+    "function": "transferred_or_on_hold",
+    "transition_id": "tr_cdc6e5be",
+    "fields": {},
+    "global": true
+   },
+   "at": "2026-12-12T08:39:25.700Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "restate_context",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T08:39:25.800Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "restate_context",
+   "data": {
+    "from": "restate_context",
+    "to": "identify_claim",
+    "function": "new_rep_ready",
+    "transition_id": "tr_14f7061e",
+    "fields": {
+     "rep_name": "Merlyn"
+    },
+    "global": false
+   },
+   "at": "2026-12-12T08:46:52.700Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T08:46:52.800Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "NF2026-118804"
+    },
+    "global": false
+   },
+   "at": "2026-12-12T08:47:40.700Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T08:47:40.800Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "paid_details",
+    "function": "status_paid",
+    "transition_id": "tr_b013aa03",
+    "fields": {
+     "status": "paid"
+    },
+    "global": false
+   },
+   "at": "2026-12-12T08:47:55Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "paid_details",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T08:47:55.100Z"
+  },
+  {
+   "seq": 16,
+   "type": "transition",
+   "step": "paid_details",
+   "data": {
+    "from": "paid_details",
+    "to": "get_reference",
+    "function": "paid_recorded",
+    "transition_id": "tr_27fc9e00",
+    "fields": {
+     "paid_amount": "142.60",
+     "paid_date": "2026-11-30"
+    },
+    "global": false
+   },
+   "at": "2026-12-12T08:48:32.300Z"
+  },
+  {
+   "seq": 17,
+   "type": "step_entered",
+   "step": "get_reference",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-12T08:48:32.400Z"
+  },
+  {
+   "seq": 18,
+   "type": "transition",
+   "step": "get_reference",
+   "data": {
+    "from": "get_reference",
+    "to": "wrap_up",
+    "function": "reference_recorded",
+    "transition_id": "tr_5da5107e",
+    "fields": {
+     "reference_number": "REF-118804-41"
+    },
+    "global": false
+   },
+   "at": "2026-12-12T08:48:58.600Z"
+  },
+  {
+   "seq": 19,
+   "type": "step_entered",
+   "step": "wrap_up",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-12T08:48:58.700Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-113",
+   "variant": {
+    "id": "hold_after_paid_details_rework",
+    "description": "Rep puts call on hold to check whether the check was cashed/EFT trace; a new rep picks up and the agent re-identifies and re-asks status and paid details (rework of paid path).",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "paid_details",
+     "restate_context",
+     "identify_claim",
+     "get_status",
+     "paid_details",
+     "get_reference",
+     "wrap_up"
+    ],
+    "weight": 0.02
+   },
+   "defects": [
+    {
+     "type": "wrong_rep_name_wrap_up",
+     "description": "After a transfer, the agent thanks the first rep's name in wrap_up or callback_promised instead of the current one.",
+     "process_signal": "outcome check",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "rep_temperament": "friendly and chatty",
+    "rep_experience": "supervisor or escalation desk",
+    "speech_style": "phonetic alphabet user",
+    "english_accent": "offshore call center, strong accent",
+    "line_quality": "busy call floor background",
+    "verification_strictness": "strict, wants rendering provider NPI",
+    "system_latency": "long hold to pull claim history"
+   },
+   "record_hint": "claim-nf2026-118804",
+   "started_at": "2026-12-12T08:36:23Z"
+  },
+  "defects": [
+   {
+    "type": "wrong_rep_name_wrap_up",
+    "where": "wrap_up, agent turn 45",
+    "description": "After the hold, Merlyn took over (new_rep_ready recorded rep_name Merlyn, and the agent addressed her as Merlyn in turn 25). In wrap_up the agent thanked 'Rohan', the first rep, instead. Merlyn did not correct it, so the only trace is the mismatch between the spoken name and collected.rep_name."
+   }
+  ]
+ }
+}

@@ -1,0 +1,547 @@
+{
+ "call": {
+  "id": "clinic_scheduler-183",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-27T15:01:17Z",
+  "ended_at": "2026-11-27T15:04:10.190Z",
+  "duration_s": 173.2,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "reason": "back pain after lifting a sofa",
+   "preferred_day": "Tuesday",
+   "slot": "Tuesday, December 1 at 10 AM with Emily Park, NP"
+  },
+  "persona": "Ernesto Vargas, 79, retired, father-in-law of patient James Okafor; hard of hearing with a weak hearing-aid battery, mixes Spanish into his English, rambles, impatient with 'the machine'. Dialed Lakeside by mistake looking for his own doctor, then decides to book for James.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1002",
+     "slot_id": "slot-2026-12-01-1000-park",
+     "provider_id": "prov-park",
+     "date": "2026-12-01",
+     "time": "10:00",
+     "reason": "back pain after lifting a sofa"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so what can I help you with today?",
+   "step": "greeting",
+   "at": "2026-11-27T15:01:17.800Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Bueno? Hello? Is this the, uh, the Doctor Méndez office? I'm calling for the, the pills, la presión, my pressure pills, the pharmacy say call the doctor.",
+   "step": "greeting",
+   "at": "2026-11-27T15:01:25.600Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "This is Lakeside Family Clinic, not Doctor Méndez's office. If you're a patient here, could I start with your full name?",
+   "step": "verify_identity",
+   "at": "2026-11-27T15:01:36.250Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Lakeside? No, no, no, I'm not patient there. Ay, Dios, I dial wrong, these little buttons. Wait. Wait. Lakeside. That's, that's James's doctor. My yerno, my son-in-law. The number is on the refrigerator, I take the wrong one.",
+   "step": "verify_identity",
+   "at": "2026-11-27T15:01:43.250Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "And, you know what, he told me this morning, Ernesto, call them for me, because he's at the warehouse, they don't let him use the phone. So okay. Since I'm here already.",
+   "step": "verify_identity",
+   "at": "2026-11-27T15:01:54.650Z"
+  },
+  {
+   "seq": 6,
+   "role": "agent",
+   "text": "No problem, I can help with James. What is the patient's full name, please?",
+   "step": "verify_identity",
+   "at": "2026-11-27T15:02:04.350Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "James Okafor. O, K, A, F, O, R. Okafor.",
+   "step": "verify_identity",
+   "at": "2026-11-27T15:02:09.750Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "Thank you. And what is James's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-27T15:02:15.250Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "What? Speak up, please, mija, the hearing aid is, eh, the battery. What you say?",
+   "step": "verify_identity",
+   "at": "2026-11-27T15:02:19.150Z"
+  },
+  {
+   "seq": 10,
+   "role": "agent",
+   "text": "Sorry about that. I need James's date of birth, please. His birthday.",
+   "step": "verify_identity",
+   "at": "2026-11-27T15:02:25.250Z"
+  },
+  {
+   "seq": 11,
+   "role": "caller",
+   "text": "Ah, his birthday. September. September thirty. Nineteen seventy-five. Lucía made him a big party, fifty, last year, with the mariachi, he didn't like it.",
+   "step": "verify_identity",
+   "at": "2026-11-27T15:02:30.350Z"
+  },
+  {
+   "seq": 12,
+   "role": "agent",
+   "text": "Thank you, I found James's record. Would you like to book a new appointment for James, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-27T15:02:42.220Z"
+  },
+  {
+   "seq": 13,
+   "role": "caller",
+   "text": "Cancel? Does he have one? No, I don't think, no. Or maybe cancel, he said something... no. No, no, new. A new one. For the back. Ay, these machines, so many questions. A new one.",
+   "step": "ask_intent",
+   "at": "2026-11-27T15:02:49.220Z"
+  },
+  {
+   "seq": 14,
+   "role": "agent",
+   "text": "Okay, a new appointment. In a few words, what is the visit for?",
+   "step": "book_reason",
+   "at": "2026-11-27T15:03:00.070Z"
+  },
+  {
+   "seq": 15,
+   "role": "caller",
+   "text": "His back. La espalda. Yesterday for Thanksgiving he move the big sofa from the basement, because my wife's family, they all come, twenty people, and I told him, James, wait for Danny, but no, he do it alone. And now he can't bend, he walk like an old man. Like me.",
+   "step": "book_reason",
+   "at": "2026-11-27T15:03:04.570Z"
+  },
+  {
+   "seq": 16,
+   "role": "agent",
+   "text": "Sorry to hear that. Which day of the week works best for James?",
+   "step": "find_slots",
+   "at": "2026-11-27T15:03:16.120Z"
+  },
+  {
+   "seq": 17,
+   "role": "caller",
+   "text": "Monday he works. Tuesday. Tuesday is his day off, I think, yes. Tuesday.",
+   "step": "find_slots",
+   "at": "2026-11-27T15:03:20.820Z"
+  },
+  {
+   "seq": 18,
+   "role": "agent",
+   "text": "I have Tuesday, December first at 9 AM with Doctor Michael Grant, or 10 AM with Emily Park, a nurse practitioner. Which one would James like?",
+   "step": "pick_slot",
+   "at": "2026-11-27T15:03:29.020Z"
+  },
+  {
+   "seq": 19,
+   "role": "caller",
+   "text": "Nine or ten? Más despacio, please, slow.",
+   "step": "pick_slot",
+   "at": "2026-11-27T15:03:37.120Z"
+  },
+  {
+   "seq": 20,
+   "role": "agent",
+   "text": "Of course. Nine AM with Doctor Grant, or ten AM with Emily Park.",
+   "step": "pick_slot",
+   "at": "2026-11-27T15:03:41.220Z"
+  },
+  {
+   "seq": 21,
+   "role": "caller",
+   "text": "Nine. Okay, put the nine. No, wait, wait. Nine he takes Lucía to the train, every day. Ten. Put the ten, the lady. Ten.",
+   "step": "pick_slot",
+   "at": "2026-11-27T15:03:46.620Z"
+  },
+  {
+   "seq": 22,
+   "role": "agent",
+   "text": "You're all set. James is booked for Tuesday, December first at 10 AM with Emily Park. He'll get a text confirmation, thank you for calling Lakeside Family Clinic, and goodbye.",
+   "step": "confirm",
+   "at": "2026-11-27T15:03:57.490Z"
+  },
+  {
+   "seq": 23,
+   "role": "caller",
+   "text": "The text goes to him, yes? Okay. Okay. Gracias. Bye.",
+   "step": "confirm",
+   "at": "2026-11-27T15:04:05.790Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T15:01:17.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-27T15:01:35.100Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T15:01:35.150Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30"
+    }
+   },
+   "at": "2026-11-27T15:02:39.950Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1002",
+      "full_name": "James Okafor",
+      "first_name": "James",
+      "date_of_birth": "1975-09-30",
+      "phone": "312-555-0122",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-11-27T15:02:40.570Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T15:02:40.970Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T15:02:41.020Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-27T15:02:59.020Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T15:02:59.070Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "back pain after lifting a sofa"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T15:03:14.970Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T15:03:15.020Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "back pain after lifting a sofa",
+     "preferred_day": "Tuesday"
+    }
+   },
+   "at": "2026-11-27T15:03:26.720Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-01-0900-grant",
+       "date": "2026-12-01",
+       "day": "Tuesday",
+       "time": "09:00",
+       "spoken": "Tuesday, December 1 at 9 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-01-1000-park",
+       "date": "2026-12-01",
+       "day": "Tuesday",
+       "time": "10:00",
+       "spoken": "Tuesday, December 1 at 10 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-01-1100-chen",
+       "date": "2026-12-01",
+       "day": "Tuesday",
+       "time": "11:00",
+       "spoken": "Tuesday, December 1 at 11 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-01-1430-park",
+       "date": "2026-12-01",
+       "day": "Tuesday",
+       "time": "14:30",
+       "spoken": "Tuesday, December 1 at 2:30 PM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-27T15:03:27.270Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Tuesday"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T15:03:27.670Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T15:03:27.720Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1002",
+     "slot_id": "slot-2026-12-01-1000-park",
+     "reason": "back pain after lifting a sofa"
+    }
+   },
+   "at": "2026-11-27T15:03:55.020Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-12-01",
+      "day": "Tuesday",
+      "time": "10:00",
+      "spoken": "Tuesday, December 1 at 10 AM",
+      "provider": "Emily Park, NP",
+      "reason": "back pain after lifting a sofa",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-11-27T15:03:55.720Z"
+  },
+  {
+   "seq": 18,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1002",
+    "slot_id": "slot-2026-12-01-1000-park",
+    "provider_id": "prov-park",
+    "date": "2026-12-01",
+    "time": "10:00",
+    "reason": "back pain after lifting a sofa"
+   },
+   "at": "2026-11-27T15:03:55.740Z"
+  },
+  {
+   "seq": 19,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Tuesday, December 1 at 10 AM with Emily Park, NP"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T15:03:56.240Z"
+  },
+  {
+   "seq": 20,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-27T15:03:56.290Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-183",
+   "variant": {
+    "id": "book_happy",
+    "description": "Verified first try, books a new appointment for a stated reason, picks one of the two offered slots, confirm.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.24
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "irritated",
+    "age_group": "elderly caller with hearing difficulty",
+    "speech_style": "rambling with backstory",
+    "english_proficiency": "code-switches Spanish",
+    "environment": "quiet home",
+    "intent_clarity": "changes mind mid-call",
+    "caller_relationship": "wrong number / not a patient"
+   },
+   "record_hint": "patient-james-okafor",
+   "started_at": "2026-11-27T15:01:17Z"
+  },
+  "defects": []
+ }
+}

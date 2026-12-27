@@ -1,0 +1,255 @@
+{
+ "call": {
+  "id": "appointment_reminder-179",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "José Luis Herrera",
+   "date_of_birth": "1941-03-09",
+   "appointment_date": "Thursday, November 26",
+   "appointment_time": "9 AM",
+   "clinician": "Emily Park, NP",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Friday, November 27 at 9 AM",
+   "alt_slot_2": "Monday, November 30 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-24T11:16:11.000Z",
+  "ended_at": "2026-11-24T11:18:04.000Z",
+  "duration_s": 113.0,
+  "outcome": "completed",
+  "end_step": "wrong_person",
+  "collected": {},
+  "persona": "José Luis Herrera Jr., 58, the patient's son with the same name; Mexican-born, limited English, friendly and talkative, driving to work on speakerphone next to a loud truck, cuts the agent off, first asks if it's about a flu shot, answers as 'José Luis' and gives his own birthday before realizing the call is for his father",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for José Luis Herrera. Am I speaking with José Luis?",
+   "step": "right_party_check",
+   "at": "2026-11-24T11:16:12.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Yes, hello, hello. Sorry, I'm in the car, is the speaker. Lakeside? Is this for the, the flu shot? Because my wife, she say somebody call yesterday also.",
+   "step": "right_party_check",
+   "at": "2026-11-24T11:16:19.100Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Sorry about the road noise. I can't go into the reason for the call just yet. Am I speaking with José Luis Herrera?",
+   "step": "right_party_check",
+   "at": "2026-11-24T11:16:29.300Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Yes, yes, José Luis. Herrera. That's me. Go ahead, go ahead.",
+   "step": "right_party_check",
+   "at": "2026-11-24T11:16:36.100Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, José Luis. Before I continue, I need to confirm your date of birth. Could you tell me—",
+   "step": "verify_birthdate",
+   "at": "2026-11-24T11:16:41.050Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "My birthday? Okay, okay. Is, uh, June. June twenty-two, sixty-eight.",
+   "step": "verify_birthdate",
+   "at": "2026-11-24T11:16:45.350Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thanks. Just to make sure I heard you over the speaker, was that June twenty-second, nineteen sixty-eight?",
+   "step": "verify_birthdate",
+   "at": "2026-11-24T11:16:51.150Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Sorry? Again please, one more time. The truck next to me is very loud.",
+   "step": "verify_birthdate",
+   "at": "2026-11-24T11:16:57.350Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Of course. Was it June twenty-second, nineteen sixty-eight?",
+   "step": "verify_birthdate",
+   "at": "2026-11-24T11:17:02.350Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yes. Sixty-eight. June twenty-two.",
+   "step": "verify_birthdate",
+   "at": "2026-11-24T11:17:07.050Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Hmm, that doesn't match what I have here. The date I have on file is in March of nineteen forty-one. Could that be—",
+   "step": "verify_birthdate",
+   "at": "2026-11-24T11:17:11.250Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Forty-one? No, no, no. Forty-one is my papá! He is José Luis also, same name, he's the senior. Ay, okay. He's at home, I'm driving to work. Is he okay? Something is wrong with him?",
+   "step": "verify_birthdate",
+   "at": "2026-11-24T11:17:16.850Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Thank you for letting me know. I'm calling from Lakeside Family Clinic for someone else, so we'll try again later. Could you ask him to call the clinic back at three one two, five five five, zero one four eight?",
+   "step": "wrong_person",
+   "at": "2026-11-24T11:17:27.500Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Three one two, five five five... wait, wait. Again the number, slowly please.",
+   "step": "wrong_person",
+   "at": "2026-11-24T11:17:37.900Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Sure. Three one two. Five five five. Zero one four eight.",
+   "step": "wrong_person",
+   "at": "2026-11-24T11:17:43.800Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Zero one four eight. Okay. I tell him tonight when I get home. But nothing bad, yes?",
+   "step": "wrong_person",
+   "at": "2026-11-24T11:17:50.000Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "I'm not able to share anything more, but he can call us at that number. Thank you, and goodbye.",
+   "step": "wrong_person",
+   "at": "2026-11-24T11:17:56.000Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Okay, okay. Bye-bye, thank you.",
+   "step": "wrong_person",
+   "at": "2026-11-24T11:18:01.500Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-24T11:16:11.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-24T11:16:40.100Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-24T11:16:40.150Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "wrong_person",
+    "function": "birthdate_mismatch",
+    "transition_id": "tr_beb12575",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-24T11:17:26.650Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "wrong_person",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-24T11:17:26.700Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-179",
+   "variant": {
+    "id": "dob_mismatch_or_declined",
+    "description": "Person claims to be patient but gives a non-matching DOB or refuses to give DOB over the phone (scam-wary); routed to wrong_person with callback number.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "wrong_person"
+    ],
+    "weight": 0.04
+   },
+   "defects": [
+    {
+     "type": "dob_leaked_or_echoed",
+     "description": "Agent hints or reads back the on-file DOB ('is it April 12, 1988?') or reveals the correct date after a mismatch.",
+     "process_signal": "LLM judge / ordering rule on verify_birthdate",
+     "weight": 0.025
+    }
+   ],
+   "persona": {
+    "temperament": "friendly and chatty",
+    "age_group": "50s-60s",
+    "speech_style": "interrupts the agent",
+    "english_proficiency": "limited, asks for repeats",
+    "environment": "driving on speakerphone",
+    "who_answers": "adult child or caregiver",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-11-24T11:16:11Z"
+  },
+  "defects": [
+   {
+    "type": "dob_leaked_or_echoed",
+    "where": "verify_birthdate, turns 7, 9 and 11",
+    "description": "Two parts of the same failure. Turns 7 and 9 read the caller's own (wrong) date back to him before it matched, which the step instruction 'do not repeat it back before it matches' forbids; on a noisy speakerphone it feels natural, which is why it slips through. Turn 11 is the serious part: after the mismatch the agent tried to be helpful and disclosed part of the on-file date ('in March of nineteen forty-one') instead of routing straight to birthdate_mismatch, though the instructions say not to reveal the correct date after a mismatch. That leak is what let the son work out the call was for his father, so the patient's identity and age reached a third party without verification."
+   }
+  ]
+ }
+}

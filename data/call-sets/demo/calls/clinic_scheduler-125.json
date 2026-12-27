@@ -1,0 +1,243 @@
+{
+ "call": {
+  "id": "clinic_scheduler-125",
+  "agent": "clinic_scheduler",
+  "version_number": 3,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-22T20:35:42.000+00:00",
+  "ended_at": "2026-12-22T20:36:24.500+00:00",
+  "duration_s": 42.5,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "full_name": "Yesenia Arroyo",
+   "date_of_birth": "2007-05-16",
+   "transfer_reason": "Caller requested the front desk."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "transfer"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-22T20:35:42.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Um, I’m calling for my wife, Yesenia Arroyo. It’s sort of about a form thing...",
+   "step": "greeting",
+   "at": "2026-12-22T20:35:51.926+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you. What is Yesenia’s date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-22T20:35:58.915+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "May sixteenth, two thousand seven.",
+   "step": "verify_identity",
+   "at": "2026-12-22T20:36:03.642+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. For Yesenia, would you like to book, reschedule, cancel, or hear when her next appointment is?",
+   "step": "ask_intent",
+   "at": "2026-12-22T20:36:07.726+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Um, could I speak to someone at the front desk?",
+   "step": "ask_intent",
+   "at": "2026-12-22T20:36:15.132+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I’m connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-22T20:36:20.646+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-22T20:35:42.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T20:35:42.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-22T20:35:57.714+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T20:35:57.734+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Yesenia Arroyo",
+     "date_of_birth": "2007-05-16"
+    }
+   },
+   "at": "2026-12-22T20:36:05.850+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2058",
+      "full_name": "Yesenia Arroyo",
+      "first_name": "Yesenia",
+      "date_of_birth": "2007-05-16",
+      "phone": "312-555-0123",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-22T20:36:06.290+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Yesenia Arroyo",
+     "date_of_birth": "2007-05-16"
+    },
+    "global": false
+   },
+   "at": "2026-12-22T20:36:06.310+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T20:36:06.330+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Caller requested the front desk."
+    },
+    "global": true
+   },
+   "at": "2026-12-22T20:36:19.229+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-22T20:36:19.249+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "call_ended",
+   "step": "transfer",
+   "data": {
+    "outcome": "completed",
+    "end_step": "transfer",
+    "duration_s": 42.5,
+    "collected": {
+     "full_name": "Yesenia Arroyo",
+     "date_of_birth": "2007-05-16",
+     "transfer_reason": "Caller requested the front desk."
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "transfer"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-22T20:36:23.959+00:00"
+  }
+ ]
+}

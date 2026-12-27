@@ -1,0 +1,246 @@
+{
+ "call": {
+  "id": "appointment_reminder-064",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "appointment_date": "Friday, November 20",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Monday, November 23 at 9 AM",
+   "alt_slot_2": "Tuesday, November 24 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-17T15:32:23Z",
+  "ended_at": "2026-11-17T15:34:12Z",
+  "duration_s": 109.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1988-04-12",
+   "outcome": "confirmed"
+  },
+  "persona": "Dana Reyes, stockroom lead at a discount grocery, limited English, uses her phone's call screener against robocalls; answers from the loading dock over a reversing truck, worried it's about a bill she already paid, annoyed at being asked who she is and her birthday again, keeps the Friday visit",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5001"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "caller",
+   "text": "Hi, the person you're calling is using a screening service and will get a copy of this conversation. Go ahead and say your name and why you're calling.",
+   "step": "right_party_check",
+   "at": "2026-11-17T15:32:24Z"
+  },
+  {
+   "seq": 2,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Dana Reyes. Am I speaking with Dana?",
+   "step": "right_party_check",
+   "at": "2026-11-17T15:32:32Z"
+  },
+  {
+   "seq": 3,
+   "role": "caller",
+   "text": "Thanks. Please stay on the line.",
+   "step": "right_party_check",
+   "at": "2026-11-17T15:32:39Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Hello? Hello, yes, sorry, is very loud here, the truck is unloading. Who is this? The clinic? Is this about the bill? Because I pay already, I pay on the phone last month, the lady told me is okay.",
+   "step": "right_party_check",
+   "at": "2026-11-17T15:32:50Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "This is Lakeside Family Clinic. Before I can say anything else, I just need to know if I'm speaking with Dana Reyes.",
+   "step": "right_party_check",
+   "at": "2026-11-17T15:33:00Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Yes, yes, is me, Dana. Sorry, the machine asks me also who is calling, now you ask me who I am, everybody asking.",
+   "step": "right_party_check",
+   "at": "2026-11-17T15:33:08Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, Dana. Before I continue, I need to confirm your date of birth. Can you tell me your date of birth, please?",
+   "step": "verify_birthdate",
+   "at": "2026-11-17T15:33:15Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Sorry? My what? Say again, please, I don't hear.",
+   "step": "verify_birthdate",
+   "at": "2026-11-17T15:33:23Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Your date of birth, please. The day you were born.",
+   "step": "verify_birthdate",
+   "at": "2026-11-17T15:33:28Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Ay, every time the same questions, I give this already to the girl at the desk, two times. Okay. April twelve. Nineteen eighty-eight. April twelve, eighty-eight.",
+   "step": "verify_birthdate",
+   "at": "2026-11-17T15:33:35Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Thank you. You have an appointment on Friday, November 20 at 10 AM with Dr. Sarah Chen. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-17T15:33:44Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Friday the twenty, ten o'clock? With doctor Chen? Yes, yes, I keep it. I ask my manager already for Friday morning, he say okay, I come in after lunch. I keep it.",
+   "step": "remind_appointment",
+   "at": "2026-11-17T15:33:54Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Perfect, your appointment on Friday, November 20 at 10 AM with Dr. Sarah Chen is confirmed. Thank you for your time, Dana, goodbye.",
+   "step": "closing",
+   "at": "2026-11-17T15:34:04Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Okay, thank you, bye bye.",
+   "step": "closing",
+   "at": "2026-11-17T15:34:10Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-17T15:32:23Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-17T15:33:12Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-17T15:33:12Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1988-04-12"
+    },
+    "global": false
+   },
+   "at": "2026-11-17T15:33:41Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-17T15:33:41Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-11-17T15:34:01Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-17T15:34:01Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-064",
+   "variant": {
+    "id": "confirm_happy",
+    "description": "Patient answers, gives matching DOB first try, hears reminder, keeps appointment. Short call (60-110 s).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.29
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "irritated by repeated questions",
+    "age_group": "50s-60s",
+    "speech_style": "rambling with tangents",
+    "english_proficiency": "limited, asks for repeats",
+    "environment": "noisy workplace or store",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-11-17T15:32:23Z"
+  },
+  "defects": []
+ }
+}

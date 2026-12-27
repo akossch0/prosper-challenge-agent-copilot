@@ -1,0 +1,232 @@
+{
+ "call": {
+  "id": "appointment_reminder-103",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "appointment_date": "Wednesday, December 2",
+   "appointment_time": "2:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Thursday, December 3 at 9 AM",
+   "alt_slot_2": "Friday, December 4 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-27T18:18:25Z",
+  "ended_at": "2026-11-27T18:19:46Z",
+  "duration_s": 81.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1975-09-30",
+   "outcome": "confirmed"
+  },
+  "persona": "James Okafor, 51, self-employed contractor driving his work truck on speakerphone the day after Thanksgiving; assumes any automated call is a sales robocall, gives his DOB as 'September thirty, seventy-five', hesitates over a Wednesday job before deciding to keep the visit",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5002"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for James Okafor. Am I speaking with James?",
+   "step": "right_party_check",
+   "at": "2026-11-27T18:18:26Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah, who's calling? Hang on, you're on the speaker, I'm driving. Is this one of them recordings? 'Cause if you're selling something I'm hanging up.",
+   "step": "right_party_check",
+   "at": "2026-11-27T18:18:32Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I'm an automated assistant calling for Lakeside Family Clinic, and I'm not selling anything. Am I speaking with James Okafor?",
+   "step": "right_party_check",
+   "at": "2026-11-27T18:18:40Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Lakeside. Okay. Yeah, yeah, this is James. Go ahead.",
+   "step": "right_party_check",
+   "at": "2026-11-27T18:18:46Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, James. Before I continue, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-11-27T18:18:50Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "My birthday? Huh. You guys oughta have that already. ... Alright, fine. September thirty, seventy-five.",
+   "step": "verify_birthdate",
+   "at": "2026-11-27T18:18:56Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, that matches. This is a reminder that you have an appointment on Wednesday, December 2 at 2:30 PM with Dr. Michael Grant. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-27T18:19:07Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Wednesday the second, uh... hold on, this guy's merging on me. ... Okay. Wednesday. I got a job out in Evanston Wednesday, might be done by lunch, might not. What'd you say the options were?",
+   "step": "remind_appointment",
+   "at": "2026-11-27T18:19:15Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "You can keep the appointment on Wednesday at 2:30, move it to a different time, or cancel it. Which would you prefer?",
+   "step": "remind_appointment",
+   "at": "2026-11-27T18:19:25Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Mm. Nah, you know what, keep it. Two thirty I can make. Not getting any better sitting around waiting.",
+   "step": "remind_appointment",
+   "at": "2026-11-27T18:19:31Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Your appointment on Wednesday, December 2 at 2:30 PM with Dr. Grant is confirmed. Thank you for your time, James, goodbye.",
+   "step": "closing",
+   "at": "2026-11-27T18:19:37Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Yep. Alright, bye.",
+   "step": "closing",
+   "at": "2026-11-27T18:19:43Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T18:18:25Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-27T18:18:49Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T18:18:49Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1975-09-30"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T18:19:06Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T18:19:06Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T18:19:36Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-27T18:19:36Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-103",
+   "variant": {
+    "id": "confirm_happy",
+    "description": "Patient answers, gives matching DOB first try, hears reminder, keeps appointment. Short call (60-110 s).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.29
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "suspicious of robocalls",
+    "age_group": "50s-60s",
+    "speech_style": "gives DOB in odd format (two-digit year, month name only)",
+    "english_proficiency": "native",
+    "environment": "driving on speakerphone",
+    "who_answers": "the patient",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-11-27T18:18:25Z"
+  },
+  "defects": []
+ }
+}

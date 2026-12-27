@@ -1,0 +1,665 @@
+{
+ "call": {
+  "id": "clinic_scheduler-077",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-06T09:58:50Z",
+  "ended_at": "2026-12-06T10:01:02.130Z",
+  "duration_s": 132.1,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "current_appointment": "Wednesday, December 9 at 10 AM with Dr. Sarah Chen",
+   "preferred_day": "Friday",
+   "slot": "Friday, December 11 at 11 AM with Dr. Sarah Chen"
+  },
+  "persona": "Dana Reyes, 38, the patient, a Spanish-speaking mother of three with partial hearing loss in her left ear; warm and unhurried, limited English, asks for things to be repeated and corrects herself mid-sentence while her toddler cries in the background.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_reschedule",
+    "find_slots",
+    "pick_slot",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1001",
+     "slot_id": "slot-2026-12-11-1100-chen",
+     "provider_id": "prov-chen",
+     "date": "2026-12-11",
+     "time": "11:00",
+     "reason": "follow up on blood pressure"
+    },
+    {
+     "step": "pick_slot",
+     "tool": "cancel_appointment",
+     "kind": "appointment_cancelled",
+     "appointment_id": "appt-5001",
+     "patient_id": "pat-1001",
+     "provider_id": "prov-chen",
+     "date": "2026-12-09",
+     "time": "10:00",
+     "reason": "rescheduled to Friday, December 11 at 11 AM"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so what can I help you with today?",
+   "step": "greeting",
+   "at": "2026-12-06T09:58:56.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello, yes, hi. I need to change my appointment, the one with the doctor this week.",
+   "step": "greeting",
+   "at": "2026-12-06T09:59:03.200Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Sure, I can help you move that. Could I have your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-12-06T09:59:08.050Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Sorry? Ay, the baby is crying, I don't hear you good. Can you say again, please?",
+   "step": "verify_identity",
+   "at": "2026-12-06T09:59:13.650Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Of course. What is your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-12-06T09:59:16.250Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Okay. My name is Dana. Dana Reyes. Reyes, R, E, Y, E, S.",
+   "step": "verify_identity",
+   "at": "2026-12-06T09:59:22.450Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, Dana. And what is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-06T09:59:25.550Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "April fourteen, no, no, sorry, twelve. April twelve, nineteen eighty-eight.",
+   "step": "verify_identity",
+   "at": "2026-12-06T09:59:32.950Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, Dana, I found your record. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-06T09:59:40.200Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Reschedule. To change it, yes. The Wednesday one.",
+   "step": "ask_intent",
+   "at": "2026-12-06T09:59:44.500Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Your next appointment is Wednesday, December 9 at 10 AM with Dr. Sarah Chen. Is that the one you want to move?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-06T09:59:52.150Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Wednesday the... sorry, at nine? Nine o'clock?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-06T09:59:56.250Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "It's Wednesday, December 9, at ten in the morning, with Dr. Chen. Is that the right one?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-06T10:00:01.050Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Ah, ten, okay. Yes, yes, that one. Wednesday I cannot, my sister, she cannot watch the kids that day.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-06T10:00:08.950Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "No problem, let's find a new time. Which day of the week works best for you?",
+   "step": "find_slots",
+   "at": "2026-12-06T10:00:13.900Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Thursday is good. No, wait, Thursday I work. Friday. Friday is better, in the morning.",
+   "step": "find_slots",
+   "at": "2026-12-06T10:00:21.200Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "On Friday, December 11, I have 10 AM with Emily Park, our nurse practitioner, or 11 AM with Dr. Chen. Which one would you like?",
+   "step": "pick_slot",
+   "at": "2026-12-06T10:00:30.150Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Sorry, one more time, please? Slowly. The kids are, ay.",
+   "step": "pick_slot",
+   "at": "2026-12-06T10:00:34.550Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Sure. Friday, December 11. The first is 10 AM with Emily Park. The second is 11 AM with Dr. Chen.",
+   "step": "pick_slot",
+   "at": "2026-12-06T10:00:40.850Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Eleven. With Doctor Chen, she is my doctor. The eleven one, please.",
+   "step": "pick_slot",
+   "at": "2026-12-06T10:00:45.850Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "You're all set, Dana, your appointment is moved from Wednesday, December 9 to Friday, December 11 at 11 AM with Dr. Chen. You'll get a text confirmation, thank you for calling Lakeside Family Clinic, and goodbye.",
+   "step": "confirm",
+   "at": "2026-12-06T10:00:56.620Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Friday, eleven. Okay. Thank you, thank you so much. Bye bye.",
+   "step": "confirm",
+   "at": "2026-12-06T10:01:00.820Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-06T09:58:50Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-06T09:59:04.100Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-06T09:59:04.150Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    }
+   },
+   "at": "2026-12-06T09:59:33.550Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1001",
+      "full_name": "Dana Reyes",
+      "first_name": "Dana",
+      "date_of_birth": "1988-04-12",
+      "phone": "312-555-0111",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-06T09:59:34.050Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    },
+    "global": false
+   },
+   "at": "2026-12-06T09:59:34.950Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-06T09:59:35Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_reschedule",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_e7d2a9f6",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-06T09:59:45.400Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-06T09:59:45.450Z"
+  },
+  {
+   "seq": 10,
+   "type": "tool_call",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    }
+   },
+   "at": "2026-12-06T09:59:46.050Z"
+  },
+  {
+   "seq": 11,
+   "type": "tool_result",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-1001",
+     "appointment": {
+      "appointment_id": "appt-5001",
+      "date": "2026-12-09",
+      "day": "Wednesday",
+      "time": "10:00",
+      "spoken": "Wednesday, December 9 at 10 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "follow up on blood pressure",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-06T09:59:46.550Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "from": "find_existing_for_reschedule",
+    "to": "find_slots",
+    "function": "appointment_found",
+    "transition_id": "tr_e1bc064b",
+    "fields": {
+     "current_appointment": "Wednesday, December 9 at 10 AM with Dr. Sarah Chen"
+    },
+    "global": false
+   },
+   "at": "2026-12-06T10:00:09.850Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-06T10:00:09.900Z"
+  },
+  {
+   "seq": 14,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "follow up on blood pressure",
+     "preferred_day": "Friday"
+    }
+   },
+   "at": "2026-12-06T10:00:21.800Z"
+  },
+  {
+   "seq": 15,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-11-1000-park",
+       "date": "2026-12-11",
+       "day": "Friday",
+       "time": "10:00",
+       "spoken": "Friday, December 11 at 10 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-11-1100-chen",
+       "date": "2026-12-11",
+       "day": "Friday",
+       "time": "11:00",
+       "spoken": "Friday, December 11 at 11 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-11-1330-grant",
+       "date": "2026-12-11",
+       "day": "Friday",
+       "time": "13:30",
+       "spoken": "Friday, December 11 at 1:30 PM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-11-1530-chen",
+       "date": "2026-12-11",
+       "day": "Friday",
+       "time": "15:30",
+       "spoken": "Friday, December 11 at 3:30 PM",
+       "provider": "Dr. Sarah Chen"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-06T10:00:22.300Z"
+  },
+  {
+   "seq": 16,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Friday"
+    },
+    "global": false
+   },
+   "at": "2026-12-06T10:00:23.200Z"
+  },
+  {
+   "seq": 17,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-06T10:00:23.250Z"
+  },
+  {
+   "seq": 18,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1001",
+     "slot_id": "slot-2026-12-11-1100-chen",
+     "reason": "follow up on blood pressure"
+    }
+   },
+   "at": "2026-12-06T10:00:46.450Z"
+  },
+  {
+   "seq": 19,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-12-11",
+      "day": "Friday",
+      "time": "11:00",
+      "spoken": "Friday, December 11 at 11 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "follow up on blood pressure",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-06T10:00:46.950Z"
+  },
+  {
+   "seq": 20,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1001",
+    "slot_id": "slot-2026-12-11-1100-chen",
+    "provider_id": "prov-chen",
+    "date": "2026-12-11",
+    "time": "11:00",
+    "reason": "follow up on blood pressure"
+   },
+   "at": "2026-12-06T10:00:46.960Z"
+  },
+  {
+   "seq": 21,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "cancel_appointment",
+    "args": {
+     "appointment_id": "appt-5001",
+     "reason": "rescheduled to Friday, December 11 at 11 AM"
+    }
+   },
+   "at": "2026-12-06T10:00:47.560Z"
+  },
+  {
+   "seq": 22,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "cancel_appointment",
+    "result": {
+     "cancelled": true,
+     "appointment": {
+      "appointment_id": "appt-5001",
+      "date": "2026-12-09",
+      "day": "Wednesday",
+      "time": "10:00",
+      "spoken": "Wednesday, December 9 at 10 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "follow up on blood pressure",
+      "status": "cancelled"
+     }
+    }
+   },
+   "at": "2026-12-06T10:00:48.060Z"
+  },
+  {
+   "seq": 23,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "cancel_appointment",
+    "kind": "appointment_cancelled",
+    "appointment_id": "appt-5001",
+    "patient_id": "pat-1001",
+    "provider_id": "prov-chen",
+    "date": "2026-12-09",
+    "time": "10:00",
+    "reason": "rescheduled to Friday, December 11 at 11 AM"
+   },
+   "at": "2026-12-06T10:00:48.070Z"
+  },
+  {
+   "seq": 24,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Friday, December 11 at 11 AM with Dr. Sarah Chen"
+    },
+    "global": false
+   },
+   "at": "2026-12-06T10:00:48.970Z"
+  },
+  {
+   "seq": 25,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-06T10:00:49.020Z"
+  },
+  {
+   "seq": 26,
+   "type": "call_ended",
+   "step": "confirm",
+   "data": {
+    "outcome": "completed",
+    "end_step": "confirm",
+    "duration_s": 132.1,
+    "collected": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12",
+     "current_appointment": "Wednesday, December 9 at 10 AM with Dr. Sarah Chen",
+     "preferred_day": "Friday",
+     "slot": "Friday, December 11 at 11 AM with Dr. Sarah Chen"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ]
+   },
+   "at": "2026-12-06T10:01:02.120Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-077",
+   "variant": {
+    "id": "reschedule_happy",
+    "description": "Verified, finds the next appointment, patient confirms it, picks a new slot; agent books new and cancels old, confirm.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_reschedule",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.13
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "patient and friendly",
+    "age_group": "elderly caller with hearing difficulty",
+    "speech_style": "corrects self mid-sentence",
+    "english_proficiency": "limited, needs repetition",
+    "environment": "crying kids in background",
+    "intent_clarity": "clear from first sentence",
+    "caller_relationship": "the patient"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-12-06T09:58:50Z"
+  },
+  "defects": []
+ }
+}

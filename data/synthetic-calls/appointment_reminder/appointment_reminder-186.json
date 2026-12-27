@@ -1,0 +1,208 @@
+{
+ "call": {
+  "id": "appointment_reminder-186",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "appointment_date": "Wednesday, November 18",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Thursday, November 19 at 9 AM",
+   "alt_slot_2": "Friday, November 20 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-15T17:36:17Z",
+  "ended_at": "2026-11-15T17:37:57Z",
+  "duration_s": 100.0,
+  "outcome": "completed",
+  "end_step": "wrong_person",
+  "collected": {},
+  "persona": "Yuliia Bondar, 26, Ukrainian grad student and Dana Reyes's partner, driving Dana's car with Dana's phone paired to the car speaker; limited English, asks for repeats, rambles about scam calls; deliberately says she is Dana to find out what the call is about, then flatly refuses to give a birthdate and just wants the clinic number to verify it herself",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5001"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Dana Reyes. Am I speaking with Dana?",
+   "step": "right_party_check",
+   "at": "2026-11-15T17:36:17Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Sorry, sorry, you are on the speaker, I am driving now. Who is calling? Lake... what?",
+   "step": "right_party_check",
+   "at": "2026-11-15T17:36:25Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem. This is Lakeside Family Clinic, calling for Dana Reyes. Am I speaking with Dana?",
+   "step": "right_party_check",
+   "at": "2026-11-15T17:36:31Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Ah, clinic. Okay. Yes, yes, is Dana, is me. Uh, what is this about? Because, you know, every day somebody call this phone about the car, the warranty for the car, and the car is like, twelve years old, so, I don't know what warranty they want.",
+   "step": "right_party_check",
+   "at": "2026-11-15T17:36:38Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. Before I go on, I need to confirm your date of birth. Could you tell me your date of birth, please?",
+   "step": "verify_birthdate",
+   "at": "2026-11-15T17:36:49Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Date of... birthday? Hmm. No. No, I don't think so. My bank, they tell me never give this on the phone, never. Last month my friend from the university, she give her birthday to somebody, they say they are the hospital, and then, pff, somebody open a credit card with her name. So, no. You tell me first what is this, then maybe.",
+   "step": "verify_birthdate",
+   "at": "2026-11-15T17:36:57Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I understand, that's a fair concern. I'm not able to share any details until the date of birth is confirmed. Would you like to give it, or would you rather call the clinic directly?",
+   "step": "verify_birthdate",
+   "at": "2026-11-15T17:37:10Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "No, no birthday. Just tell me the number of the clinic, and I look on Google also, to check is real. Sorry, one second, the light is... okay. Okay, go ahead.",
+   "step": "verify_birthdate",
+   "at": "2026-11-15T17:37:18Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Of course. This is Lakeside Family Clinic, and we'll try again another time. Please call the clinic back at 312-555-0148.",
+   "step": "wrong_person",
+   "at": "2026-11-15T17:37:28Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Sorry, three one two, five five five, and then? You go too fast, there is a truck here, very loud.",
+   "step": "wrong_person",
+   "at": "2026-11-15T17:37:36Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Sure. Three one two, five five five, zero one four eight.",
+   "step": "wrong_person",
+   "at": "2026-11-15T17:37:42Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Zero one four eight. Okay, okay, I have it. I will check on Google if is real clinic. Okay. Bye bye.",
+   "step": "wrong_person",
+   "at": "2026-11-15T17:37:48Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Thank you, goodbye.",
+   "step": "wrong_person",
+   "at": "2026-11-15T17:37:54Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-15T17:36:17Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-15T17:36:48Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-15T17:36:48Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "wrong_person",
+    "function": "birthdate_mismatch",
+    "transition_id": "tr_beb12575",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-15T17:37:27Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "wrong_person",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-15T17:37:27Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-186",
+   "variant": {
+    "id": "dob_mismatch_or_declined",
+    "description": "Person claims to be patient but gives a non-matching DOB or refuses to give DOB over the phone (scam-wary); routed to wrong_person with callback number.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "wrong_person"
+    ],
+    "weight": 0.04
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "suspicious of robocalls",
+    "age_group": "20s student or young worker",
+    "speech_style": "rambling with tangents",
+    "english_proficiency": "limited, asks for repeats",
+    "environment": "driving on speakerphone",
+    "who_answers": "spouse or partner",
+    "intent_clarity": "knows exactly what they want"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-11-15T17:36:17Z"
+  },
+  "defects": []
+ }
+}

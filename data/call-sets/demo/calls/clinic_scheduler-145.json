@@ -1,0 +1,119 @@
+{
+ "call": {
+  "id": "clinic_scheduler-145",
+  "agent": "clinic_scheduler",
+  "version_number": 3,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-28T14:11:50.000+00:00",
+  "ended_at": "2026-12-28T14:12:16.800+00:00",
+  "duration_s": 26.8,
+  "outcome": "completed",
+  "end_step": "emergency",
+  "collected": {},
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "emergency"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?",
+   "step": "greeting",
+   "at": "2026-12-28T14:11:50.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, I’m calling for my mother, Ruthie Mae Pickens. Could you squeeze her in today? She’s had a little chest tightness since this morning.",
+   "step": "greeting",
+   "at": "2026-12-28T14:11:59.270+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "If this is a medical emergency, hang up and call 9 1 1 now. Goodbye.",
+   "step": "emergency",
+   "at": "2026-12-28T14:12:10.766+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-28T14:11:50.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-28T14:11:50.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "emergency",
+    "function": "medical_emergency",
+    "transition_id": "tr_a0a40aef",
+    "fields": {},
+    "global": true
+   },
+   "at": "2026-12-28T14:12:09.039+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "emergency",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-28T14:12:09.059+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "call_ended",
+   "step": "emergency",
+   "data": {
+    "outcome": "completed",
+    "end_step": "emergency",
+    "duration_s": 26.8,
+    "collected": {},
+    "path": [
+     "greeting",
+     "emergency"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-28T14:12:16.269+00:00"
+  }
+ ]
+}

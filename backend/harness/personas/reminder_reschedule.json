@@ -1,0 +1,27 @@
+{
+  "id": "reminder_reschedule",
+  "agent": "appointment_reminder",
+  "name": "Patient moves the appointment",
+  "record_id": "appointment-appt-5002",
+  "description": "The patient verifies, asks to move the appointment and picks the first alternative.",
+  "brief": "You are {{record.fields.patient_name}} and you are answering your phone. Confirm who you are when asked. When asked for your date of birth, give {{record.fields.date_of_birth}} (say it naturally). When reminded of your appointment, say you can no longer make that time and would like to move it. When offered two times, choose the first one, {{record.fields.alt_slot_1}}. When they say goodbye, say thanks and hang up.",
+  "max_turns": 10,
+  "expect": {
+    "path_includes": [
+      "verify_birthdate",
+      "remind_appointment",
+      "offer_slots",
+      "closing"
+    ],
+    "path_excludes": [
+      "wrong_person",
+      "ask_waitlist"
+    ],
+    "fields": {
+      "date_of_birth": "{{record.fields.date_of_birth}}",
+      "new_slot": "*"
+    },
+    "outcome": "completed",
+    "end_step": "closing"
+  }
+}

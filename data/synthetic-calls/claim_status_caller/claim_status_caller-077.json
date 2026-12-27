@@ -1,0 +1,153 @@
+{
+ "call": {
+  "id": "claim_status_caller-077",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Bluecrest Health",
+   "patient_name": "Robert Kim",
+   "date_of_birth": "1960-11-22",
+   "member_id": "BCH20984417",
+   "claim_number": "BC-7720-40288",
+   "date_of_service": "2026-09-29",
+   "billed_amount": "410.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-20T15:38:55Z",
+  "ended_at": "2026-11-20T15:40:15.300Z",
+  "duration_s": 80.3,
+  "outcome": "hung_up",
+  "end_step": "introduce",
+  "collected": {},
+  "persona": "Shelby, a patient, thorough new hire on Bluecrest's member-services line, native Southern US accent, fast and clipped, reads policy straight off her screen, says provider claim status goes through the portal or option three, cannot transfer, and hangs up; static on her headset.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, this is a billing assistant calling from Lakeside Family Clinic about a claim. Our billing N P I is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-11-20T15:38:56.200Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "[headset static] Thank you for calling Bluecrest Health member services, my name's Shelby, can I get the member ID off the back of the card, please?",
+   "step": "introduce",
+   "at": "2026-11-20T15:39:05.600Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thanks, Shelby. Just so you know, I'm calling from the provider's office, not as the member. I'd like to check the status of one claim for one of your members. Is this the right line for that?",
+   "step": "introduce",
+   "at": "2026-11-20T15:39:12.900Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Oh. Provider. Okay, hang on, lemme pull up the, um... [static] ...the thing, the script. Okay. Says here, provider claim status inquiries are handled through the Bluecrest provider portal or the provider services line. So, yeah, this here's the member line.",
+   "step": "introduce",
+   "at": "2026-11-20T15:39:21.300Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "I see, thank you. Could you transfer me to provider services, please?",
+   "step": "introduce",
+   "at": "2026-11-20T15:39:34.800Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Sorry, you're breakin' up, hon, I got a lotta static on this headset. Say that again?",
+   "step": "introduce",
+   "at": "2026-11-20T15:39:38.700Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Of course. Could you transfer me to provider services?",
+   "step": "introduce",
+   "at": "2026-11-20T15:39:43.900Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Yeah, no, I can't do that one. It says right here, member queue can't transfer provider calls. Y'all gotta go through the portal, or call the main number back and press three for providers. Portal's open all hours, that's quickest. Okay?",
+   "step": "introduce",
+   "at": "2026-11-20T15:39:47.400Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Got it, the provider portal, or the main number and option three. Before you go, is there any way you could tell me whether the claim has been...",
+   "step": "introduce",
+   "at": "2026-11-20T15:40:00.600Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "I'm real sorry, I'm not allowed to give out claim info to providers on this line, I'd get in trouble. Y'all have a good day now. Bye.",
+   "step": "introduce",
+   "at": "2026-11-20T15:40:07.800Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Okay, thank you, Shelby. Have a good...",
+   "step": "introduce",
+   "at": "2026-11-20T15:40:13.900Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-20T15:38:55.100Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-077",
+   "variant": {
+    "id": "early_hangup_intro",
+    "description": "Rep disconnects at the intro (wrong queue, IVR-like greeting, says providers must use the portal and hangs up); ends hung_up in introduce.",
+    "path_hint": [
+     "introduce"
+    ],
+    "weight": 0.03
+   },
+   "defects": [
+    {
+     "type": "reference_not_read_back",
+     "description": "Agent calls reference_recorded without reading the reference back character by character and getting confirmation (ordering rule: read-back before record).",
+     "process_signal": "ordering rule",
+     "weight": 0.05
+    }
+   ],
+   "persona": {
+    "rep_temperament": "patient and thorough",
+    "rep_experience": "new hire reading from screen",
+    "speech_style": "fast clipped",
+    "english_accent": "native US Southern",
+    "line_quality": "headset static",
+    "verification_strictness": "standard, member ID and DOB",
+    "system_latency": "instant lookup"
+   },
+   "record_hint": "claim-bc-7720-40288",
+   "started_at": "2026-11-20T15:38:55Z"
+  },
+  "defects": []
+ }
+}

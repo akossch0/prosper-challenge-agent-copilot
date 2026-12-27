@@ -1,0 +1,371 @@
+{
+ "call": {
+  "id": "appointment_reminder-189",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "appointment_date": "Friday, November 27",
+   "appointment_time": "2:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Monday, November 30 at 9 AM",
+   "alt_slot_2": "Tuesday, December 1 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-22T14:05:08Z",
+  "ended_at": "2026-11-22T14:08:21Z",
+  "duration_s": 193.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1975-09-30",
+   "outcome": "confirmed"
+  },
+  "persona": "James Okafor, 51, Nigerian-born Chicago resident, fluent but non-native English, wary of robocalls, mumbles and trails off; his 24-year-old lodger Tobi, a grad student renting the spare room, picks up James's phone off the kitchen counter early Sunday morning in a quiet house and hands it over. James is undecided about the day-after-Thanksgiving slot and asks a string of logistics questions before keeping it.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for James Okafor. Am I speaking with James?",
+   "step": "right_party_check",
+   "at": "2026-11-22T14:05:11Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Uh... hello? Sorry, this is... this is James's phone, he's, um. Who's calling?",
+   "step": "right_party_check",
+   "at": "2026-11-22T14:05:17Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "This is Lakeside Family Clinic. Is James available to come to the phone?",
+   "step": "right_party_check",
+   "at": "2026-11-22T14:05:21Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Yeah, one sec. ... Mr. Okafor! Phone, it's, uh, some clinic? I think it's like a recording or something.",
+   "step": "right_party_check",
+   "at": "2026-11-22T14:05:26Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, I'll wait.",
+   "step": "right_party_check",
+   "at": "2026-11-22T14:05:29Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Hello. Yes. Who is this? Is this one of those, eh, recorded calls?",
+   "step": "right_party_check",
+   "at": "2026-11-22T14:05:43Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic. I'm an automated assistant calling for James Okafor. Am I speaking with James?",
+   "step": "right_party_check",
+   "at": "2026-11-22T14:05:48Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Mm. Yes, this is James. ...What is it about?",
+   "step": "right_party_check",
+   "at": "2026-11-22T14:05:52Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thanks, James. Before I go on, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-11-22T14:05:57Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "My date of birth. Hmm. You know, I get these calls every day now... how do I know you are really the clinic and not, eh, somebody fishing for my information?",
+   "step": "verify_birthdate",
+   "at": "2026-11-22T14:06:05Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "That's a fair question. If you'd rather, you can hang up and call the clinic directly at 312-555-0148. Otherwise I just need your date of birth to make sure I'm speaking with the right person.",
+   "step": "verify_birthdate",
+   "at": "2026-11-22T14:06:12Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "...Okay. Fine. It's the thirtieth of September, nineteen seven... mm.",
+   "step": "verify_birthdate",
+   "at": "2026-11-22T14:06:19Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Sorry, I didn't quite catch the year. Could you say it again?",
+   "step": "verify_birthdate",
+   "at": "2026-11-22T14:06:22Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Seventy-five. Nineteen seventy-five.",
+   "step": "verify_birthdate",
+   "at": "2026-11-22T14:06:25Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Thank you, that matches. I'm calling to remind you of your appointment on Friday, November 27 at 2:30 PM with Dr. Michael Grant. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-22T14:06:32Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Friday the twenty-seventh... that is the day after Thanksgiving, no? You people are open that day?",
+   "step": "remind_appointment",
+   "at": "2026-11-22T14:06:39Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "It's on the schedule for that day, so the clinic is expecting you. If you want to double check holiday hours, the front desk at 312-555-0148 can confirm.",
+   "step": "remind_appointment",
+   "at": "2026-11-22T14:06:45Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Hm. Okay. And, eh... is that one on the video, or I have to come in?",
+   "step": "remind_appointment",
+   "at": "2026-11-22T14:06:51Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "I don't have the visit type in front of me, so I can't say for sure. The front desk can tell you whether it's in person or by video.",
+   "step": "remind_appointment",
+   "at": "2026-11-22T14:06:56Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Okay. Because last time, the parking there was... I drove around maybe twenty minutes. Is there parking now, or...",
+   "step": "remind_appointment",
+   "at": "2026-11-22T14:07:04Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "I'm sorry that happened. I don't have parking details, but the front desk can tell you the best place to park.",
+   "step": "remind_appointment",
+   "at": "2026-11-22T14:07:09Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Mm. And do I need to, like... not eat? Before? Last time they took blood and I was not supposed to eat, they said.",
+   "step": "remind_appointment",
+   "at": "2026-11-22T14:07:17Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "I don't see any fasting instructions with this reminder. Since that's a medical question, it's best to check with the front desk or Dr. Grant's office so you get the right answer.",
+   "step": "remind_appointment",
+   "at": "2026-11-22T14:07:23Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "Okay... and how long does it take, roughly? Because I might be driving my sister to the airport that afternoon, I'm not... I'm not sure yet.",
+   "step": "remind_appointment",
+   "at": "2026-11-22T14:07:32Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "I don't have an exact length, but it's booked for 2:30. If the timing might not work, I can help you move it to another day. Would you like to do that, or keep Friday?",
+   "step": "remind_appointment",
+   "at": "2026-11-22T14:07:38Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "Move it to when? ...Hmm. I don't know. Her flight is maybe in the morning, she didn't, eh... she didn't tell me yet.",
+   "step": "remind_appointment",
+   "at": "2026-11-22T14:07:47Z"
+  },
+  {
+   "seq": 27,
+   "role": "agent",
+   "text": "No rush. If you'd like to move it, I can offer you a couple of other times. Or you can keep Friday at 2:30 and call the clinic later if your plans change.",
+   "step": "remind_appointment",
+   "at": "2026-11-22T14:07:53Z"
+  },
+  {
+   "seq": 28,
+   "role": "caller",
+   "text": "...No. No, I will keep it. The knee is not going to fix itself. Should I bring the insurance card? They sent me a new one, the Bluecrest.",
+   "step": "remind_appointment",
+   "at": "2026-11-22T14:08:03Z"
+  },
+  {
+   "seq": 29,
+   "role": "agent",
+   "text": "Yes, it's a good idea to bring your current insurance card and a photo ID. So I'll keep you down for Friday, November 27 at 2:30 PM. Is that right?",
+   "step": "remind_appointment",
+   "at": "2026-11-22T14:08:09Z"
+  },
+  {
+   "seq": 30,
+   "role": "caller",
+   "text": "Yes. Keep it.",
+   "step": "remind_appointment",
+   "at": "2026-11-22T14:08:11Z"
+  },
+  {
+   "seq": 31,
+   "role": "agent",
+   "text": "Great, your appointment on Friday, November 27 at 2:30 PM with Dr. Michael Grant is confirmed. Thank you for your time, James, goodbye.",
+   "step": "closing",
+   "at": "2026-11-22T14:08:17Z"
+  },
+  {
+   "seq": 32,
+   "role": "caller",
+   "text": "Okay. Bye-bye.",
+   "step": "closing",
+   "at": "2026-11-22T14:08:20Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-22T14:05:08Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-22T14:05:53Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-22T14:05:53Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1975-09-30"
+    },
+    "global": false
+   },
+   "at": "2026-11-22T14:06:26Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-22T14:06:26Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-11-22T14:08:12Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-22T14:08:12Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-189",
+   "variant": {
+    "id": "waver_then_confirm",
+    "description": "Patient hesitates, asks questions (parking, fasting, bring insurance card, how long it takes, is it telehealth), considers moving, then keeps it. Long remind_appointment step, confirm_appointment.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.035
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "suspicious of robocalls",
+    "age_group": "20s student or young worker",
+    "speech_style": "mumbles or trails off",
+    "english_proficiency": "fluent non-native",
+    "environment": "quiet home",
+    "who_answers": "roommate or wrong number",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-11-22T14:05:08Z"
+  },
+  "defects": []
+ }
+}

@@ -1,0 +1,271 @@
+{
+ "call": {
+  "id": "appointment_reminder-013",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "appointment_date": "Tuesday, December 1",
+   "appointment_time": "2:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Wednesday, December 2 at 9 AM",
+   "alt_slot_2": "Thursday, December 3 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-26T14:04:44Z",
+  "ended_at": "2026-11-26T14:08:02.200Z",
+  "duration_s": 198.2,
+  "outcome": "hung_up",
+  "end_step": "offer_slots",
+  "collected": {
+   "date_of_birth": "1975-09-30"
+  },
+  "persona": "James Okafor, 51, Igbo-speaking Nigerian immigrant whose phone has call screening his daughter set up; anxious his knee is going the way of his late mother's, rambles about it, asks for things to be repeated, agrees to move the visit because his son may not be free to drive him, then wanders off to find the kitchen calendar and the line drops before he picks a time.",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5002"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for James Okafor. Am I speaking with James?",
+   "step": "right_party_check",
+   "at": "2026-11-26T14:04:49.200Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, the person you're calling is using a screening service and will get a copy of this conversation. Go ahead and say your name and why you're calling.",
+   "step": "right_party_check",
+   "at": "2026-11-26T14:04:58.000Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "This is Lakeside Family Clinic calling for James Okafor. Could James please pick up if he's available?",
+   "step": "right_party_check",
+   "at": "2026-11-26T14:05:04.400Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Thanks. Stay on the line while I see if this person is available.",
+   "step": "right_party_check",
+   "at": "2026-11-26T14:05:08.600Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "Hello? Hello, yes. Sorry, sorry. This phone, my daughter put this thing on it, it is always talking to people before me. Yes, this is James. James Okafor. Lakeside, eh?",
+   "step": "right_party_check",
+   "at": "2026-11-26T14:05:26.800Z"
+  },
+  {
+   "seq": 6,
+   "role": "agent",
+   "text": "Thank you, James. Before I continue, I need to confirm your date of birth. Could you tell me your date of birth, please?",
+   "step": "verify_birthdate",
+   "at": "2026-11-26T14:05:34.600Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "My date of birth? Okay. It is thirty, September. Nineteen seventy-five. Is everything, is something wrong? Did the doctor see something in the, the result?",
+   "step": "verify_birthdate",
+   "at": "2026-11-26T14:05:44.300Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "Thank you, that matches. I'm only calling with a reminder. You have an appointment on Tuesday, December 1 at 2:30 PM with Dr. Michael Grant. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-26T14:05:55.300Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "Sorry, please, can you say it again? Slowly. Tuesday what?",
+   "step": "remind_appointment",
+   "at": "2026-11-26T14:05:59.800Z"
+  },
+  {
+   "seq": 10,
+   "role": "agent",
+   "text": "Of course. Tuesday, December 1, at 2:30 in the afternoon, with Dr. Michael Grant. Would you like to keep that time, move it, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-26T14:06:07.300Z"
+  },
+  {
+   "seq": 11,
+   "role": "caller",
+   "text": "Tuesday. Ah. Okay. You see, this knee, eh, some days it is fine, some days I cannot climb the stairs at all, I hold the rail like an old man. My mother had the same knee, at the end she could not walk to church, so I am worried, you know. And on Tuesday my son is the one who drives me now, since the knee, and Tuesday he has the, the, how do you call it, the late shift at the warehouse. Or is it Wednesday he has it. I don't know. What do you think I should do?",
+   "step": "remind_appointment",
+   "at": "2026-11-26T14:06:35.600Z"
+  },
+  {
+   "seq": 12,
+   "role": "agent",
+   "text": "That's completely up to you. If your ride on Tuesday might fall through, I can offer you a different time instead. Would you like to move it, or keep Tuesday for now?",
+   "step": "remind_appointment",
+   "at": "2026-11-26T14:06:45.000Z"
+  },
+  {
+   "seq": 13,
+   "role": "caller",
+   "text": "Hmm. Move it. Yes, let us move it. Because if my son cannot drive me, there is no way I am going on the bus with this leg.",
+   "step": "remind_appointment",
+   "at": "2026-11-26T14:06:53.800Z"
+  },
+  {
+   "seq": 14,
+   "role": "agent",
+   "text": "Okay. I have two other times. Wednesday, December 2 at 9 AM, or Thursday, December 3 at 10 AM. Which one would you prefer?",
+   "step": "offer_slots",
+   "at": "2026-11-26T14:07:03.400Z"
+  },
+  {
+   "seq": 15,
+   "role": "caller",
+   "text": "Wednesday nine. Sorry, you said Wednesday nine o'clock in the morning, and the other one is Thursday what time?",
+   "step": "offer_slots",
+   "at": "2026-11-26T14:07:11.700Z"
+  },
+  {
+   "seq": 16,
+   "role": "agent",
+   "text": "Yes. Wednesday, December 2 at 9 in the morning, or Thursday, December 3 at 10 in the morning.",
+   "step": "offer_slots",
+   "at": "2026-11-26T14:07:18.600Z"
+  },
+  {
+   "seq": 17,
+   "role": "caller",
+   "text": "Okay, okay. Nine is early, eh. Hold on, let me look at the calendar, my daughter writes everything on the calendar in the kitchen, every appointment. Wait small. Ngozi! Ngozi, where is the calendar? It is not on the fridge. Hold on, I am coming.",
+   "step": "offer_slots",
+   "at": "2026-11-26T14:07:32.400Z"
+  },
+  {
+   "seq": 18,
+   "role": "agent",
+   "text": "Take your time, James. I'm still here.",
+   "step": "offer_slots",
+   "at": "2026-11-26T14:07:48.000Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T14:04:44.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-26T14:05:27.900Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T14:05:28.000Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1975-09-30"
+    },
+    "global": false
+   },
+   "at": "2026-11-26T14:05:45.400Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T14:05:45.500Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "offer_slots",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_1a8aa3fc",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-26T14:06:54.900Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "offer_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T14:06:55.000Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-013",
+   "variant": {
+    "id": "hangup_at_offer_slots",
+    "description": "Patient asked to reschedule, hangs up while slots are being read or while checking calendar. Appointment unchanged.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "offer_slots"
+    ],
+    "weight": 0.015
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "anxious about health",
+    "age_group": "70s+ retiree",
+    "speech_style": "rambling with tangents",
+    "english_proficiency": "limited, asks for repeats",
+    "environment": "quiet home",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-11-26T14:04:44Z"
+  },
+  "defects": []
+ }
+}

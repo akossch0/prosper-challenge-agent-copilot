@@ -1,0 +1,172 @@
+{
+ "call": {
+  "id": "clinic_scheduler-137",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-08T10:29:20Z",
+  "ended_at": "2026-12-08T10:30:15.400Z",
+  "duration_s": 55.4,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "transfer_reason": "Not a patient; receiving clinic billing letters addressed to someone else at his shop and wants a person in billing to stop them; refused to give date of birth"
+  },
+  "persona": "Hamid Sadeghi, 71, Iranian-born owner of a dry cleaner, calling from behind his busy counter; fluent with an accent, clipped and irritated, not a patient, keeps getting the clinic's billing letters for someone else at his shop address and wants them stopped.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "transfer"
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-12-08T10:29:21.200Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yes, hello. Is this the billing? I get letters from you. Many letters.",
+   "step": "greeting",
+   "at": "2026-12-08T10:29:28.900Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help get you to the right place. Could I have your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-12-08T10:29:36.400Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Hamid Sadeghi. But listen, the letters are not for me. Some lady, Natarajan. They come to my shop.",
+   "step": "verify_identity",
+   "at": "2026-12-08T10:29:41.800Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Mr. Sadeghi. And what is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-08T10:29:51Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Why you need my birthday? I am not your patient. I never come there. One second. ... Arash, the ticket is on the hook! ... Sorry. Please, give me a real person. Billing, front desk, somebody.",
+   "step": "verify_identity",
+   "at": "2026-12-08T10:29:55.600Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Of course. I'm connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-08T10:30:07.900Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Okay. Thank you.",
+   "step": "transfer",
+   "at": "2026-12-08T10:30:12.600Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-08T10:29:20Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-08T10:29:35.900Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-08T10:29:36Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Not a patient; receiving clinic billing letters addressed to someone else at his shop and wants a person in billing to stop them; refused to give date of birth"
+    },
+    "global": true
+   },
+   "at": "2026-12-08T10:30:07.400Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-08T10:30:07.500Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-137",
+   "variant": {
+    "id": "transfer_human_early",
+    "description": "Caller demands a human right after the greeting or while being asked for DOB; global transfer_to_staff before verification completes.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "transfer"
+    ],
+    "weight": 0.05
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "irritated",
+    "age_group": "senior",
+    "speech_style": "concise",
+    "english_proficiency": "fluent non-native accent",
+    "environment": "busy workplace",
+    "intent_clarity": "mixed with billing question",
+    "caller_relationship": "wrong number / not a patient"
+   },
+   "record_hint": "patient-priya-natarajan",
+   "started_at": "2026-12-08T10:29:20Z"
+  },
+  "defects": []
+ }
+}

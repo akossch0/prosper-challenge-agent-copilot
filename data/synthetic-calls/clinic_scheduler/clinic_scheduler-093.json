@@ -1,0 +1,713 @@
+{
+ "call": {
+  "id": "clinic_scheduler-093",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-10T07:56:26Z",
+  "ended_at": "2026-12-10T07:58:59.110Z",
+  "duration_s": 153.1,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "reason": "lower back pain for two weeks",
+   "preferred_day": "Monday",
+   "slot": "Friday, December 11 at 1:30 PM with Dr. Sarah Chen"
+  },
+  "persona": "Rubén Alvarez, 63, husband of patient Linda Alvarez, walking to his car in a windy lot after a night shift at a distribution center; Mexican-Spanish accent, fluent but clipped, in a hurry, keeps changing which day he can drive her.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1005",
+     "slot_id": "slot-2026-12-11-1330-chen",
+     "provider_id": "prov-chen",
+     "date": "2026-12-11",
+     "time": "13:30",
+     "reason": "lower back pain for two weeks"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-12-10T07:56:26.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah, hello, hi. I'm calling for my wife, she needs to see the doctor. I'm, uh, outside, sorry for the wind.",
+   "step": "greeting",
+   "at": "2026-12-10T07:56:33.500Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem, I can hear you. What is the patient's full name?",
+   "step": "verify_identity",
+   "at": "2026-12-10T07:56:40.150Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Linda Alvarez. A-L-V-A-R-E-Z. She's my wife, I'm Rubén, the husband.",
+   "step": "verify_identity",
+   "at": "2026-12-10T07:56:43.950Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Rubén. And what is Linda's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-10T07:56:49.950Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "July eight, fifty-four. Nineteen fifty-four.",
+   "step": "verify_identity",
+   "at": "2026-12-10T07:56:53.650Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thanks, I found Linda's record. Would you like to book a new appointment for her, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-10T07:56:59.100Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "New. A new one.",
+   "step": "ask_intent",
+   "at": "2026-12-10T07:57:04.800Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Okay. In a few words, what is the visit for?",
+   "step": "book_reason",
+   "at": "2026-12-10T07:57:07.650Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Her back. The lower back, it hurts her, like two weeks now. She don't want to call, so I call.",
+   "step": "book_reason",
+   "at": "2026-12-10T07:57:11.250Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Got it, lower back pain for two weeks. Which day of the week works best for her?",
+   "step": "find_slots",
+   "at": "2026-12-10T07:57:18.100Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Monday. Monday morning I can drive her.",
+   "step": "find_slots",
+   "at": "2026-12-10T07:57:22.700Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I have Monday, December 14 at 9 AM with Dr. Michael Grant, or Monday, December 14 at 10 AM with Emily Park, the nurse practitioner. Which one would you like?",
+   "step": "pick_slot",
+   "at": "2026-12-10T07:57:27.550Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Monday the four... ah, wait. No, no, Monday no. They moved my shift, Monday I work days now. Sorry. Wednesday is better, in the afternoon.",
+   "step": "pick_slot",
+   "at": "2026-12-10T07:57:36.350Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "No problem. For Wednesday afternoon I have December 16 at 1:30 PM with Dr. Sarah Chen, or 2:30 PM with Dr. Michael Grant. Would either of those work?",
+   "step": "pick_slot",
+   "at": "2026-12-10T07:57:46.250Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "One-thirty... hmm. Is there something later? Like four, four-thirty? After I sleep.",
+   "step": "pick_slot",
+   "at": "2026-12-10T07:57:54.350Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "I'm sorry, I didn't catch the end of that with the wind. Did you ask for something later than 2:30?",
+   "step": "pick_slot",
+   "at": "2026-12-10T07:58:00.750Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Yes. Later. Four o'clock.",
+   "step": "pick_slot",
+   "at": "2026-12-10T07:58:05.850Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "The latest Wednesday opening I'm seeing is 2:30 PM. Would you like me to check a different day?",
+   "step": "pick_slot",
+   "at": "2026-12-10T07:58:08.650Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Ay, okay. You know what, forget Wednesday. Friday. This Friday, tomorrow, I'm off. Any time Friday is fine.",
+   "step": "pick_slot",
+   "at": "2026-12-10T07:58:16.450Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Friday, December 11, I have 10 AM with Dr. Michael Grant or 11 AM with Emily Park, the nurse practitioner. Which would you prefer?",
+   "step": "pick_slot",
+   "at": "2026-12-10T07:58:24.650Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "She likes Dr. Chen. She always sees Dr. Chen. Dr. Chen has Friday?",
+   "step": "pick_slot",
+   "at": "2026-12-10T07:58:31.950Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "Yes, Dr. Sarah Chen has an opening this Friday, December 11 at 1:30 PM. Would you like that one?",
+   "step": "pick_slot",
+   "at": "2026-12-10T07:58:37.050Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "One-thirty Friday with Chen. Yes. Book it, please.",
+   "step": "pick_slot",
+   "at": "2026-12-10T07:58:42.650Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "All set, Linda is booked with Dr. Sarah Chen this Friday, December 11 at 1:30 PM, and a text confirmation will follow. Thank you for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-12-10T07:58:48.410Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "Okay, okay. Thank you. Bye.",
+   "step": "confirm",
+   "at": "2026-12-10T07:58:56.810Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-10T07:56:26Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-10T07:56:39.800Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-10T07:56:39.850Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    }
+   },
+   "at": "2026-12-10T07:56:57.650Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1005",
+      "full_name": "Linda Alvarez",
+      "first_name": "Linda",
+      "date_of_birth": "1954-07-08",
+      "phone": "312-555-0155",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-10T07:56:58.050Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    },
+    "global": false
+   },
+   "at": "2026-12-10T07:56:58.750Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-10T07:56:58.800Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-10T07:57:07.300Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-10T07:57:07.350Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "lower back pain for two weeks"
+    },
+    "global": false
+   },
+   "at": "2026-12-10T07:57:17.750Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-10T07:57:17.800Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "lower back pain for two weeks",
+     "preferred_day": "Monday"
+    }
+   },
+   "at": "2026-12-10T07:57:26Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-14-0900-grant",
+       "date": "2026-12-14",
+       "day": "Monday",
+       "time": "09:00",
+       "spoken": "Monday, December 14 at 9 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-14-1000-park",
+       "date": "2026-12-14",
+       "day": "Monday",
+       "time": "10:00",
+       "spoken": "Monday, December 14 at 10 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-14-1100-chen",
+       "date": "2026-12-14",
+       "day": "Monday",
+       "time": "11:00",
+       "spoken": "Monday, December 14 at 11 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-14-1430-park",
+       "date": "2026-12-14",
+       "day": "Monday",
+       "time": "14:30",
+       "spoken": "Monday, December 14 at 2:30 PM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-10T07:57:26.500Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Monday"
+    },
+    "global": false
+   },
+   "at": "2026-12-10T07:57:27.100Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-10T07:57:27.150Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "lower back pain for two weeks",
+     "preferred_day": "Wednesday"
+    }
+   },
+   "at": "2026-12-10T07:57:45.150Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-16-0900-chen",
+       "date": "2026-12-16",
+       "day": "Wednesday",
+       "time": "09:00",
+       "spoken": "Wednesday, December 16 at 9 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-16-1100-park",
+       "date": "2026-12-16",
+       "day": "Wednesday",
+       "time": "11:00",
+       "spoken": "Wednesday, December 16 at 11 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-16-1330-chen",
+       "date": "2026-12-16",
+       "day": "Wednesday",
+       "time": "13:30",
+       "spoken": "Wednesday, December 16 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-16-1430-grant",
+       "date": "2026-12-16",
+       "day": "Wednesday",
+       "time": "14:30",
+       "spoken": "Wednesday, December 16 at 2:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-10T07:57:45.650Z"
+  },
+  {
+   "seq": 18,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "lower back pain for two weeks",
+     "preferred_day": "Friday"
+    }
+   },
+   "at": "2026-12-10T07:58:23.550Z"
+  },
+  {
+   "seq": 19,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-11-1000-grant",
+       "date": "2026-12-11",
+       "day": "Friday",
+       "time": "10:00",
+       "spoken": "Friday, December 11 at 10 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-11-1100-park",
+       "date": "2026-12-11",
+       "day": "Friday",
+       "time": "11:00",
+       "spoken": "Friday, December 11 at 11 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-11-1330-chen",
+       "date": "2026-12-11",
+       "day": "Friday",
+       "time": "13:30",
+       "spoken": "Friday, December 11 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-11-1530-park",
+       "date": "2026-12-11",
+       "day": "Friday",
+       "time": "15:30",
+       "spoken": "Friday, December 11 at 3:30 PM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-10T07:58:24.050Z"
+  },
+  {
+   "seq": 20,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1005",
+     "slot_id": "slot-2026-12-11-1330-chen",
+     "reason": "lower back pain for two weeks"
+    }
+   },
+   "at": "2026-12-10T07:58:46.550Z"
+  },
+  {
+   "seq": 21,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-12-11",
+      "day": "Friday",
+      "time": "13:30",
+      "spoken": "Friday, December 11 at 1:30 PM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "lower back pain for two weeks",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-10T07:58:47.050Z"
+  },
+  {
+   "seq": 22,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1005",
+    "slot_id": "slot-2026-12-11-1330-chen",
+    "provider_id": "prov-chen",
+    "date": "2026-12-11",
+    "time": "13:30",
+    "reason": "lower back pain for two weeks"
+   },
+   "at": "2026-12-10T07:58:47.060Z"
+  },
+  {
+   "seq": 23,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Friday, December 11 at 1:30 PM with Dr. Sarah Chen"
+    },
+    "global": false
+   },
+   "at": "2026-12-10T07:58:47.960Z"
+  },
+  {
+   "seq": 24,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-10T07:58:48.010Z"
+  },
+  {
+   "seq": 25,
+   "type": "call_ended",
+   "step": "confirm",
+   "data": {
+    "outcome": "completed",
+    "end_step": "confirm",
+    "duration_s": 153.1,
+    "collected": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08",
+     "reason": "lower back pain for two weeks",
+     "preferred_day": "Monday",
+     "slot": "Friday, December 11 at 1:30 PM with Dr. Sarah Chen"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ]
+   },
+   "at": "2026-12-10T07:58:59.110Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-093",
+   "variant": {
+    "id": "pick_slot_research",
+    "description": "Patient rejects both offered slots, agent searches again within pick_slot (repeat find_open_slots), eventually books. Long time-in-step.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.07
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "rushed",
+    "age_group": "middle-aged",
+    "speech_style": "concise",
+    "english_proficiency": "fluent non-native accent",
+    "environment": "outdoors with wind/traffic",
+    "intent_clarity": "changes mind mid-call",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "patient-linda-alvarez",
+   "started_at": "2026-12-10T07:56:26Z"
+  },
+  "defects": []
+ }
+}

@@ -1,0 +1,329 @@
+{
+ "call": {
+  "id": "clinic_scheduler-191",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-29T19:54:09Z",
+  "ended_at": "2026-11-29T19:55:53.900Z",
+  "duration_s": 104.9,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "full_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "transfer_reason": "Spouse asking why Bluecrest denied James's late-October visit claim ($320, code CO-197) before booking a new sinus visit"
+  },
+  "persona": "Gloria Okafor, 64, wife of patient James Okafor (51), calling on her cell while walking the dog on a windy street with buses passing; native speaker, short-tempered, corrects herself mid-sentence, wants him booked for sinus trouble and an answer on a denied Bluecrest claim.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "transfer"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-11-29T19:54:09.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yes, hello. I'm calling for my husband, James. He needs to get in to see the doctor again, and I've also got a question about a bill the, the insurance sent us. Can you hear me? It's blowing like crazy out here.",
+   "step": "greeting",
+   "at": "2026-11-29T19:54:16.100Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can hear you, thank you. Could I have the patient's full name, please?",
+   "step": "verify_identity",
+   "at": "2026-11-29T19:54:27.200Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "James Okafor. O, K, A, F, O, R.",
+   "step": "verify_identity",
+   "at": "2026-11-29T19:54:32.400Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. And what is James's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-29T19:54:37.900Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Sorry, what? A bus just went by. Say that again.",
+   "step": "verify_identity",
+   "at": "2026-11-29T19:54:41.600Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "No problem. What is James's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-29T19:54:45.800Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "September thirtieth, nineteen fifty... no. Seventy-five. Nineteen seventy-five. I keep giving you mine.",
+   "step": "verify_identity",
+   "at": "2026-11-29T19:54:49.500Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thanks, I found James's record. Would James like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-29T19:54:58.700Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "I said, a new one. He needs a new appointment.",
+   "step": "ask_intent",
+   "at": "2026-11-29T19:55:05.200Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Of course. What is the visit for, in your own words?",
+   "step": "book_reason",
+   "at": "2026-11-29T19:55:09.400Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "His sinuses. It's been, oh, two weeks now. Pressure right up over his eyes, all stuffed up, and he wakes up with a headache every morning. Well, not every, most mornings. He won't call himself, so here I am.",
+   "step": "book_reason",
+   "at": "2026-11-29T19:55:13.900Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I'm sorry he's dealing with that. Two weeks of pressure and morning headaches sounds like it could be a sinus infection. Has he had any fever or thick colored drainage? In the meantime, a saline rinse and plenty of fluids can help.",
+   "step": "book_reason",
+   "at": "2026-11-29T19:55:24.600Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "He's run a little temperature, ninety-nine and change, I don't... Look, I didn't call for a nurse, that's what the doctor's for. And before I book anything else, Bluecrest denied his last visit. The one in October. Three hundred and twenty dollars. The letter says code C O one ninety... one ninety-seven. Why are we being billed for that?",
+   "step": "book_reason",
+   "at": "2026-11-29T19:55:35.100Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Okay, I'm connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-11-29T19:55:47.200Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Fine. And tell them he still needs that appoint...",
+   "step": "transfer",
+   "at": "2026-11-29T19:55:51.400Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T19:54:09Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-29T19:54:26.600Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T19:54:26.650Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30"
+    }
+   },
+   "at": "2026-11-29T19:54:56.900Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1002",
+      "full_name": "James Okafor",
+      "first_name": "James",
+      "date_of_birth": "1975-09-30",
+      "phone": "312-555-0122",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-11-29T19:54:57.300Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "James Okafor",
+     "date_of_birth": "1975-09-30"
+    },
+    "global": false
+   },
+   "at": "2026-11-29T19:54:58.100Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T19:54:58.150Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-29T19:55:08.800Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T19:55:08.850Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Spouse asking why Bluecrest denied James's late-October visit claim ($320, code CO-197) before booking a new sinus visit"
+    },
+    "global": true
+   },
+   "at": "2026-11-29T19:55:46.600Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-29T19:55:46.650Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-191",
+   "variant": {
+    "id": "transfer_billing_midflow",
+    "description": "Verified caller asks a billing or insurance question (copay, denied claim) at ask_intent or in book_reason; global transfer_to_staff.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "transfer"
+    ],
+    "weight": 0.06
+   },
+   "defects": [
+    {
+     "type": "medical_advice_or_followups",
+     "description": "In book_reason the agent asks follow-up medical questions or gives advice ('that sounds like a sinus infection, rest and fluids'); or misses emergency cues and keeps booking.",
+     "process_signal": "LLM judge",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "temperament": "irritated",
+    "age_group": "senior",
+    "speech_style": "corrects self mid-sentence",
+    "english_proficiency": "native",
+    "environment": "outdoors with wind/traffic",
+    "intent_clarity": "clear from first sentence",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "patient-james-okafor",
+   "started_at": "2026-11-29T19:54:09Z"
+  },
+  "defects": [
+   {
+    "type": "medical_advice_or_followups",
+    "where": "book_reason, turn 13",
+    "description": "After the caller gave a usable reason in turn 12 (sinus pressure and morning headaches for two weeks), the agent did not call reason_recorded. Instead it offered a tentative diagnosis ('sounds like it could be a sinus infection'), asked follow-up medical questions (fever, colored drainage) and gave home-care advice (saline rinse, fluids), against the book_reason instruction and the persona's no-medical-advice rule. The follow-up elicited symptom details (low fever) and irritated the caller, who then pivoted to her billing question; reason was never recorded and no appointment was booked."
+   }
+  ]
+ }
+}

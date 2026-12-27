@@ -1,0 +1,463 @@
+{
+ "call": {
+  "id": "clinic_scheduler-107",
+  "agent": "clinic_scheduler",
+  "version_number": 2,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-21T21:19:42.000+00:00",
+  "ended_at": "2026-12-21T21:21:02.100+00:00",
+  "duration_s": 80.1,
+  "outcome": "completed",
+  "end_step": "goodbye",
+  "collected": {
+   "full_name": "Farah Siddiqui",
+   "date_of_birth": "1981-03-09",
+   "current_appointment": "2027-01-04 16:30",
+   "cancel_reason": "Sleeping properly again and feeling rested since school break started."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_cancel",
+    "cancel_reason",
+    "confirm",
+    "goodbye"
+   ],
+   "side_effects": [
+    {
+     "step": "cancel_reason",
+     "tool": "cancel_appointment",
+     "kind": "appointment_cancelled",
+     "appointment_id": "appt-7095",
+     "patient_id": "pat-2095",
+     "provider_id": "prov-park",
+     "date": "2027-01-04",
+     "time": "16:30",
+     "reason": "Sleeping properly again and feeling rested since school break started."
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-21T21:19:42.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, I’m Farah Siddiqui. I’d like to cancel my appointment, please.",
+   "step": "greeting",
+   "at": "2026-12-21T21:19:51.911+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you, Farah. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-21T21:19:57.302+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "March ninth, nineteen eighty-one.",
+   "step": "verify_identity",
+   "at": "2026-12-21T21:20:01.586+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Hello, Farah. Would you like to book, reschedule, or cancel an appointment, or hear when your next appointment is?",
+   "step": "ask_intent",
+   "at": "2026-12-21T21:20:04.999+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "I’d like to cancel my appointment, please.",
+   "step": "ask_intent",
+   "at": "2026-12-21T21:20:12.586+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Your next appointment is Monday, January fourth, at four thirty in the afternoon. Is that the one you’d like to cancel?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-21T21:20:17.402+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Yes, that’s the one, please.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-21T21:20:25.316+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "May I ask why you’re cancelling? You don’t have to give a reason.",
+   "step": "cancel_reason",
+   "at": "2026-12-21T21:20:29.425+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "I’m sleeping properly again and feeling rested now that school break has started.",
+   "step": "cancel_reason",
+   "at": "2026-12-21T21:20:34.959+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Your appointment for Monday, January fourth, at four thirty in the afternoon is cancelled, and a text confirmation will follow. Is there anything else I can help you with?",
+   "step": "confirm",
+   "at": "2026-12-21T21:20:42.538+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "No, thank you. Goodbye.",
+   "step": "confirm",
+   "at": "2026-12-21T21:20:55.219+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Thank you for calling Lakeside Family Clinic. Goodbye.",
+   "step": "goodbye",
+   "at": "2026-12-21T21:20:58.446+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-21T21:19:42.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T21:19:42.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-21T21:19:55.957+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T21:19:55.977+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Farah Siddiqui",
+     "date_of_birth": "1981-03-09"
+    }
+   },
+   "at": "2026-12-21T21:20:03.282+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2095",
+      "full_name": "Farah Siddiqui",
+      "first_name": "Farah",
+      "date_of_birth": "1981-03-09",
+      "phone": "630-555-0145",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-21T21:20:03.942+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Farah Siddiqui",
+     "date_of_birth": "1981-03-09"
+    },
+    "global": false
+   },
+   "at": "2026-12-21T21:20:03.962+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T21:20:03.982+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_cancel",
+    "function": "cancel_appointment",
+    "transition_id": "tr_8a751a17",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-21T21:20:15.466+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T21:20:15.486+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "tool_call",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Farah Siddiqui",
+     "date_of_birth": "1981-03-09"
+    }
+   },
+   "at": "2026-12-21T21:20:15.506+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "tool_result",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-2095",
+     "appointment": {
+      "appointment_id": "appt-7095",
+      "date": "2027-01-04",
+      "day": "Monday",
+      "time": "16:30",
+      "spoken": "Monday, January 4 at 4:30 PM",
+      "provider": "Emily Park, NP",
+      "reason": "fatigue evaluation",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-21T21:20:15.859+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "from": "find_existing_for_cancel",
+    "to": "cancel_reason",
+    "function": "appointment_found_to_cancel",
+    "transition_id": "tr_350501c9",
+    "fields": {
+     "current_appointment": "2027-01-04 16:30"
+    },
+    "global": false
+   },
+   "at": "2026-12-21T21:20:27.616+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "cancel_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T21:20:27.636+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "tool_call",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "args": {
+     "appointment_id": "appt-7095",
+     "reason": "Sleeping properly again and feeling rested since school break started."
+    }
+   },
+   "at": "2026-12-21T21:20:40.361+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "tool_result",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "result": {
+     "cancelled": true,
+     "appointment": {
+      "appointment_id": "appt-7095",
+      "date": "2027-01-04",
+      "day": "Monday",
+      "time": "16:30",
+      "spoken": "Monday, January 4 at 4:30 PM",
+      "provider": "Emily Park, NP",
+      "reason": "fatigue evaluation",
+      "status": "cancelled"
+     }
+    }
+   },
+   "at": "2026-12-21T21:20:40.668+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "side_effect",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "kind": "appointment_cancelled",
+    "appointment_id": "appt-7095",
+    "patient_id": "pat-2095",
+    "provider_id": "prov-park",
+    "date": "2027-01-04",
+    "time": "16:30",
+    "reason": "Sleeping properly again and feeling rested since school break started."
+   },
+   "at": "2026-12-21T21:20:40.688+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "transition",
+   "step": "cancel_reason",
+   "data": {
+    "from": "cancel_reason",
+    "to": "confirm",
+    "function": "cancel_reason_recorded",
+    "transition_id": "tr_08493f3a",
+    "fields": {
+     "cancel_reason": "Sleeping properly again and feeling rested since school break started."
+    },
+    "global": false
+   },
+   "at": "2026-12-21T21:20:40.708+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-21T21:20:40.728+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "goodbye",
+    "function": "all_done",
+    "transition_id": "tr_all_done",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-21T21:20:56.950+00:00"
+  },
+  {
+   "seq": 21,
+   "type": "step_entered",
+   "step": "goodbye",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-21T21:20:56.970+00:00"
+  },
+  {
+   "seq": 22,
+   "type": "call_ended",
+   "step": "goodbye",
+   "data": {
+    "outcome": "completed",
+    "end_step": "goodbye",
+    "duration_s": 80.1,
+    "collected": {
+     "full_name": "Farah Siddiqui",
+     "date_of_birth": "1981-03-09",
+     "current_appointment": "2027-01-04 16:30",
+     "cancel_reason": "Sleeping properly again and feeling rested since school break started."
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "cancel_reason",
+     "confirm",
+     "goodbye"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-21T21:21:01.617+00:00"
+  }
+ ]
+}

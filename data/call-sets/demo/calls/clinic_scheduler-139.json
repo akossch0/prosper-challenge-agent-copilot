@@ -1,0 +1,477 @@
+{
+ "call": {
+  "id": "clinic_scheduler-139",
+  "agent": "clinic_scheduler",
+  "version_number": 3,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-23T20:44:38.000+00:00",
+  "ended_at": "2026-12-23T20:45:57.000+00:00",
+  "duration_s": 79.0,
+  "outcome": "completed",
+  "end_step": "goodbye",
+  "collected": {
+   "full_name": "Brianna Escobedo",
+   "date_of_birth": "2000-08-25",
+   "current_appointment": "Wednesday, December 23, 2026 at 3:00 PM",
+   "cancel_reason": "Gynecologist already handled it at postpartum checkup."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "find_existing_for_cancel",
+    "cancel_reason",
+    "confirm",
+    "goodbye"
+   ],
+   "side_effects": [
+    {
+     "step": "cancel_reason",
+     "tool": "cancel_appointment",
+     "kind": "appointment_cancelled",
+     "appointment_id": "appt-7096",
+     "patient_id": "pat-2096",
+     "provider_id": "prov-park",
+     "date": "2026-12-23",
+     "time": "15:00",
+     "reason": "Gynecologist already handled it at postpartum checkup."
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?",
+   "step": "greeting",
+   "at": "2026-12-23T20:44:38.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "I need to cancel my birth control consult.",
+   "step": "greeting",
+   "at": "2026-12-23T20:44:49.628+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help with that. What is your full name?",
+   "step": "verify_identity",
+   "at": "2026-12-23T20:44:53.952+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Brianna Escobedo.",
+   "step": "verify_identity",
+   "at": "2026-12-23T20:44:58.331+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Brianna. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-23T20:45:00.275+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "August twenty-fifth, two thousand.",
+   "step": "verify_identity",
+   "at": "2026-12-23T20:45:04.413+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Hi, Brianna. Would you like to book, reschedule, or cancel an appointment, or hear when your next appointment is?",
+   "step": "ask_intent",
+   "at": "2026-12-23T20:45:07.810+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Cancel an appointment.",
+   "step": "ask_intent",
+   "at": "2026-12-23T20:45:16.017+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Your next appointment is today, Wednesday, December twenty third, at three in the afternoon. Is that the one you would like to cancel?",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-23T20:45:19.259+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yes.",
+   "step": "find_existing_for_cancel",
+   "at": "2026-12-23T20:45:27.691+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "May I ask why you’re cancelling? It’s okay if you’d rather not say.",
+   "step": "cancel_reason",
+   "at": "2026-12-23T20:45:29.706+00:00"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "My gynecologist already handled it at my postpartum checkup.",
+   "step": "cancel_reason",
+   "at": "2026-12-23T20:45:35.703+00:00"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Your appointment for today at three has been cancelled, and a text confirmation will follow. Is there anything else I can help you with?",
+   "step": "confirm",
+   "at": "2026-12-23T20:45:41.035+00:00"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "No, that's all.",
+   "step": "confirm",
+   "at": "2026-12-23T20:45:50.757+00:00"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Thank you for calling Lakeside Family Clinic. Goodbye.",
+   "step": "goodbye",
+   "at": "2026-12-23T20:45:53.461+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-23T20:44:38.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T20:44:38.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-23T20:44:52.823+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T20:44:52.843+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Brianna Escobedo",
+     "date_of_birth": "2000-08-25"
+    }
+   },
+   "at": "2026-12-23T20:45:06.087+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2096",
+      "full_name": "Brianna Escobedo",
+      "first_name": "Brianna",
+      "date_of_birth": "2000-08-25",
+      "phone": "773-555-0122",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-23T20:45:06.713+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Brianna Escobedo",
+     "date_of_birth": "2000-08-25"
+    },
+    "global": false
+   },
+   "at": "2026-12-23T20:45:06.733+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T20:45:06.753+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_cancel",
+    "function": "cancel_appointment",
+    "transition_id": "tr_8a751a17",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-23T20:45:17.399+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T20:45:17.419+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "tool_call",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Brianna Escobedo",
+     "date_of_birth": "2000-08-25"
+    }
+   },
+   "at": "2026-12-23T20:45:17.439+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "tool_result",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-2096",
+     "appointment": {
+      "appointment_id": "appt-7096",
+      "date": "2026-12-23",
+      "day": "Wednesday",
+      "time": "15:00",
+      "spoken": "Wednesday, December 23 at 3 PM",
+      "provider": "Emily Park, NP",
+      "reason": "birth control consult",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-23T20:45:17.780+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "find_existing_for_cancel",
+   "data": {
+    "from": "find_existing_for_cancel",
+    "to": "cancel_reason",
+    "function": "appointment_found_to_cancel",
+    "transition_id": "tr_350501c9",
+    "fields": {
+     "current_appointment": "Wednesday, December 23, 2026 at 3:00 PM"
+    },
+    "global": false
+   },
+   "at": "2026-12-23T20:45:28.304+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "cancel_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T20:45:28.324+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "tool_call",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "args": {
+     "appointment_id": "appt-7096",
+     "reason": "Gynecologist already handled it at postpartum checkup."
+    }
+   },
+   "at": "2026-12-23T20:45:38.995+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "tool_result",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "result": {
+     "cancelled": true,
+     "appointment": {
+      "appointment_id": "appt-7096",
+      "date": "2026-12-23",
+      "day": "Wednesday",
+      "time": "15:00",
+      "spoken": "Wednesday, December 23 at 3 PM",
+      "provider": "Emily Park, NP",
+      "reason": "birth control consult",
+      "status": "cancelled"
+     }
+    }
+   },
+   "at": "2026-12-23T20:45:39.419+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "side_effect",
+   "step": "cancel_reason",
+   "data": {
+    "tool": "cancel_appointment",
+    "kind": "appointment_cancelled",
+    "appointment_id": "appt-7096",
+    "patient_id": "pat-2096",
+    "provider_id": "prov-park",
+    "date": "2026-12-23",
+    "time": "15:00",
+    "reason": "Gynecologist already handled it at postpartum checkup."
+   },
+   "at": "2026-12-23T20:45:39.439+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "transition",
+   "step": "cancel_reason",
+   "data": {
+    "from": "cancel_reason",
+    "to": "confirm",
+    "function": "cancel_reason_recorded",
+    "transition_id": "tr_08493f3a",
+    "fields": {
+     "cancel_reason": "Gynecologist already handled it at postpartum checkup."
+    },
+    "global": false
+   },
+   "at": "2026-12-23T20:45:39.459+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-23T20:45:39.479+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "transition",
+   "step": "confirm",
+   "data": {
+    "from": "confirm",
+    "to": "goodbye",
+    "function": "all_done",
+    "transition_id": "tr_all_done",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-23T20:45:52.152+00:00"
+  },
+  {
+   "seq": 21,
+   "type": "step_entered",
+   "step": "goodbye",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-23T20:45:52.172+00:00"
+  },
+  {
+   "seq": 22,
+   "type": "call_ended",
+   "step": "goodbye",
+   "data": {
+    "outcome": "completed",
+    "end_step": "goodbye",
+    "duration_s": 79.0,
+    "collected": {
+     "full_name": "Brianna Escobedo",
+     "date_of_birth": "2000-08-25",
+     "current_appointment": "Wednesday, December 23, 2026 at 3:00 PM",
+     "cancel_reason": "Gynecologist already handled it at postpartum checkup."
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "find_existing_for_cancel",
+     "cancel_reason",
+     "confirm",
+     "goodbye"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-23T20:45:56.548+00:00"
+  }
+ ]
+}

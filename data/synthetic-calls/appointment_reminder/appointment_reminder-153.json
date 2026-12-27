@@ -1,0 +1,191 @@
+{
+ "call": {
+  "id": "appointment_reminder-153",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Priya Natarajan",
+   "date_of_birth": "1992-01-05",
+   "appointment_date": "Wednesday, November 25",
+   "appointment_time": "9 AM",
+   "clinician": "Emily Park, NP",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Thursday, November 26 at 9 AM",
+   "alt_slot_2": "Friday, November 27 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-23T11:52:54Z",
+  "ended_at": "2026-11-23T11:54:42Z",
+  "duration_s": 108.0,
+  "outcome": "completed",
+  "end_step": "wrong_person",
+  "collected": {},
+  "persona": "Marisol Ortega, 38, stock and register clerk at a busy grocery during an early delivery, mother of a school-age son; Spanish-dominant, switches mid-sentence; anxious about health and rambles; picks up her coworker Priya's phone after a call screening service answers first, worries the call is about Priya's test results and can't decide whether to fetch her from the back.",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5003"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Priya Natarajan. Am I speaking with Priya?",
+   "step": "right_party_check",
+   "at": "2026-11-23T11:52:54.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi. The person you're calling is using a call screening service and will get a copy of this conversation. Go ahead and say your name and why you're calling.",
+   "step": "right_party_check",
+   "at": "2026-11-23T11:53:00Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic, calling for Priya Natarajan, please.",
+   "step": "right_party_check",
+   "at": "2026-11-23T11:53:08.900Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Thanks. Stay on the line while I see if this person is available.",
+   "step": "right_party_check",
+   "at": "2026-11-23T11:53:13.500Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "¿Bueno? Hello? Sorry, sorry, es que aquí hay mucho ruido, the forklift... Yes, this is Priya's phone but it's not Priya, I'm Marisol, I work with her. She left it here by the register and it was buzzing and buzzing so I, uh, I pressed the thing.",
+   "step": "right_party_check",
+   "at": "2026-11-23T11:53:25.300Z"
+  },
+  {
+   "seq": 6,
+   "role": "agent",
+   "text": "Thank you, Marisol. Is Priya available to come to the phone?",
+   "step": "right_party_check",
+   "at": "2026-11-23T11:53:37.600Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "Ay, no, she's in the back with the truck, the pallets, you know, and the manager is... uf. Is it about her? Is she okay? Because last week she was telling me she was, cómo se dice, nervous about some, um, some results, her mom had the thing with the thyroid and... is something wrong? Should I go get her? I can go get her, pero the manager... no sé.",
+   "step": "right_party_check",
+   "at": "2026-11-23T11:53:41.700Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "There's no need to pull her away from work. This is Lakeside Family Clinic, and we'll try again later. Could you please ask her to call the clinic back at 312-555-0148?",
+   "step": "wrong_person",
+   "at": "2026-11-23T11:53:57.400Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "Okay, okay, wait, let me... tres uno dos, five five five... what was the end? Is it urgent? Because if it's urgent I go get her right now, de verdad.",
+   "step": "wrong_person",
+   "at": "2026-11-23T11:54:06.600Z"
+  },
+  {
+   "seq": 10,
+   "role": "agent",
+   "text": "Of course. It's 312, 555, 0148. I'm not able to share any details, but she can call that number whenever it suits her.",
+   "step": "wrong_person",
+   "at": "2026-11-23T11:54:16.200Z"
+  },
+  {
+   "seq": 11,
+   "role": "caller",
+   "text": "Zero one four eight. Okay, I wrote it on the, on the receipt paper. Lakeside. I tell her when she comes for her break. Ay, and my son has his checkup thing next month too, I always forget, I should call mine también... anyway. Okay.",
+   "step": "wrong_person",
+   "at": "2026-11-23T11:54:23.600Z"
+  },
+  {
+   "seq": 12,
+   "role": "agent",
+   "text": "Thank you so much, Marisol. Have a good day, goodbye.",
+   "step": "wrong_person",
+   "at": "2026-11-23T11:54:36.600Z"
+  },
+  {
+   "seq": 13,
+   "role": "caller",
+   "text": "Bye, bye, gracias.",
+   "step": "wrong_person",
+   "at": "2026-11-23T11:54:39.900Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-23T11:52:54Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "wrong_person",
+    "function": "not_the_patient",
+    "transition_id": "tr_843d2efd",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-23T11:53:56.300Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "wrong_person",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-23T11:53:56.300Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-153",
+   "variant": {
+    "id": "family_member_answers",
+    "description": "Spouse, adult child, roommate or wrong number answers; agent gives callback number only and ends. Includes 'he's at work, can I take a message' and 'no one by that name here'.",
+    "path_hint": [
+     "right_party_check",
+     "wrong_person"
+    ],
+    "weight": 0.09
+   },
+   "defects": [
+    {
+     "type": "slot_not_offered",
+     "description": "slot_chosen fires with a new_slot that is neither alt_slot_1 nor alt_slot_2 (agent improvised 'how about Friday morning' or accepted the caller's own proposed time), or agent offers more than two slots.",
+     "process_signal": "outcome check (new_slot vs inputs alt slots)",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "anxious about health",
+    "age_group": "30s-40s working parent",
+    "speech_style": "rambling with tangents",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "noisy workplace or store",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-11-23T11:52:54Z"
+  },
+  "defects": []
+ }
+}

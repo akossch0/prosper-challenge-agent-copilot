@@ -1,0 +1,271 @@
+{
+ "call": {
+  "id": "clinic_scheduler-025",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-15T15:44:46.000+00:00",
+  "ended_at": "2026-12-15T15:45:53.200+00:00",
+  "duration_s": 67.2,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "full_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "transfer_reason": "Caller requested the front desk to confirm the correct date of her medication review."
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "transfer"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. What can I help you with today?",
+   "step": "greeting",
+   "at": "2026-12-15T15:44:46.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Two people gave me different dates for my medication review, and I just want to know which one is right.",
+   "step": "greeting",
+   "at": "2026-12-15T15:44:55.951+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help check that. What is your full name?",
+   "step": "verify_identity",
+   "at": "2026-12-15T15:45:04.199+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Linda Alvarez.",
+   "step": "verify_identity",
+   "at": "2026-12-15T15:45:08.383+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Linda. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-15T15:45:10.337+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "July eighth, nineteen fifty-four.",
+   "step": "verify_identity",
+   "at": "2026-12-15T15:45:14.058+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Hello, Linda. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-15T15:45:17.252+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "None of those. I just want to know the correct date for my medication review.",
+   "step": "ask_intent",
+   "at": "2026-12-15T15:45:23.593+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I’m sorry, Linda. I can help with scheduling, but I can’t check the appointment date here. Would you like me to connect you to the front desk?",
+   "step": "ask_intent",
+   "at": "2026-12-15T15:45:31.140+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yes, please. I just want to find out which date is right.",
+   "step": "ask_intent",
+   "at": "2026-12-15T15:45:41.992+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I’m connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-15T15:45:49.006+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-15T15:44:46.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-15T15:44:46.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-15T15:45:03.025+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-15T15:45:03.045+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    }
+   },
+   "at": "2026-12-15T15:45:15.861+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1005",
+      "full_name": "Linda Alvarez",
+      "first_name": "Linda",
+      "date_of_birth": "1954-07-08",
+      "phone": "312-555-0155",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-15T15:45:16.217+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08"
+    },
+    "global": false
+   },
+   "at": "2026-12-15T15:45:16.237+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-15T15:45:16.257+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Caller requested the front desk to confirm the correct date of her medication review."
+    },
+    "global": true
+   },
+   "at": "2026-12-15T15:45:47.110+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-15T15:45:47.130+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "call_ended",
+   "step": "transfer",
+   "data": {
+    "outcome": "completed",
+    "end_step": "transfer",
+    "duration_s": 67.2,
+    "collected": {
+     "full_name": "Linda Alvarez",
+     "date_of_birth": "1954-07-08",
+     "transfer_reason": "Caller requested the front desk to confirm the correct date of her medication review."
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "transfer"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-15T15:45:52.695+00:00"
+  }
+ ]
+}

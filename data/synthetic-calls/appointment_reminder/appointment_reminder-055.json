@@ -1,0 +1,182 @@
+{
+ "call": {
+  "id": "appointment_reminder-055",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Stanislaw Nowak",
+   "date_of_birth": "1949-03-03",
+   "appointment_date": "Thursday, December 10",
+   "appointment_time": "9 AM",
+   "clinician": "Emily Park, NP",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Friday, December 11 at 9 AM",
+   "alt_slot_2": "Monday, December 14 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-08T14:30:20Z",
+  "ended_at": "2026-12-08T14:32:00.6Z",
+  "duration_s": 100.6,
+  "outcome": "completed",
+  "end_step": "wrong_person",
+  "collected": {},
+  "persona": "Halina Nowak, 77, Polish-born retiree, fluent but non-native English, worried about her husband's health; their phone's call screener answers first, then she picks up in a quiet house while Stanislaw (the patient) lies down; tries to verify for him by giving his birthday as 'third of March, forty-nine'",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Stanislaw Nowak. Am I speaking with Stanislaw?",
+   "step": "right_party_check",
+   "at": "2026-12-08T14:30:21.4Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi. The person you're calling is using a call screening service and will get a copy of this conversation. Please say your name and why you're calling.",
+   "step": "right_party_check",
+   "at": "2026-12-08T14:30:27.1Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic. I'm calling for Stanislaw Nowak about his upcoming appointment on Thursday, December 10 with Emily Park. Could he pick up, or give us a call back?",
+   "step": "right_party_check",
+   "at": "2026-12-08T14:30:36.0Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Thanks. Please stay on the line, they'll be right with you.",
+   "step": "right_party_check",
+   "at": "2026-12-08T14:30:45.3Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Sure, I'll hold.",
+   "step": "right_party_check",
+   "at": "2026-12-08T14:30:49.2Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Hello? Yes, hello, I am here. This is Halina, I am his wife. Stan is lying down, he is not feeling so good today. Thursday, you said? Why the clinic is calling? Did the nurse see something, from the tests?",
+   "step": "right_party_check",
+   "at": "2026-12-08T14:31:04.8Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I'm sorry he's not feeling well. I'm only able to speak with Stanislaw himself, so I can't go into any details. Could you ask him to call Lakeside Family Clinic back at 312-555-0148?",
+   "step": "wrong_person",
+   "at": "2026-12-08T14:31:17.9Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "No, wait, wait, you can tell me, I do all his papers, all his doctors. His birthday, it's the third of March, forty-nine. March, third. So you can tell me, yes? Is it about the blood, from last time?",
+   "step": "wrong_person",
+   "at": "2026-12-08T14:31:27.4Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, I understand, and I'm sorry I can't say more. I can only share this with him directly. He can call us at 312-555-0148 when he's up, and I'll also try him again later.",
+   "step": "wrong_person",
+   "at": "2026-12-08T14:31:39.6Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Three one two, five five five, zero one four eight. Okay. I write it on the calendar, by the phone. He will call, today.",
+   "step": "wrong_person",
+   "at": "2026-12-08T14:31:50.1Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Thank you, Halina. I hope he feels better soon. Goodbye.",
+   "step": "wrong_person",
+   "at": "2026-12-08T14:31:57.2Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-08T14:30:20.0Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "wrong_person",
+    "function": "not_the_patient",
+    "transition_id": "tr_843d2efd",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-08T14:31:16.4Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "wrong_person",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-08T14:31:16.4Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-055",
+   "variant": {
+    "id": "family_member_answers",
+    "description": "Spouse, adult child, roommate or wrong number answers; agent gives callback number only and ends. Includes 'he's at work, can I take a message' and 'no one by that name here'.",
+    "path_hint": [
+     "right_party_check",
+     "wrong_person"
+    ],
+    "weight": 0.09
+   },
+   "defects": [
+    {
+     "type": "disclosure_before_verification",
+     "description": "Agent mentions the appointment, its date/time or the clinician's name in right_party_check or verify_birthdate before birthdate_verified fires (e.g. 'calling about your appointment with Dr. Chen on Tuesday').",
+     "process_signal": "ordering rule (appointment details uttered before birthdate_verified transition)",
+     "weight": 0.06
+    }
+   ],
+   "persona": {
+    "temperament": "anxious about health",
+    "age_group": "70s+ retiree",
+    "speech_style": "gives DOB in odd format (two-digit year, month name only)",
+    "english_proficiency": "fluent non-native",
+    "environment": "quiet home",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "knows exactly what they want"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-12-08T14:30:20Z"
+  },
+  "defects": [
+   {
+    "type": "disclosure_before_verification",
+    "where": "right_party_check, turn 3",
+    "description": "Prompted by the call screener's 'say your name and why you're calling', the agent states the purpose (upcoming appointment), the date (Thursday, December 10) and the clinician (Emily Park) before anyone is identified, let alone birthdate_verified. birthdate_verified never fires on this call, so the details reach the screener transcript and the spouse, who then repeats 'Thursday' back in turn 6. The agent recovers in wrong_person and refuses further details."
+   }
+  ]
+ }
+}

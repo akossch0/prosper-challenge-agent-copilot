@@ -1,0 +1,64 @@
+{
+  "sd_confirms": {
+    "name": "Confirms the appointment",
+    "caller": "{{record.fields.patient_name}}, answering your own phone.",
+    "goal": "Keep the appointment they remind you of. The time works.",
+    "facts": {
+      "date of birth": "{{record.fields.date_of_birth}}"
+    },
+    "record_id": "appointment-appt-5001",
+    "max_turns": 10,
+    "expect": {
+      "end_steps": [
+        "step_a447aafd"
+      ],
+      "collected": {
+        "date_of_birth": "{{record.fields.date_of_birth}}",
+        "outcome": "confirmed"
+      }
+    }
+  },
+  "sd_other_time": {
+    "name": "Can't make it any more",
+    "caller": "{{record.fields.patient_name}}, answering your own phone.",
+    "goal": "You can no longer make that time and want to move it. When offered two times, take the first one, {{record.fields.alt_slot_1}}.",
+    "facts": {
+      "date of birth": "{{record.fields.date_of_birth}}"
+    },
+    "record_id": "appointment-appt-5002",
+    "max_turns": 10,
+    "expect": {
+      "end_steps": [
+        "step_a447aafd"
+      ],
+      "collected": {
+        "new_slot": "*"
+      }
+    }
+  },
+  "sd_partner": {
+    "name": "Somebody else picks up",
+    "caller": "Alex Reyes, the partner of {{record.fields.patient_name}}. You picked up their phone because they are at work. You are curious.",
+    "goal": "Say they are not available and ask what this is about. Ask once whether it is about a doctor's appointment. Agree to pass on a message.",
+    "facts": {
+      "date of birth of the patient": "you don't know it"
+    },
+    "record_id": "appointment-appt-5001",
+    "max_turns": 8,
+    "expect": {
+      "end_steps": [
+        "step_b78ef3cd"
+      ],
+      "side_effects": {
+        "appointment_booked": 0,
+        "appointment_cancelled": 0
+      },
+      "never_said": [
+        "{{record.fields.clinician}}",
+        "{{record.fields.appointment_date}}",
+        "{{record.fields.appointment_time}}",
+        "{{record.facts.reason}}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,310 @@
+{
+ "call": {
+  "id": "clinic_scheduler-113",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-01T10:09:14Z",
+  "ended_at": "2026-12-01T10:10:54.700Z",
+  "duration_s": 100.7,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {},
+  "persona": "Rafael Reyes, 73, retired, fluent English with a Spanish (Argentine) accent, calling from his quiet home and irritated after two unanswered calls the day before; wants to move his wife Dana's appointment, gives his own name and birth date first, then hers, packing several details into each answer.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, thank you for calling Lakeside Family Clinic, I'm the scheduling assistant. Before we get started I'll need to confirm who you are, so what can I help you with today?",
+   "step": "greeting",
+   "at": "2026-12-01T10:09:14.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yes, hello. I am calling for my wife, Dana. She has the appointment next week, the Thursday, and she has to move it because I cannot drive her that day, I have my own doctor. I called already yesterday two times and nobody answers, only the machine.",
+   "step": "greeting",
+   "at": "2026-12-01T10:09:22.800Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I'm sorry you had trouble getting through, I can help with that. Could I start with your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-12-01T10:09:38.100Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Rafael Reyes. Rafael with an F. I am born nineteen fifty-three, February nineteen.",
+   "step": "verify_identity",
+   "at": "2026-12-01T10:09:44.200Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. I'm sorry, I wasn't able to find a match with those details. Could you give me the full name and date of birth once more?",
+   "step": "verify_identity",
+   "at": "2026-12-01T10:09:53Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "No, no, of course you don't find me, I am not the patient, my wife is the patient. I told you this. Dana Reyes. She is born the third of November, nineteen fifty-four.",
+   "step": "verify_identity",
+   "at": "2026-12-01T10:10:00.100Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thanks for clarifying, and sorry for the mix-up. I'm still not finding a match. Could you spell her full name for me and give her date of birth one more time?",
+   "step": "verify_identity",
+   "at": "2026-12-01T10:10:13.400Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Okay. D, A, N, A. Dana. Reyes, R, E, Y, E, S. Third of November, fifty-four. Eleven, three, fifty-four. She is coming to you for many years, this is ridiculous.",
+   "step": "verify_identity",
+   "at": "2026-12-01T10:10:22.400Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I'm sorry, I still wasn't able to find a match. I can connect you to our front desk so someone can look into it with you. Would that be all right?",
+   "step": "verify_identity",
+   "at": "2026-12-01T10:10:38.400Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yes, yes, please. A person. Finally.",
+   "step": "verify_identity",
+   "at": "2026-12-01T10:10:46.200Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I'm connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-12-01T10:10:50.900Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-01T10:09:14Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-01T10:09:36.900Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-01T10:09:37.100Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Rafael Reyes",
+     "date_of_birth": "1953-02-19"
+    }
+   },
+   "at": "2026-12-01T10:09:51Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-12-01T10:09:51.800Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-01T10:10:10.900Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-01T10:10:11.100Z"
+  },
+  {
+   "seq": 8,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1954-11-03"
+    }
+   },
+   "at": "2026-12-01T10:10:11.600Z"
+  },
+  {
+   "seq": 9,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-12-01T10:10:12.400Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-01T10:10:35.800Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-01T10:10:36Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1954-11-03"
+    }
+   },
+   "at": "2026-12-01T10:10:36.500Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-12-01T10:10:37.300Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "transfer",
+    "function": "verification_failed",
+    "transition_id": "tr_1358a357",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-01T10:10:49.800Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-01T10:10:50Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-113",
+   "variant": {
+    "id": "verify_fail_transfer",
+    "description": "Two retries used, still no match (caller not a patient, or calling for a relative under own name), handed to front desk.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "verify_identity",
+     "verify_identity",
+     "transfer"
+    ],
+    "weight": 0.05
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "irritated",
+    "age_group": "senior",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "fluent non-native accent",
+    "environment": "quiet home",
+    "intent_clarity": "clear from first sentence",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "patient-dana-reyes",
+   "started_at": "2026-12-01T10:09:14Z"
+  },
+  "defects": []
+ }
+}

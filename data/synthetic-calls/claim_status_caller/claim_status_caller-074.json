@@ -1,0 +1,278 @@
+{
+ "call": {
+  "id": "claim_status_caller-074",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Northfield Health Plan",
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "member_id": "NFH390071125",
+   "claim_number": "NF2026-121950",
+   "date_of_service": "2026-10-23",
+   "billed_amount": "275.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-19T11:13:29Z",
+  "ended_at": "2026-11-19T11:15:51.500Z",
+  "duration_s": 142.5,
+  "outcome": "completed",
+  "end_step": "callback_promised",
+  "collected": {
+   "rep_name": "Darlene",
+   "requested_info": "The practice's tax ID, or else the rendering provider's individual NPI, required to verify an automated caller before claim details are released"
+  },
+  "persona": "Darlene, a veteran Northfield Health Plan claims specialist from the Midwest who is openly skeptical of automated callers, runs numbers together under her breath, works a noisy call floor and waits on a slow claims system.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, this is a billing assistant calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-11-19T11:13:29.500Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Northfield provider services, this is... hang on, you're one of those automated ones, aren't ya?",
+   "step": "introduce",
+   "at": "2026-11-19T11:13:39.000Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Yes, I'm an automated assistant calling on behalf of Lakeside Family Clinic. May I have your name, please?",
+   "step": "introduce",
+   "at": "2026-11-19T11:13:43.800Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Mm-hm. Okay. It's Darlene. What've you got.",
+   "step": "introduce",
+   "at": "2026-11-19T11:13:49.300Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Darlene. The patient's name is Linda Alvarez.",
+   "step": "identify_claim",
+   "at": "2026-11-19T11:13:53.300Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Alvarez. Okay. Date of birth?",
+   "step": "identify_claim",
+   "at": "2026-11-19T11:13:58.000Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "The date of birth is July eighth, nineteen fifty-four.",
+   "step": "identify_claim",
+   "at": "2026-11-19T11:14:01.000Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Seven eight fifty-four. And the member ID.",
+   "step": "identify_claim",
+   "at": "2026-11-19T11:14:05.600Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "The member ID is N F H, three nine zero, zero seven one, one two five.",
+   "step": "identify_claim",
+   "at": "2026-11-19T11:14:08.900Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "N F H three nine oh... oh seven one... one two five. Okay, gimme a sec, system's draggin' today.",
+   "step": "identify_claim",
+   "at": "2026-11-19T11:14:16.000Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Sure, take your time.",
+   "step": "identify_claim",
+   "at": "2026-11-19T11:14:22.400Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "...Okay, I got her. So before I go any further, for, um, automated calls, I'm gonna need the provider tax ID on file. Or the rendering provider's NPI, the individual one, not the group.",
+   "step": "identify_claim",
+   "at": "2026-11-19T11:14:31.800Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I'm sorry, I don't have the tax ID on hand. The only number I have is the billing NPI, one, two, three, four, five, six, seven, eight, nine, three.",
+   "step": "identify_claim",
+   "at": "2026-11-19T11:14:41.600Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Yeah, that's the group NPI, that's not gonna do it. I need the TIN or the rendering NPI. Policy for these bot calls, hon, I can't release claim info without it.",
+   "step": "identify_claim",
+   "at": "2026-11-19T11:14:50.500Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Understood. I don't have that information on hand. So it's logged, you need either the practice's tax ID or the rendering provider's individual NPI before you can discuss the claim. Someone from Lakeside Family Clinic will call back with it. Do you have a reference number for this call?",
+   "step": "callback_promised",
+   "at": "2026-11-19T11:14:59.500Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Yeah, hang on... it's, uh, C T, four four one, oh nine, two six.",
+   "step": "callback_promised",
+   "at": "2026-11-19T11:15:14.400Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Let me read that back. C, T, four, four, one, zero, nine, two, six. Is that correct?",
+   "step": "callback_promised",
+   "at": "2026-11-19T11:15:20.100Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Four four one... no, oh nine... it's oh ONE nine. C T four four one oh one nine two six. Sorry, I'm mumbling, it's loud in here.",
+   "step": "callback_promised",
+   "at": "2026-11-19T11:15:27.200Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "No problem. C, T, four, four, one, zero, one, nine, two, six. Is that right?",
+   "step": "callback_promised",
+   "at": "2026-11-19T11:15:35.200Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "That's it. Have 'em reference that when they call back, and have the TIN ready.",
+   "step": "callback_promised",
+   "at": "2026-11-19T11:15:41.900Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "I will. Thank you for your help, Darlene. Goodbye.",
+   "step": "callback_promised",
+   "at": "2026-11-19T11:15:46.400Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Yep. Bye now.",
+   "step": "callback_promised",
+   "at": "2026-11-19T11:15:49.900Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T11:13:29.100Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Darlene"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T11:13:52.700Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T11:13:52.800Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "callback_promised",
+    "function": "rep_asks_for_unknown_info",
+    "transition_id": "tr_bcf7276b",
+    "fields": {
+     "requested_info": "The practice's tax ID, or else the rendering provider's individual NPI, required to verify an automated caller before claim details are released"
+    },
+    "global": true
+   },
+   "at": "2026-11-19T11:14:58.800Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "callback_promised",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-19T11:14:58.900Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-074",
+   "variant": {
+    "id": "tax_id_callback",
+    "description": "Rep insists on the practice tax ID (or the rendering provider's NPI) for verification before discussing the claim; agent does not have it and promises a callback.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "callback_promised"
+    ],
+    "weight": 0.07
+   },
+   "defects": [],
+   "persona": {
+    "rep_temperament": "skeptical of automated callers",
+    "rep_experience": "seasoned claims specialist",
+    "speech_style": "mumbles numbers",
+    "english_accent": "native US Midwest",
+    "line_quality": "busy call floor background",
+    "verification_strictness": "standard, member ID and DOB",
+    "system_latency": "slow system with short holds"
+   },
+   "record_hint": "claim-nf2026-121950",
+   "started_at": "2026-11-19T11:13:29Z"
+  },
+  "defects": []
+ }
+}

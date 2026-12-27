@@ -1,0 +1,297 @@
+{
+ "call": {
+  "id": "appointment_reminder-150",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "appointment_date": "Monday, November 30",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 1 at 9 AM",
+   "alt_slot_2": "Wednesday, December 2 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-27T10:19:18Z",
+  "ended_at": "2026-11-27T10:21:46Z",
+  "duration_s": 148.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1988-04-12",
+   "new_slot": "Wednesday, December 2 at 9 AM"
+  },
+  "persona": "Dana Reyes, 38, Spanish-speaking mom of two who opens a bakery on Tuesdays; driving the kids to her sister's with the phone on car speaker while her roommate Lupe answers for her. Warm, chatty, wanders off on tangents, asks for things to be repeated slowly over road noise and kids arguing.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Dana Reyes. Am I speaking with Dana?",
+   "step": "right_party_check",
+   "at": "2026-11-27T10:19:18.300Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Hi, yeah, um, this is Dana's phone, she's driving right now so I picked up. You're on the speaker in the car. ... Dana, it's a clinic? For you.",
+   "step": "right_party_check",
+   "at": "2026-11-27T10:19:23.500Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you. Is Dana able to talk for a moment?",
+   "step": "right_party_check",
+   "at": "2026-11-27T10:19:31.800Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Yes, yes, hello, is me, I am Dana! Sorry, my friend Lupe, she answer for me because I am driving, I take the kids to my sister. Hello, yes, I am Dana Reyes.",
+   "step": "right_party_check",
+   "at": "2026-11-27T10:19:35.300Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Dana. Before I go on, I need to confirm your date of birth. Could you tell me your date of birth, please?",
+   "step": "verify_birthdate",
+   "at": "2026-11-27T10:19:45.900Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Okay, but wait, first, is this for the paper for my son? Because the school, they call me last week and they say the paper from the doctor is missing, for the vaccine, and I say I already send it, I send it in October, so I don't know...",
+   "step": "verify_birthdate",
+   "at": "2026-11-27T10:19:52.600Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I understand. I'm sorry, I can't go into any details until I've confirmed I'm speaking with the right person. Could you please tell me your date of birth?",
+   "step": "verify_birthdate",
+   "at": "2026-11-27T10:20:03.400Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Sorry, sorry, can you say again? The car is very loud, the kids in the back, they are fighting for the tablet. Mateo, basta! ... Say again, please, more slow.",
+   "step": "verify_birthdate",
+   "at": "2026-11-27T10:20:11.200Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Of course. I just need your date of birth, please. The day, the month and the year.",
+   "step": "verify_birthdate",
+   "at": "2026-11-27T10:20:20.800Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Ah, my birthday. Okay. Is the twelve of April. April twelve. Nineteen eighty-eight. ... Lupe, no laugh, yes, I am old now.",
+   "step": "verify_birthdate",
+   "at": "2026-11-27T10:20:26.800Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Thank you, Dana, that matches. I'm calling to remind you about your appointment on Monday, November 30 at 10 AM with Dr. Sarah Chen. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-27T10:20:36.900Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Monday the thirty... at ten? Ay, no. Monday morning I cannot, my little one, Mateo, he has the, how you say, the show at the school, the singing, before the vacation, and I promise him, he is very nervous, he is the turkey. So no Monday. But I don't want to cancel, no, I need to go, the doctor she tell me to come back. Can we change it?",
+   "step": "remind_appointment",
+   "at": "2026-11-27T10:20:46.500Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Of course, we can move it. I have two other times. Tuesday, December 1 at 9 AM, or Wednesday, December 2 at 9 AM. Which one works better for you?",
+   "step": "offer_slots",
+   "at": "2026-11-27T10:20:58.400Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Sorry, a big truck pass me, I hear nothing. Tuesday and... what is the other one? Can you say the two again, slow please?",
+   "step": "offer_slots",
+   "at": "2026-11-27T10:21:06.800Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Sure. The first one is Tuesday, December 1, at 9 in the morning. The second one is Wednesday, December 2, at 9 in the morning.",
+   "step": "offer_slots",
+   "at": "2026-11-27T10:21:14.500Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Tuesday, no, Tuesday I open the bakery, I start at six, I cannot leave. Wednesday is good. Wednesday, December two, nine o'clock. Yes. Wednesday, please.",
+   "step": "offer_slots",
+   "at": "2026-11-27T10:21:22.500Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "You're all set, Dana, your appointment is now on Wednesday, December 2 at 9 AM with Dr. Sarah Chen. Thank you for your time, drive safely, and goodbye.",
+   "step": "closing",
+   "at": "2026-11-27T10:21:32.600Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Okay, thank you, thank you so much, you are very nice. Bye bye! ... Lupe, put it in my phone, Wednesday...",
+   "step": "closing",
+   "at": "2026-11-27T10:21:40.800Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T10:19:18.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-27T10:19:45.350Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T10:19:45.500Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1988-04-12"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T10:20:36.350Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T10:20:36.500Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "offer_slots",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_1a8aa3fc",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-27T10:20:57.850Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "offer_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T10:20:58.000Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "offer_slots",
+   "data": {
+    "from": "offer_slots",
+    "to": "closing",
+    "function": "slot_chosen",
+    "transition_id": "tr_c996eb95",
+    "fields": {
+     "new_slot": "Wednesday, December 2 at 9 AM"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T10:21:32.050Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-27T10:21:32.200Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-150",
+   "variant": {
+    "id": "reschedule_slot_chosen",
+    "description": "Patient wants to move it, picks alt_slot_1 or alt_slot_2 (sometimes after asking agent to repeat both). New slot captured in slot_chosen.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "offer_slots",
+     "closing"
+    ],
+    "weight": 0.1
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "friendly and chatty",
+    "age_group": "30s-40s working parent",
+    "speech_style": "rambling with tangents",
+    "english_proficiency": "limited, asks for repeats",
+    "environment": "driving on speakerphone",
+    "who_answers": "roommate or wrong number",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-11-27T10:19:18Z"
+  },
+  "defects": []
+ }
+}

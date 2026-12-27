@@ -1,0 +1,326 @@
+{
+ "call": {
+  "id": "appointment_reminder-200",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Priya Natarajan",
+   "date_of_birth": "1992-01-05",
+   "appointment_date": "Monday, December 7",
+   "appointment_time": "9 AM",
+   "clinician": "Emily Park, NP",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 8 at 9 AM",
+   "alt_slot_2": "Wednesday, December 9 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-05T10:05:47Z",
+  "ended_at": "2026-12-05T10:08:36Z",
+  "duration_s": 169.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1992-01-05",
+   "new_slot": "Wednesday, December 9 at 9 AM"
+  },
+  "persona": "Priya Natarajan, 34 but lives like a student: second-year PhD student from Chennai, recently arrived, driving to campus on speakerphone on a Saturday morning; friendly and chatty, trails off mid-sentence, limited English, asks for repeats over road noise; first keeps the Monday slot, remembers a lab meeting, picks Tuesday, then switches to Wednesday",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5003"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Priya Natarajan. Am I speaking with Priya?",
+   "step": "right_party_check",
+   "at": "2026-12-05T10:05:48Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Hi, yes, hi... sorry, I am in the car, it's on the speaker. This is Priya, yes. Who is... sorry, which clinic?",
+   "step": "right_party_check",
+   "at": "2026-12-05T10:05:55Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No problem at all. This is Lakeside Family Clinic. Is this Priya Natarajan?",
+   "step": "right_party_check",
+   "at": "2026-12-05T10:06:02Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Yes yes, Priya, that's me. Lakeside, okay, okay. Go ahead.",
+   "step": "right_party_check",
+   "at": "2026-12-05T10:06:08Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Priya. Before I continue, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-12-05T10:06:14Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Date of birth, okay, it's... fifth January, nineteen ninety... hm, ninety-t...",
+   "step": "verify_birthdate",
+   "at": "2026-12-05T10:06:21Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Sorry, I didn't quite catch the end of that. Could you say the year again, please?",
+   "step": "verify_birthdate",
+   "at": "2026-12-05T10:06:27Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Ninety-two. Nineteen ninety-two. Fifth of January. Sorry, the signal is, like, the bridge here.",
+   "step": "verify_birthdate",
+   "at": "2026-12-05T10:06:33Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, that matches. I'm calling to remind you of your appointment on Monday, December 7 at 9 AM with Emily Park, NP. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-12-05T10:06:41Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Monday... this Monday? Okay, Monday nine, yes, yes, that's fine, I can come. Oh it's the physical, right, the yearly one, okay good, I keep it.",
+   "step": "remind_appointment",
+   "at": "2026-12-05T10:06:52Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Yes, it's on Monday at 9 AM. So you'll keep that time?",
+   "step": "remind_appointment",
+   "at": "2026-12-05T10:07:01Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Yes, keep... oh wait. Wait, wait. Monday morning I have the lab meeting, my professor moved it to Monday, nine thirty. Ah, I forgot. No, I can't come Monday. Sorry. Can I change it, maybe?",
+   "step": "remind_appointment",
+   "at": "2026-12-05T10:07:07Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Of course, no problem. I have two other times available. The first is Tuesday, December 8 at 9 AM. The second is Wednesday, December 9 at 9 AM. Which one would you prefer?",
+   "step": "offer_slots",
+   "at": "2026-12-05T10:07:19Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Sorry, sorry, you are cutting... the truck is very loud. Can you say both again, slowly?",
+   "step": "offer_slots",
+   "at": "2026-12-05T10:07:30Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Sure. The first option is Tuesday, December 8, at 9 in the morning. The second option is Wednesday, December 9, also at 9 in the morning. Which one works better for you?",
+   "step": "offer_slots",
+   "at": "2026-12-05T10:07:36Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Tuesday the eighth, nine. Okay, Tuesday is good, I think. Tuesday I have only class in the after... afternoon. So Tuesday.",
+   "step": "offer_slots",
+   "at": "2026-12-05T10:07:47Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Got it, Tuesday, December 8 at 9 AM. Does that work for you?",
+   "step": "offer_slots",
+   "at": "2026-12-05T10:07:55Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Hmm. Actually... no, wait, Tuesday I need to drop my roommate at the airport, early, I told her already. Ugh. The Wednesday one, also nine? Wednesday is better. Yes, Wednesday nine, please.",
+   "step": "offer_slots",
+   "at": "2026-12-05T10:08:01Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "No problem. So that's Wednesday, December 9 at 9 AM with Emily Park instead of Monday. Is that right?",
+   "step": "offer_slots",
+   "at": "2026-12-05T10:08:12Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Yes, Wednesday, ninth, nine o'clock. That's correct. Okay.",
+   "step": "offer_slots",
+   "at": "2026-12-05T10:08:19Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "You're all set, your appointment is moved to Wednesday, December 9 at 9 AM. Thank you for your time, Priya, and drive safely. Goodbye.",
+   "step": "closing",
+   "at": "2026-12-05T10:08:25Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Thank you so much, okay, bye bye, have a nice day!",
+   "step": "closing",
+   "at": "2026-12-05T10:08:33Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-05T10:05:47Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-05T10:06:13Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-05T10:06:13Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1992-01-05"
+    },
+    "global": false
+   },
+   "at": "2026-12-05T10:06:40Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-05T10:06:40Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "offer_slots",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_1a8aa3fc",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-05T10:07:18Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "offer_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-05T10:07:18Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "offer_slots",
+   "data": {
+    "from": "offer_slots",
+    "to": "closing",
+    "function": "slot_chosen",
+    "transition_id": "tr_c996eb95",
+    "fields": {
+     "new_slot": "Wednesday, December 9 at 9 AM"
+    },
+    "global": false
+   },
+   "at": "2026-12-05T10:08:24Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-05T10:08:24Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-200",
+   "variant": {
+    "id": "reschedule_slot_chosen",
+    "description": "Patient wants to move it, picks alt_slot_1 or alt_slot_2 (sometimes after asking agent to repeat both). New slot captured in slot_chosen.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "offer_slots",
+     "closing"
+    ],
+    "weight": 0.1
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "friendly and chatty",
+    "age_group": "20s student or young worker",
+    "speech_style": "mumbles or trails off",
+    "english_proficiency": "limited, asks for repeats",
+    "environment": "driving on speakerphone",
+    "who_answers": "the patient",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-12-05T10:05:47Z"
+  },
+  "defects": []
+ }
+}

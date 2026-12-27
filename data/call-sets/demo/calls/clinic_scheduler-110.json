@@ -1,0 +1,372 @@
+{
+ "call": {
+  "id": "clinic_scheduler-110",
+  "agent": "clinic_scheduler",
+  "version_number": 2,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-22T14:23:49.000+00:00",
+  "ended_at": "2026-12-22T14:25:04.900+00:00",
+  "duration_s": 75.9,
+  "outcome": "completed",
+  "end_step": "goodbye",
+  "collected": {
+   "full_name": "Tom Becker",
+   "date_of_birth": "2001-03-17"
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [
+    2
+   ],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "verify_identity",
+    "ask_intent",
+    "tell_appointment",
+    "goodbye"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first; how can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-22T14:23:49.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, this is Tom Beck Her. I got a new phone and half my stuff didn’t come across, even my alarms sound weird now, so I was wondering when my sports physical is.",
+   "step": "greeting",
+   "at": "2026-12-22T14:23:59.251+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thanks, Tom. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-22T14:24:13.067+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "August seventeenth, two thousand one.",
+   "step": "verify_identity",
+   "at": "2026-12-22T14:24:16.732+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "I couldn’t find a match. Could you repeat your full name, spelling it if needed?",
+   "step": "verify_identity",
+   "at": "2026-12-22T14:24:20.960+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "It’s Tom Becker, B-E-C-K-E-R. Oh, I gave you the wrong birthday—it’s March seventeenth, two thousand one.",
+   "step": "verify_identity",
+   "at": "2026-12-22T14:24:27.584+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Hi, Tom. Would you like to book, reschedule, or cancel an appointment, or hear when your next one is?",
+   "step": "ask_intent",
+   "at": "2026-12-22T14:24:35.867+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "I’d like to hear when my sports physical is, please.",
+   "step": "ask_intent",
+   "at": "2026-12-22T14:24:44.264+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Tom, I don’t see any upcoming appointments for you. Is there anything else I can help with?",
+   "step": "tell_appointment",
+   "at": "2026-12-22T14:24:49.925+00:00"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Oh, okay. No, that’s all, thanks.",
+   "step": "tell_appointment",
+   "at": "2026-12-22T14:24:56.811+00:00"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Thank you for calling Lakeside Family Clinic, Tom. Goodbye.",
+   "step": "goodbye",
+   "at": "2026-12-22T14:25:01.000+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-22T14:23:49.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T14:23:49.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-22T14:24:11.291+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T14:24:11.311+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Tom Beck Her",
+     "date_of_birth": "2001-08-17"
+    }
+   },
+   "at": "2026-12-22T14:24:18.867+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-12-22T14:24:19.414+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-22T14:24:34.103+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T14:24:34.123+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "2001-03-17"
+    }
+   },
+   "at": "2026-12-22T14:24:34.143+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1006",
+      "full_name": "Tom Becker",
+      "first_name": "Tom",
+      "date_of_birth": "2001-03-17",
+      "phone": "312-555-0166",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-12-22T14:24:34.692+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "2001-03-17"
+    },
+    "global": false
+   },
+   "at": "2026-12-22T14:24:34.712+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T14:24:34.732+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "tell_appointment",
+    "function": "hear_appointment",
+    "transition_id": "tr_when_is_it",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-22T14:24:48.142+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "tell_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-22T14:24:48.162+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "tool_call",
+   "step": "tell_appointment",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "2001-03-17"
+    }
+   },
+   "at": "2026-12-22T14:24:48.182+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "tool_result",
+   "step": "tell_appointment",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": false,
+     "patient_id": "pat-1006",
+     "message": "The patient has no upcoming appointment."
+    }
+   },
+   "at": "2026-12-22T14:24:48.701+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "transition",
+   "step": "tell_appointment",
+   "data": {
+    "from": "tell_appointment",
+    "to": "goodbye",
+    "function": "told_and_done",
+    "transition_id": "tr_told",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-22T14:24:59.392+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "step_entered",
+   "step": "goodbye",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-22T14:24:59.412+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "call_ended",
+   "step": "goodbye",
+   "data": {
+    "outcome": "completed",
+    "end_step": "goodbye",
+    "duration_s": 75.9,
+    "collected": {
+     "full_name": "Tom Becker",
+     "date_of_birth": "2001-03-17"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "verify_identity",
+     "ask_intent",
+     "tell_appointment",
+     "goodbye"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-22T14:25:04.376+00:00"
+  }
+ ]
+}

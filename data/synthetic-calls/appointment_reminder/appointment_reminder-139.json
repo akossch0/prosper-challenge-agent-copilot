@@ -1,0 +1,232 @@
+{
+ "call": {
+  "id": "appointment_reminder-139",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Mackenzie Dolan",
+   "date_of_birth": "2003-07-19",
+   "appointment_date": "Monday, November 30",
+   "appointment_time": "9 AM",
+   "clinician": "Emily Park, NP",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 1 at 9 AM",
+   "alt_slot_2": "Wednesday, December 2 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-26T14:03:23Z",
+  "ended_at": "2026-11-26T14:04:31Z",
+  "duration_s": 68.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "2003-07-19",
+   "outcome": "confirmed"
+  },
+  "persona": "Mackenzie 'Kenzie' Dolan, 23, nursing-program student home for Thanksgiving with her sister's kids yelling over the TV; curt, cuts the agent off, gives DOB as 'July nineteenth, oh-three', briefly asks to move the 9 AM slot then takes it back because she has lab at eleven anyway",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5003"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Mackenzie Dolan. Am I speaking with Mackenzie?",
+   "step": "right_party_check",
+   "at": "2026-11-26T14:03:24Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah, this is— hang on. Liam, turn it down! Sorry. Yeah, it's Kenzie. What's up?",
+   "step": "right_party_check",
+   "at": "2026-11-26T14:03:29Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thanks, Mackenzie. Before I continue, I just need to confirm your date of birth. Could you tell me—",
+   "step": "verify_birthdate",
+   "at": "2026-11-26T14:03:37Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "July nineteenth, oh-three.",
+   "step": "verify_birthdate",
+   "at": "2026-11-26T14:03:41Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. This is a reminder about your appointment on Monday, November 30 at 9 AM with Emily Park, nurse practitioner. Would you like to keep it, move it to another—",
+   "step": "remind_appointment",
+   "at": "2026-11-26T14:03:46Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Ugh, nine. Can I move it actually?",
+   "step": "remind_appointment",
+   "at": "2026-11-26T14:03:55Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Sure, I can give you a couple of—",
+   "step": "remind_appointment",
+   "at": "2026-11-26T14:03:59Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "No, wait, sorry. Never mind. I've got lab at eleven anyway so nine's fine. Just keep it.",
+   "step": "remind_appointment",
+   "at": "2026-11-26T14:04:01Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "No problem. So you'll keep Monday, November 30 at 9 AM, is that right?",
+   "step": "remind_appointment",
+   "at": "2026-11-26T14:04:09Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yep. Yes. Kids, oh my god. Sorry. Yes.",
+   "step": "remind_appointment",
+   "at": "2026-11-26T14:04:14Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Great, you're all set for Monday, November 30 at 9 AM with Emily Park. Thanks for your time, Mackenzie, and have a good day. Goodbye.",
+   "step": "closing",
+   "at": "2026-11-26T14:04:20Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "K, thanks, bye.",
+   "step": "closing",
+   "at": "2026-11-26T14:04:28Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T14:03:23Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-26T14:03:36Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T14:03:36Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "2003-07-19"
+    },
+    "global": false
+   },
+   "at": "2026-11-26T14:03:45Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T14:03:45Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-11-26T14:04:19Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-26T14:04:19Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-139",
+   "variant": {
+    "id": "confirm_happy",
+    "description": "Patient answers, gives matching DOB first try, hears reminder, keeps appointment. Short call (60-110 s).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.29
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "busy and curt",
+    "age_group": "20s student or young worker",
+    "speech_style": "interrupts the agent",
+    "english_proficiency": "native",
+    "environment": "kids or TV in background",
+    "who_answers": "the patient",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-11-26T14:03:23Z"
+  },
+  "defects": []
+ }
+}

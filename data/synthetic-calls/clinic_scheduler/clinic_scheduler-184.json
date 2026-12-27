@@ -1,0 +1,506 @@
+{
+ "call": {
+  "id": "clinic_scheduler-184",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-30T18:21:55.000Z",
+  "ended_at": "2026-11-30T18:25:04.400Z",
+  "duration_s": 189.4,
+  "outcome": "hung_up",
+  "end_step": "pick_slot",
+  "collected": {
+   "full_name": "Priya Natarajan",
+   "date_of_birth": "1992-01-05",
+   "reason": "itchy red rash on both hands",
+   "preferred_day": "Thursday"
+  },
+  "persona": "Karthik Subramanian, 47, Priya Natarajan's husband and not a patient himself, a Tamil-born software contractor with fluent, slightly accented English; anxious and talks in long bursts packed with details, calling from a windy bus stop on his lunch break. He meant to dial Northside Dermatology about his wife's hand rash, reached Lakeside by mistake and decided to book her here instead, then changes his mind again when he remembers her physical that same week.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot"
+   ],
+   "side_effects": [],
+   "end_reason": "caller hung up in pick_slot after four slots were offered, deciding to check with his wife about her existing Wednesday physical (appt-5003) before booking; no book_appointment call, slot_selected never fired"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, you've reached Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-11-30T18:21:55.450Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Yes, hi, hi. Is this the, uh, Northside Dermatology? I'm calling for my wife, she has this rash on her hands, I need to book her with the skin doctor, Dr. Adeyemi I think, as soon as possible, she's been waiting already three weeks.",
+   "step": "greeting",
+   "at": "2026-11-30T18:22:01.950Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "This is actually Lakeside Family Clinic, a primary care practice, not Northside Dermatology.",
+   "step": "greeting",
+   "at": "2026-11-30T18:22:12.950Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Oh. Oh, Lakeside. Sorry, sorry, I think I pressed the wrong one in my contacts, it's very windy here. Wait, Lakeside on Lakeshore Drive? That's her regular clinic, no? Okay, you know what, maybe that's better, maybe she sees her own doctor first. Can I book her with you?",
+   "step": "greeting",
+   "at": "2026-11-30T18:22:18.550Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Sure, I can help with that. What is the patient's full name?",
+   "step": "verify_identity",
+   "at": "2026-11-30T18:22:29.900Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Priya Natarajan. N, A, T, A, R, A, J, A, N. Her birthday is January fifth, nineteen ninety-two, and her phone is, uh, three one two, five five five, zero one three three, if you need.",
+   "step": "verify_identity",
+   "at": "2026-11-30T18:22:34.900Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, I found the record. Hi Priya, would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-30T18:22:46.550Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "No, no, I'm not Priya, I'm her husband, Karthik. She's at work, she can't talk on the phone. New one, book a new one, for the rash.",
+   "step": "ask_intent",
+   "at": "2026-11-30T18:22:54.050Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thanks, Karthik. In a few words, what is the visit for?",
+   "step": "book_reason",
+   "at": "2026-11-30T18:23:03.800Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "The rash. On her hands, both hands, between the fingers, very itchy, red. She tried the cream from CVS, the hydrocortisone, two weeks, nothing. She can't sleep properly. Should she stop the cream or...?",
+   "step": "book_reason",
+   "at": "2026-11-30T18:23:08.300Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I'm sorry she's dealing with that. I can't give medical advice, but the provider can go over it at the visit. Which day of the week works best for her?",
+   "step": "find_slots",
+   "at": "2026-11-30T18:23:19.450Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Thursday. She works from home Thursdays. Or Friday... no, Thursday, Thursday is best.",
+   "step": "find_slots",
+   "at": "2026-11-30T18:23:28.950Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I have Thursday, December 3 at 9 AM or Thursday, December 3 at 1:30 PM, both with Emily Park, a nurse practitioner. Which would she like?",
+   "step": "pick_slot",
+   "at": "2026-11-30T18:23:36.900Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Sorry, sorry, the wind, I didn't catch. Nine and what?",
+   "step": "pick_slot",
+   "at": "2026-11-30T18:23:45.800Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Thursday at 9 in the morning, or Thursday at 1:30 in the afternoon, both with Emily Park.",
+   "step": "pick_slot",
+   "at": "2026-11-30T18:23:50.100Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Nine she has her team meeting, every Thursday. One thirty maybe. But Emily Park is the nurse, no? Is there a real doctor? With a rash I think she wants a doctor, last time also they just gave cream. Something else, a doctor, Thursday?",
+   "step": "pick_slot",
+   "at": "2026-11-30T18:23:56.600Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "On Thursday, December 3, Dr. Sarah Chen has 2:30 PM and Dr. Michael Grant has 3:30 PM. Would either of those work?",
+   "step": "pick_slot",
+   "at": "2026-11-30T18:24:08.100Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Two thirty with Dr. Chen, okay, that's... hmm. Wait. Wait a second. I think she already has something with you this week. Wednesday? Her yearly checkup, the physical, I saw it on the fridge calendar. Wednesday morning, with the Emily, yes, Emily Park.",
+   "step": "pick_slot",
+   "at": "2026-11-30T18:24:16.900Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "I'm not able to look up existing appointments while booking, but I can still book Thursday at 2:30 PM with Dr. Chen if she'd like.",
+   "step": "pick_slot",
+   "at": "2026-11-30T18:24:28.000Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "No, see, if she goes Wednesday anyway, maybe she just shows them the hands then, no? I don't want to book two times and then she is upset with me. Is that okay, she shows it at the checkup?",
+   "step": "pick_slot",
+   "at": "2026-11-30T18:24:36.100Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "That's a good question for her care team, and I can't advise on it. Would you like me to book Thursday at 2:30, or would you rather check with her and call back?",
+   "step": "pick_slot",
+   "at": "2026-11-30T18:24:46.700Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Let me ask her first, she'll kill me if I mess up her calendar. I'll call back, or she calls. Sorry, my bus is here, okay, thank you, bye bye.",
+   "step": "pick_slot",
+   "at": "2026-11-30T18:24:55.700Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T18:21:55.050Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-30T18:22:29.550Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T18:22:29.600Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    }
+   },
+   "at": "2026-11-30T18:22:45.200Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1003",
+      "full_name": "Priya Natarajan",
+      "first_name": "Priya",
+      "date_of_birth": "1992-01-05",
+      "phone": "312-555-0133",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-11-30T18:22:45.800Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    },
+    "global": false
+   },
+   "at": "2026-11-30T18:22:46.200Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T18:22:46.250Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-30T18:23:03.450Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T18:23:03.500Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "itchy red rash on both hands"
+    },
+    "global": false
+   },
+   "at": "2026-11-30T18:23:19.100Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T18:23:19.150Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Thursday",
+     "reason": "itchy red rash on both hands"
+    }
+   },
+   "at": "2026-11-30T18:23:35.550Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-03-0900-park",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "09:00",
+       "spoken": "Thursday, December 3 at 9 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-03-1330-park",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "13:30",
+       "spoken": "Thursday, December 3 at 1:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-03-1430-chen",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "14:30",
+       "spoken": "Thursday, December 3 at 2:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-03-1530-grant",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "15:30",
+       "spoken": "Thursday, December 3 at 3:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-30T18:23:36.150Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Thursday"
+    },
+    "global": false
+   },
+   "at": "2026-11-30T18:23:36.450Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T18:23:36.500Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Thursday",
+     "reason": "itchy red rash on both hands"
+    }
+   },
+   "at": "2026-11-30T18:24:07.100Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-03-0900-park",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "09:00",
+       "spoken": "Thursday, December 3 at 9 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-03-1330-park",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "13:30",
+       "spoken": "Thursday, December 3 at 1:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-03-1430-chen",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "14:30",
+       "spoken": "Thursday, December 3 at 2:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-03-1530-grant",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "15:30",
+       "spoken": "Thursday, December 3 at 3:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-30T18:24:07.700Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-184",
+   "variant": {
+    "id": "hangup_in_pick_slot",
+    "description": "Caller hangs up during slot offering after long back-and-forth or no suitable day; no booking side effect.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot"
+    ],
+    "weight": 0.04
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "anxious",
+    "age_group": "middle-aged",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "fluent non-native accent",
+    "environment": "outdoors with wind/traffic",
+    "intent_clarity": "changes mind mid-call",
+    "caller_relationship": "wrong number / not a patient"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-11-30T18:21:55Z"
+  },
+  "defects": []
+ }
+}

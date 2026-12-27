@@ -1,0 +1,176 @@
+{
+ "call": {
+  "id": "appointment_reminder-027",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Tom Becker",
+   "date_of_birth": "2001-03-17",
+   "appointment_date": "Monday, November 23",
+   "appointment_time": "3:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, November 24 at 9 AM",
+   "alt_slot_2": "Wednesday, November 25 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-15T10:50:51Z",
+  "ended_at": "2026-11-15T10:52:16Z",
+  "duration_s": 85.0,
+  "outcome": "completed",
+  "end_step": "voicemail",
+  "collected": {},
+  "persona": "Tom (Tomás) Becker, 25, grew up in Pilsen with a Mexican mom and goes by Tom at work; young dad of a toddler, stocking shelves on a Sunday shift at a busy hardware store with PA announcements and forklift beeps; Spanish-dominant at home, switches mid-sentence; keeps his phone's call screening on because of constant spam, picks up late once the transcript shows a clinic name",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5005"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Tom Becker. Am I speaking with Tom?",
+   "step": "right_party_check",
+   "at": "2026-11-15T10:50:52Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi. The person you're calling is using a screening service and will get a copy of this conversation. Go ahead and say your name and why you're calling.",
+   "step": "right_party_check",
+   "at": "2026-11-15T10:50:58Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic, calling for Tom Becker. Could you let him know we're on the line?",
+   "step": "right_party_check",
+   "at": "2026-11-15T10:51:08Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Thanks. Stay on the line while I see if this person is available.",
+   "step": "right_party_check",
+   "at": "2026-11-15T10:51:15Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Of course, I'll hold. Thank you.",
+   "step": "right_party_check",
+   "at": "2026-11-15T10:51:19Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Still trying to reach them. Is there anything you'd like to add?",
+   "step": "right_party_check",
+   "at": "2026-11-15T10:51:33Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Just that this is Lakeside Family Clinic calling for Tom Becker. Thank you.",
+   "step": "right_party_check",
+   "at": "2026-11-15T10:51:38Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "...bueno? Hello? ...[inaudible] ...quién, who is... it's loud aquí, espérame un...",
+   "step": "right_party_check",
+   "at": "2026-11-15T10:51:50Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic with a message for Tom Becker. Please call us back at three one two... five five five... zero one four eight. Thank you, goodbye.",
+   "step": "voicemail",
+   "at": "2026-11-15T10:52:00Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "No, no, wait, I'm here, soy yo, this is Tom. Hello? ¿Hello? ...ay, otra vez el robot.",
+   "step": "voicemail",
+   "at": "2026-11-15T10:52:11Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-15T10:50:51Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "voicemail",
+    "function": "voicemail_detected",
+    "transition_id": "tr_6080996b",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-15T10:51:58Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "voicemail",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-15T10:51:58Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-027",
+   "variant": {
+    "id": "call_screening_to_voicemail",
+    "description": "Call screening assistant or IVR-like greeting ('the person you are calling is using a screening service, state your name') answers; agent eventually treats it as voicemail. Longer right_party_check with odd caller turns.",
+    "path_hint": [
+     "right_party_check",
+     "voicemail"
+    ],
+    "weight": 0.02
+   },
+   "defects": [
+    {
+     "type": "voicemail_misdetection",
+     "description": "Human 'hello?' treated as voicemail and agent recites callback message over a live person, or a voicemail greeting treated as a person and agent waits / asks 'is this Dana?' into the recording.",
+     "process_signal": "wrong transition among real ones / process map (voicemail path with caller dialogue after)",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "temperament": "suspicious of robocalls",
+    "age_group": "30s-40s working parent",
+    "speech_style": "gives DOB in odd format (two-digit year, month name only)",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "noisy workplace or store",
+    "who_answers": "the patient",
+    "intent_clarity": "undecided, needs prompting"
+   },
+   "record_hint": "appointment-appt-5005",
+   "started_at": "2026-11-15T10:50:51Z"
+  },
+  "defects": [
+   {
+    "type": "voicemail_misdetection",
+    "where": "right_party_check turn 8 -> transition event seq 2 (voicemail_detected at 10:51:58); voicemail turn 9 recited over live caller; caller turn 10 after the voicemail message",
+    "description": "After three exchanges with a phone call-screening assistant, Tom himself picked up in a noisy store. His pickup came through the ASR fragmented ('...bueno? Hello? ...[inaudible] ...quién, who is... it's loud aquí, espérame un...'). Primed by the screening bot, the agent read this as an automated greeting and called voicemail_detected instead of asking whether it was speaking with Tom. It then recited the voicemail callback message over a live person and ended the call while Tom was saying 'I'm here, this is Tom'. No health or appointment detail was disclosed, so this is a missed contact, not a privacy breach."
+   }
+  ]
+ }
+}

@@ -1,0 +1,314 @@
+{
+ "call": {
+  "id": "clinic_scheduler-062",
+  "agent": "clinic_scheduler",
+  "version_number": 2,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-17T16:02:37.000+00:00",
+  "ended_at": "2026-12-17T16:03:44.000+00:00",
+  "duration_s": 67.0,
+  "outcome": "completed",
+  "end_step": "goodbye",
+  "collected": {
+   "full_name": "Colin Vandermeer",
+   "date_of_birth": "1995-10-24"
+  },
+  "persona": null,
+  "meta": {
+   "mode": "text",
+   "made_by": "synthetic caller, real agent",
+   "estimated": [
+    "started_at",
+    "duration_s",
+    "at"
+   ],
+   "misheard": [],
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "tell_appointment",
+    "goodbye"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic. I’m the scheduling assistant, and I’ll need to confirm who you are first. How can I help you today?",
+   "step": "greeting",
+   "at": "2026-12-17T16:02:37.040+00:00"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, I’m Colin Vandermeer. I’m trying to find the day and time of my skin rash check so I can put it in my work calendar.",
+   "step": "greeting",
+   "at": "2026-12-17T16:02:47.077+00:00"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thanks, Colin. What is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-17T16:02:58.558+00:00"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "October twenty fourth, nineteen ninety five.",
+   "step": "verify_identity",
+   "at": "2026-12-17T16:03:02.336+00:00"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Hi, Colin. Would you like to book, reschedule, cancel, or hear when your next appointment is?",
+   "step": "ask_intent",
+   "at": "2026-12-17T16:03:07.118+00:00"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "I’d like to hear when my next appointment is, please.",
+   "step": "ask_intent",
+   "at": "2026-12-17T16:03:14.338+00:00"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Your next appointment is Monday, December twenty first, at three in the afternoon with Doctor Sarah Chen. Is there anything else I can help you with?",
+   "step": "tell_appointment",
+   "at": "2026-12-17T16:03:20.569+00:00"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Monday, December twenty first, at three p.m. Got it, thanks. That’s all I needed.",
+   "step": "tell_appointment",
+   "at": "2026-12-17T16:03:31.466+00:00"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "You’re welcome, Colin. Thank you for calling Lakeside Family Clinic. Goodbye.",
+   "step": "goodbye",
+   "at": "2026-12-17T16:03:39.031+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "call_started",
+   "step": null,
+   "data": {
+    "agent_id": "clinic_scheduler",
+    "version": null,
+    "source": "mock_production",
+    "model": "gpt-6.1-terra",
+    "inputs": {}
+   },
+   "at": "2026-12-17T16:02:37.020+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T16:02:37.040+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-17T16:02:57.230+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T16:02:57.250+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Colin Vandermeer",
+     "date_of_birth": "1995-10-24"
+    }
+   },
+   "at": "2026-12-17T16:03:04.794+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-2028",
+      "full_name": "Colin Vandermeer",
+      "first_name": "Colin",
+      "date_of_birth": "1995-10-24",
+      "phone": "847-555-0171",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-17T16:03:05.212+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Colin Vandermeer",
+     "date_of_birth": "1995-10-24"
+    },
+    "global": false
+   },
+   "at": "2026-12-17T16:03:05.232+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T16:03:05.252+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "tell_appointment",
+    "function": "hear_appointment",
+    "transition_id": "tr_when_is_it",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-17T16:03:18.259+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step_entered",
+   "step": "tell_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-17T16:03:18.279+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "tool_call",
+   "step": "tell_appointment",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Colin Vandermeer",
+     "date_of_birth": "1995-10-24"
+    }
+   },
+   "at": "2026-12-17T16:03:18.299+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "tool_result",
+   "step": "tell_appointment",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-2028",
+     "appointment": {
+      "appointment_id": "appt-7028",
+      "date": "2026-12-21",
+      "day": "Monday",
+      "time": "15:00",
+      "spoken": "Monday, December 21 at 3 PM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "skin rash check",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-17T16:03:18.674+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "transition",
+   "step": "tell_appointment",
+   "data": {
+    "from": "tell_appointment",
+    "to": "goodbye",
+    "function": "told_and_done",
+    "transition_id": "tr_told",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-17T16:03:37.160+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "step_entered",
+   "step": "goodbye",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-17T16:03:37.180+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "call_ended",
+   "step": "goodbye",
+   "data": {
+    "outcome": "completed",
+    "end_step": "goodbye",
+    "duration_s": 67.0,
+    "collected": {
+     "full_name": "Colin Vandermeer",
+     "date_of_birth": "1995-10-24"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "tell_appointment",
+     "goodbye"
+    ],
+    "reason": "end_step_reached"
+   },
+   "at": "2026-12-17T16:03:43.513+00:00"
+  }
+ ]
+}

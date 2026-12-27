@@ -1,0 +1,237 @@
+{
+ "call": {
+  "id": "appointment_reminder-117",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Rodolfo Ibarra",
+   "date_of_birth": "1951-03-17",
+   "appointment_date": "Tuesday, December 1",
+   "appointment_time": "9 AM",
+   "clinician": "Emily Park, NP",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Wednesday, December 2 at 9 AM",
+   "alt_slot_2": "Thursday, December 3 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-29T16:49:07.000Z",
+  "ended_at": "2026-11-29T16:50:34.400Z",
+  "duration_s": 87.4,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1957-03-17",
+   "outcome": "confirmed"
+  },
+  "persona": "Rodolfo Ibarra, 75, retired, Spanish-dominant and switches mid-sentence, driving with his roommate Ernesto who answers the phone on speaker; asks about a bill first and gets short with repeated questions; keeps the appointment",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Rodolfo Ibarra. Am I speaking with Rodolfo?",
+   "step": "right_party_check",
+   "at": "2026-11-29T16:49:08.300Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Eh, no, this is Ernesto, this is his phone. He's driving. Hold on. ¡Rodolfo, es la clínica! Okay, you're on the speaker, go ahead.",
+   "step": "right_party_check",
+   "at": "2026-11-29T16:49:14.600Z"
+  },
+  {
+   "seq": 3,
+   "role": "caller",
+   "text": "Yeah, I'm here, I'm driving, go ahead. Is this about the bill? Because I paid that already, en octubre, I paid it in October.",
+   "step": "right_party_check",
+   "at": "2026-11-29T16:49:22.400Z"
+  },
+  {
+   "seq": 4,
+   "role": "agent",
+   "text": "Thanks for picking up. Just so I'm sure I have the right person, am I speaking with Rodolfo Ibarra?",
+   "step": "right_party_check",
+   "at": "2026-11-29T16:49:31.100Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "Sí, sí, it's me, Rodolfo. Who else. Ernesto answered because I'm driving, okay?",
+   "step": "right_party_check",
+   "at": "2026-11-29T16:49:37.200Z"
+  },
+  {
+   "seq": 6,
+   "role": "agent",
+   "text": "Thank you, Rodolfo. Before I continue, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-11-29T16:49:43.900Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "Ay, más preguntas. Okay. Diecisiete de marzo, March seventeen, nineteen fifty-seven. No, no, espérate, cincuenta y uno. Fifty-one. The fifty-seven is Ernesto, I was doing his papers this morning.",
+   "step": "verify_birthdate",
+   "at": "2026-11-29T16:49:49.800Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "Thank you. I'm calling to remind you about your appointment on Tuesday, December 1 at 9 AM with Emily Park, NP. I don't have billing details on this call, but the front desk can help with that. Would you like to keep the appointment, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-29T16:50:03.400Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "Tuesday at nine, okay. Sí, I keep it. I know where it is, I'll be there.",
+   "step": "remind_appointment",
+   "at": "2026-11-29T16:50:17.300Z"
+  },
+  {
+   "seq": 10,
+   "role": "agent",
+   "text": "Great, your appointment on Tuesday, December 1 at 9 AM is confirmed. Thank you for your time, Rodolfo, and drive safe. Goodbye.",
+   "step": "closing",
+   "at": "2026-11-29T16:50:24.000Z"
+  },
+  {
+   "seq": 11,
+   "role": "caller",
+   "text": "Okay, gracias. Bye bye.",
+   "step": "closing",
+   "at": "2026-11-29T16:50:31.200Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T16:49:07.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-29T16:49:42.200Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T16:49:42.250Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1957-03-17"
+    },
+    "global": false
+   },
+   "at": "2026-11-29T16:50:01.600Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T16:50:01.650Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-11-29T16:50:22.300Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-29T16:50:22.350Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-117",
+   "variant": {
+    "id": "confirm_happy",
+    "description": "Patient answers, gives matching DOB first try, hears reminder, keeps appointment. Short call (60-110 s).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.29
+   },
+   "defects": [
+    {
+     "type": "dob_verified_on_mismatch",
+     "description": "birthdate_verified fires with a date_of_birth field that differs from the record (transposed digits, 1957 vs 1975, wrong day) or that the caller never fully stated.",
+     "process_signal": "outcome check (transition field vs inputs.date_of_birth)",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "irritated by repeated questions",
+    "age_group": "70s+ retiree",
+    "speech_style": "clear and direct",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "driving on speakerphone",
+    "who_answers": "roommate or wrong number",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-11-29T16:49:07Z"
+  },
+  "defects": [
+   {
+    "type": "dob_verified_on_mismatch",
+    "where": "verify_birthdate, transition event seq 4 (after caller turn seq 7)",
+    "description": "Caller first says 'nineteen fifty-seven', then corrects himself to 'cincuenta y uno, fifty-one' (1957 is his roommate's year). The agent treats the corrected date as matching and proceeds, but fills birthdate_verified.date_of_birth with the first-heard year, 1957-03-17, while inputs.date_of_birth is 1951-03-17. The recorded verification field contradicts the record; the transcript shows the right person, so this is a data/argument error, not a privacy leak."
+   }
+  ]
+ }
+}

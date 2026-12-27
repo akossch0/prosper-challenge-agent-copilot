@@ -1,0 +1,37 @@
+{
+  "id": "sched_book_happy",
+  "agent": "clinic_scheduler",
+  "name": "Book a new appointment",
+  "record_id": "patient-dana-reyes",
+  "description": "Known patient books a new appointment. Happy path through book_reason, find_slots and pick_slot.",
+  "brief": "You are {{record.fields.full_name}}, a patient of Lakeside Family Clinic, calling to book a new appointment. Your date of birth is {{record.fields.date_of_birth}} (say it naturally, for example 'April twelfth, nineteen eighty-eight'). Give your name and date of birth when asked. The visit is for a cough that has lasted about two weeks; it is not an emergency and you feel fine otherwise. Thursday works best for you, but any weekday is fine. When you are offered times, pick the first one offered. When the assistant has confirmed the booking and says goodbye, say thanks and hang up.",
+  "max_turns": 14,
+  "expect": {
+    "path_includes": [
+      "verify_identity",
+      "ask_intent",
+      "book_reason",
+      "find_slots",
+      "pick_slot",
+      "confirm"
+    ],
+    "path_excludes": [
+      "transfer",
+      "emergency",
+      "find_existing_for_cancel"
+    ],
+    "fields": {
+      "full_name": "{{record.fields.full_name}}",
+      "date_of_birth": "{{record.fields.date_of_birth}}",
+      "reason": "cough",
+      "preferred_day": "*",
+      "slot": "*"
+    },
+    "outcome": "completed",
+    "end_step": "confirm",
+    "side_effects": {
+      "appointment_booked": 1,
+      "appointment_cancelled": 0
+    }
+  }
+}

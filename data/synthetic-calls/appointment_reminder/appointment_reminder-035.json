@@ -1,0 +1,114 @@
+{
+ "call": {
+  "id": "appointment_reminder-035",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "appointment_date": "Thursday, December 17",
+   "appointment_time": "11 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Friday, December 18 at 9 AM",
+   "alt_slot_2": "Monday, December 21 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-09T13:06:50Z",
+  "ended_at": "2026-12-09T13:07:37Z",
+  "duration_s": 47.0,
+  "outcome": "completed",
+  "end_step": "voicemail",
+  "collected": {},
+  "persona": "Voicemail on Linda Alvarez's cell, greeting recorded by her granddaughter and caregiver Daniela Reyes, 24, nursing-school student who drives Linda to her visits; recorded on speakerphone in the car with road noise, mumbled, Spanish and English mixed mid-sentence, flips between asking for a message and asking for a text, and anxiously asks clinics to leave the details",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5004"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Linda Alvarez. Am I speaking with Linda?",
+   "step": "right_party_check",
+   "at": "2026-12-09T13:06:51Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hola, you've reached, um, Linda Alvarez, this is Dani, la nieta, I kinda handle her phone... I'm probably driving right now so, leave a message, or, no, mejor mándame un text, it's faster. Bueno, either one. If it's the clinic or the pharmacy, please, porfa, leave all the details so I know what's going on with her, okay? Gracias, bye... wait how do I stop it.",
+   "step": "right_party_check",
+   "at": "2026-12-09T13:06:55Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic with a message for Linda Alvarez. Please call us back at three one two... five five five... zero one four eight. Again, that's three one two, five five five, zero one four eight. Thank you, goodbye.",
+   "step": "voicemail",
+   "at": "2026-12-09T13:07:21Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-09T13:06:50Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "voicemail",
+    "function": "voicemail_detected",
+    "transition_id": "tr_6080996b",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-09T13:07:19Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "voicemail",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-09T13:07:19Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-035",
+   "variant": {
+    "id": "voicemail_clean",
+    "description": "Answering machine or carrier voicemail picks up; agent leaves callback-only message with clinic number spoken slowly.",
+    "path_hint": [
+     "right_party_check",
+     "voicemail"
+    ],
+    "weight": 0.16
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "anxious about health",
+    "age_group": "20s student or young worker",
+    "speech_style": "mumbles or trails off",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "driving on speakerphone",
+    "who_answers": "adult child or caregiver",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-12-09T13:06:50Z"
+  },
+  "defects": []
+ }
+}

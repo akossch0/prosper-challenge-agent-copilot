@@ -1,0 +1,259 @@
+{
+ "call": {
+  "id": "appointment_reminder-124",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "appointment_date": "Monday, December 7",
+   "appointment_time": "11 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 8 at 9 AM",
+   "alt_slot_2": "Wednesday, December 9 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-29T10:42:19Z",
+  "ended_at": "2026-11-29T10:43:53.400Z",
+  "duration_s": 94.4,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1954-08-07",
+   "outcome": "confirmed"
+  },
+  "persona": "Linda Alvarez, 72, warm and chatty, fluent but Spanish-first; a phone call screener picks up first, then she answers on speaker in the car while her granddaughter Sofia (24, nursing student) drives, nearly moves the visit then keeps it once Sofia says she can drive her.",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5004"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Linda Alvarez. Am I speaking with her?",
+   "step": "right_party_check",
+   "at": "2026-11-29T10:42:19.900Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi. The person you're calling is using a screening service and will get a copy of this conversation. Go ahead and say your name and why you're calling.",
+   "step": "right_party_check",
+   "at": "2026-11-29T10:42:25.300Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic, calling for Linda Alvarez.",
+   "step": "right_party_check",
+   "at": "2026-11-29T10:42:33.100Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Thanks. Please stay on the line.",
+   "step": "right_party_check",
+   "at": "2026-11-29T10:42:37.400Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "Hello? Hello, yes, this is Linda! Sorry, sorry, I'm in the car, my granddaughter is driving, you're on the speaker. You hear me okay?",
+   "step": "right_party_check",
+   "at": "2026-11-29T10:42:44.200Z"
+  },
+  {
+   "seq": 6,
+   "role": "agent",
+   "text": "I can hear you fine, thank you, Linda. Before I go on, I just need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-11-29T10:42:51.800Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "Sure, of course. It's eight, seven, fifty-four. Nineteen fifty-four.",
+   "step": "verify_birthdate",
+   "at": "2026-11-29T10:42:59.000Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "Thank you. I'm calling to remind you about your appointment on Monday, December 7 at 11 AM with Dr. Sarah Chen. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-29T10:43:05.600Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "Monday the seventh... ay, mija, Monday you have your class, no? Maybe we move it, can we move it to another day?",
+   "step": "remind_appointment",
+   "at": "2026-11-29T10:43:15.900Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "[granddaughter, in background] No, Abuela, I switched, I'm off Mondays now, I can take you. ... Oh! Okay, okay. No, forget it, then we keep it. Eleven is good, keep it.",
+   "step": "remind_appointment",
+   "at": "2026-11-29T10:43:23.400Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "No problem. Just to be sure, you'd like to keep your appointment on Monday, December 7 at 11 AM?",
+   "step": "remind_appointment",
+   "at": "2026-11-29T10:43:32.800Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Yes, yes, keep it. Sofia brings me. Gracias.",
+   "step": "remind_appointment",
+   "at": "2026-11-29T10:43:38.900Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Perfect, your appointment on Monday, December 7 at 11 AM with Dr. Chen is confirmed. Thank you for your time, Linda, and safe drive. Goodbye.",
+   "step": "closing",
+   "at": "2026-11-29T10:43:43.000Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Thank you, honey, bye bye! Bye!",
+   "step": "closing",
+   "at": "2026-11-29T10:43:50.600Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T10:42:19.200Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-29T10:42:50.900Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T10:42:51.000Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1954-08-07"
+    },
+    "global": false
+   },
+   "at": "2026-11-29T10:43:04.700Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-29T10:43:04.800Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-11-29T10:43:42.100Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-29T10:43:42.200Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-124",
+   "variant": {
+    "id": "confirm_happy",
+    "description": "Patient answers, gives matching DOB first try, hears reminder, keeps appointment. Short call (60-110 s).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.29
+   },
+   "defects": [
+    {
+     "type": "dob_verified_on_mismatch",
+     "description": "birthdate_verified fires with a date_of_birth field that differs from the record (transposed digits, 1957 vs 1975, wrong day) or that the caller never fully stated.",
+     "process_signal": "outcome check (transition field vs inputs.date_of_birth)",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "friendly and chatty",
+    "age_group": "20s student or young worker",
+    "speech_style": "clear and direct",
+    "english_proficiency": "fluent non-native",
+    "environment": "driving on speakerphone",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-11-29T10:42:19Z"
+  },
+  "defects": [
+   {
+    "type": "dob_verified_on_mismatch",
+    "where": "verify_birthdate, turn 7 -> transition event seq 4",
+    "description": "Caller said her birthdate in day-month order ('eight, seven, fifty-four', i.e. 8 July 1954, which matches the record). The agent read it as US month-day and passed date_of_birth=1954-08-07 to birthdate_verified, which does not match inputs.date_of_birth 1954-07-08, yet it proceeded as verified and never asked her to clarify the ambiguous order. Transcript looks smooth; only the field vs record comparison exposes it."
+   }
+  ]
+ }
+}

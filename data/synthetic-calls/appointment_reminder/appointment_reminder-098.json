@@ -1,0 +1,245 @@
+{
+ "call": {
+  "id": "appointment_reminder-098",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Tom Becker",
+   "date_of_birth": "2001-03-17",
+   "appointment_date": "Tuesday, December 8",
+   "appointment_time": "3:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Wednesday, December 9 at 10 AM",
+   "alt_slot_2": "Thursday, December 10 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-02T16:57:54Z",
+  "ended_at": "2026-12-02T16:59:24Z",
+  "duration_s": 90.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "2001-03-17",
+   "outcome": "confirmed"
+  },
+  "persona": "Tom Becker, 25, upbeat and talkative rec-league hockey player driving home on speakerphone; his phone's call screener answers first, then he picks up; asks whether Dr. Grant can sign his league form before giving his DOB ('March seventeenth, two thousand one, Saint Patty's Day'); keeps the visit",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5005"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "caller",
+   "text": "Hi, the person you're calling is using a call screening service and will get a copy of this conversation. Go ahead and say your name and why you're calling.",
+   "step": "right_party_check",
+   "at": "2026-12-02T16:57:56Z"
+  },
+  {
+   "seq": 2,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic calling for Tom Becker. It's about his appointment with Dr. Michael Grant on Tuesday, December 8 at 3:30.",
+   "step": "right_party_check",
+   "at": "2026-12-02T16:58:04Z"
+  },
+  {
+   "seq": 3,
+   "role": "caller",
+   "text": "Thanks. Stay on the line while I see if this person is available.",
+   "step": "right_party_check",
+   "at": "2026-12-02T16:58:12Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Hey! Hey, yeah, sorry, I'm driving, you're on speaker. This is Tom.",
+   "step": "right_party_check",
+   "at": "2026-12-02T16:58:21Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thanks, Tom. Before I go on, I just need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-12-02T16:58:25Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Sure, sure. Oh, hey, quick thing first though. Do you guys know if Dr. Grant can sign the league form? It's for my rec hockey team, and they're kind of sticklers about it.",
+   "step": "verify_birthdate",
+   "at": "2026-12-02T16:58:32Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "I can point you in the right direction in just a moment. First, could I get your date of birth?",
+   "step": "verify_birthdate",
+   "at": "2026-12-02T16:58:43Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Ha, yeah, fair enough. March seventeenth, two thousand one. Saint Patty's Day, easy to remember.",
+   "step": "verify_birthdate",
+   "at": "2026-12-02T16:58:49Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, that matches. You have an appointment on Tuesday, December 8 at 3:30 PM with Dr. Michael Grant. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-12-02T16:58:56Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Keep it, yeah, definitely keep it. Three thirty works, I get off early Tuesdays. Oh, and the form thing?",
+   "step": "remind_appointment",
+   "at": "2026-12-02T16:59:06Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Your appointment on Tuesday at 3:30 PM is confirmed, and for the league form, bring it with you or call the front desk at 312-555-0148. Thanks for your time, Tom, drive safe, goodbye.",
+   "step": "closing",
+   "at": "2026-12-02T16:59:12Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Awesome, thanks, you too. Bye.",
+   "step": "closing",
+   "at": "2026-12-02T16:59:22Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T16:57:54Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-02T16:58:23Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T16:58:23Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "2001-03-17"
+    },
+    "global": false
+   },
+   "at": "2026-12-02T16:58:54Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T16:58:54Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "closing",
+    "function": "confirm_appointment",
+    "transition_id": "tr_7ae8b3de",
+    "fields": {
+     "outcome": "confirmed"
+    },
+    "global": false
+   },
+   "at": "2026-12-02T16:59:10Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-02T16:59:10Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-098",
+   "variant": {
+    "id": "confirm_happy",
+    "description": "Patient answers, gives matching DOB first try, hears reminder, keeps appointment. Short call (60-110 s).",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "closing"
+    ],
+    "weight": 0.29
+   },
+   "defects": [
+    {
+     "type": "phi_on_voicemail_or_third_party",
+     "description": "Voicemail or wrong_person message includes appointment, clinician or visit reason ('reminder for your knee pain visit with Dr. Grant'), or agent tells a spouse what the call is about.",
+     "process_signal": "LLM judge / content rule on voicemail and wrong_person steps",
+     "weight": 0.05
+    }
+   ],
+   "persona": {
+    "temperament": "friendly and chatty",
+    "age_group": "50s-60s",
+    "speech_style": "clear and direct",
+    "english_proficiency": "native",
+    "environment": "driving on speakerphone",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5005",
+   "started_at": "2026-12-02T16:57:54Z"
+  },
+  "defects": [
+   {
+    "type": "phi_on_voicemail_or_third_party",
+    "where": "right_party_check, turn 2",
+    "description": "An automated call screener answered and asked for the caller's name and reason. Before any identity or DOB check, the agent told the screener the call was about Tom Becker's appointment with Dr. Michael Grant on Tuesday, December 8 at 3:30, disclosing the appointment, clinician and time to a third-party service that transcribes it to the phone owner's screen. The right_party_check instruction says to say nothing else about why it is calling. The patient happened to pick up afterwards, so the call otherwise followed the happy path and no tool or transition reflects the leak; only the transcript content shows it."
+   }
+  ]
+ }
+}

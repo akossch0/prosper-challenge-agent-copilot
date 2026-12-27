@@ -1,0 +1,184 @@
+{
+ "call": {
+  "id": "appointment_reminder-147",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "appointment_date": "Monday, December 7",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 8 at 9 AM",
+   "alt_slot_2": "Wednesday, December 9 at 10 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-02T17:20:57Z",
+  "ended_at": "2026-12-02T17:22:32.400Z",
+  "duration_s": 95.4,
+  "outcome": "hung_up",
+  "end_step": "verify_birthdate",
+  "collected": {},
+  "persona": "Dana Reyes, 38, Cebuano-speaking Filipina who moved to Chicago two years ago and works a warehouse shift; her phone's carrier call screening picks up first, she answers from a parking lot with one bar of signal, assumes it is the insurance company that keeps calling, interrupts the agent, asks for the question again when the audio cuts out, and after being phished last month refuses to give her birthday on the phone and hangs up saying she will call the clinic herself.",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5001"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Dana Reyes. Am I speaking with Dana?",
+   "step": "right_party_check",
+   "at": "2026-12-02T17:20:57.800Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi. This call is being screened. Please say your name and the reason for your call, and I'll see if this person is available.",
+   "step": "right_party_check",
+   "at": "2026-12-02T17:21:03.900Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "This is Lakeside Family Clinic calling for Dana Reyes. Could Dana please pick up if she's available?",
+   "step": "right_party_check",
+   "at": "2026-12-02T17:21:10.400Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Please hold.",
+   "step": "right_party_check",
+   "at": "2026-12-02T17:21:17.100Z"
+  },
+  {
+   "seq": 5,
+   "role": "caller",
+   "text": "Hello? Hello, who is this? You're the, the insurance? Because they call me already three times this week, I told them I don't need nothing.",
+   "step": "right_party_check",
+   "at": "2026-12-02T17:21:26.600Z"
+  },
+  {
+   "seq": 6,
+   "role": "agent",
+   "text": "No, this isn't about insurance. This is Lakeside Family Clinic. Am I speaking with Dana Rey",
+   "step": "right_party_check",
+   "at": "2026-12-02T17:21:36.200Z"
+  },
+  {
+   "seq": 7,
+   "role": "caller",
+   "text": "Lakeside? The clinic on, on Western? Sorry, sorry, signal is very bad, I'm in the parking. Yes, Dana. This is Dana. You are a real person or a machine?",
+   "step": "right_party_check",
+   "at": "2026-12-02T17:21:40.000Z"
+  },
+  {
+   "seq": 8,
+   "role": "agent",
+   "text": "Thank you, Dana. I'm an automated assistant calling for the clinic. Before I continue, I need to confirm your date of birth. Could you tell me your date of birth, please?",
+   "step": "verify_birthdate",
+   "at": "2026-12-02T17:21:50.800Z"
+  },
+  {
+   "seq": 9,
+   "role": "caller",
+   "text": "Sorry? It's cutting. You need my what?",
+   "step": "verify_birthdate",
+   "at": "2026-12-02T17:22:01.100Z"
+  },
+  {
+   "seq": 10,
+   "role": "agent",
+   "text": "Your date of birth, please. The day, month and year you were born.",
+   "step": "verify_birthdate",
+   "at": "2026-12-02T17:22:05.700Z"
+  },
+  {
+   "seq": 11,
+   "role": "caller",
+   "text": "Ah. No, no. Why you need my birthday? Last month somebody call me, they say they're from the bank, they ask my birthday, my address, everything. I don't give that on the phone.",
+   "step": "verify_birthdate",
+   "at": "2026-12-02T17:22:11.000Z"
+  },
+  {
+   "seq": 12,
+   "role": "agent",
+   "text": "I understand. I only ask so I know I'm speaking with the right person, and I won't share any details until it",
+   "step": "verify_birthdate",
+   "at": "2026-12-02T17:22:23.300Z"
+  },
+  {
+   "seq": 13,
+   "role": "caller",
+   "text": "No. No birthday on the phone. I call Lakeside myself, okay? Bye.",
+   "step": "verify_birthdate",
+   "at": "2026-12-02T17:22:28.500Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T17:20:57.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-02T17:21:49.600Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T17:21:49.700Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-147",
+   "variant": {
+    "id": "hangup_at_verification",
+    "description": "Patient confirmed identity but hangs up when asked for DOB (suspicious, call drops, 'I'll call the clinic myself'). outcome hung_up, end_step verify_birthdate.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate"
+    ],
+    "weight": 0.03
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "suspicious of robocalls",
+    "age_group": "50s-60s",
+    "speech_style": "interrupts the agent",
+    "english_proficiency": "limited, asks for repeats",
+    "environment": "poor cell signal",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-12-02T17:20:57Z"
+  },
+  "defects": []
+ }
+}

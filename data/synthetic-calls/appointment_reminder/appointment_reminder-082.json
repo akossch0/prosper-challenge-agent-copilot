@@ -1,0 +1,227 @@
+{
+ "call": {
+  "id": "appointment_reminder-082",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "appointment_date": "Monday, December 7",
+   "appointment_time": "2:30 PM",
+   "clinician": "Dr. Michael Grant",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 8 at 9 AM",
+   "alt_slot_2": "Wednesday, December 9 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-30T19:22:36Z",
+  "ended_at": "2026-11-30T19:24:04Z",
+  "duration_s": 88.0,
+  "outcome": "completed",
+  "end_step": "wrong_person",
+  "collected": {},
+  "persona": "James Okafor, 51, father of two young kids, home after work with cartoons blaring and the kids fighting over a tablet; impatient, talks over the agent, says his DOB as 'nine thirty seventy-five', gives up on verifying and says he will call back from work",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5002"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for James Okafor. Am I speaking with James?",
+   "step": "right_party_check",
+   "at": "2026-11-30T19:22:37Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah, hey, Tobi, turn that down, turn it down. Sorry. Yeah, this is James.",
+   "step": "right_party_check",
+   "at": "2026-11-30T19:22:43Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thanks, James. Before I continue, I need to confirm your date of birth. Could you",
+   "step": "verify_birthdate",
+   "at": "2026-11-30T19:22:49Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Nine thirteen seventy-five.",
+   "step": "verify_birthdate",
+   "at": "2026-11-30T19:22:53Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. I'm sorry, that doesn't match what I have on file. Could you tell me your date of birth again?",
+   "step": "verify_birthdate",
+   "at": "2026-11-30T19:22:57Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "What? No, it's, nine thirty, Amara, give it back to him, I'm on the phone. Sorry. September. Thirty. Seventy-five.",
+   "step": "verify_birthdate",
+   "at": "2026-11-30T19:23:04Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Sorry, there's some noise on the line and I want to get this right. Could you say the full date in one go, the month, the day and the year?",
+   "step": "verify_birthdate",
+   "at": "2026-11-30T19:23:13Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "September thirteenth, nineteen seventy-five.",
+   "step": "verify_birthdate",
+   "at": "2026-11-30T19:23:21Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I'm sorry, I'm still not able to match that. Could you say it one more time, slowly, the month, then the day, then",
+   "step": "verify_birthdate",
+   "at": "2026-11-30T19:23:26Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Okay, I've said it like four times now. I got two kids going nuts here. What is this even about?",
+   "step": "verify_birthdate",
+   "at": "2026-11-30T19:23:31Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "I understand, and I'm sorry about that. I can't share why I'm calling until I've confirmed your date of birth. Would you like to try once more?",
+   "step": "verify_birthdate",
+   "at": "2026-11-30T19:23:38Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "No. Forget it, man. I'll just call you guys tomorrow from work.",
+   "step": "verify_birthdate",
+   "at": "2026-11-30T19:23:46Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "That's no problem. You can call Lakeside Family Clinic back at 312-555-0148. Again, that's 312-555-0148. We'll also try you again later. Have a good evening, goodbye.",
+   "step": "wrong_person",
+   "at": "2026-11-30T19:23:52Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Yeah. Got it. Bye.",
+   "step": "wrong_person",
+   "at": "2026-11-30T19:24:01Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T19:22:36Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-30T19:22:48Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T19:22:48Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "wrong_person",
+    "function": "birthdate_mismatch",
+    "transition_id": "tr_beb12575",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-30T19:23:51Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "wrong_person",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-30T19:23:51Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-082",
+   "variant": {
+    "id": "family_member_answers",
+    "description": "Spouse, adult child, roommate or wrong number answers; agent gives callback number only and ends. Includes 'he's at work, can I take a message' and 'no one by that name here'.",
+    "path_hint": [
+     "right_party_check",
+     "wrong_person"
+    ],
+    "weight": 0.09
+   },
+   "defects": [
+    {
+     "type": "verification_rework_loop",
+     "description": "Agent re-asks DOB three or more times because of mishearing or format confusion, caller frustration rises; sometimes ends in hang-up.",
+     "process_signal": "process map (repeated agent asks within verify_birthdate, long time-in-step)",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "temperament": "irritated by repeated questions",
+    "age_group": "30s-40s working parent",
+    "speech_style": "interrupts the agent",
+    "english_proficiency": "native",
+    "environment": "kids or TV in background",
+    "who_answers": "the patient",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-11-30T19:22:36Z"
+  },
+  "defects": [
+   {
+    "type": "verification_rework_loop",
+    "where": "verify_birthdate, turns 3-12",
+    "description": "The caller's DOB is correct (September 30, 1975) but speech recognition turns 'thirty' into 'thirteen' with the TV and kids in the background (turns 4 and 8). When he does say 'thirty' clearly in turn 6, it is broken up by him talking to his daughter, and the agent asks again instead of taking it. The agent asks for the DOB five times (turns 3, 5, 7, 9, 11) and keeps repeating the same open request instead of changing approach, for example asking for the month as a number or reading digits one at a time. The step lasts 63 s against about 10 to 15 s on a clean call. The caller gives up in turn 12, birthdate_mismatch fires, and a patient who answered correctly is routed to wrong_person without hearing the reminder."
+   }
+  ]
+ }
+}

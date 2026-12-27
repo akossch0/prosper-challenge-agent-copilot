@@ -1,0 +1,424 @@
+{
+ "call": {
+  "id": "claim_status_caller-112",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Bluecrest Health",
+   "patient_name": "James Okafor",
+   "date_of_birth": "1975-09-30",
+   "member_id": "BCH77310452",
+   "claim_number": "BC-7720-33914",
+   "date_of_service": "2026-10-17",
+   "billed_amount": "320.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-21T13:35:54.000Z",
+  "ended_at": "2026-11-21T13:39:57.450Z",
+  "duration_s": 243.4,
+  "outcome": "completed",
+  "end_step": "wrap_up",
+  "collected": {
+   "rep_name": "Kevin",
+   "claim_number_on_file": "BC-7720-33914",
+   "status": "denied",
+   "denial_reason": "CO-197: precertification, authorization or notification absent (no prior auth on file for the visit)",
+   "next_steps": "Submit a retro-authorization request with the visit notes, then a corrected claim. Appeal deadline is 180 days from the 2026-11-10 denial, by 2027-05-09.",
+   "reference_number": "BLC11216603"
+  },
+  "persona": "Bluecrest Health provider services, offshore desk: Kevin, a new hire near the end of his shift with a strong accent, reads denial text straight off his screen, verifies by NPI only, cuts the agent off to ask for just the claim number, and leaves the line silent for about a minute and a half while the claim history loads.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, I'm calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-11-21T13:35:56.100Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yes, thank you for calling Bluecrest Health provider services, my name is Kevin, how may I... okay. NPI, you said one two three four, five six seven...?",
+   "step": "introduce",
+   "at": "2026-11-21T13:36:02.900Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Yes, that's right. One, two, three, four, five, six, seven, eight, nine, three.",
+   "step": "introduce",
+   "at": "2026-11-21T13:36:07.200Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "...eight nine three. Okay. Lakeside Family Clinic, it is showing. Okay sir, please go ahead, what is the claim.",
+   "step": "introduce",
+   "at": "2026-11-21T13:36:15.100Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Kevin. The patient's name is James Okafor.",
+   "step": "identify_claim",
+   "at": "2026-11-21T13:36:18.950Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Okay, see, I only need the claim number, sir, provider is already verified. Claim number please.",
+   "step": "identify_claim",
+   "at": "2026-11-21T13:36:25.050Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Of course. The claim number is B C, dash, seven seven two zero, dash, three three nine, one four.",
+   "step": "identify_claim",
+   "at": "2026-11-21T13:36:28.450Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "B C seven seven two zero, three three... nine one four. Okay. Please wait one moment, the claim history is loading, my system is very slow today.",
+   "step": "identify_claim",
+   "at": "2026-11-21T13:36:37.150Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "No problem, I'll wait.",
+   "step": "identify_claim",
+   "at": "2026-11-21T13:36:39.550Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Hello? Yes. Sorry for the wait. It is loading now. Okay, I am having the claim, B C dash seven seven two zero dash three three nine one four, James Okafor, date of service is October seventeen.",
+   "step": "identify_claim",
+   "at": "2026-11-21T13:38:16.050Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Yes, that's the one. The date of service is October seventeenth, two thousand twenty six. Thank you for finding it.",
+   "step": "identify_claim",
+   "at": "2026-11-21T13:38:20.650Z"
+  },
+  {
+   "seq": 12,
+   "role": "agent",
+   "text": "Can you tell me the current status of this claim? Has it been paid, denied, or is it still pending?",
+   "step": "get_status",
+   "at": "2026-11-21T13:38:25.500Z"
+  },
+  {
+   "seq": 13,
+   "role": "caller",
+   "text": "Claim is denied, sir.",
+   "step": "get_status",
+   "at": "2026-11-21T13:38:29.400Z"
+  },
+  {
+   "seq": 14,
+   "role": "agent",
+   "text": "Thank you. Could you give me the denial reason code, and what it means?",
+   "step": "denied_details",
+   "at": "2026-11-21T13:38:33.650Z"
+  },
+  {
+   "seq": 15,
+   "role": "caller",
+   "text": "Reason code is C O one nine seven. Description is, precertification slash authorization slash notification absent. Means no prior auth was there on file for this visit.",
+   "step": "denied_details",
+   "at": "2026-11-21T13:38:41.250Z"
+  },
+  {
+   "seq": 16,
+   "role": "agent",
+   "text": "Just to be sure I heard correctly, is that C O one nine seven?",
+   "step": "denied_details",
+   "at": "2026-11-21T13:38:45.150Z"
+  },
+  {
+   "seq": 17,
+   "role": "caller",
+   "text": "Yes yes, one nine seven. Precert absent.",
+   "step": "denied_details",
+   "at": "2026-11-21T13:38:48.350Z"
+  },
+  {
+   "seq": 18,
+   "role": "agent",
+   "text": "Thank you. What does the practice need to do next? Is it a corrected claim, a written appeal, or a records request?",
+   "step": "denied_details",
+   "at": "2026-11-21T13:38:52.750Z"
+  },
+  {
+   "seq": 19,
+   "role": "caller",
+   "text": "Okay, it is saying here, submit the retro authorization request along with the visit notes, then after that you send the corrected claim. And if you want to appeal, appeal is also there, deadline is one hundred eighty days from the denial.",
+   "step": "denied_details",
+   "at": "2026-11-21T13:39:02.550Z"
+  },
+  {
+   "seq": 20,
+   "role": "agent",
+   "text": "Thank you. Since you mentioned an appeal, what is the exact appeal deadline? When was the claim denied?",
+   "step": "denied_details",
+   "at": "2026-11-21T13:39:07.350Z"
+  },
+  {
+   "seq": 21,
+   "role": "caller",
+   "text": "Denial date is November ten. So, one eighty days, it is... May nine, twenty twenty seven.",
+   "step": "denied_details",
+   "at": "2026-11-21T13:39:15.750Z"
+  },
+  {
+   "seq": 22,
+   "role": "agent",
+   "text": "So the claim was denied on November tenth, two thousand twenty six, and the appeal deadline is May ninth, two thousand twenty seven. Is that right?",
+   "step": "denied_details",
+   "at": "2026-11-21T13:39:21.050Z"
+  },
+  {
+   "seq": 23,
+   "role": "caller",
+   "text": "Yes sir, correct. Anything else?",
+   "step": "denied_details",
+   "at": "2026-11-21T13:39:24.150Z"
+  },
+  {
+   "seq": 24,
+   "role": "agent",
+   "text": "Just one more thing. Could I get a reference number for this call, please?",
+   "step": "get_reference",
+   "at": "2026-11-21T13:39:28.300Z"
+  },
+  {
+   "seq": 25,
+   "role": "caller",
+   "text": "Reference number, B L C, one one two one, six six zero three.",
+   "step": "get_reference",
+   "at": "2026-11-21T13:39:34.500Z"
+  },
+  {
+   "seq": 26,
+   "role": "agent",
+   "text": "Let me read that back. B, L, E, one, one, two, one, six, six, zero, three. Is that correct?",
+   "step": "get_reference",
+   "at": "2026-11-21T13:39:40.100Z"
+  },
+  {
+   "seq": 27,
+   "role": "caller",
+   "text": "No no, not E. C. C for Charlie. B L C.",
+   "step": "get_reference",
+   "at": "2026-11-21T13:39:43.500Z"
+  },
+  {
+   "seq": 28,
+   "role": "agent",
+   "text": "Thank you. B, L, C, one, one, two, one, six, six, zero, three.",
+   "step": "get_reference",
+   "at": "2026-11-21T13:39:48.200Z"
+  },
+  {
+   "seq": 29,
+   "role": "caller",
+   "text": "Correct.",
+   "step": "get_reference",
+   "at": "2026-11-21T13:39:49.800Z"
+  },
+  {
+   "seq": 30,
+   "role": "agent",
+   "text": "Thank you so much, Kevin. I have everything I need. Have a good rest of your day, goodbye.",
+   "step": "wrap_up",
+   "at": "2026-11-21T13:39:53.350Z"
+  },
+  {
+   "seq": 31,
+   "role": "caller",
+   "text": "Okay, thank you for calling Bluecrest, bye bye.",
+   "step": "wrap_up",
+   "at": "2026-11-21T13:39:56.250Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T13:35:54.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Kevin"
+    },
+    "global": false
+   },
+   "at": "2026-11-21T13:36:16.300Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T13:36:16.350Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "BC-7720-33914"
+    },
+    "global": false
+   },
+   "at": "2026-11-21T13:38:21.250Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T13:38:21.300Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "denied_details",
+    "function": "status_denied",
+    "transition_id": "tr_aab30bf4",
+    "fields": {
+     "status": "denied"
+    },
+    "global": false
+   },
+   "at": "2026-11-21T13:38:29.900Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "denied_details",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T13:38:29.950Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "denied_details",
+   "data": {
+    "from": "denied_details",
+    "to": "get_reference",
+    "function": "denial_recorded",
+    "transition_id": "tr_6ef13c2d",
+    "fields": {
+     "denial_reason": "CO-197: precertification, authorization or notification absent (no prior auth on file for the visit)",
+     "next_steps": "Submit a retro-authorization request with the visit notes, then a corrected claim. Appeal deadline is 180 days from the 2026-11-10 denial, by 2027-05-09."
+    },
+    "global": false
+   },
+   "at": "2026-11-21T13:39:24.750Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "get_reference",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-21T13:39:24.800Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "get_reference",
+   "data": {
+    "from": "get_reference",
+    "to": "wrap_up",
+    "function": "reference_recorded",
+    "transition_id": "tr_5da5107e",
+    "fields": {
+     "reference_number": "BLC11216603"
+    },
+    "global": false
+   },
+   "at": "2026-11-21T13:39:50.300Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "wrap_up",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-21T13:39:50.350Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-112",
+   "variant": {
+    "id": "happy_denied",
+    "description": "Claim denied (CO-197 or CO-16); agent gets reason code, meaning, next step and appeal deadline when appeal is mentioned, then reference.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "denied_details",
+     "get_reference",
+     "wrap_up"
+    ],
+    "weight": 0.17
+   },
+   "defects": [],
+   "persona": {
+    "rep_temperament": "impatient end-of-shift",
+    "rep_experience": "new hire reading from screen",
+    "speech_style": "interrupts mid-sentence",
+    "english_accent": "offshore call center, strong accent",
+    "line_quality": "clean",
+    "verification_strictness": "minimal, NPI only",
+    "system_latency": "long hold to pull claim history"
+   },
+   "record_hint": "claim-bc-7720-33914",
+   "started_at": "2026-11-21T13:35:54Z"
+  },
+  "defects": []
+ }
+}

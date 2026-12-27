@@ -1,0 +1,257 @@
+{
+ "call": {
+  "id": "clinic_scheduler-148",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-28T12:17:08Z",
+  "ended_at": "2026-11-28T12:18:45.600Z",
+  "duration_s": 97.6,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "full_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "transfer_reason": "Caller is Graciela Reyes, mother of patient Dana Reyes, with a billing question: Northfield paid only part of Dana's October visit and the clinic billed the remaining 42.40 dollars. She meant to call the insurer."
+  },
+  "persona": "Graciela Reyes, 78, retired seamstress and Dana Reyes's mother, chatty and hard of hearing, mixes Spanish into her English, calling from a windy bus stop; she dialed the number on a bill thinking it was Northfield Health Plan, about the part of her daughter's claim the insurer did not pay.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "transfer"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, thank you for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-11-28T12:17:08.600Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hello? Hello, is this Northfield, the insurance? I'm calling about a claim for my daughter, they didn't pay all of it, the letter came Tuesday and, ay, this wind, I can barely hear nothing out here at the bus stop.",
+   "step": "greeting",
+   "at": "2026-11-28T12:17:15.200Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "This is Lakeside Family Clinic, not Northfield, but I can help get you to the right person. First, may I have your full name?",
+   "step": "verify_identity",
+   "at": "2026-11-28T12:17:25.600Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "What's that, mija? Say it again, louder, the buses are going by.",
+   "step": "verify_identity",
+   "at": "2026-11-28T12:17:33.900Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Of course. This is Lakeside Family Clinic. May I have your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-11-28T12:17:39.800Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Lakeside, ay, okay, okay, the clinic, it's the number on the paper, I see. My name is Graciela Reyes, but it's not for me, it's for my daughter, Dana. Dana Reyes. She's the one who goes there, I just help her with the papers because she's working.",
+   "step": "verify_identity",
+   "at": "2026-11-28T12:17:45.500Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, Graciela. Since this is about Dana's account, what is Dana's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-28T12:18:00.200Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Her birthday? Doce de abril, April the twelfth, nineteen eighty eight. She was born at Saint Anthony's, the old one, before they closed it.",
+   "step": "verify_identity",
+   "at": "2026-11-28T12:18:07.000Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, I found Dana's record. Are you calling to book a new appointment for her, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-28T12:18:17.900Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "No, no, no appointment, mija. It's the bill. Northfield sent a letter about her visit in October, they only paid part of it, and now there's a bill from you for, um, forty-two dollars and forty cents. I thought I was calling the insurance. Who do I talk to about that?",
+   "step": "ask_intent",
+   "at": "2026-11-28T12:18:25.600Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "That's a billing question, so I'm connecting you to our front desk now. Goodbye, Graciela.",
+   "step": "transfer",
+   "at": "2026-11-28T12:18:40.400Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-28T12:17:08Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-28T12:17:25.000Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-28T12:17:25.150Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    }
+   },
+   "at": "2026-11-28T12:18:16.400Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1001",
+      "full_name": "Dana Reyes",
+      "first_name": "Dana",
+      "date_of_birth": "1988-04-12",
+      "phone": "312-555-0111",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-11-28T12:18:16.900Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    },
+    "global": false
+   },
+   "at": "2026-11-28T12:18:17.300Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-28T12:18:17.400Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Caller is Graciela Reyes, mother of patient Dana Reyes, with a billing question: Northfield paid only part of Dana's October visit and the clinic billed the remaining 42.40 dollars. She meant to call the insurer."
+    },
+    "global": true
+   },
+   "at": "2026-11-28T12:18:39.800Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-28T12:18:39.950Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-148",
+   "variant": {
+    "id": "transfer_billing_midflow",
+    "description": "Verified caller asks a billing or insurance question (copay, denied claim) at ask_intent or in book_reason; global transfer_to_staff.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "transfer"
+    ],
+    "weight": 0.06
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "chatty",
+    "age_group": "elderly caller with hearing difficulty",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "code-switches Spanish",
+    "environment": "outdoors with wind/traffic",
+    "intent_clarity": "clear from first sentence",
+    "caller_relationship": "wrong number / not a patient"
+   },
+   "record_hint": "patient-dana-reyes",
+   "started_at": "2026-11-28T12:17:08Z"
+  },
+  "defects": []
+ }
+}

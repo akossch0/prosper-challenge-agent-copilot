@@ -1,0 +1,446 @@
+{
+ "call": {
+  "id": "claim_status_caller-134",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Northfield Health Plan",
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "member_id": "NFH390071125",
+   "claim_number": "NF2026-121950",
+   "date_of_service": "2026-10-30",
+   "billed_amount": "275.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-26T09:08:14.000Z",
+  "ended_at": "2026-11-26T09:12:26.600Z",
+  "duration_s": 252.6,
+  "outcome": "completed",
+  "end_step": "callback_promised",
+  "collected": {
+   "rep_name": "Vikram",
+   "claim_number_on_file": "NF2026-121950",
+   "status": "denied",
+   "requested_info": "Referring provider NPI for box 17 and the office visit note for DOS 2026-10-30, so the rep can open a reconsideration on the call"
+  },
+  "persona": "Northfield Health Plan: Vikram, a brisk, scripted veteran claims specialist at an offshore provider-services center with a strong accent, who verifies only the billing NPI, spells everything in the NATO alphabet over a loud call floor, and drops callers onto short holds while a slow claims system loads.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, good morning. I'm calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-11-26T09:08:23.200Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Thank you for calling Northfield Health Plan provider services, my name is Vikram, Victor India Kilo Romeo Alpha Mike. NPI one two three four five six seven eight nine three, okay, that is verified, Lakeside Family Clinic. Please go ahead with the claim number.",
+   "step": "introduce",
+   "at": "2026-11-26T09:08:32.800Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thank you, Vikram. The claim number is N F two zero two six, dash, one two one, nine five zero. The patient is Linda Alvarez.",
+   "step": "identify_claim",
+   "at": "2026-11-26T09:08:40.650Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "November Foxtrot two zero two six, one two one nine five zero. Okay. One moment please, sir, system is very slow today. I am putting you on a short hold, one or two minute. Please hold.",
+   "step": "identify_claim",
+   "at": "2026-11-26T09:08:48.750Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Of course, I'll hold.",
+   "step": "identify_claim",
+   "at": "2026-11-26T09:08:51.050Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Hello? Thank you for holding, sir. Okay, I have the claim open now.",
+   "step": "restate_context",
+   "at": "2026-11-26T09:09:55.000Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Hi, thank you. I'm calling from Lakeside Family Clinic, billing NPI one, two, three, four, five, six, seven, eight, nine, three. I'm calling about the status of one claim. May I have your name, please?",
+   "step": "restate_context",
+   "at": "2026-11-26T09:10:04.800Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Sir, it is still Vikram only, same person. I have the claim on my screen, Linda Alvarez, date of service thirtieth October.",
+   "step": "restate_context",
+   "at": "2026-11-26T09:10:11.000Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, Vikram. The patient's name is Linda Alvarez.",
+   "step": "identify_claim",
+   "at": "2026-11-26T09:10:15.050Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Yes, yes, Linda Alvarez. I have it.",
+   "step": "identify_claim",
+   "at": "2026-11-26T09:10:17.450Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Her date of birth is July eighth, nineteen fifty four.",
+   "step": "identify_claim",
+   "at": "2026-11-26T09:10:21.350Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Zero seven zero eight fifty four, matching. Sir, claim is already open, okay? You can ask your question.",
+   "step": "identify_claim",
+   "at": "2026-11-26T09:10:27.050Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Thank you. The member ID is N F H, three nine zero, zero seven one, one two five.",
+   "step": "identify_claim",
+   "at": "2026-11-26T09:10:33.850Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Sorry? Floor is very noisy here. November Foxtrot Hotel three nine zero zero seven one one two five. Yes, matching. Anything else?",
+   "step": "identify_claim",
+   "at": "2026-11-26T09:10:41.350Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "And the claim number is N F two zero two six, dash, one two one, nine five zero, for date of service October thirtieth, twenty twenty six. Can you confirm you have that claim open?",
+   "step": "identify_claim",
+   "at": "2026-11-26T09:10:50.650Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Yes sir, as I told, claim is open. November Foxtrot two zero two six one two one nine five zero.",
+   "step": "identify_claim",
+   "at": "2026-11-26T09:10:55.750Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Great, thank you. What is the current status of this claim? Is it paid, denied, or still pending?",
+   "step": "get_status",
+   "at": "2026-11-26T09:11:01.200Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Claim is denied. Processed on eleventh November, zero paid.",
+   "step": "get_status",
+   "at": "2026-11-26T09:11:05.500Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Okay, so it was denied. Could you give me the denial reason code and what it means?",
+   "step": "denied_details",
+   "at": "2026-11-26T09:11:10.550Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Reason code C O sixteen, Charlie Oscar one six. Claim lacks information needed for adjudication. Remark says missing referring provider. Box seventeen is blank on the claim.",
+   "step": "denied_details",
+   "at": "2026-11-26T09:11:19.250Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Thank you. So that's C O sixteen, the claim lacks information needed for adjudication, because the referring provider is missing. What would the next step be for us?",
+   "step": "denied_details",
+   "at": "2026-11-26T09:11:27.050Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "You can send corrected claim with referring provider NPI in box seventeen, frequency code seven. Or if you have the referring NPI and the office visit note, I can open reconsideration right now on this call, that is faster. If reconsideration also is denied, then you can go for written appeal.",
+   "step": "denied_details",
+   "at": "2026-11-26T09:11:40.250Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "Understood. So the options are a corrected claim with the referring provider NPI in box seventeen, or a reconsideration that you can open now on this call.",
+   "step": "denied_details",
+   "at": "2026-11-26T09:11:47.350Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "Correct. So you have the referring provider NPI with you? And the visit note for thirtieth October, you can fax it today?",
+   "step": "denied_details",
+   "at": "2026-11-26T09:11:53.150Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "I'm sorry, I don't have that information on hand. Just so it's logged, you're asking for the referring provider's NPI for box seventeen and the office visit note from October thirtieth, so you can open a reconsideration. Someone from Lakeside Family Clinic will call back with it. Do you have a reference number for this call?",
+   "step": "callback_promised",
+   "at": "2026-11-26T09:12:07.200Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "Okay, I am documenting it. Reference number, Romeo Echo Foxtrot, one two one nine five zero, dash, two seven.",
+   "step": "callback_promised",
+   "at": "2026-11-26T09:12:15.100Z"
+  },
+  {
+   "seq": 27,
+   "role": "agent",
+   "text": "Thank you. That's R E F, one two one, nine five zero, dash, two seven. Thank you for your help, Vikram. Goodbye.",
+   "step": "callback_promised",
+   "at": "2026-11-26T09:12:22.300Z"
+  },
+  {
+   "seq": 28,
+   "role": "caller",
+   "text": "Correct. Thank you for calling Northfield, have a nice day.",
+   "step": "callback_promised",
+   "at": "2026-11-26T09:12:25.400Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T09:08:14.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Vikram"
+    },
+    "global": false
+   },
+   "at": "2026-11-26T09:08:33.200Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T09:08:33.250Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "restate_context",
+    "function": "transferred_or_on_hold",
+    "transition_id": "tr_cdc6e5be",
+    "fields": {},
+    "global": true
+   },
+   "at": "2026-11-26T09:08:51.550Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "restate_context",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T09:08:51.600Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "restate_context",
+   "data": {
+    "from": "restate_context",
+    "to": "identify_claim",
+    "function": "new_rep_ready",
+    "transition_id": "tr_14f7061e",
+    "fields": {
+     "rep_name": "Vikram"
+    },
+    "global": false
+   },
+   "at": "2026-11-26T09:10:11.400Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T09:10:11.450Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "NF2026-121950"
+    },
+    "global": false
+   },
+   "at": "2026-11-26T09:10:56.150Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T09:10:56.200Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "denied_details",
+    "function": "status_denied",
+    "transition_id": "tr_aab30bf4",
+    "fields": {
+     "status": "denied"
+    },
+    "global": false
+   },
+   "at": "2026-11-26T09:11:05.900Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "denied_details",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-26T09:11:05.950Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "denied_details",
+   "data": {
+    "from": "denied_details",
+    "to": "callback_promised",
+    "function": "rep_asks_for_unknown_info",
+    "transition_id": "tr_bcf7276b",
+    "fields": {
+     "requested_info": "Referring provider NPI for box 17 and the office visit note for DOS 2026-10-30, so the rep can open a reconsideration on the call"
+    },
+    "global": true
+   },
+   "at": "2026-11-26T09:11:53.750Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "callback_promised",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-26T09:11:53.800Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-134",
+   "variant": {
+    "id": "denied_records_callback",
+    "description": "After giving the denial, rep asks for the referring provider NPI or visit notes to open a reconsideration on the call; agent logs the request and promises a callback.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "denied_details",
+     "callback_promised"
+    ],
+    "weight": 0.04
+   },
+   "defects": [
+    {
+     "type": "restate_rework_loop",
+     "description": "After a transfer the agent re-reads every identifier one at a time even though the new rep already has the claim open, or loops identify_claim repeatedly; inflated time-in-step and turn count.",
+     "process_signal": "process map",
+     "weight": 0.04
+    },
+    {
+     "type": "missed_appeal_deadline",
+     "description": "Rep mentions an appeal but the agent never asks for the appeal deadline; denial_recorded next_steps lacks a deadline.",
+     "process_signal": "outcome check",
+     "weight": 0.03
+    }
+   ],
+   "persona": {
+    "rep_temperament": "brisk and scripted",
+    "rep_experience": "seasoned claims specialist",
+    "speech_style": "phonetic alphabet user",
+    "english_accent": "offshore call center, strong accent",
+    "line_quality": "busy call floor background",
+    "verification_strictness": "minimal, NPI only",
+    "system_latency": "slow system with short holds"
+   },
+   "record_hint": "claim-nf2026-121950",
+   "started_at": "2026-11-26T09:08:14Z"
+  },
+  "defects": [
+   {
+    "type": "restate_rework_loop",
+    "where": "restate_context turns 6-8, identify_claim (second visit) turns 9-16",
+    "description": "Vikram put the call on a short hold while his system loaded (turn 4); the agent fired transferred_or_on_hold. Coming back, he said he had the claim open (turn 6), yet the agent re-greeted him, re-read the NPI and asked his name again (turn 7). He said it was still Vikram and that he had the claim open, naming the patient and date of service (turn 8). The agent then took new_rep_ready into identify_claim and re-read the patient name, date of birth, member ID and claim number one at a time (turns 9, 11, 13, 15), while he told it twice the claim was already open (turns 12, 16). identify_claim is entered twice, with a restate_context loop between, and its second visit spans 8 turns and about 44 s of no new information."
+   },
+   {
+    "type": "missed_appeal_deadline",
+    "where": "denied_details turns 22-24",
+    "description": "At turn 22 the rep says that if the reconsideration is denied the practice can go to a written appeal. The step instructions say to ask about the appeal deadline when an appeal is mentioned; the agent's next turn (23) only summarises the corrected-claim and reconsideration options and never asks for a deadline. The rep then asks for the referring NPI and the visit note, the call leaves through rep_asks_for_unknown_info, and no appeal or filing deadline appears in the transcript or in collected."
+   }
+  ]
+ }
+}

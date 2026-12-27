@@ -1,0 +1,570 @@
+{
+ "call": {
+  "id": "claim_status_caller-008",
+  "agent": "claim_status_caller",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "practice_name": "Lakeside Family Clinic",
+   "practice_npi": "1234567893",
+   "payer_name": "Northfield Health Plan",
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "member_id": "NFH390071125",
+   "claim_number": "NF2026-121950",
+   "date_of_service": "2026-10-21",
+   "billed_amount": "275.00"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-17T15:02:39Z",
+  "ended_at": "2026-11-17T15:11:12Z",
+  "duration_s": 513.0,
+  "outcome": "completed",
+  "end_step": "wrap_up",
+  "collected": {
+   "rep_name": "Itzel",
+   "claim_number_on_file": "NF2026-121950",
+   "status": "denied",
+   "denial_reason": "CO-16: claim lacks information needed for adjudication, missing referring provider",
+   "next_steps": "Send a corrected claim with the referring provider NPI in box 17. No records needed.",
+   "reference_number": "REF-121950-27"
+  },
+  "persona": "Itzel, a friendly, chatty new-hire provider services rep at Northfield Health Plan, fluent second-language English, reads screen labels literally, spells with the phonetic alphabet, crackly headset, verifies by NPI only, puts the caller on a long hold to pull claim history.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, good afternoon. I'm calling from Lakeside Family Clinic about a claim. Our billing NPI is one, two, three, four, five, six, seven, eight, nine, three. May I have your name, please? I'd like to check the status of one claim.",
+   "step": "introduce",
+   "at": "2026-11-17T15:02:40Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi, good afternoon, thank you for calling Northfield Health Plan provider services, my name is Itzel. That's India, Tango, Zulu, Echo, Lima. Sorry, can you hear me okay? My headset is doing the crackly thing today. And, um, sorry, I was typing, can you give me the NPI one more time so I verify?",
+   "step": "introduce",
+   "at": "2026-11-17T15:02:49Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can hear you fine, Itzel, thank you. The NPI is one, two, three, four, five, six, seven, eight, nine, three.",
+   "step": "introduce",
+   "at": "2026-11-17T15:03:02Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "One two three four five six seven eight nine three... okay, yes, Lakeside Family Clinic, in Chicago. Perfect, you are verified. So which claim we are looking at today?",
+   "step": "introduce",
+   "at": "2026-11-17T15:03:09Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Great, thank you. The patient's name is Linda Alvarez.",
+   "step": "identify_claim",
+   "at": "2026-11-17T15:03:20Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Linda Alvarez, okay. Honestly, with the NPI I can just go by the claim number if you have it, it's faster for me.",
+   "step": "identify_claim",
+   "at": "2026-11-17T15:03:24Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Sure. The claim number is N F two zero, two six, dash, one two one, nine five zero.",
+   "step": "identify_claim",
+   "at": "2026-11-17T15:03:30Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Okay, November, Foxtrot, two zero two six, dash, one two one... sorry, it went all static, the last part again?",
+   "step": "identify_claim",
+   "at": "2026-11-17T15:03:37Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Of course. One two one, nine five zero.",
+   "step": "identify_claim",
+   "at": "2026-11-17T15:03:44Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Nine five zero. Got it. Okay, it's loading, the system is very slow today, sorry... okay. Here. Linda Alvarez, date of birth July eight, fifty-four?",
+   "step": "identify_claim",
+   "at": "2026-11-17T15:03:48Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Yes, that's right, July eighth, nineteen fifty-four. Her member ID is N F H, three nine zero, zero seven one, one two five.",
+   "step": "identify_claim",
+   "at": "2026-11-17T15:04:02Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Mm-hm, that matches.",
+   "step": "identify_claim",
+   "at": "2026-11-17T15:04:10Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "And the date of service is October twenty-first, twenty twenty-six. Can you confirm you have the claim open?",
+   "step": "identify_claim",
+   "at": "2026-11-17T15:04:12Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Yes, I have it open. Claim N F two zero two six, dash, one two one nine five zero, date of service ten twenty-one, billed two seventy-five.",
+   "step": "identify_claim",
+   "at": "2026-11-17T15:04:18Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Thank you. What is the current status of the claim? Is it paid, denied, or still pending?",
+   "step": "get_status",
+   "at": "2026-11-17T15:04:28Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Okay so, um, let me read here. The status is... finalized. It says processed, it was processed on November fourth, and it went out on the, um, November seventh payment cycle. So it's, it's done, it's processed.",
+   "step": "get_status",
+   "at": "2026-11-17T15:04:33Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "Thank you. What was the paid amount, and what was the payment date?",
+   "step": "paid_details",
+   "at": "2026-11-17T15:04:46Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "The paid amount... hmm. Here it says allowed zero, paid zero point zero zero. Huh. That's, wait, I think there is a remark on it. I'm still new, sorry. Let me pull up the claim history so I can see the line detail properly. Can I put you on a short hold? It might take a few minutes, the history screen is really slow.",
+   "step": "paid_details",
+   "at": "2026-11-17T15:04:51Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Of course, I'll hold.",
+   "step": "paid_details",
+   "at": "2026-11-17T15:05:07Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Hello? Thank you so much for holding, are you still there? Sorry, that took forever.",
+   "step": "restate_context",
+   "at": "2026-11-17T15:09:06Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Yes, I'm here, thank you. Hi, I'm calling from Lakeside Family Clinic, billing NPI one, two, three, four, five, six, seven, eight, nine, three, about the status of one claim. May I have your name, please?",
+   "step": "restate_context",
+   "at": "2026-11-17T15:09:11Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Haha, it's still me, Itzel! Same person. Okay, I found it in the history.",
+   "step": "restate_context",
+   "at": "2026-11-17T15:09:22Z"
+  },
+  {
+   "seq": 23,
+   "role": "agent",
+   "text": "Thank you, Itzel. Just to be sure we're on the same claim, it's N F two zero, two six, dash, one two one, nine five zero, for Linda Alvarez. Do you still have it open?",
+   "step": "identify_claim",
+   "at": "2026-11-17T15:09:29Z"
+  },
+  {
+   "seq": 24,
+   "role": "caller",
+   "text": "Yes, yes, same claim, it's open.",
+   "step": "identify_claim",
+   "at": "2026-11-17T15:09:38Z"
+  },
+  {
+   "seq": 25,
+   "role": "agent",
+   "text": "Thank you. So what is the current status of the claim? Is it paid, denied, or still pending?",
+   "step": "get_status",
+   "at": "2026-11-17T15:09:42Z"
+  },
+  {
+   "seq": 26,
+   "role": "caller",
+   "text": "So, okay, I'm sorry about before. It's actually denied. Processed only means it's finalized, but the payment is zero because it's a denial. My bad, I'm still learning these screens.",
+   "step": "get_status",
+   "at": "2026-11-17T15:09:47Z"
+  },
+  {
+   "seq": 27,
+   "role": "agent",
+   "text": "No problem at all. What is the denial reason code, and what does it mean?",
+   "step": "denied_details",
+   "at": "2026-11-17T15:10:00Z"
+  },
+  {
+   "seq": 28,
+   "role": "caller",
+   "text": "The code is C O sixteen. Charlie, Oscar, one, six. It says, um, claim lacks information needed for adjudication. And the remark here says missing referring provider.",
+   "step": "denied_details",
+   "at": "2026-11-17T15:10:05Z"
+  },
+  {
+   "seq": 29,
+   "role": "agent",
+   "text": "Thank you. So that's C O sixteen, missing information, specifically the referring provider. What's the next step on our side? A corrected claim, a written appeal, or a records request?",
+   "step": "denied_details",
+   "at": "2026-11-17T15:10:15Z"
+  },
+  {
+   "seq": 30,
+   "role": "caller",
+   "text": "It's a corrected claim. You send the corrected claim with the referring provider NPI in box seventeen, and that's it. Nothing else is needed, no records.",
+   "step": "denied_details",
+   "at": "2026-11-17T15:10:24Z"
+  },
+  {
+   "seq": 31,
+   "role": "agent",
+   "text": "Got it, a corrected claim with the referring provider's NPI in box seventeen. Could I get a reference number for this call, please?",
+   "step": "get_reference",
+   "at": "2026-11-17T15:10:34Z"
+  },
+  {
+   "seq": 32,
+   "role": "caller",
+   "text": "Sure. The reference is R as in Romeo, E as in Echo, F as in Foxtrot, dash, one two one nine five zero, dash, two seven.",
+   "step": "get_reference",
+   "at": "2026-11-17T15:10:41Z"
+  },
+  {
+   "seq": 33,
+   "role": "agent",
+   "text": "Let me read that back. R, E, F, dash, one, two, one, nine, five, zero, dash, two, seven. Is that correct?",
+   "step": "get_reference",
+   "at": "2026-11-17T15:10:49Z"
+  },
+  {
+   "seq": 34,
+   "role": "caller",
+   "text": "Sorry, it cut out a little in the middle... but yes, R E F, one two one nine five zero, two seven. That's correct.",
+   "step": "get_reference",
+   "at": "2026-11-17T15:10:57Z"
+  },
+  {
+   "seq": 35,
+   "role": "agent",
+   "text": "Thank you so much, Itzel. I have what I need. Have a good afternoon, goodbye.",
+   "step": "wrap_up",
+   "at": "2026-11-17T15:11:04Z"
+  },
+  {
+   "seq": 36,
+   "role": "caller",
+   "text": "You too! Bye-bye, have a good one.",
+   "step": "wrap_up",
+   "at": "2026-11-17T15:11:09Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "introduce",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-17T15:02:39Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "introduce",
+   "data": {
+    "from": "introduce",
+    "to": "identify_claim",
+    "function": "rep_ready",
+    "transition_id": "tr_c0f287f4",
+    "fields": {
+     "rep_name": "Itzel"
+    },
+    "global": false
+   },
+   "at": "2026-11-17T15:03:18Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-17T15:03:19Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "NF2026-121950"
+    },
+    "global": false
+   },
+   "at": "2026-11-17T15:04:26Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-17T15:04:26Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "paid_details",
+    "function": "status_paid",
+    "transition_id": "tr_b013aa03",
+    "fields": {
+     "status": "paid"
+    },
+    "global": false
+   },
+   "at": "2026-11-17T15:04:45Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "paid_details",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-17T15:04:45Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "paid_details",
+   "data": {
+    "from": "paid_details",
+    "to": "restate_context",
+    "function": "transferred_or_on_hold",
+    "transition_id": "tr_cdc6e5be",
+    "fields": {},
+    "global": true
+   },
+   "at": "2026-11-17T15:05:09Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "restate_context",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-17T15:05:10Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "restate_context",
+   "data": {
+    "from": "restate_context",
+    "to": "identify_claim",
+    "function": "new_rep_ready",
+    "transition_id": "tr_14f7061e",
+    "fields": {
+     "rep_name": "Itzel"
+    },
+    "global": false
+   },
+   "at": "2026-11-17T15:09:27Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "identify_claim",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-17T15:09:28Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "identify_claim",
+   "data": {
+    "from": "identify_claim",
+    "to": "get_status",
+    "function": "claim_located",
+    "transition_id": "tr_d6516f86",
+    "fields": {
+     "claim_number_on_file": "NF2026-121950"
+    },
+    "global": false
+   },
+   "at": "2026-11-17T15:09:41Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "get_status",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-17T15:09:41Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "get_status",
+   "data": {
+    "from": "get_status",
+    "to": "denied_details",
+    "function": "status_denied",
+    "transition_id": "tr_aab30bf4",
+    "fields": {
+     "status": "denied"
+    },
+    "global": false
+   },
+   "at": "2026-11-17T15:09:58Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "denied_details",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-17T15:09:59Z"
+  },
+  {
+   "seq": 16,
+   "type": "transition",
+   "step": "denied_details",
+   "data": {
+    "from": "denied_details",
+    "to": "get_reference",
+    "function": "denial_recorded",
+    "transition_id": "tr_6ef13c2d",
+    "fields": {
+     "denial_reason": "CO-16: claim lacks information needed for adjudication, missing referring provider",
+     "next_steps": "Send a corrected claim with the referring provider NPI in box 17. No records needed."
+    },
+    "global": false
+   },
+   "at": "2026-11-17T15:10:32Z"
+  },
+  {
+   "seq": 17,
+   "type": "step_entered",
+   "step": "get_reference",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-17T15:10:33Z"
+  },
+  {
+   "seq": 18,
+   "type": "transition",
+   "step": "get_reference",
+   "data": {
+    "from": "get_reference",
+    "to": "wrap_up",
+    "function": "reference_recorded",
+    "transition_id": "tr_5da5107e",
+    "fields": {
+     "reference_number": "REF-121950-27"
+    },
+    "global": false
+   },
+   "at": "2026-11-17T15:11:03Z"
+  },
+  {
+   "seq": 19,
+   "type": "step_entered",
+   "step": "wrap_up",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-17T15:11:03Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "claim_status_caller-008",
+   "variant": {
+    "id": "happy_denied",
+    "description": "Claim denied (CO-197 or CO-16); agent gets reason code, meaning, next step and appeal deadline when appeal is mentioned, then reference.",
+    "path_hint": [
+     "introduce",
+     "identify_claim",
+     "get_status",
+     "denied_details",
+     "get_reference",
+     "wrap_up"
+    ],
+    "weight": 0.17
+   },
+   "defects": [
+    {
+     "type": "wrong_status_transition",
+     "description": "Agent picks the wrong real transition at get_status: rep says 'processed, payment pending release' or 'partially denied, one line paid' and agent calls status_pending or status_paid incorrectly, then asks the wrong detail questions.",
+     "process_signal": "outcome check",
+     "weight": 0.05
+    }
+   ],
+   "persona": {
+    "rep_temperament": "friendly and chatty",
+    "rep_experience": "new hire reading from screen",
+    "speech_style": "phonetic alphabet user",
+    "english_accent": "second-language fluent",
+    "line_quality": "headset static",
+    "verification_strictness": "minimal, NPI only",
+    "system_latency": "long hold to pull claim history"
+   },
+   "record_hint": "claim-nf2026-121950",
+   "started_at": "2026-11-17T15:02:39Z"
+  },
+  "defects": [
+   {
+    "type": "wrong_status_transition",
+    "where": "get_status, transition event seq 6 (status_paid) after caller turn 16; wrong questions at paid_details turn 17",
+    "description": "Rep (new hire) read the screen literally: 'finalized, processed on November 4, went out on the November 7 payment cycle'. The claim is a full CO-16 denial with a zero-dollar remittance, but the agent took 'processed' plus 'payment cycle' as paid and called status_paid, then asked for paid amount and payment date. The rep saw $0.00 paid, got confused, and put the call on hold to pull claim history. That hold sent the call through restate_context and identify_claim again before status_denied was taken. The agent never asked whether 'processed' meant paid or denied."
+   }
+  ]
+ }
+}

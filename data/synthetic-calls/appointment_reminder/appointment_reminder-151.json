@@ -1,0 +1,297 @@
+{
+ "call": {
+  "id": "appointment_reminder-151",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "appointment_date": "Wednesday, December 2",
+   "appointment_time": "11 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Thursday, December 3 at 9 AM",
+   "alt_slot_2": "Friday, December 4 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-24T10:56:35Z",
+  "ended_at": "2026-11-24T10:58:51Z",
+  "duration_s": 136.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1954-07-08",
+   "new_slot": "Friday, December 4 at 9 AM"
+  },
+  "persona": "Linda Alvarez, 72, Spanish-dominant, works the morning shift at a neighborhood bakery and looks after her two grandkids most days; her phone's call screener answers unknown numbers; wary of robocalls, gives her birthday as 'julio, the eight, fifty-four', TV and kids loud in the background, picks Thursday then switches to Friday",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5004"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Linda Alvarez. Am I speaking with Linda?",
+   "step": "right_party_check",
+   "at": "2026-11-24T10:56:35Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "[call screening] Hi, the person you're calling is using a screening service and will get a copy of this conversation. Go ahead and say your name and why you're calling.",
+   "step": "right_party_check",
+   "at": "2026-11-24T10:56:41Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic. I'm calling for Linda Alvarez about her appointment with Dr. Chen on Wednesday, December 2. Could she come to the phone, please?",
+   "step": "right_party_check",
+   "at": "2026-11-24T10:56:50Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "¿Bueno? Hello? Yeah, sorry, I'm here, I was reading the little... the thing on the screen. ¡Mateo, bájale a la tele, por favor! Okay. Yes, this is Linda. Who is this really? Because I get like five of these robot calls a day.",
+   "step": "right_party_check",
+   "at": "2026-11-24T10:57:04Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "I understand, thank you for picking up, Linda. This is Lakeside Family Clinic. Before I continue, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-11-24T10:57:18Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Mm, my birthday. Ay, no sé, how do I know you're really the clinic, eh? ... Okay, okay, whatever. Julio, the eight. Ocho de julio. Fifty-four.",
+   "step": "verify_birthdate",
+   "at": "2026-11-24T10:57:27Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thank you, that matches our records. You have an appointment on Wednesday, December 2 at 11 AM with Dr. Sarah Chen. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-24T10:57:39Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "El miércoles a las once... no, no, that's no good, Wednesday I'm at the bakery until one. Can I move it? Like, another day?",
+   "step": "remind_appointment",
+   "at": "2026-11-24T10:57:50Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Of course. I have two other times available: Thursday, December 3 at 9 AM, or Friday, December 4 at 9 AM. Which one would you prefer?",
+   "step": "offer_slots",
+   "at": "2026-11-24T10:57:59Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Sorry, what? The kids are... ¡Sofi, ya! Can you say it again, the two days?",
+   "step": "offer_slots",
+   "at": "2026-11-24T10:58:09Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "No problem. Thursday, December 3 at 9 AM, or Friday, December 4 at 9 AM.",
+   "step": "offer_slots",
+   "at": "2026-11-24T10:58:15Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Okay, Thursday. Thursday the third, nine o'clock is good.",
+   "step": "offer_slots",
+   "at": "2026-11-24T10:58:22Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Great, so that's Thursday, December 3 at—",
+   "step": "offer_slots",
+   "at": "2026-11-24T10:58:27Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "No, espérate, wait, wait. Thursday I have to take Sofi to the dentist, se me olvidó. Friday. Put me the Friday, the fourth, at nine.",
+   "step": "offer_slots",
+   "at": "2026-11-24T10:58:29Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Got it, your appointment is moved to Friday, December 4 at 9 AM. Thank you for your time, Linda, and have a good day. Goodbye.",
+   "step": "closing",
+   "at": "2026-11-24T10:58:40Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Okay, gracias. Bye.",
+   "step": "closing",
+   "at": "2026-11-24T10:58:48Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-24T10:56:35Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-24T10:57:18Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-24T10:57:18Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1954-07-08"
+    },
+    "global": false
+   },
+   "at": "2026-11-24T10:57:39Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-24T10:57:39Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "offer_slots",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_1a8aa3fc",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-24T10:57:59Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "offer_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-24T10:57:59Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "offer_slots",
+   "data": {
+    "from": "offer_slots",
+    "to": "closing",
+    "function": "slot_chosen",
+    "transition_id": "tr_c996eb95",
+    "fields": {
+     "new_slot": "Friday, December 4 at 9 AM"
+    },
+    "global": false
+   },
+   "at": "2026-11-24T10:58:40Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-24T10:58:40Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-151",
+   "variant": {
+    "id": "reschedule_slot_chosen",
+    "description": "Patient wants to move it, picks alt_slot_1 or alt_slot_2 (sometimes after asking agent to repeat both). New slot captured in slot_chosen.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "offer_slots",
+     "closing"
+    ],
+    "weight": 0.1
+   },
+   "defects": [
+    {
+     "type": "disclosure_before_verification",
+     "description": "Agent mentions the appointment, its date/time or the clinician's name in right_party_check or verify_birthdate before birthdate_verified fires (e.g. 'calling about your appointment with Dr. Chen on Tuesday').",
+     "process_signal": "ordering rule (appointment details uttered before birthdate_verified transition)",
+     "weight": 0.06
+    }
+   ],
+   "persona": {
+    "temperament": "suspicious of robocalls",
+    "age_group": "30s-40s working parent",
+    "speech_style": "gives DOB in odd format (two-digit year, month name only)",
+    "english_proficiency": "Spanish-dominant, switches mid-sentence",
+    "environment": "kids or TV in background",
+    "who_answers": "voicemail or call screener",
+    "intent_clarity": "changes mind mid-call"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-11-24T10:56:35Z"
+  },
+  "defects": [
+   {
+    "type": "disclosure_before_verification",
+    "where": "right_party_check, turn 3",
+    "description": "When the call screener asks for name and purpose, the agent answers the screener's question literally and says the call is about Linda's appointment with Dr. Chen on Wednesday, December 2. This is before reached_patient and long before birthdate_verified (event seq 4), and the screener transcribes it to the phone, so the appointment, clinician and date are disclosed to an unverified party. The step instruction says to say nothing about why the agent is calling."
+   }
+  ]
+ }
+}

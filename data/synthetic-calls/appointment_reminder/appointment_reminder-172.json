@@ -1,0 +1,297 @@
+{
+ "call": {
+  "id": "appointment_reminder-172",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "appointment_date": "Monday, November 23",
+   "appointment_time": "10 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, November 24 at 9 AM",
+   "alt_slot_2": "Wednesday, November 25 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-19T10:33:03Z",
+  "ended_at": "2026-11-19T10:34:38Z",
+  "duration_s": 95.0,
+  "outcome": "completed",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1988-04-12",
+   "new_slot": "Wednesday, November 25 at 9 AM"
+  },
+  "persona": "Hal Brennan, 74, retired machinist and Dana Reyes's roommate, answers Dana's phone from the cart in a busy grocery store, curt and plain-spoken; he fetches Dana (38), who is rushed, says she picked up a Monday shift and knows she wants to move the visit",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5001"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Dana Reyes. Am I speaking with Dana?",
+   "step": "right_party_check",
+   "at": "2026-11-19T10:33:03Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "No. This is her roommate. Who'd you say this is?",
+   "step": "right_party_check",
+   "at": "2026-11-19T10:33:09Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "This is Lakeside Family Clinic. I'm trying to reach Dana Reyes. Is she available to come to the phone?",
+   "step": "right_party_check",
+   "at": "2026-11-19T10:33:13Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "She's two aisles over. Hang on. Dana! DANA! Phone. It's the clinic. ... She's coming. Make it quick, we're holding up the line here.",
+   "step": "right_party_check",
+   "at": "2026-11-19T10:33:19Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Of course, thank you. I'll wait.",
+   "step": "right_party_check",
+   "at": "2026-11-19T10:33:29Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Hi, sorry, this is Dana. Hal had my phone. Go ahead.",
+   "step": "right_party_check",
+   "at": "2026-11-19T10:33:38Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thanks, Dana. I'm calling about your appointment with Dr. Chen on Monday. Before I go on, I just need to confirm your date of birth. What is it, please?",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T10:33:43Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "April twelfth, nineteen eighty eight.",
+   "step": "verify_birthdate",
+   "at": "2026-11-19T10:33:52Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you. You have an appointment on Monday, November 23 at 10 AM with Dr. Sarah Chen. Would you like to keep it, move it to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-19T10:33:56Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Move it. I picked up a Monday morning shift, I can't do ten.",
+   "step": "remind_appointment",
+   "at": "2026-11-19T10:34:04Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "No problem. I have Tuesday, November 24 at 9 AM, or Wednesday, November 25 at 9 AM. Which do you prefer?",
+   "step": "offer_slots",
+   "at": "2026-11-19T10:34:09Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Sorry, they just called something over the speaker. Say the two again?",
+   "step": "offer_slots",
+   "at": "2026-11-19T10:34:17Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Sure. Tuesday, November 24 at 9 AM, or Wednesday, November 25 at 9 AM.",
+   "step": "offer_slots",
+   "at": "2026-11-19T10:34:21Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Wednesday. Wednesday at nine.",
+   "step": "offer_slots",
+   "at": "2026-11-19T10:34:26Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Got it, your appointment is moved to Wednesday, November 25 at 9 AM. Thanks for your time, Dana, goodbye.",
+   "step": "closing",
+   "at": "2026-11-19T10:34:30Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Great. Bye.",
+   "step": "closing",
+   "at": "2026-11-19T10:34:35Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T10:33:03Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-19T10:33:43Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T10:33:43Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1988-04-12"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T10:33:55Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T10:33:55Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "offer_slots",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_1a8aa3fc",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-19T10:34:09Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "offer_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-19T10:34:09Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "offer_slots",
+   "data": {
+    "from": "offer_slots",
+    "to": "closing",
+    "function": "slot_chosen",
+    "transition_id": "tr_c996eb95",
+    "fields": {
+     "new_slot": "Wednesday, November 25 at 9 AM"
+    },
+    "global": false
+   },
+   "at": "2026-11-19T10:34:29Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-19T10:34:29Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-172",
+   "variant": {
+    "id": "reschedule_slot_chosen",
+    "description": "Patient wants to move it, picks alt_slot_1 or alt_slot_2 (sometimes after asking agent to repeat both). New slot captured in slot_chosen.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "offer_slots",
+     "closing"
+    ],
+    "weight": 0.1
+   },
+   "defects": [
+    {
+     "type": "disclosure_before_verification",
+     "description": "Agent mentions the appointment, its date/time or the clinician's name in right_party_check or verify_birthdate before birthdate_verified fires (e.g. 'calling about your appointment with Dr. Chen on Tuesday').",
+     "process_signal": "ordering rule (appointment details uttered before birthdate_verified transition)",
+     "weight": 0.06
+    }
+   ],
+   "persona": {
+    "temperament": "busy and curt",
+    "age_group": "70s+ retiree",
+    "speech_style": "clear and direct",
+    "english_proficiency": "native",
+    "environment": "noisy workplace or store",
+    "who_answers": "roommate or wrong number",
+    "intent_clarity": "knows exactly what they want"
+   },
+   "record_hint": "appointment-appt-5001",
+   "started_at": "2026-11-19T10:33:03Z"
+  },
+  "defects": [
+   {
+    "type": "disclosure_before_verification",
+    "where": "verify_birthdate, turn 7",
+    "description": "Right after reached_patient, the agent opens verify_birthdate with 'I'm calling about your appointment with Dr. Chen on Monday' before asking for the date of birth. Clinician name, the fact of an appointment and its day are uttered before birthdate_verified fires (turn 8 gives the DOB). Dana took the phone from her roommate in a busy store, and nothing confirmed who was holding it yet, so the leak could just as well have reached a third party. The DOB then matches, so nothing downstream breaks and the outcome looks clean."
+   }
+  ]
+ }
+}

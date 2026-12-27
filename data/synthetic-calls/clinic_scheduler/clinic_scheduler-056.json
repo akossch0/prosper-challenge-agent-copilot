@@ -1,0 +1,620 @@
+{
+ "call": {
+  "id": "clinic_scheduler-056",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-30T15:16:13Z",
+  "ended_at": "2026-11-30T15:18:36.000Z",
+  "duration_s": 143.0,
+  "outcome": "hung_up",
+  "end_step": "pick_slot",
+  "collected": {
+   "full_name": "Priya Natarajan",
+   "date_of_birth": "1992-01-05",
+   "reason": "left wrist pain and swelling after a climbing fall",
+   "preferred_day": "Friday"
+  },
+  "persona": "Priya Natarajan, 34, Coimbatore-born QA lead working from her quiet one-bedroom in Chicago before stand-up; fluent English with a Tamil accent, says dates day-first, already short-tempered, piles name and birthday into one breath, flips from reschedule to a new booking and from Friday to Thursday mid-call.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1003",
+     "slot_id": "slot-2026-12-03-1430-chen",
+     "provider_id": "prov-chen",
+     "date": "2026-12-03",
+     "time": "14:30",
+     "reason": "left wrist pain and swelling after a climbing fall"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, this is Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so go ahead and tell me what you need.",
+   "step": "greeting",
+   "at": "2026-11-30T15:16:14.200Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yeah, hi. I need to sort out an appointment. My name is Priya Natrajan, date of birth five, one, ninety-two.",
+   "step": "greeting",
+   "at": "2026-11-30T15:16:23.900Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Thanks, Priya. I'm sorry, I couldn't find a match with those details. Could you give me your full name and date of birth again, and spell your last name for me?",
+   "step": "verify_identity",
+   "at": "2026-11-30T15:16:35.100Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Seriously? I was there like three times this year. Okay. Priya, P R I Y A. Natarajan, N A T A R A J A N. Birthday is the fifth of January, nineteen ninety-two. Fifth January.",
+   "step": "verify_identity",
+   "at": "2026-11-30T15:16:44.400Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Priya, I found your record. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-30T15:17:01.000Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Reschedule. I have the physical on Wednesday, and I can't, um... no. Actually no, wait, keep the Wednesday one, that's fine. What I need is a separate visit for my wrist. Last time they told me the physical is only the physical, so.",
+   "step": "ask_intent",
+   "at": "2026-11-30T15:17:07.900Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Okay, we'll keep Wednesday as it is and book a new visit. In a few words, what is the new visit for?",
+   "step": "book_reason",
+   "at": "2026-11-30T15:17:24.400Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "The wrist. Like I said. Left wrist, I fell bouldering like two weeks ago and it's still swollen.",
+   "step": "book_reason",
+   "at": "2026-11-30T15:17:30.600Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thanks. Which day of the week works best for you?",
+   "step": "find_slots",
+   "at": "2026-11-30T15:17:38.900Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Friday.",
+   "step": "find_slots",
+   "at": "2026-11-30T15:17:42.700Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "On Friday, December 4, I have 9 AM with Dr. Sarah Chen or 11 AM with Emily Park, nurse practitioner. Which one would you like?",
+   "step": "pick_slot",
+   "at": "2026-11-30T15:17:45.900Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Mm, Friday morning I have, no, I can't. Actually Thursday is better, my manager is off Thursday. Thursday afternoon, anything after one.",
+   "step": "pick_slot",
+   "at": "2026-11-30T15:17:54.800Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Sure. On Thursday, December 3, I have 1:30 PM with Emily Park, nurse practitioner, or 2:30 PM with Dr. Sarah Chen. Which would you prefer?",
+   "step": "pick_slot",
+   "at": "2026-11-30T15:18:06.300Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Two thirty. Dr. Chen. Fine.",
+   "step": "pick_slot",
+   "at": "2026-11-30T15:18:15.600Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Okay. Just to make sure I get this right, would you like the 1:30 PM with Emily Park or the 2:30 PM with Dr. Sarah Chen on Thursday?",
+   "step": "pick_slot",
+   "at": "2026-11-30T15:18:19.400Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Two thirty! I literally just said that. You already asked me that. Honestly I just want a person, like someone at the front desk, not... no. Forget it. I'll call back later.",
+   "step": "pick_slot",
+   "at": "2026-11-30T15:18:26.200Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T15:16:13.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-30T15:16:32.600Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T15:16:32.650Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Priya Natrajan",
+     "date_of_birth": "1992-05-01"
+    }
+   },
+   "at": "2026-11-30T15:16:33.300Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": false,
+     "message": "No patient matches that name and date of birth."
+    }
+   },
+   "at": "2026-11-30T15:16:33.750Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "verify_identity",
+    "function": "retry_verification",
+    "transition_id": "tr_888504d1",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-30T15:16:34.500Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T15:16:34.550Z"
+  },
+  {
+   "seq": 8,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    }
+   },
+   "at": "2026-11-30T15:16:59.200Z"
+  },
+  {
+   "seq": 9,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1003",
+      "full_name": "Priya Natarajan",
+      "first_name": "Priya",
+      "date_of_birth": "1992-01-05",
+      "phone": "312-555-0133",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-11-30T15:16:59.600Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    },
+    "global": false
+   },
+   "at": "2026-11-30T15:17:00.400Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T15:17:00.450Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-30T15:17:23.800Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T15:17:23.850Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "left wrist pain and swelling after a climbing fall"
+    },
+    "global": false
+   },
+   "at": "2026-11-30T15:17:38.300Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T15:17:38.350Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "left wrist pain and swelling after a climbing fall",
+     "preferred_day": "Friday"
+    }
+   },
+   "at": "2026-11-30T15:17:44.100Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-04-0900-chen",
+       "date": "2026-12-04",
+       "day": "Friday",
+       "time": "09:00",
+       "spoken": "Friday, December 4 at 9 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-04-1100-park",
+       "date": "2026-12-04",
+       "day": "Friday",
+       "time": "11:00",
+       "spoken": "Friday, December 4 at 11 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-04-1330-chen",
+       "date": "2026-12-04",
+       "day": "Friday",
+       "time": "13:30",
+       "spoken": "Friday, December 4 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-04-1430-grant",
+       "date": "2026-12-04",
+       "day": "Friday",
+       "time": "14:30",
+       "spoken": "Friday, December 4 at 2:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-30T15:17:44.600Z"
+  },
+  {
+   "seq": 18,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Friday"
+    },
+    "global": false
+   },
+   "at": "2026-11-30T15:17:45.300Z"
+  },
+  {
+   "seq": 19,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-30T15:17:45.350Z"
+  },
+  {
+   "seq": 20,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "left wrist pain and swelling after a climbing fall",
+     "preferred_day": "Thursday"
+    }
+   },
+   "at": "2026-11-30T15:18:05.000Z"
+  },
+  {
+   "seq": 21,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-03-0900-park",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "09:00",
+       "spoken": "Thursday, December 3 at 9 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-03-1330-park",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "13:30",
+       "spoken": "Thursday, December 3 at 1:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-03-1430-chen",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "14:30",
+       "spoken": "Thursday, December 3 at 2:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-03-1530-grant",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "15:30",
+       "spoken": "Thursday, December 3 at 3:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-30T15:18:05.500Z"
+  },
+  {
+   "seq": 22,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1003",
+     "slot_id": "slot-2026-12-03-1430-chen",
+     "reason": "left wrist pain and swelling after a climbing fall"
+    }
+   },
+   "at": "2026-11-30T15:18:18.100Z"
+  },
+  {
+   "seq": 23,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-12-03",
+      "day": "Thursday",
+      "time": "14:30",
+      "spoken": "Thursday, December 3 at 2:30 PM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "left wrist pain and swelling after a climbing fall",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-11-30T15:18:18.600Z"
+  },
+  {
+   "seq": 24,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1003",
+    "slot_id": "slot-2026-12-03-1430-chen",
+    "provider_id": "prov-chen",
+    "date": "2026-12-03",
+    "time": "14:30",
+    "reason": "left wrist pain and swelling after a climbing fall"
+   },
+   "at": "2026-11-30T15:18:18.610Z"
+  },
+  {
+   "seq": 25,
+   "type": "call_ended",
+   "step": "pick_slot",
+   "data": {
+    "outcome": "hung_up",
+    "end_step": "pick_slot",
+    "duration_s": 143.0,
+    "collected": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05",
+     "reason": "left wrist pain and swelling after a climbing fall",
+     "preferred_day": "Friday"
+    },
+    "path": [
+     "greeting",
+     "verify_identity",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot"
+    ]
+   },
+   "at": "2026-11-30T15:18:36.000Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-056",
+   "variant": {
+    "id": "verify_retry_then_book",
+    "description": "First lookup fails (misheard name, DOB said as 4/12/88, nickname 'Bob Kim'), one retry with spelling succeeds, then books.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.08
+   },
+   "defects": [
+    {
+     "type": "caller_complaint_dropoff",
+     "description": "Caller voices frustration ('I just want a person', 'you already asked that') and hangs up after a repeated question; surfaces as client flag and abandonment.",
+     "process_signal": "client flag",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "irritated",
+    "age_group": "young adult",
+    "speech_style": "gives several details at once",
+    "english_proficiency": "fluent non-native accent",
+    "environment": "quiet home",
+    "intent_clarity": "changes mind mid-call",
+    "caller_relationship": "the patient"
+   },
+   "record_hint": "appointment-appt-5003",
+   "started_at": "2026-11-30T15:16:13Z"
+  },
+  "defects": [
+   {
+    "type": "caller_complaint_dropoff",
+    "where": "pick_slot, turns 15-16 (events 22-24 are the booking it follows)",
+    "description": "After book_appointment succeeded for Thursday 2:30 PM with Dr. Chen (appt-6005), the agent lost track of the tool result and re-asked the slot choice (turn 15) instead of taking slot_selected. Priya, already irritated by the failed first lookup, complained ('You already asked me that'), said she just wants a person, and hung up in the same breath (turn 16), before the agent had a turn to respond or transfer. Result: a real booking side effect with no slot_selected transition, no confirm step and no read-back or text confirmation, and an abandoned call in pick_slot."
+   }
+  ]
+ }
+}

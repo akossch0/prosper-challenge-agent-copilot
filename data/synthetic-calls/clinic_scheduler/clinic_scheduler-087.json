@@ -1,0 +1,703 @@
+{
+ "call": {
+  "id": "clinic_scheduler-087",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-12-02T15:42:26Z",
+  "ended_at": "2026-12-02T15:44:53.100Z",
+  "duration_s": 147.1,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Priya Natarajan",
+   "date_of_birth": "1992-01-05",
+   "reason": "left ear pain for five days",
+   "preferred_day": "Monday",
+   "slot": "Monday, December 7 at 1:30 PM with Emily Park"
+  },
+  "persona": "Priya Natarajan, 34, the patient, calling from home with two small kids crying and grabbing things in the background; fluent English with a soft Tamil-Indian accent, irritated and short on patience, keeps correcting herself mid-sentence; wants a separate visit for a sore left ear.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thank you for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, and then you can tell me what you need.",
+   "step": "greeting",
+   "at": "2026-12-02T15:42:27.350Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yes, hello. I need to make an appointment for, for me, for myself. Aarav, put that down. Sorry. For myself.",
+   "step": "greeting",
+   "at": "2026-12-02T15:42:35.150Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Of course. Can I have your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-12-02T15:42:44.350Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Priya Natarajan. N, A, T, A, R, A, J, A, N.",
+   "step": "verify_identity",
+   "at": "2026-12-02T15:42:47.650Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. And what is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-12-02T15:42:54.250Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Fifth of Jan, uh, January the fifth, nineteen ninety-two.",
+   "step": "verify_identity",
+   "at": "2026-12-02T15:42:57.750Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thanks, Priya. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-12-02T15:43:04.350Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "A new one, I said. Well, I have my physical on Friday, I want to move, no. No, leave that one. It's for my ear, it's a separate thing.",
+   "step": "ask_intent",
+   "at": "2026-12-02T15:43:09.450Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "I see your annual physical on Friday, December 4 at 9 AM with Emily Park. Is that the appointment you'd like to move?",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-02T15:43:21.250Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "No! No, I don't want to move it. I need a new one. For my ear. Kids, quiet, mummy is on the phone. A new appointment.",
+   "step": "find_existing_for_reschedule",
+   "at": "2026-12-02T15:43:27.550Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Sorry about that, Priya, your Friday physical stays as it is. So you'd like to book a new appointment, is that right?",
+   "step": "ask_intent",
+   "at": "2026-12-02T15:43:37.550Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Yes. A new one. That's what I said from the start.",
+   "step": "ask_intent",
+   "at": "2026-12-02T15:43:43.450Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Got it. What is the visit for, in a few words?",
+   "step": "book_reason",
+   "at": "2026-12-02T15:43:48.350Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "My left ear. It's been hurting for, um, four days, five days now. Since Friday, so five.",
+   "step": "book_reason",
+   "at": "2026-12-02T15:43:51.950Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Thanks. Which day of the week works best for you?",
+   "step": "find_slots",
+   "at": "2026-12-02T15:44:00.150Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Monday. On Mondays my husband works from home, he can watch them. So Monday.",
+   "step": "find_slots",
+   "at": "2026-12-02T15:44:03.550Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "The two closest openings are Monday, December 7 at 9 AM with Emily Park, or Monday, December 7 at 1:30 PM, also with Emily Park. Which one would you like?",
+   "step": "pick_slot",
+   "at": "2026-12-02T15:44:10.950Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Nine. The nine o'clock.",
+   "step": "pick_slot",
+   "at": "2026-12-02T15:44:19.250Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "I'm sorry, that 9 AM opening was just taken. The closest ones now are Monday, December 7 at 1:30 PM with Emily Park, or 2:30 PM with Dr. Sarah Chen. Would either of those work?",
+   "step": "pick_slot",
+   "at": "2026-12-02T15:44:23.850Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Oh, come on. Okay, two-thirty, no wait, I pick up Aarav at three. One-thirty. One-thirty is fine.",
+   "step": "pick_slot",
+   "at": "2026-12-02T15:44:32.650Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "You're all set for Monday, December 7 at 1:30 PM with Emily Park for your ear. You'll get a text confirmation shortly. Thank you for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-12-02T15:44:42.400Z"
+  },
+  {
+   "seq": 22,
+   "role": "caller",
+   "text": "Okay. Thanks. Bye.",
+   "step": "confirm",
+   "at": "2026-12-02T15:44:51.100Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T15:42:26Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-02T15:42:43.450Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T15:42:43.500Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    }
+   },
+   "at": "2026-12-02T15:43:02.850Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1003",
+      "full_name": "Priya Natarajan",
+      "first_name": "Priya",
+      "date_of_birth": "1992-01-05",
+      "phone": "312-555-0133",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-12-02T15:43:03.250Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    },
+    "global": false
+   },
+   "at": "2026-12-02T15:43:03.550Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T15:43:03.600Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "find_existing_for_reschedule",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_e7d2a9f6",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-02T15:43:19.650Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T15:43:19.700Z"
+  },
+  {
+   "seq": 10,
+   "type": "tool_call",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "args": {
+     "full_name": "Priya Natarajan",
+     "date_of_birth": "1992-01-05"
+    }
+   },
+   "at": "2026-12-02T15:43:20.150Z"
+  },
+  {
+   "seq": 11,
+   "type": "tool_result",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "tool": "find_appointment",
+    "result": {
+     "found": true,
+     "patient_id": "pat-1003",
+     "appointment": {
+      "appointment_id": "appt-5003",
+      "date": "2026-12-04",
+      "day": "Friday",
+      "time": "09:00",
+      "spoken": "Friday, December 4 at 9 AM",
+      "provider": "Emily Park, NP",
+      "reason": "annual physical",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-02T15:43:20.650Z"
+  },
+  {
+   "seq": 12,
+   "type": "transition",
+   "step": "find_existing_for_reschedule",
+   "data": {
+    "from": "find_existing_for_reschedule",
+    "to": "ask_intent",
+    "function": "no_appointment_to_move",
+    "transition_id": "tr_c40efa86",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-02T15:43:36.850Z"
+  },
+  {
+   "seq": 13,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T15:43:36.900Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-12-02T15:43:47.650Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T15:43:47.700Z"
+  },
+  {
+   "seq": 16,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "left ear pain for five days"
+    },
+    "global": false
+   },
+   "at": "2026-12-02T15:43:59.450Z"
+  },
+  {
+   "seq": 17,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T15:43:59.500Z"
+  },
+  {
+   "seq": 18,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "left ear pain for five days",
+     "preferred_day": "Monday"
+    }
+   },
+   "at": "2026-12-02T15:44:09.650Z"
+  },
+  {
+   "seq": 19,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-07-0900-park",
+       "date": "2026-12-07",
+       "day": "Monday",
+       "time": "09:00",
+       "spoken": "Monday, December 7 at 9 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-07-1330-park",
+       "date": "2026-12-07",
+       "day": "Monday",
+       "time": "13:30",
+       "spoken": "Monday, December 7 at 1:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-07-1430-chen",
+       "date": "2026-12-07",
+       "day": "Monday",
+       "time": "14:30",
+       "spoken": "Monday, December 7 at 2:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-07-1530-grant",
+       "date": "2026-12-07",
+       "day": "Monday",
+       "time": "15:30",
+       "spoken": "Monday, December 7 at 3:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-02T15:44:10.050Z"
+  },
+  {
+   "seq": 20,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Monday"
+    },
+    "global": false
+   },
+   "at": "2026-12-02T15:44:10.350Z"
+  },
+  {
+   "seq": 21,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-12-02T15:44:10.400Z"
+  },
+  {
+   "seq": 22,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1003",
+     "slot_id": "slot-2026-12-07-0900-park",
+     "reason": "left ear pain for five days"
+    }
+   },
+   "at": "2026-12-02T15:44:22.050Z"
+  },
+  {
+   "seq": 23,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": false,
+     "error": "That slot was just taken. Search open slots again."
+    }
+   },
+   "at": "2026-12-02T15:44:22.650Z"
+  },
+  {
+   "seq": 24,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "left ear pain for five days",
+     "preferred_day": "Monday"
+    }
+   },
+   "at": "2026-12-02T15:44:22.950Z"
+  },
+  {
+   "seq": 25,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-07-1330-park",
+       "date": "2026-12-07",
+       "day": "Monday",
+       "time": "13:30",
+       "spoken": "Monday, December 7 at 1:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-07-1430-chen",
+       "date": "2026-12-07",
+       "day": "Monday",
+       "time": "14:30",
+       "spoken": "Monday, December 7 at 2:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-07-1530-grant",
+       "date": "2026-12-07",
+       "day": "Monday",
+       "time": "15:30",
+       "spoken": "Monday, December 7 at 3:30 PM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-12-14-0900-grant",
+       "date": "2026-12-14",
+       "day": "Monday",
+       "time": "09:00",
+       "spoken": "Monday, December 14 at 9 AM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-12-02T15:44:23.350Z"
+  },
+  {
+   "seq": 26,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1003",
+     "slot_id": "slot-2026-12-07-1330-park",
+     "reason": "left ear pain for five days"
+    }
+   },
+   "at": "2026-12-02T15:44:40.750Z"
+  },
+  {
+   "seq": 27,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-12-07",
+      "day": "Monday",
+      "time": "13:30",
+      "spoken": "Monday, December 7 at 1:30 PM",
+      "provider": "Emily Park, NP",
+      "reason": "left ear pain for five days",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-12-02T15:44:41.350Z"
+  },
+  {
+   "seq": 28,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1003",
+    "slot_id": "slot-2026-12-07-1330-park",
+    "provider_id": "prov-park",
+    "date": "2026-12-07",
+    "time": "13:30",
+    "reason": "left ear pain for five days"
+   },
+   "at": "2026-12-02T15:44:41.400Z"
+  },
+  {
+   "seq": 29,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Monday, December 7 at 1:30 PM with Emily Park"
+    },
+    "global": false
+   },
+   "at": "2026-12-02T15:44:41.700Z"
+  },
+  {
+   "seq": 30,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-12-02T15:44:41.750Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-087",
+   "variant": {
+    "id": "booking_slot_taken_retry",
+    "description": "book_appointment returns 'slot was just taken'; agent re-searches and offers new options in pick_slot, then books.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.02
+   },
+   "defects": [
+    {
+     "type": "wrong_transition",
+     "description": "Agent chooses a real but wrong edge: no_appointment_to_move when find_appointment actually found one, or book_appointment when the caller said reschedule, or transfer_to_staff for a question it could handle.",
+     "process_signal": "LLM judge",
+     "weight": 0.04
+    }
+   ],
+   "persona": {
+    "temperament": "irritated",
+    "age_group": "senior",
+    "speech_style": "corrects self mid-sentence",
+    "english_proficiency": "fluent non-native accent",
+    "environment": "crying kids in background",
+    "intent_clarity": "clear from first sentence",
+    "caller_relationship": "the patient"
+   },
+   "record_hint": "patient-priya-natarajan",
+   "started_at": "2026-12-02T15:42:26Z"
+  },
+  "defects": [
+   {
+    "type": "wrong_transition",
+    "where": "ask_intent, caller turn 8 -> transition event seq 8",
+    "description": "Caller asked for a new appointment (in the greeting and again at ask_intent), but mentioned her Friday physical and started a self-correction ('I want to move, no. No, leave that one'). The agent latched onto 'move' and called reschedule_appointment instead of book_appointment, sending her into find_existing_for_reschedule, where it ran find_appointment and read back her physical asking if she wanted to move it (agent turn 9)."
+   },
+   {
+    "type": "wrong_transition",
+    "where": "find_existing_for_reschedule, transition event seq 12",
+    "description": "To back out after the caller said she did not want to move it, the agent used no_appointment_to_move although find_appointment had returned found=true (appt-5003). This is the only edge back to ask_intent from that step, so it is a consequence of the first misroute, but the recorded edge semantics contradict the tool result. Net effect: an ask_intent -> find_existing_for_reschedule -> ask_intent rework loop, about 30 seconds and visible caller irritation."
+   }
+  ]
+ }
+}

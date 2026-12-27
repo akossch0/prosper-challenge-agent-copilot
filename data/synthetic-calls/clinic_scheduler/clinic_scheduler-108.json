@@ -1,0 +1,533 @@
+{
+ "call": {
+  "id": "clinic_scheduler-108",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-27T13:51:48Z",
+  "ended_at": "2026-11-27T13:53:36.310Z",
+  "duration_s": 108.3,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Dana Reyes",
+   "date_of_birth": "1988-04-12",
+   "reason": "lower back pain",
+   "preferred_day": "Thursday",
+   "slot": "Thursday, December 3 at 11 AM with Emily Park, NP"
+  },
+  "persona": "Dana Reyes, 38, warehouse picker calling from her quiet apartment before a shift; Spanish is her first language, short broken English, asks for things to be repeated, in a hurry, flips her day and then her time choice mid-call.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "ask_intent",
+    "book_reason",
+    "find_slots",
+    "pick_slot",
+    "confirm"
+   ],
+   "side_effects": [
+    {
+     "step": "pick_slot",
+     "tool": "book_appointment",
+     "kind": "appointment_booked",
+     "appointment_id": "appt-6005",
+     "patient_id": "pat-1001",
+     "slot_id": "slot-2026-12-03-1100-park",
+     "provider_id": "prov-park",
+     "date": "2026-12-03",
+     "time": "11:00",
+     "reason": "lower back pain"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first. How can I help you today?",
+   "step": "greeting",
+   "at": "2026-11-27T13:51:48.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Yes hello. I need appointment, please. Quick, I have little time.",
+   "step": "greeting",
+   "at": "2026-11-27T13:51:55.200Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Sure, I can help with that. Could you tell me your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-11-27T13:52:00.800Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Dana Reyes. R, E, Y, E, S.",
+   "step": "verify_identity",
+   "at": "2026-11-27T13:52:04.700Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Dana. And what is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-27T13:52:08.500Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "Sorry, my... what? Again please?",
+   "step": "verify_identity",
+   "at": "2026-11-27T13:52:11.700Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Your date of birth, the day you were born. Month, day and year.",
+   "step": "verify_identity",
+   "at": "2026-11-27T13:52:14.100Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Ah, okay. April twelve, nineteen eighty-eight.",
+   "step": "verify_identity",
+   "at": "2026-11-27T13:52:18.200Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thanks, Dana, I found your record. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-27T13:52:24.200Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "New. New one. Not the Monday one, the Monday is for the pressure, that one stays.",
+   "step": "ask_intent",
+   "at": "2026-11-27T13:52:30.100Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Okay, a new appointment, I won't change anything else. What is the new visit for, in a few words?",
+   "step": "book_reason",
+   "at": "2026-11-27T13:52:36.600Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "My back. Down here, low. It hurts, two weeks now, when I lift at work.",
+   "step": "book_reason",
+   "at": "2026-11-27T13:52:41.200Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "Thank you. Which day of the week works best for you?",
+   "step": "find_slots",
+   "at": "2026-11-27T13:52:47.700Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Tuesday. Uh, no, no. Tuesday I work double. Thursday. Thursday is better.",
+   "step": "find_slots",
+   "at": "2026-11-27T13:52:51.000Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "On Thursday, December 3, I have 9 AM with Dr. Sarah Chen, or 11 AM with Emily Park, a nurse practitioner. Which one would you like?",
+   "step": "pick_slot",
+   "at": "2026-11-27T13:52:59.100Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Sorry, too fast. Which times?",
+   "step": "pick_slot",
+   "at": "2026-11-27T13:53:06.500Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "No problem. Thursday at 9 in the morning, or Thursday at 11 in the morning.",
+   "step": "pick_slot",
+   "at": "2026-11-27T13:53:08.700Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Nine. Okay, nine. Ah, wait. No, my son, I take him to school at eight thirty. Eleven. Eleven is better.",
+   "step": "pick_slot",
+   "at": "2026-11-27T13:53:13.200Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "Okay, 11 AM on Thursday. One moment while I book that.",
+   "step": "pick_slot",
+   "at": "2026-11-27T13:53:20.400Z"
+  },
+  {
+   "seq": 20,
+   "role": "agent",
+   "text": "You're booked for Thursday, December 3 at 11 AM with Emily Park, for your lower back pain. You'll get a text confirmation, thank you for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-11-27T13:53:25.610Z"
+  },
+  {
+   "seq": 21,
+   "role": "caller",
+   "text": "Thursday eleven. Okay. Thank you, bye.",
+   "step": "confirm",
+   "at": "2026-11-27T13:53:33.710Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T13:51:48.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-27T13:52:00.500Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T13:52:00.500Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    }
+   },
+   "at": "2026-11-27T13:52:22.700Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1001",
+      "full_name": "Dana Reyes",
+      "first_name": "Dana",
+      "date_of_birth": "1988-04-12",
+      "phone": "312-555-0111",
+      "insurance": "Northfield Health Plan"
+     }
+    }
+   },
+   "at": "2026-11-27T13:52:23.100Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Dana Reyes",
+     "date_of_birth": "1988-04-12"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T13:52:23.900Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T13:52:23.900Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-27T13:52:36.300Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T13:52:36.300Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "lower back pain"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T13:52:47.400Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T13:52:47.400Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "preferred_day": "Thursday",
+     "reason": "lower back pain"
+    }
+   },
+   "at": "2026-11-27T13:52:57.500Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-12-03-0900-chen",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "09:00",
+       "spoken": "Thursday, December 3 at 9 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-03-1100-park",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "11:00",
+       "spoken": "Thursday, December 3 at 11 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-12-03-1330-chen",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "13:30",
+       "spoken": "Thursday, December 3 at 1:30 PM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-12-03-1430-grant",
+       "date": "2026-12-03",
+       "day": "Thursday",
+       "time": "14:30",
+       "spoken": "Thursday, December 3 at 2:30 PM",
+       "provider": "Dr. Michael Grant"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-27T13:52:58.000Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Thursday"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T13:52:58.800Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-27T13:52:58.800Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1001",
+     "slot_id": "slot-2026-12-03-1100-park",
+     "reason": "lower back pain"
+    }
+   },
+   "at": "2026-11-27T13:53:23.800Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-12-03",
+      "day": "Thursday",
+      "time": "11:00",
+      "spoken": "Thursday, December 3 at 11 AM",
+      "provider": "Emily Park, NP",
+      "reason": "lower back pain",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-11-27T13:53:24.400Z"
+  },
+  {
+   "seq": 18,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1001",
+    "slot_id": "slot-2026-12-03-1100-park",
+    "provider_id": "prov-park",
+    "date": "2026-12-03",
+    "time": "11:00",
+    "reason": "lower back pain"
+   },
+   "at": "2026-11-27T13:53:24.410Z"
+  },
+  {
+   "seq": 19,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Thursday, December 3 at 11 AM with Emily Park, NP"
+    },
+    "global": false
+   },
+   "at": "2026-11-27T13:53:25.310Z"
+  },
+  {
+   "seq": 20,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-27T13:53:25.310Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-108",
+   "variant": {
+    "id": "book_happy",
+    "description": "Verified first try, books a new appointment for a stated reason, picks one of the two offered slots, confirm.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.24
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "rushed",
+    "age_group": "middle-aged",
+    "speech_style": "concise",
+    "english_proficiency": "limited, needs repetition",
+    "environment": "quiet home",
+    "intent_clarity": "changes mind mid-call",
+    "caller_relationship": "the patient"
+   },
+   "record_hint": "patient-dana-reyes",
+   "started_at": "2026-11-27T13:51:48Z"
+  },
+  "defects": []
+ }
+}

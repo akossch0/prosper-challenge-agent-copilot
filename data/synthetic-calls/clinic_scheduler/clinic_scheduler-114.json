@@ -1,0 +1,173 @@
+{
+ "call": {
+  "id": "clinic_scheduler-114",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-17T14:32:34Z",
+  "ended_at": "2026-11-17T14:33:21.100Z",
+  "duration_s": 47.1,
+  "outcome": "completed",
+  "end_step": "transfer",
+  "collected": {
+   "transfer_reason": "Caller is driving and asked for a person at the front desk instead of verifying, calling about her husband James Okafor's appointment"
+  },
+  "persona": "Ngozi Okafor, 49, calling about her husband James's appointment from her car on speakerphone in afternoon traffic; anxious and clipped, says only that someone left him a message about his appointment, and bails out to a human as soon as she is asked for his date of birth while merging.",
+  "meta": {
+   "channel": "voice",
+   "path": [
+    "greeting",
+    "verify_identity",
+    "transfer"
+   ],
+   "side_effects": []
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hi, thanks for calling Lakeside Family Clinic, I'm the scheduling assistant. I'll need to confirm who you are first, so what can I help you with today?",
+   "step": "greeting",
+   "at": "2026-11-17T14:32:35.400Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Hi. Yeah, it's, um, about my husband's appointment. Somebody left him a message.",
+   "step": "greeting",
+   "at": "2026-11-17T14:32:43.100Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "Okay, I can help with that. What is the patient's full name?",
+   "step": "verify_identity",
+   "at": "2026-11-17T14:32:47.300Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "James Okafor. O, K, A, F, O, R.",
+   "step": "verify_identity",
+   "at": "2026-11-17T14:32:52.600Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you. And what is James's date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-17T14:32:58.200Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "His... hold on, I'm merging. Okay. Sorry. Look, I'm in the car, I don't want to do all this. Can I just talk to somebody at the front desk? A person?",
+   "step": "verify_identity",
+   "at": "2026-11-17T14:33:02.900Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Of course. I'm connecting you to the front desk now. Goodbye.",
+   "step": "transfer",
+   "at": "2026-11-17T14:33:14.800Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Okay. Thank you.",
+   "step": "transfer",
+   "at": "2026-11-17T14:33:19.300Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-17T14:32:34.000Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-17T14:32:46.800Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-17T14:32:46.900Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "transfer",
+    "function": "transfer_to_staff",
+    "transition_id": "tr_3e64053a",
+    "fields": {
+     "transfer_reason": "Caller is driving and asked for a person at the front desk instead of verifying, calling about her husband James Okafor's appointment"
+    },
+    "global": true
+   },
+   "at": "2026-11-17T14:33:14.300Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "transfer",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-17T14:33:14.400Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-114",
+   "variant": {
+    "id": "transfer_human_early",
+    "description": "Caller demands a human right after the greeting or while being asked for DOB; global transfer_to_staff before verification completes.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "transfer"
+    ],
+    "weight": 0.05
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "anxious",
+    "age_group": "middle-aged",
+    "speech_style": "concise",
+    "english_proficiency": "native",
+    "environment": "car on speakerphone",
+    "intent_clarity": "vague ('about my appointment')",
+    "caller_relationship": "spouse calling for patient"
+   },
+   "record_hint": "patient-james-okafor",
+   "started_at": "2026-11-17T14:32:34Z"
+  },
+  "defects": []
+ }
+}

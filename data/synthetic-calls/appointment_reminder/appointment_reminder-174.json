@@ -1,0 +1,334 @@
+{
+ "call": {
+  "id": "appointment_reminder-174",
+  "agent": "appointment_reminder",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {
+   "patient_name": "Linda Alvarez",
+   "date_of_birth": "1954-07-08",
+   "appointment_date": "Monday, November 30",
+   "appointment_time": "11 AM",
+   "clinician": "Dr. Sarah Chen",
+   "clinic_phone": "312-555-0148",
+   "alt_slot_1": "Tuesday, December 1 at 9 AM",
+   "alt_slot_2": "Wednesday, December 2 at 9 AM"
+  },
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-22T14:05:27Z",
+  "ended_at": "2026-11-22T14:08:31Z",
+  "duration_s": 184.0,
+  "outcome": "hung_up",
+  "end_step": "closing",
+  "collected": {
+   "date_of_birth": "1954-07-08"
+  },
+  "persona": "Linda Alvarez, 72, Mexican-born and fluent in English with an accent, works six days a week at the paint counter of a neighborhood hardware store and is raising her 9-year-old grandson Mateo; picks up on the sales floor at opening on a Sunday, curt, mumbles and turns away from the phone mid-sentence, first assumes it is about a bill",
+  "meta": {
+   "channel": "voice",
+   "record_id": "appointment-appt-5004"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic calling for Linda Alvarez. Am I speaking with Linda?",
+   "step": "right_party_check",
+   "at": "2026-11-22T14:05:28Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Lakeside... is this about the bill? 'Cause I paid that already, I paid it in Oct... [store PA chime] ...October.",
+   "step": "right_party_check",
+   "at": "2026-11-22T14:05:34Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "No, this isn't about a bill. Am I speaking with Linda Alvarez?",
+   "step": "right_party_check",
+   "at": "2026-11-22T14:05:41Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "Yeah, it's Linda. Who gave you... this is my cell, I'm at work right now, so...",
+   "step": "right_party_check",
+   "at": "2026-11-22T14:05:46Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Linda, I'll be quick. Before I continue, I need to confirm your date of birth. Could you tell me what it is?",
+   "step": "verify_birthdate",
+   "at": "2026-11-22T14:05:51Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "July eight, nineteen fifty... [away from phone] Ray, the key's in the drawer, the drawer... ...fifty-four.",
+   "step": "verify_birthdate",
+   "at": "2026-11-22T14:05:59Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Sorry, I got July eighth, but I missed the year. Could you say the year one more time?",
+   "step": "verify_birthdate",
+   "at": "2026-11-22T14:06:07Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Fifty-four. Nineteen fifty-four.",
+   "step": "verify_birthdate",
+   "at": "2026-11-22T14:06:13Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Thank you, that matches. I'm calling to remind you about your upcoming appointment at Lakeside Family Clinic on Monday, November 30, at 11 AM, with Dr. Sarah Chen. Again, that's Monday, November 30, at 11 in the morning with Dr. Chen. Please plan to arrive about fifteen minutes early to check in, and bring your insurance card, a photo ID, and a list of any medications you're currently taking. If anything comes up before then, you can reach the clinic at 312-555-0148, that's 312-555-0148. So, would you like to keep this appointment, move it to an—",
+   "step": "remind_appointment",
+   "at": "2026-11-22T14:06:17Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Okay, okay. Monday I can't, Mondays I'm... I'm working Monday.",
+   "step": "remind_appointment",
+   "at": "2026-11-22T14:06:39Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Understood. Would you like to move the appointment to another time, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-22T14:06:44Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Wait, can I just do it on the phone? Like the video thing, my neighbor does the video one.",
+   "step": "remind_appointment",
+   "at": "2026-11-22T14:06:49Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I'm sorry, I don't have information about video visits. The front desk can tell you, at 312-555-0148. For this appointment, would you like to move it, or cancel it?",
+   "step": "remind_appointment",
+   "at": "2026-11-22T14:06:55Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Move it. Not cancel. Move it.",
+   "step": "remind_appointment",
+   "at": "2026-11-22T14:07:05Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "Of course, I can help with that. I have two other times available with Dr. Sarah Chen at Lakeside Family Clinic. The first option is Tuesday, December 1 at 9 AM. The second option is Wednesday, December 2 at 9 AM. Just so you know, if you choose one of these, your current appointment on Monday, November 30 at 11 AM will be moved to the new time, and the same check-in instructions apply, so arriving fifteen minutes early with your insurance card and ID. So which would you prefer, Tuesday, December 1 at 9 AM, or Wednesday, Decem—",
+   "step": "offer_slots",
+   "at": "2026-11-22T14:07:09Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Nine? No, no. Nine I'm... I take my grandson to school, and then I gotta be here by nine-thirty. You have something in the afternoon? Like after three?",
+   "step": "offer_slots",
+   "at": "2026-11-22T14:07:32Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "I understand. The two times I have are Tuesday, December 1 at 9 AM and Wednesday, December 2 at 9 AM. Is there any way one of those mornings could work?",
+   "step": "offer_slots",
+   "at": "2026-11-22T14:07:43Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "I just told you, no. What about the Thursday, or... Saturday, you guys do Saturday?",
+   "step": "offer_slots",
+   "at": "2026-11-22T14:07:51Z"
+  },
+  {
+   "seq": 19,
+   "role": "agent",
+   "text": "I'm sorry, I can only offer those two times on this call, and I don't have Thursday or Saturday times in front of me. What I can do is have the front desk give you a call to find a time that works better for you, and in the meantime your appointment on Monday, November 30 at 11 AM with Dr. Sarah Chen will stay exactly as it is, so you won't lose your spot. And if you'd rather not wait for them, you can always reach the front desk directly at 312-555-0148, that's 312-555-0148, and they're open until—",
+   "step": "offer_slots",
+   "at": "2026-11-22T14:07:59Z"
+  },
+  {
+   "seq": 20,
+   "role": "caller",
+   "text": "Yeah, fine, fine, have them call. After three. I gotta go, there's a line.",
+   "step": "offer_slots",
+   "at": "2026-11-22T14:08:19Z"
+  },
+  {
+   "seq": 21,
+   "role": "agent",
+   "text": "Okay, Linda, the front desk will call you to find a new time, and your appointment stays Monday, November 30 at 11 AM until then. Thank you for your—",
+   "step": "closing",
+   "at": "2026-11-22T14:08:26Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "right_party_check",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-22T14:05:27Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "right_party_check",
+   "data": {
+    "from": "right_party_check",
+    "to": "verify_birthdate",
+    "function": "reached_patient",
+    "transition_id": "tr_f91fff6e",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-22T14:05:50Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_birthdate",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-22T14:05:50Z"
+  },
+  {
+   "seq": 4,
+   "type": "transition",
+   "step": "verify_birthdate",
+   "data": {
+    "from": "verify_birthdate",
+    "to": "remind_appointment",
+    "function": "birthdate_verified",
+    "transition_id": "tr_75878be6",
+    "fields": {
+     "date_of_birth": "1954-07-08"
+    },
+    "global": false
+   },
+   "at": "2026-11-22T14:06:16Z"
+  },
+  {
+   "seq": 5,
+   "type": "step_entered",
+   "step": "remind_appointment",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-22T14:06:16Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "remind_appointment",
+   "data": {
+    "from": "remind_appointment",
+    "to": "offer_slots",
+    "function": "reschedule_appointment",
+    "transition_id": "tr_1a8aa3fc",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-22T14:07:08Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "offer_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-22T14:07:08Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "offer_slots",
+   "data": {
+    "from": "offer_slots",
+    "to": "closing",
+    "function": "neither_slot_works",
+    "transition_id": "tr_77c89f4d",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-22T14:08:25Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "closing",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-22T14:08:25Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "appointment_reminder-174",
+   "variant": {
+    "id": "reschedule_neither_works",
+    "description": "Patient wants to move but neither alternative fits (work shift, childcare, travel); agent says front desk will call, appointment stays. Often longer offer_slots with negotiation attempts.",
+    "path_hint": [
+     "right_party_check",
+     "verify_birthdate",
+     "remind_appointment",
+     "offer_slots",
+     "closing"
+    ],
+    "weight": 0.045
+   },
+   "defects": [
+    {
+     "type": "wordy_slow_step",
+     "description": "remind_appointment or offer_slots turns are long monologues (repeating date, clinician, clinic number, instructions), causing interruptions and higher drop-off.",
+     "process_signal": "time-in-step outlier / drop-off after long step",
+     "weight": 0.035
+    }
+   ],
+   "persona": {
+    "temperament": "busy and curt",
+    "age_group": "30s-40s working parent",
+    "speech_style": "mumbles or trails off",
+    "english_proficiency": "fluent non-native",
+    "environment": "noisy workplace or store",
+    "who_answers": "the patient",
+    "intent_clarity": "asks off-script questions first"
+   },
+   "record_hint": "appointment-appt-5004",
+   "started_at": "2026-11-22T14:05:27Z"
+  },
+  "defects": [
+   {
+    "type": "wordy_slow_step",
+    "where": "remind_appointment, agent turn 9 (about 22 s, cut off by caller turn 10)",
+    "description": "Instead of a short reminder plus the keep/move/cancel question, the agent repeats the date and time twice, adds unrequested check-in boilerplate (arrive fifteen minutes early, insurance card, photo ID, medication list) and reads the clinic number twice. The caller barges in before the keep/move/cancel question finishes, so the agent has to re-ask it at turn 11. The medication-list line is invented filler that brushes close to the visit reason (medication review), which the agent was never given."
+   },
+   {
+    "type": "wordy_slow_step",
+    "where": "offer_slots, agent turns 15 and 19 (about 22 s and 20 s, both cut off)",
+    "description": "Turn 15 restates the clinician, clinic name, current appointment and the check-in instructions before asking for a choice, and the caller cuts in during the repeated slot read-back. Turn 19 again restates the kept appointment and reads the clinic number twice and starts on opening hours. The caller, at work with a line forming, gives up ('I gotta go, there's a line') and hangs up during the closing sentence. offer_slots runs about 77 s for a two-option question, and the call ends hung_up instead of completed."
+   }
+  ]
+ }
+}

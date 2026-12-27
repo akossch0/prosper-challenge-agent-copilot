@@ -1,0 +1,575 @@
+{
+ "call": {
+  "id": "clinic_scheduler-005",
+  "agent": "clinic_scheduler",
+  "version_number": 1,
+  "source": "mock_production",
+  "inputs": {},
+  "model": "gpt-6.1-terra",
+  "started_at": "2026-11-22T13:24:18Z",
+  "ended_at": "2026-11-22T13:26:28.550Z",
+  "duration_s": 130.6,
+  "outcome": "completed",
+  "end_step": "confirm",
+  "collected": {
+   "full_name": "Robert Kim",
+   "date_of_birth": "1960-11-22",
+   "reason": "annual wellness visit",
+   "preferred_day": "Tuesday",
+   "slot": "Tuesday, November 24 at 11 AM with Dr. Sarah Chen"
+  },
+  "persona": "Robert Kim, 66, retired and calling from his quiet kitchen on his birthday; warm, unhurried, keeps correcting himself mid-sentence, wants his annual Medicare wellness visit on a Tuesday morning.",
+  "meta": {
+   "channel": "voice"
+  }
+ },
+ "turns": [
+  {
+   "seq": 1,
+   "role": "agent",
+   "text": "Hello, this is Lakeside Family Clinic, I'm the scheduling assistant. I'll just need to confirm who you are first. How can I help you today?",
+   "step": "greeting",
+   "at": "2026-11-22T13:24:18.700Z"
+  },
+  {
+   "seq": 2,
+   "role": "caller",
+   "text": "Oh, good morning. Yes, I'd like to make an appointment, please. For myself.",
+   "step": "greeting",
+   "at": "2026-11-22T13:24:26.400Z"
+  },
+  {
+   "seq": 3,
+   "role": "agent",
+   "text": "I can help with that. Could I have your full name, please?",
+   "step": "verify_identity",
+   "at": "2026-11-22T13:24:32.000Z"
+  },
+  {
+   "seq": 4,
+   "role": "caller",
+   "text": "It's Robert Kim. K, I, M.",
+   "step": "verify_identity",
+   "at": "2026-11-22T13:24:36.300Z"
+  },
+  {
+   "seq": 5,
+   "role": "agent",
+   "text": "Thank you, Robert. And what is your date of birth?",
+   "step": "verify_identity",
+   "at": "2026-11-22T13:24:40.000Z"
+  },
+  {
+   "seq": 6,
+   "role": "caller",
+   "text": "November the twenty... no, excuse me, November twenty-second, nineteen sixty. Today's my birthday, actually, isn't that something.",
+   "step": "verify_identity",
+   "at": "2026-11-22T13:24:43.900Z"
+  },
+  {
+   "seq": 7,
+   "role": "agent",
+   "text": "Thanks, Robert, I found your record, and happy birthday. Would you like to book a new appointment, reschedule one, or cancel one?",
+   "step": "ask_intent",
+   "at": "2026-11-22T13:24:53.900Z"
+  },
+  {
+   "seq": 8,
+   "role": "caller",
+   "text": "Thank you, thank you. A new one, please. Book a new one.",
+   "step": "ask_intent",
+   "at": "2026-11-22T13:25:01.400Z"
+  },
+  {
+   "seq": 9,
+   "role": "agent",
+   "text": "Sure. In a few words, what is the visit for?",
+   "step": "book_reason",
+   "at": "2026-11-22T13:25:05.700Z"
+  },
+  {
+   "seq": 10,
+   "role": "caller",
+   "text": "Well, it's my yearly physical. The, uh, the Medicare one, the wellness... the annual wellness visit, I think they call it. My daughter keeps after me about it.",
+   "step": "book_reason",
+   "at": "2026-11-22T13:25:09.300Z"
+  },
+  {
+   "seq": 11,
+   "role": "agent",
+   "text": "Got it, an annual wellness visit. Which day of the week works best for you?",
+   "step": "find_slots",
+   "at": "2026-11-22T13:25:19.700Z"
+  },
+  {
+   "seq": 12,
+   "role": "caller",
+   "text": "Monday's my... no, Mondays I drive my grandson. Tuesday. Tuesday morning would be best if you have it.",
+   "step": "find_slots",
+   "at": "2026-11-22T13:25:24.700Z"
+  },
+  {
+   "seq": 13,
+   "role": "agent",
+   "text": "I have Tuesday, November 24 at 9 AM with Dr. Michael Grant, or the same day at 10 AM with Emily Park, the nurse practitioner. Which would you like?",
+   "step": "pick_slot",
+   "at": "2026-11-22T13:25:33.000Z"
+  },
+  {
+   "seq": 14,
+   "role": "caller",
+   "text": "Oh, this Tuesday, that's quick. Let's do the ten... no, wait, the nine. Nine o'clock with Dr. Grant. I'd rather get it over with early.",
+   "step": "pick_slot",
+   "at": "2026-11-22T13:25:41.700Z"
+  },
+  {
+   "seq": 15,
+   "role": "agent",
+   "text": "I'm sorry, Robert, that 9 AM time was just taken by someone else. I can offer Tuesday, November 24 at 10 AM with Emily Park, or 11 AM with Dr. Sarah Chen. Which would you prefer?",
+   "step": "pick_slot",
+   "at": "2026-11-22T13:25:52.100Z"
+  },
+  {
+   "seq": 16,
+   "role": "caller",
+   "text": "Oh, well, that's alright, these things happen. Dr. Chen, is she... yes, I saw her back in October, she was very nice. Eleven with Dr. Chen, please.",
+   "step": "pick_slot",
+   "at": "2026-11-22T13:26:02.100Z"
+  },
+  {
+   "seq": 17,
+   "role": "agent",
+   "text": "You're all set, Robert, for your annual wellness visit on Tuesday, November 24 at 11 AM with Dr. Sarah Chen. You'll get a text confirmation shortly. Thank you for calling Lakeside Family Clinic, goodbye.",
+   "step": "confirm",
+   "at": "2026-11-22T13:26:12.650Z"
+  },
+  {
+   "seq": 18,
+   "role": "caller",
+   "text": "Wonderful. Tuesday at eleven. Thank you, dear, you have a nice day. Bye now.",
+   "step": "confirm",
+   "at": "2026-11-22T13:26:23.150Z"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "step_entered",
+   "step": "greeting",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-22T13:24:18.100Z"
+  },
+  {
+   "seq": 2,
+   "type": "transition",
+   "step": "greeting",
+   "data": {
+    "from": "greeting",
+    "to": "verify_identity",
+    "function": "start_verification",
+    "transition_id": "tr_2cb8bfaf",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-22T13:24:31.300Z"
+  },
+  {
+   "seq": 3,
+   "type": "step_entered",
+   "step": "verify_identity",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-22T13:24:31.400Z"
+  },
+  {
+   "seq": 4,
+   "type": "tool_call",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "args": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    }
+   },
+   "at": "2026-11-22T13:24:52.200Z"
+  },
+  {
+   "seq": 5,
+   "type": "tool_result",
+   "step": "verify_identity",
+   "data": {
+    "tool": "lookup_patient",
+    "result": {
+     "found": true,
+     "patient": {
+      "patient_id": "pat-1004",
+      "full_name": "Robert Kim",
+      "first_name": "Robert",
+      "date_of_birth": "1960-11-22",
+      "phone": "312-555-0144",
+      "insurance": "Bluecrest Health"
+     }
+    }
+   },
+   "at": "2026-11-22T13:24:52.900Z"
+  },
+  {
+   "seq": 6,
+   "type": "transition",
+   "step": "verify_identity",
+   "data": {
+    "from": "verify_identity",
+    "to": "ask_intent",
+    "function": "identity_verified",
+    "transition_id": "tr_de20ae50",
+    "fields": {
+     "full_name": "Robert Kim",
+     "date_of_birth": "1960-11-22"
+    },
+    "global": false
+   },
+   "at": "2026-11-22T13:24:53.200Z"
+  },
+  {
+   "seq": 7,
+   "type": "step_entered",
+   "step": "ask_intent",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-22T13:24:53.300Z"
+  },
+  {
+   "seq": 8,
+   "type": "transition",
+   "step": "ask_intent",
+   "data": {
+    "from": "ask_intent",
+    "to": "book_reason",
+    "function": "book_appointment",
+    "transition_id": "tr_45cbb03a",
+    "fields": {},
+    "global": false
+   },
+   "at": "2026-11-22T13:25:05.000Z"
+  },
+  {
+   "seq": 9,
+   "type": "step_entered",
+   "step": "book_reason",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-22T13:25:05.100Z"
+  },
+  {
+   "seq": 10,
+   "type": "transition",
+   "step": "book_reason",
+   "data": {
+    "from": "book_reason",
+    "to": "find_slots",
+    "function": "reason_recorded",
+    "transition_id": "tr_05617001",
+    "fields": {
+     "reason": "annual wellness visit"
+    },
+    "global": false
+   },
+   "at": "2026-11-22T13:25:19.000Z"
+  },
+  {
+   "seq": 11,
+   "type": "step_entered",
+   "step": "find_slots",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-22T13:25:19.100Z"
+  },
+  {
+   "seq": 12,
+   "type": "tool_call",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "annual wellness visit",
+     "preferred_day": "Tuesday"
+    }
+   },
+   "at": "2026-11-22T13:25:31.300Z"
+  },
+  {
+   "seq": 13,
+   "type": "tool_result",
+   "step": "find_slots",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-11-24-0900-grant",
+       "date": "2026-11-24",
+       "day": "Tuesday",
+       "time": "09:00",
+       "spoken": "Tuesday, November 24 at 9 AM",
+       "provider": "Dr. Michael Grant"
+      },
+      {
+       "slot_id": "slot-2026-11-24-1000-park",
+       "date": "2026-11-24",
+       "day": "Tuesday",
+       "time": "10:00",
+       "spoken": "Tuesday, November 24 at 10 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-24-1100-chen",
+       "date": "2026-11-24",
+       "day": "Tuesday",
+       "time": "11:00",
+       "spoken": "Tuesday, November 24 at 11 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-11-24-1430-park",
+       "date": "2026-11-24",
+       "day": "Tuesday",
+       "time": "14:30",
+       "spoken": "Tuesday, November 24 at 2:30 PM",
+       "provider": "Emily Park, NP"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-22T13:25:32.000Z"
+  },
+  {
+   "seq": 14,
+   "type": "transition",
+   "step": "find_slots",
+   "data": {
+    "from": "find_slots",
+    "to": "pick_slot",
+    "function": "day_preferred",
+    "transition_id": "tr_96552315",
+    "fields": {
+     "preferred_day": "Tuesday"
+    },
+    "global": false
+   },
+   "at": "2026-11-22T13:25:32.300Z"
+  },
+  {
+   "seq": 15,
+   "type": "step_entered",
+   "step": "pick_slot",
+   "data": {
+    "end": false
+   },
+   "at": "2026-11-22T13:25:32.400Z"
+  },
+  {
+   "seq": 16,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1004",
+     "slot_id": "slot-2026-11-24-0900-grant",
+     "reason": "annual wellness visit"
+    }
+   },
+   "at": "2026-11-22T13:25:49.700Z"
+  },
+  {
+   "seq": 17,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": false,
+     "error": "That slot was just taken. Search open slots again."
+    }
+   },
+   "at": "2026-11-22T13:25:50.400Z"
+  },
+  {
+   "seq": 18,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "args": {
+     "reason": "annual wellness visit",
+     "preferred_day": "Tuesday"
+    }
+   },
+   "at": "2026-11-22T13:25:50.800Z"
+  },
+  {
+   "seq": 19,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "find_open_slots",
+    "result": {
+     "slots": [
+      {
+       "slot_id": "slot-2026-11-24-1000-park",
+       "date": "2026-11-24",
+       "day": "Tuesday",
+       "time": "10:00",
+       "spoken": "Tuesday, November 24 at 10 AM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-24-1100-chen",
+       "date": "2026-11-24",
+       "day": "Tuesday",
+       "time": "11:00",
+       "spoken": "Tuesday, November 24 at 11 AM",
+       "provider": "Dr. Sarah Chen"
+      },
+      {
+       "slot_id": "slot-2026-11-24-1430-park",
+       "date": "2026-11-24",
+       "day": "Tuesday",
+       "time": "14:30",
+       "spoken": "Tuesday, November 24 at 2:30 PM",
+       "provider": "Emily Park, NP"
+      },
+      {
+       "slot_id": "slot-2026-11-24-1530-chen",
+       "date": "2026-11-24",
+       "day": "Tuesday",
+       "time": "15:30",
+       "spoken": "Tuesday, November 24 at 3:30 PM",
+       "provider": "Dr. Sarah Chen"
+      }
+     ],
+     "count": 4
+    }
+   },
+   "at": "2026-11-22T13:25:51.500Z"
+  },
+  {
+   "seq": 20,
+   "type": "tool_call",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "args": {
+     "patient_id": "pat-1004",
+     "slot_id": "slot-2026-11-24-1100-chen",
+     "reason": "annual wellness visit"
+    }
+   },
+   "at": "2026-11-22T13:26:10.900Z"
+  },
+  {
+   "seq": 21,
+   "type": "tool_result",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "result": {
+     "booked": true,
+     "appointment": {
+      "appointment_id": "appt-6005",
+      "date": "2026-11-24",
+      "day": "Tuesday",
+      "time": "11:00",
+      "spoken": "Tuesday, November 24 at 11 AM",
+      "provider": "Dr. Sarah Chen",
+      "reason": "annual wellness visit",
+      "status": "scheduled"
+     }
+    }
+   },
+   "at": "2026-11-22T13:26:11.600Z"
+  },
+  {
+   "seq": 22,
+   "type": "side_effect",
+   "step": "pick_slot",
+   "data": {
+    "tool": "book_appointment",
+    "kind": "appointment_booked",
+    "appointment_id": "appt-6005",
+    "patient_id": "pat-1004",
+    "slot_id": "slot-2026-11-24-1100-chen",
+    "provider_id": "prov-chen",
+    "date": "2026-11-24",
+    "time": "11:00",
+    "reason": "annual wellness visit"
+   },
+   "at": "2026-11-22T13:26:11.650Z"
+  },
+  {
+   "seq": 23,
+   "type": "transition",
+   "step": "pick_slot",
+   "data": {
+    "from": "pick_slot",
+    "to": "confirm",
+    "function": "slot_selected",
+    "transition_id": "tr_9d4d9f17",
+    "fields": {
+     "slot": "Tuesday, November 24 at 11 AM with Dr. Sarah Chen"
+    },
+    "global": false
+   },
+   "at": "2026-11-22T13:26:11.950Z"
+  },
+  {
+   "seq": 24,
+   "type": "step_entered",
+   "step": "confirm",
+   "data": {
+    "end": true
+   },
+   "at": "2026-11-22T13:26:12.050Z"
+  }
+ ],
+ "truth": {
+  "case_spec": {
+   "case_id": "clinic_scheduler-005",
+   "variant": {
+    "id": "booking_slot_taken_retry",
+    "description": "book_appointment returns 'slot was just taken'; agent re-searches and offers new options in pick_slot, then books.",
+    "path_hint": [
+     "greeting",
+     "verify_identity",
+     "ask_intent",
+     "book_reason",
+     "find_slots",
+     "pick_slot",
+     "confirm"
+    ],
+    "weight": 0.02
+   },
+   "defects": [],
+   "persona": {
+    "temperament": "patient and friendly",
+    "age_group": "senior",
+    "speech_style": "corrects self mid-sentence",
+    "english_proficiency": "native",
+    "environment": "quiet home",
+    "intent_clarity": "clear from first sentence",
+    "caller_relationship": "the patient"
+   },
+   "record_hint": "appointment-appt-5002",
+   "started_at": "2026-11-22T13:24:18Z"
+  },
+  "defects": []
+ }
+}
