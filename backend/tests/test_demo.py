@@ -85,7 +85,7 @@ def test_the_finished_build_opens_ready_and_a_used_one_is_left_alone(client):
     chat = client.get(f"/api/chats/{first['chat_id']}").json()
     assert chat["chat"]["run"]["status"] == "done" and len(chat["items"]) > 10
     (proposal,) = client.get(f"/api/agents/{agent_id}/proposals").json()
-    assert (proposal["state"], proposal["kind"], proposal["clashes"]) == ("ready", "build", [])
+    assert (proposal["state"], proposal["kind"], proposal["clashes"]) == ("ready", "change", [])
     assert proposal["gate"]["graph"] == "passed"
     assert proposal["id"].startswith("p_")  # the chat hides the ids of changes by what they start with
     callers = {x["id"] for x in client.get(f"/api/agents/{agent_id}/seeds").json()} | set(proposal["seed_ids"])
@@ -104,3 +104,40 @@ def test_the_finished_build_opens_ready_and_a_used_one_is_left_alone(client):
     # Starting over is about the other agent.
     client.post("/api/demo/start-over")
     assert client.get(f"/api/chats/{second['chat_id']}").status_code == 200
+
+
+def test_the_finished_fix_opens_on_the_agent_as_it_starts(client):
+    before = shape(client)
+    assert client.get("/api/demo/in-use").json() == {"in_use": False}
+    first = client.post("/api/demo/finished-fix").json()
+    assert client.get("/api/demo/in-use").json() == {"in_use": False}  # what came with it is nobody's work
+    assert client.post("/api/demo/finished-fix").json() == first
+    (proposal,) = client.get(f"/api/agents/{AGENT}/proposals").json()
+    assert (proposal["state"], proposal["kind"], proposal["clashes"]) == ("ready", "change", [])
+    assert (proposal["gate"]["graph"], proposal["gate"]["calls"]) == ("passed", "passed")
+    assert proposal["gate"]["calls_on_older_draft"] is False
+    called = {
+        i for x in proposal["gate"]["seeds"] for k in ("before", "after") for i in (x[k] or {}).get("call_ids", [])
+    }
+    assert len(called) == 19 and all(client.get(f"/api/calls/{i}").status_code == 200 for i in called)
+    assert client.get(f"/api/agents/{AGENT}").json()["draft"]["config"] == before["draft"]
+
+    accept = {"accept": ["graph_failed"]}
+    assert client.post(f"/api/proposals/{proposal['id']}/apply", json=accept).status_code == 200
+    assert client.get("/api/demo/in-use").json() == {"in_use": True}
+    second = client.post("/api/demo/finished-fix").json()
+    assert second["chat_id"] != first["chat_id"]
+    assert [c["id"] for c in client.get(f"/api/agents/{AGENT}/chats").json()] == [second["chat_id"]]
+    assert client.get("/api/demo/in-use").json() == {"in_use": False}
+    client.post("/api/demo/start-over")
+    assert shape(client) == before
+
+
+def test_an_edit_or_a_call_counts_as_in_use(client):
+    with session_scope() as s:
+        store.save_draft(s, AGENT, {**store.get_draft(s, AGENT).config, "name": "Renamed"})
+    assert client.get("/api/demo/in-use").json() == {"in_use": True}
+    client.post("/api/demo/start-over")
+    with session_scope() as s:
+        s.add(Call(agent_id=AGENT, version_number=3, source="test"))
+    assert client.get("/api/demo/in-use").json() == {"in_use": True}

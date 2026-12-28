@@ -12,7 +12,7 @@ export function settleGlide(drop?: boolean) {
 }
 
 /**
- * From one page to another in one movement: the box and the copilot's sign move to where they are on the next one
+ * From one page to another: this one goes, then the next one comes in, its chat from the side and its graph settling
  * (styles.css, "From page to page"). A browser that can't do that, or somebody who wants less motion, gets the next
  * page at once.
  */
@@ -24,8 +24,6 @@ export function glide(change: () => void) {
   pending = change
   const t = document.startViewTransition(() => {
     if (pending === change) flushSync(() => settleGlide())
-    // Nowhere for the box to go (the chat is closed): it fades with its page.
-    if (![...document.querySelectorAll('.cp-compose')].some((el) => el.checkVisibility())) root.dataset.glide = 'alone'
   })
   // Skipped, because another one began: that one takes over.
   t.ready.catch(() => undefined)

@@ -34,7 +34,7 @@ Something to try:
 
 - Open **Clinic Scheduler**, choose **Test** on the right, then **Start call**, and ask to book an appointment. **Text** does the same without a microphone.
 - **Calls** lists the mock production calls. **Findings** shows which of them broke a guideline, and the copilot can look into one.
-- Move the pointer into the bottom right corner of the window: a flask button appears. It has three demos to start from, and puts Clinic Scheduler back to its start.
+- Move the pointer into the bottom right corner of the window: a flask button appears. It has the parts of the demo in order, and puts Clinic Scheduler back to its start.
 
 Port taken? `make demo PORT=8000`. Start over with a fresh database: `make seed`.
 

@@ -1,17 +1,19 @@
 import type { ReactNode } from 'react'
 import { cardParts, type CardParts } from '../../copilot/edits'
-import type { Edits, EditField } from '../../copilot/types'
+import { filled } from '../../callers'
+import type { Edits, EditField, Proposal } from '../../copilot/types'
 import { humanize, plainNames, plural } from '../../logic'
+import { useStore } from '../../store'
 import type { Place } from '../../store/types'
 import { FlagIcon, GearIcon, GraphIcon } from '../../ui/Icons'
 import { AgentRow, EditText, Field, GuidelineRow, Opens, Rows } from './EditRows'
 
 const ICON: Record<Place, ReactNode> = { graph: <GraphIcon />, guidelines: <FlagIcon size={16} />, settings: <GearIcon size={16} /> }
 /** What a press on a place does, and whether the change is on screen there right now. */
-export type ShowIn = { on: Place | null; press: (place: Place) => void }
+export type ShowIn = { on: Place[]; press: (place: Place) => void }
 
 function PlaceButton({ place, show, children }: { place: Place; show: ShowIn; children: ReactNode }) {
-  const on = show.on === place
+  const on = show.on.includes(place)
   return (
     <button className={`cc-place ${on ? 'on' : ''}`} aria-pressed={on} title={`Show in ${place === 'graph' ? 'the graph' : place}`} onClick={() => show.press(place)}>
       {ICON[place]}
@@ -59,7 +61,31 @@ const line = (name: string, what: string) => (
 /** Steps beyond this are one row that opens to them. */
 const MANY = 6
 
-function Instructions({ persona, steps }: Pick<CardParts, 'persona' | 'steps'>) {
+/** Who the copilot wrote to call the new agent: their names, each opening to what they want. */
+function TestCallers({ callers }: { callers: NonNullable<Proposal['new_callers']> }) {
+  const records = useStore((s) => s.records)
+  const say = (text: string, id: string | null) => filled(text, records.find((r) => r.id === id))
+  return (
+    <li>
+      <Opens line={line(plural(callers.length, 'test caller'), 'who they are')}>
+        <ul className="cc-rows cc-inner">
+          {callers.map((c) => (
+            <li key={c.id}>
+              <Opens line={line(c.name, '')}>
+                <div className="cc-told">
+                  <p>{say(c.caller, c.record_id)}</p>
+                  <p>{say(c.goal, c.record_id)}</p>
+                </div>
+              </Opens>
+            </li>
+          ))}
+        </ul>
+      </Opens>
+    </li>
+  )
+}
+
+function Instructions({ persona, steps, callers }: Pick<CardParts, 'persona' | 'steps'> & { callers: Proposal['new_callers'] }) {
   const rows = steps.map((e) => (
     <li key={e.id}>
       <Opens start={steps.length === 1 && !persona} line={line(humanize(e.name), e.change === 'added' ? 'new step' : e.fields.map((f) => f.label.toLowerCase()).join(', '))}>
@@ -85,12 +111,14 @@ function Instructions({ persona, steps }: Pick<CardParts, 'persona' | 'steps'>) 
       ) : (
         rows
       )}
+      {!!callers?.length && <TestCallers callers={callers} />}
     </ul>
   )
 }
 
 /** The words that change: instructions, guidelines and settings. What only moves is for the graph to show. */
-export function ChangeParts({ edits, show }: { edits: Edits; show: ShowIn | null }) {
+/** `callers`: those written for a new agent. */
+export function ChangeParts({ edits, show, callers }: { edits: Edits; show: ShowIn | null; callers?: Proposal['new_callers'] }) {
   const { graph, persona, steps, worded, settings } = cardParts(edits)
   const lines = edits.guidelines
   // Without a graph to show there is no row of places: the button is with what it shows.
@@ -101,7 +129,7 @@ export function ChangeParts({ edits, show }: { edits: Edits; show: ShowIn | null
     <>
       {(persona || steps.length > 0) && (
         <div className="cc-sec">
-          <Instructions persona={persona} steps={steps} />
+          <Instructions persona={persona} steps={steps} callers={callers} />
           {persona && !settings.length && button('settings', 'Settings')}
         </div>
       )}

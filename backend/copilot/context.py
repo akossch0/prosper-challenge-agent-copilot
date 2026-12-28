@@ -123,6 +123,8 @@ def about_proposal(session: Session, row: Proposal, now: proposals.Frozen) -> st
         "Its ops:",
         *(f"- {line} {json.dumps(op, ensure_ascii=False)}" for line, op in zip(row.op_lines, row.ops)),
     ]
+    if any(line.endswith(proposals.BY_HAND) for line in row.op_lines):
+        lines.append("Keep what the engineer edited by hand as it is, unless this message asks for something else.")
     if row.depends_on:
         other = proposals.get(session, row.depends_on)
         lines.append(f"It was made with the proposal '{other.title}' [{other.id}], which is {other.state}.")

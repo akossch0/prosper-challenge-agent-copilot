@@ -105,11 +105,17 @@ def resolve_launch(body: Any, config: Optional[AgentConfig] = None) -> Launch:
 
 
 def _proposed(body: dict) -> AgentConfig:
+    from copilot import proposals
+
     with session_scope() as s:
         row = s.get(Proposal, str(body["proposal_id"]))
         if row is None or row.agent_id != body.get("agent_id"):
             raise LaunchError("unknown_proposal", f"Proposal {body['proposal_id']} does not exist for this agent.")
-        return AgentConfig.from_dict(row.config)
+        # On the draft as it is now, which is how the user sees it.
+        config = proposals.fit(s, row).config
+        if config is None:
+            raise LaunchError("clash", "This change no longer fits the draft. Redo it first.")
+        return AgentConfig.from_dict(config)
 
 
 # ---- compile a launch into a runnable call --------------------------------------------

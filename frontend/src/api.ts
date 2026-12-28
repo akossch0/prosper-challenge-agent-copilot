@@ -155,7 +155,7 @@ export type Seed = {
   /** What makes a call a good one. */
   expect: { end_steps?: string[]; side_effects?: Record<string, number>; collected?: Record<string, string>; never_said?: string[] }
   created_by: 'seed' | 'copilot' | 'user'
-  /** Its latest call on the draft or a version. `on_draft`: on the draft as it is now. */
+  /** Its latest call on the draft or a version, or on the change it was asked for with. `on_draft`: on that as it is now. */
   last_run: { call_id: string | null; passed: boolean | null; problems?: Found[]; remarks?: Found[]; failed_checks: string[]; at: string | null; on_draft: boolean; running: boolean; /** The call it is on right now, once that has started. */ live_call_id: string | null } | null
 }
 
@@ -194,9 +194,10 @@ export const api = {
   calls: (agentId: string, unsaved?: boolean) => req<CallRow[]>('GET', `/api/agents/${enc(agentId)}/calls${unsaved ? '?unsaved=1' : ''}`),
   call: (callId: string) => req<CallDetail>('GET', `/api/calls/${enc(callId)}`),
 
-  seeds: (agentId: string) => req<Seed[]>('GET', `/api/agents/${enc(agentId)}/seeds`),
-  /** Each calls the draft once, as a test call; all of them when none is named. */
-  runSeeds: (agentId: string, seed_ids?: string[]) => req<Seed[]>('POST', `/api/agents/${enc(agentId)}/seed-runs`, { draft: true, ...(seed_ids ? { seed_ids } : {}) }),
+  /** `proposalId`: also those written for that change, each with their latest call to it. */
+  seeds: (agentId: string, proposalId?: string) => req<Seed[]>('GET', `/api/agents/${enc(agentId)}/seeds${proposalId ? `?proposal_id=${enc(proposalId)}` : ''}`),
+  /** Each calls the draft once, or the proposed change, as a test call; all of them when none is named. */
+  runSeeds: (agentId: string, seed_ids?: string[], proposal_id?: string) => req<Seed[]>('POST', `/api/agents/${enc(agentId)}/seed-runs`, { ...(proposal_id ? { proposal_id } : { draft: true }), ...(seed_ids ? { seed_ids } : {}) }),
   deleteSeed: (seedId: string) => req<void>('DELETE', `/api/seeds/${enc(seedId)}`),
 
   /** What the clinic sent, as given. The list comes without the texts. */
@@ -211,9 +212,12 @@ export const api = {
   /** The demo's agent as it is seeded. Its chats stay. */
   startOver: () => req<{ agent_id: string }>('POST', '/api/demo/start-over'),
   /** An agent the copilot has built already, with its change waiting. */
+  demoInUse: () => req<{ in_use: boolean }>('GET', '/api/demo/in-use'),
+  /** Starts Clinic Scheduler over, with a chat whose change waits to be applied. */
+  finishedFix: () => req<{ agent_id: string; chat_id: string }>('POST', '/api/demo/finished-fix'),
   finishedBuild: () => req<{ agent_id: string; chat_id: string }>('POST', '/api/demo/finished-build'),
 
-  startTextCall: (agentId: string, body: { draft: true; record_id?: string }) =>
+  startTextCall: (agentId: string, body: { draft?: true; proposal_id?: string; record_id?: string }) =>
     req<TextCallResponse>('POST', `/api/agents/${enc(agentId)}/text-calls`, body),
   sendText: (callId: string, text: string) => req<TextCallResponse>('POST', `/api/text-calls/${enc(callId)}/messages`, { text }),
   endTextCall: (callId: string) => req<TextCallResponse>('POST', `/api/text-calls/${enc(callId)}/end`),

@@ -31,7 +31,8 @@ class CheckBody(BaseModel):
 
 class SeedRunBody(BaseModel):
     seed_ids: Optional[list[str]] = None  # default: everybody
-    draft: bool = False  # they always call the draft; true lists the calls with the others
+    draft: bool = False  # true lists their calls on the draft with the others
+    proposal_id: Optional[str] = None  # they call this open change, not the draft
 
 
 class NoteBody(BaseModel):
@@ -92,15 +93,16 @@ def get_note(note_id: str, session: Session = Depends(get_session)) -> dict:
 
 
 @router.get("/agents/{agent_id}/seeds")
-def list_seeds(agent_id: str, session: Session = Depends(get_session)) -> list[dict]:
-    return callers.list_for(session, agent_id)
+def list_seeds(agent_id: str, proposal_id: Optional[str] = None, session: Session = Depends(get_session)) -> list[dict]:
+    """`?proposal_id=`: also those written for that change, each with their latest call to it."""
+    return callers.list_for(session, agent_id, proposal_id)
 
 
 @router.post("/agents/{agent_id}/seed-runs", status_code=202)
 async def run_seeds(agent_id: str, body: Optional[SeedRunBody] = None) -> list[dict]:
-    """Have the saved callers call the draft, once each. Watch `seed.updated`."""
+    """Have the saved callers call the draft or a proposed change, once each. Watch `seed.updated`."""
     body = body or SeedRunBody()
-    return callers.run(agent_id, body.seed_ids, listed=body.draft)
+    return callers.run(agent_id, body.seed_ids, listed=body.draft, proposal_id=body.proposal_id)
 
 
 @router.post("/agents/{agent_id}/seeds", status_code=201)

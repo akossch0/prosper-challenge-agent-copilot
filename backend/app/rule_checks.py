@@ -23,7 +23,7 @@ from typing import Any, Optional
 
 from sqlmodel import Session, select
 
-from agent_builder.rules import GraphResult, check_graph, check_trace, drawn
+from agent_builder.rules import GraphResult, check_graph, check_trace, drawn, how_it_breaks
 from agent_builder.schema import AgentConfig, Rule
 
 from . import store, trace
@@ -107,19 +107,22 @@ def _count(row: dict, call: Call, found: Any) -> None:
 # ---- lines with their checks -----------------------------------------------------------------
 
 
-def results(session: Session, agent_id: str, config: AgentConfig, rules: list[Rule]) -> list[dict[str, Any]]:
+def results(
+    session: Session, agent_id: str, config: AgentConfig, rules: list[Rule], *, calls: bool = True
+) -> list[dict[str, Any]]:
     """Each rule with its graph result on `config`, what the stored calls show, and both in one sentence."""
     graph = {r.id: check_graph(r, config) for r in rules}
     checkable = [r for r in rules if graph[r.id].status in ("enforced", "not_enforced")]
-    calls = over_calls(session, agent_id, checkable)
+    found = over_calls(session, agent_id, checkable) if calls else {}
     return [
         {
             "rule": r.model_dump(mode="json"),
             "graph": graph[r.id].model_dump(mode="json"),
-            "calls": calls.get(r.id),
-            "summary": sentence(r, config, graph[r.id], calls.get(r.id)),
-            "answers": answers(r, config, graph[r.id], calls.get(r.id)),
+            "calls": found.get(r.id),
+            "summary": sentence(r, config, graph[r.id], found.get(r.id)),
+            "answers": answers(r, config, graph[r.id], found.get(r.id)),
             "path": drawn(r, config),
+            "breaks": how_it_breaks(r, config, graph[r.id]),
         }
         for r in rules
     ]
@@ -130,8 +133,9 @@ def guideline_lines(session: Session, agent_id: str, ref: str | int = "draft") -
     return lines_of(session, agent_id, config)
 
 
-def lines_of(session: Session, agent_id: str, config: AgentConfig) -> list[dict[str, Any]]:
-    checks = {c["rule"]["id"]: c for c in results(session, agent_id, config, config.rules)}
+def lines_of(session: Session, agent_id: str, config: AgentConfig, *, calls: bool = True) -> list[dict[str, Any]]:
+    """`calls`: with what the stored calls show, which takes longer."""
+    checks = {c["rule"]["id"]: c for c in results(session, agent_id, config, config.rules, calls=calls)}
     out = []
     for line in config.guidelines:
         mine = [checks[r.id] for r in line.checks]

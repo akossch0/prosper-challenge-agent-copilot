@@ -4,7 +4,7 @@
 import { api } from './api'
 import { addStep, addStepAfter, connect, deleteStepHealed, endsCall, findStep, getEdge, humanize, incoming, insertStep, nameClash, nameKey, plural, retarget, tooLong, waysOut } from './logic'
 import { openGuideline, openSettings, openStep, openTest, openTransition } from './nav'
-import { blockingProblems, lockReason, nextRun, useStore, type LiveCall } from './store'
+import { lockReason, nextRun, targetOf, useStore, type LiveCall } from './store'
 import type { AgentDoc, Edge } from './types'
 
 // ---- steps and transitions ----
@@ -168,11 +168,11 @@ export function toggleCall(agentId: string) {
   const s = useStore.getState()
   if (lockReason(s, agentId) === 'call') return void s.hangUp()
   openTest(agentId)
-  const r = s.agents[agentId]
-  if (!r) return
-  // A draft with errors can't take a call. Call setup says why inline; the toast covers ⌘↵.
-  const errs = blockingProblems(r)
-  if (errs.length) return s.flashToast(`Can't start a call. ${errs[0].message} Your edits are kept in the draft.`)
+  const on = targetOf(s, agentId)
+  if (!on) return
+  // An agent with errors can't take a call. Call setup says why inline; the toast covers ⌘↵.
+  const errs = on.errors
+  if (errs.length) return s.flashToast(`Can't start a call. ${errs[0].message}${on.proposalId ? '' : ' Your edits are kept in the draft.'}`)
   void s.startCall(agentId, s.lastRecord[agentId])
 }
 

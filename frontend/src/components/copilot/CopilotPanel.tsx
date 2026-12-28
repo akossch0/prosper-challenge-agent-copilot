@@ -241,7 +241,7 @@ export function CopilotPanel({ agentId, onClose, onNav }: { agentId: string; onC
       )}
       {c?.status !== 'error' && <Composer agentId={agentId} box={box} started={!!chatId} running={running} text={text} setText={setText} notes={notes} setNotes={setNotes} empty={empty} onSend={(t, going) => useStore.getState().sendChat(agentId, t, undefined, going)} />}
       {start && notes.length === 0 && (
-        <SampleNotes onPick={(n) => (setNotes(() => n), box.current?.focus())} />
+        <SampleNotes onPick={(n, ask) => (setNotes(() => n), !text.trim() && setText(ask), box.current?.focus())} />
       )}
     </section>
   )

@@ -1,5 +1,5 @@
-// The one proposed change that is shown in place: on the graph, in the guidelines or in the agent's settings.
-// A change that arrives is ready in its place without moving any tab; asked for (`showPreview`), its tab comes up.
+// The one proposed change that is shown in place: on the graph, in the guidelines and in the agent's settings, wherever it
+// has something to show. A change that arrives moves no tab; asked for (`showPreview`), its tab comes up.
 
 import { copilotApi } from '../copilot/api'
 import type { Proposal } from '../copilot/types'
@@ -17,12 +17,16 @@ export function placesOf(edits: Rows | null | undefined): Place[] {
   return all.filter(([, n]) => n).map(([place]) => place)
 }
 
-/** Where a change is on screen right now. Null when it isn't: hidden, or its tab is closed or behind another. */
-export const previewShown = (s: State, proposalId: string): Place | null =>
-  s.preview?.proposalId === proposalId && !s.dockHidden && s.shownTabs.includes(s.preview.on) ? s.preview.on : null
+/** The change shown in one place of an agent, if it has something to show there. One that is still empty is on the graph. */
+export const previewOn = (s: State, agentId: string, place: Place) => {
+  if (s.preview?.agentId !== agentId) return null
+  const places = placesOf(s.preview.edits)
+  return (places.length ? places.includes(place) : place === 'graph') ? s.preview : null
+}
 
-/** The change shown in one place of an agent, if it is that one's turn. */
-export const previewOn = (s: State, agentId: string, place: Place) => (s.preview?.agentId === agentId && s.preview.on === place ? s.preview : null)
+/** Whether a change is on screen in one place right now: not hidden, its tab open and in front. */
+export const previewShown = (s: State, proposalId: string, place: Place) =>
+  s.preview?.proposalId === proposalId && !!previewOn(s, s.preview.agentId, place) && !s.dockHidden && s.shownTabs.includes(place)
 
 const isOpen = (p: Proposal) => p.state === 'building' || p.state === 'checking' || p.state === 'ready'
 
@@ -31,7 +35,7 @@ const hidden = new Set<string>()
 let seq = 0
 
 export const previewSlice = (set: SetState, get: GetState) => {
-  const load = async (agentId: string, proposalId: string, on?: Place) => {
+  const load = async (agentId: string, proposalId: string) => {
     const mine = ++seq
     try {
       const base = get().agents[agentId]?.draft
@@ -42,11 +46,12 @@ export const previewSlice = (set: SetState, get: GetState) => {
       const before = get().preview?.proposalId === proposalId ? get().preview : null
       const places = placesOf(p.edits)
       const firstSteps = !base.nodes.length && !!p.config.nodes.length && !before?.config.nodes.length
-      const wanted = on ?? (firstSteps ? 'graph' : before?.on)
-      const place = wanted && places.includes(wanted) ? wanted : (places[0] ?? 'graph')
-      // The first steps of a new agent are shown on the graph, which comes in next to the chat, once.
-      if (get().dockHidden && firstSteps) get().setDockHidden(false)
-      set({ preview: { agentId, proposalId, on: place, base, config: p.config, edits: p.edits, problems: p.problems ?? [] } })
+      // A new agent is written guidelines first.
+      const firstLines = cur.state === 'building' && !before && !base.nodes.length && !p.config.nodes.length && places.includes('guidelines')
+      // Each is shown once, next to the chat: the guidelines, then the graph that is made from them.
+      if (firstLines && (get().dockHidden || get().shownTabs.includes('graph'))) showTab('guidelines')
+      if (firstSteps && (get().dockHidden || (before && placesOf(before.edits).includes('guidelines') && get().shownTabs.includes('guidelines')))) showTab('graph')
+      set({ preview: { agentId, proposalId, base, config: p.config, edits: p.edits, lines: p.lines ?? [], problems: p.problems ?? [] } })
     } catch (e) {
       if (mine === seq) get().flashToast(`Couldn't show the change. ${message(e)}`)
     }
@@ -61,9 +66,7 @@ export const previewSlice = (set: SetState, get: GetState) => {
       // The settings are the agent's own editor: opened like from its button.
       if (place === 'settings') get().select({ kind: 'agent' })
       else showTab(place)
-      const now = get().preview
-      if (now?.proposalId === proposalId) set({ preview: { ...now, on: place } })
-      else await load(agentId, proposalId, place)
+      if (get().preview?.proposalId !== proposalId) await load(agentId, proposalId)
     },
     hidePreview: () => {
       const p = get().preview

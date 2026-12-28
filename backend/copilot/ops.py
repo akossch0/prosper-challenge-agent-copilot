@@ -287,6 +287,15 @@ class RemoveGuideline(_Op):
     guideline: str
 
 
+class RewordGuideline(_Op):
+    """By hand only: a line in other words. Its checks stay, and the app asks whether they still fit, until `fits`."""
+
+    op: Literal["reword_guideline"]
+    guideline: str
+    text: str = Field(min_length=1)
+    fits: bool = False
+
+
 class AddRule(_Op):
     """In `a`, `b`, `when` and `good_endings`, steps and transitions may be given by name."""
 
@@ -340,12 +349,32 @@ GuidelineOp = Annotated[Union[AddGuideline, SetGuideline, RemoveGuideline], Fiel
 
 AnyOp = Annotated[Union[GraphOp, RuleOp, GuidelineOp], Field(discriminator="op")]
 
+# What a person can change in a proposal by hand: each sets one thing, so the last one of its kind counts.
+HandOp = Annotated[
+    Union[
+        SetInstructions,
+        SetTools,
+        SetGuard,
+        RetargetTransition,
+        SetName,
+        SetPersona,
+        SetVoice,
+        SetModel,
+        SetStart,
+        AddGuideline,
+        RewordGuideline,
+        RemoveGuideline,
+    ],
+    Field(discriminator="op"),
+]
+
+_Written = Annotated[Union[AnyOp, RewordGuideline], Field(discriminator="op")]
 _ADAPTERS: dict[str, TypeAdapter] = {
     "graph": TypeAdapter(GraphOp),
     "rules": TypeAdapter(RuleOp),
     "guidelines": TypeAdapter(GuidelineOp),
-    "build": TypeAdapter(AnyOp),
-    "change": TypeAdapter(AnyOp),
+    "build": TypeAdapter(_Written),
+    "change": TypeAdapter(_Written),
 }
 
 
@@ -745,6 +774,16 @@ def _set_guideline(config, op):
     return op, [_replace(f"/guidelines/{i}/text", op.text)], f"Change the guideline to: {op.text}"
 
 
+def _reword_guideline(config, op):
+    i, line = _line_of(config.guidelines, op.guideline, "guideline")
+    meta = {k: v for k, v in line.meta.items() if k != "reworded_from"}
+    was = line.meta.get("reworded_from", line.text)
+    if line.checks and not op.fits and was != op.text:
+        meta["reworded_from"] = was
+    patch = [_replace(f"/guidelines/{i}/text", op.text), _replace(f"/guidelines/{i}/meta", meta)]
+    return op, patch, f"Change the guideline to: {op.text}"
+
+
 def _remove_guideline(config, op):
     i, line = _line_of(config.guidelines, op.guideline, "guideline")
     checks = f", and its {len(line.checks)} check{'s' if len(line.checks) > 1 else ''}" if line.checks else ""
@@ -839,6 +878,7 @@ _COMPILE = {
     RemoveInput: _remove_input,
     AddGuideline: _add_guideline,
     SetGuideline: _set_guideline,
+    RewordGuideline: _reword_guideline,
     RemoveGuideline: _remove_guideline,
     AddRule: _add_rule,
     SetRule: _set_rule,

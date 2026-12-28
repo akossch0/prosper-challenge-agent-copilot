@@ -94,12 +94,18 @@ export function applyOps(doc: AgentDoc, ops: Op[]): AgentDoc {
     if (o.op === 'add_transition' && !edge(o.id))
       step(o.step)?.edges.push(newEdge({ id: o.id as string, function: o.name as string, description: o.guard as string, target: step(o.target)?.name ?? '', requires: o.requires as string[] }))
     if (o.op === 'retarget_transition' && edge(o.transition)) edge(o.transition)!.target = step(o.target)?.name ?? ''
+    if (o.op === 'set_guard' && edge(o.transition)) edge(o.transition)!.description = o.text as string
     if (o.op === 'set_tools' && step(o.step)) step(o.step)!.tools = o.tools as string[]
     if (o.op === 'set_instructions' && step(o.step)?.task_messages[0]) step(o.step)!.task_messages[0].content = o.text as string
     if (o.op === 'set_voice') d.voice_id = o.voice as string
     if (o.op === 'add_guideline' && !line(o.id)) linesOf(d).push({ id: o.id as string, text: o.text as string, checks: [], meta: {} })
     if (o.op === 'set_guideline' && line(o.id)) line(o.id)!.text = o.text as string
-    if (o.op === 'remove_guideline') d.guidelines = linesOf(d).filter((g) => g.id !== o.id)
+    if (o.op === 'reword_guideline' && line(o.guideline)) line(o.guideline)!.text = o.text as string
+    if (o.op === 'remove_guideline') d.guidelines = linesOf(d).filter((g) => g.id !== (o.guideline ?? o.id))
+    if (o.op === 'set_name') d.name = o.text as string
+    if (o.op === 'set_persona') d.persona = o.text as string
+    if (o.op === 'set_model') d.model = o.model as string
+    if (o.op === 'set_start') d.initial_node = o.step as string
   }
   return d
 }
@@ -134,6 +140,8 @@ export function editsBetween(a: AgentDoc, b: AgentDoc): Edits {
   }
   const voice = (id: string) => VOICES.find((v) => v.id === id)?.label.split(' · ')[0] ?? id
   if (a.voice_id !== b.voice_id) agent.push({ kind: 'setting', change: 'changed', id: 'voice_id', label: 'Voice', before: voice(a.voice_id), after: voice(b.voice_id) })
+  for (const [id, label] of [['name', 'Name'], ['persona', 'Persona'], ['model', 'Model'], ['initial_node', 'Start step']] as const)
+    if (a[id] !== b[id]) agent.push({ kind: 'setting', change: 'changed', id, label, before: a[id], after: b[id] })
   arrows(null, b.global_edges)
   for (const s of a.nodes) if (!b.nodes.some((x) => x.id === s.id)) agent.push({ kind: 'step', change: 'removed', id: s.id, name: s.name, renamed_from: null, fields: [] })
   const [was, now] = [a, b].map((d) => d.guidelines)

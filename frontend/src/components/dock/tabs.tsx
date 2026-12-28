@@ -9,6 +9,7 @@ import { FlagIcon, FlaskIcon, GearIcon, GraphIcon, HistoryIcon, InstructionsIcon
 import { CallsTab } from '../Calls'
 import { Graph } from '../graph/Graph'
 import { ProposedNote } from '../ProposedNote'
+import { ProposedStep } from '../ProposedStep'
 import { AgentSettingsPanel } from '../Settings'
 import { StepPanel } from '../StepPanel'
 import { TestPanel } from '../Test'
@@ -86,48 +87,21 @@ export function useTabLabel(agentId: string, tab: TabId): { name: string; icon: 
   return { name, icon: NAMES[tab]?.icon ?? (edge ? <TransitionsIcon /> : <InstructionsIcon />), count }
 }
 
-/** A step that only exists in the change on the graph: what it would say and do, to read. */
-function ProposedStep({ agentId, name }: { agentId: string; name: string }) {
-  const doc = useStore((s) => previewOn(s, agentId, 'graph')?.config)
-  const st = doc && findStep(doc, name)
-  if (!st) return <div className="panel-body muted small">This was deleted. Undo brings it back.</div>
-  return (
-    <div className="panel-body">
-      <span className="pill proposed-pill">Proposed, not applied</span>
-      <h2 className="ser h2" style={{ margin: 0 }}>{humanize(st.name)}</h2>
-      <div><span className="lbl">Instructions</span><p className="proposed-text">{st.task_messages[0]?.content || 'None'}</p></div>
-      <div><span className="lbl">Tools</span><p className="proposed-text">{st.tools.map(humanize).join(', ') || 'None'}</p></div>
-      <div>
-        <span className="lbl">Transitions</span>
-        {st.edges.map((e) => (
-          <p key={e.id} className="proposed-text">
-            <strong>{humanize(e.function)}</strong> to {humanize(e.target)}. {e.description}
-            {e.requires?.length ? ` Only after ${e.requires.map((r) => humanize(r).toLowerCase()).join(' and ')} went through.` : ''}
-          </p>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-/** The editor of a step or a transition: the selected one, or the one the tab was kept for. */
+/** The editor of a step or a transition: the selected one, or the one the tab was kept for. What the change on the graph
+ * adds or edits is shown as proposed there, and edited in the change. */
 function ItemEditor({ agentId, tab }: { agentId: string; tab: TabId }) {
   const doc = useStore((s) => s.agents[agentId]?.draft)
   const sel = useStore((s) => (tab === 'item' ? s.sel : null))
-  const change = useStore((s) => previewOn(s, agentId, 'graph')?.config)
+  const change = useStore((s) => previewOn(s, agentId, 'graph'))
   const it = itemOf(doc, tab, sel)
   if (!doc || !it) return <div className="panel-body muted small">This was deleted. Undo brings it back.</div>
+  const step = it.kind === 'edge' ? it.source : it.name
+  const theirs = change && findStep(change.config, step)
+  if (!findStep(doc, step) || (theirs && stableJson(change.base.nodes.find((n) => n.id === theirs.id)) !== stableJson(theirs)))
+    return <ProposedStep key={`proposed:${theirs?.id}`} agentId={agentId} name={step} />
   // Keyed by id: a rename keeps the panel, its open sections and the focus.
   if (it.kind === 'edge') return <TransitionPanel key={it.id} agentId={agentId} source={it.source} id={it.id} />
-  const mine = findStep(doc, it.name)
-  const theirs = change && findStep(change, it.name)
-  if (!mine) return <ProposedStep agentId={agentId} name={it.name} />
-  return (
-    <>
-      {theirs && stableJson(mine) !== stableJson(theirs) && <div className="lock-note">This is your draft. The proposed change to this step is on the graph and in the chat.</div>}
-      <StepPanel key={it.id} agentId={agentId} name={it.name} />
-    </>
-  )
+  return <StepPanel key={it.id} agentId={agentId} name={it.name} />
 }
 
 /** A tab that can show a proposed change says so in a row of its own, above what scrolls. */

@@ -31,7 +31,7 @@ const chat = async (page: Page, name: string) => {
 const toast = (page: Page) => page.locator('.toast').last()
 
 test.describe('previews @writes', () => {
-  test('a change is shown in one place at a time, and its icon is lit only while it is on screen', async ({ page, agent: _ }) => {
+  test('a change is shown in every place it changes, and an icon is lit only while that place is on screen', async ({ page, agent: _ }) => {
     await chat(page, 'changes everything')
     const chip = page.locator('.preview-chip')
     await expect(chip).toBeVisible()
@@ -52,19 +52,77 @@ test.describe('previews @writes', () => {
     await expect(strip(page)).toHaveCount(1)
     // One more tab beside Guidelines, no split: the graph wasn't showing.
     await expect(page.locator('.dv-tabs-container:visible')).toHaveCount(1)
-    // A lit icon hides it again, and the settings are as they are.
+    // Pressed again it stays. Hide takes it off everywhere, and the settings are as they are.
     await icon(page, 'settings').click()
+    await expect(page.getByText('Was Matilda')).toBeVisible()
+    await strip(page).getByRole('button', { name: 'Hide' }).click()
     await expect(page.getByText('Was Matilda')).toHaveCount(0)
     await expect(strip(page)).toHaveCount(0)
     await unlit(page, 'settings')
+    await page.getByRole('tab', { name: 'Guidelines' }).click()
+    await expect(page.locator('.gls:visible')).toBeVisible()
+    await expect(page.locator('.gls.proposed')).toHaveCount(0)
   })
 
-  test('with the graph in front, the settings open beside it', async ({ page, agent: _ }) => {
+  test('settings and guidelines can be edited in a change, and Apply takes the edits in', async ({ page, agent }) => {
+    await chat(page, 'changes everything')
+    await icon(page, 'settings').click()
+    await page.getByLabel('Persona').fill('You are brief.')
+    await page.getByLabel('Voice').selectOption({ index: 0 })
+    const saved = page.locator('.ag-prop', { hasText: 'Persona' })
+    await expect(saved).toContainText('Changed')
+
+    await icon(page, 'guidelines').click()
+    const lines = page.locator('.gls.proposed .gl')
+    const first = lines.first()
+    await expect(first).not.toHaveAttribute('data-proposed')
+    await first.hover()
+    await first.getByRole('button', { name: 'Edit' }).click()
+    await page.getByRole('textbox', { name: 'Guideline' }).fill('Know who is calling first.')
+    await page.keyboard.press('Enter')
+    await expect(first).toHaveAttribute('data-proposed', 'changed')
+    await expect(first.locator('ins')).toContainText('Know who')
+    await expect(first.locator('.gl-gate')).toBeVisible() // its check is drawn as on the agent itself
+    const count = await lines.count()
+    await page.getByRole('button', { name: 'Add a guideline' }).click()
+    await page.getByRole('textbox', { name: 'Guideline' }).fill('Say goodbye.')
+    await page.keyboard.press('Enter')
+    await expect(lines).toHaveCount(count + 1)
+    await expect(lines.last()).toContainText('New')
+    // The agent has none of it before Apply.
+    const draft = async () => (await (await page.request.get(`/api/agents/${agent}`)).json()).draft.config
+    expect((await draft()).persona).not.toBe('You are brief.')
+    await card(page).getByRole('button', { name: /^Apply/ }).click()
+    await expect.poll(async () => (await draft()).persona).toBe('You are brief.')
+    const texts = (await draft()).guidelines.map((g: { text: string }) => g.text)
+    expect(texts).toContain('Know who is calling first.')
+    expect(texts).toContain('Say goodbye.')
+  })
+
+  test('with the graph in front, the others open beside it and both show the change', async ({ page, agent: _ }) => {
     await chat(page, 'changes everything')
     await expect(page.locator('.preview-chip')).toBeVisible()
     await icon(page, 'settings').click()
     await expect(page.locator('.dv-tabs-container:visible')).toHaveCount(2)
-    await expect(step(page, 'Cancel reason')).toBeVisible()
+    await expect(step(page, 'Cancel reason')).toContainText('Removed')
+    await expect(page.getByText('Was Matilda')).toBeInViewport()
+    await lit(page, 'graph')
+    await lit(page, 'settings')
+    // The guidelines come up over the graph, and can be put beside it.
+    await icon(page, 'guidelines').click()
+    await page.locator('.dv-tab').filter({ hasText: 'Guidelines' }).click({ button: 'right' })
+    await page.getByRole('menuitem', { name: 'Open to the side' }).click()
+    await page.locator('.dv-tab').filter({ hasText: 'Graph' }).click()
+    await expect(page.getByText('Never ask them why.').last()).toBeInViewport()
+    await expect(step(page, 'Cancel reason')).toBeInViewport()
+    await expect(step(page, 'Cancel reason')).toContainText('Removed')
+    await lit(page, 'graph')
+    await lit(page, 'guidelines')
+    // One Hide is enough for both.
+    await page.locator('.preview-chip').getByRole('button', { name: 'Hide' }).click()
+    await expect(step(page, 'Cancel reason')).not.toContainText('Removed')
+    await expect(page.locator('.gls.proposed')).toHaveCount(0)
+    await unlit(page, 'guidelines')
   })
 
   test('a closed graph comes back for the change, and Hide leaves nothing of it', async ({ page, agent: _ }) => {
@@ -72,7 +130,7 @@ test.describe('previews @writes', () => {
     await icon(page, 'guidelines').click()
     const tab = page.locator('.dv-tab').filter({ hasText: 'Graph' })
     await tab.click()
-    await unlit(page, 'graph')
+    await lit(page, 'graph')
     await tab.getByRole('button').click()
     await expect(page.locator('.react-flow__node')).toHaveCount(0)
     await icon(page, 'graph').click()
@@ -130,16 +188,34 @@ test.describe('calls on the draft @writes', () => {
     expect(await (await request.get(`/api/agents/${agent}/versions`)).json()).toHaveLength(1)
   })
 
-  test('a call shows on the draft it runs on, not on the change that is open', async ({ page, agent }) => {
+  test('a call runs on the change that is showing and lights there; after Hide, on the draft', async ({ page, agent }) => {
     await stubTextCall(page, agent)
     await chat(page, 'changes everything')
-    await expect(page.locator('.preview-chip')).toBeVisible()
+    const chip = page.locator('.preview-chip')
+    await expect(chip).toBeVisible()
     await testTab(page).click()
+    const setup = page.getByRole('region', { name: 'New call' })
+    await expect(setup).toContainText('Calls the proposed change.')
     await page.getByRole('radio', { name: 'Text' }).click()
+    const asked = page.waitForRequest('**/text-calls')
     await page.getByRole('button', { name: 'Start call' }).click()
+    const sent = (await asked).postDataJSON()
+    expect(sent.proposal_id).toBeTruthy()
+    expect(sent.draft).toBeUndefined()
     await expect(step(page, 'Greeting')).toContainText('LIVE')
-    await expect(page.locator('.preview-chip')).toHaveCount(0)
-    await expect(step(page, 'Cancel reason')).not.toContainText('Removed')
+    await expect(chip).toBeVisible()
+    // Hidden, the draft doesn't show a way the call never went.
+    await chip.getByRole('button', { name: 'Hide' }).click()
+    await expect(step(page, 'Greeting')).not.toContainText('LIVE')
+    await page.getByRole('button', { name: 'End call' }).click()
+    await expect(page.locator('.tc-meta')).toContainText('Proposed change')
+    await page.getByRole('button', { name: 'Back to Test' }).click()
+    await expect(setup).not.toContainText('Calls the proposed change.')
+    const again = page.waitForRequest('**/text-calls')
+    await page.getByRole('button', { name: 'Start call' }).click()
+    expect((await again).postDataJSON()).toMatchObject({ draft: true })
+    await expect(step(page, 'Greeting')).toContainText('LIVE')
+    await expect(chip).toHaveCount(0)
   })
 
   test('an arrow that leads somewhere else since the call is not lit', async ({ page, agent, request }) => {

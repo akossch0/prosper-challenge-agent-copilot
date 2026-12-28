@@ -1,9 +1,11 @@
 // Pure readings of the state, shared by the slices, the commands and the components.
 
 import type { CallRow, DataRecord, Seed } from '../api'
+import type { Proposal } from '../copilot/types'
 import { humanize, same } from '../logic'
-import type { AgentDoc } from '../types'
-import type { AgentRecord, CallMode, Rename, State } from './types'
+import { testCallers } from '../testCalls'
+import type { AgentDoc, ServerProblem } from '../types'
+import type { AgentRecord, CallMode, Preview, Rename, State } from './types'
 
 /** Why an agent can't be edited right now. */
 export type LockReason = 'call'
@@ -35,6 +37,27 @@ export function nextRun(r: AgentRecord | undefined) {
 /** The error-level problems: a draft with any can't be called, or become a version. */
 export const blockingProblems = (r: AgentRecord | undefined) => (r?.problems ?? []).filter((p) => p.severity === 'error')
 
+/** What a call of your own runs on: the proposed change that is showing, else the draft. One still being written can't be called. */
+export function callTarget(rec: AgentRecord | undefined, preview: Preview | null, state: Proposal['state'] | undefined): { doc: AgentDoc; errors: ServerProblem[]; proposalId?: string } | null {
+  if (!rec) return null
+  if (preview?.agentId === rec.id && state && state !== 'building') return { doc: preview.config, errors: preview.problems.filter((p) => p.severity === 'error'), proposalId: preview.proposalId }
+  return { doc: rec.draft, errors: blockingProblems(rec) }
+}
+export const targetOf = (s: Pick<State, 'agents' | 'preview' | 'copilot'>, agentId: string) =>
+  callTarget(s.agents[agentId], s.preview, s.preview ? s.copilot[agentId]?.proposals[s.preview.proposalId]?.state : undefined)
+
+/** What the copilot proposed for an agent that has no steps yet, while nobody has decided on it. */
+export const firstDraftOf = (s: Pick<State, 'copilot'>, agentId: string) =>
+  Object.values(s.copilot[agentId]?.proposals ?? {}).find((p) => (p.state === 'building' || p.state === 'checking' || p.state === 'ready') && !p.clashes.length)
+
+/** Every list of test callers there is of an agent: on its draft, then on each change. */
+export const callersOf = (s: Pick<State, 'copilot' | 'seeds'>, agentId: string) => [agentId, ...Object.keys(s.copilot[agentId]?.proposals ?? {})].flatMap((key) => s.seeds[key] ?? [])
+
+/** A test caller is on this call right now: for a change, or from the Test tab. */
+export const callerOnPhone = (s: Pick<State, 'copilot' | 'seeds'>, agentId: string, callId: string) =>
+  callersOf(s, agentId).some((x) => x.last_run?.running && x.last_run.live_call_id === callId) ||
+  Object.values(s.copilot[agentId]?.proposals ?? {}).some((p) => testCallers(p).some((c) => c.sides.some((x) => x.calls.some((y) => y.id === callId && y.state === 'live'))))
+
 /** Today's name of a step that may have been renamed since `since` renames ago (a call or trace keeps the name it ran with). */
 export function currentStep(renames: Rename[] | undefined, since: number, name: string): string {
   let n = name
@@ -55,7 +78,7 @@ export function outcomeLine(outcome: string | null | undefined, endStep: string 
 }
 
 /** What a call ran on. */
-export const ranOnLabel = (version: number | null) => (version === null ? 'Draft' : `v${version}`)
+export const ranOnLabel = (version: number | null, proposed = false) => (version !== null ? `v${version}` : proposed ? 'Proposed change' : 'Draft')
 
 /** "Test call", "Test caller: Moves an appointment" or "Real call". */
 export function sourceLabel(c: CallRow, seeds: Seed[] | undefined) {

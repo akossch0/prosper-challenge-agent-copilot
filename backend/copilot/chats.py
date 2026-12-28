@@ -51,6 +51,11 @@ class UnknownModel(ValueError):
     pass
 
 
+def refuse_while_running(chat_id: Optional[str]) -> None:
+    if chat_id in _live:
+        raise RunActive("The copilot is still working in this chat. Stop it first, or wait.")
+
+
 @dataclass
 class _Live:
     """A turn in progress."""
@@ -153,8 +158,7 @@ def send(
     With `proposal_id` the message is about that proposal ("redo it on my draft", "try again"): the turn is told
     what it was, how it did and what the user changed since, and what it proposes takes its place. `note_ids` are
     raw notes that go with the message, `brief` is what the app itself tells the turn about it."""
-    if chat_id in _live:
-        raise RunActive("The copilot is still working in this chat. Stop it first, or wait.")
+    refuse_while_running(chat_id)
     with session_scope() as s:
         chat = get(s, chat_id)
         frozen = proposals.Frozen.now(s, chat.agent_id)

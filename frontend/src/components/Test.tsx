@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { callAgain, toggleCall } from '../commands'
 import type { Seed } from '../api'
+import type { Proposal } from '../copilot/types'
 import { filled } from '../callers'
 import { ago, fmtDuration, humanize, isOutgoing } from '../logic'
 import { judgedRun } from '../judged'
 import { openCall, showCallOnGraph } from '../nav'
-import { blockingProblems, callRunning, coveringRecords, currentStep, modeLabel, ranOnLabel, requiredInputs, useNextRun, useStore, type LiveCall } from '../store'
+import { callRunning, callTarget, firstDraftOf, coveringRecords, currentStep, modeLabel, ranOnLabel, requiredInputs, targetOf, useNextRun, useStore, type LiveCall } from '../store'
 import { IconBtn } from '../ui/IconBtn'
 import { BackIcon, ChevronRightIcon, GraphIcon, PhoneIcon, TrashIcon } from '../ui/Icons'
+import { testCallers } from '../testCalls'
 import { useClock } from '../ui/useClock'
 import { CallerCard } from './CallerCard'
 import { CallSummary, Transcript, Typing } from './Transcript'
@@ -93,10 +95,15 @@ function CallSetup({ agentId }: { agentId: string }) {
   const busy = useStore(callRunning)
   const mine = useStore((s) => callRunning(s) && s.call!.agentId === agentId)
   const { n, dirty } = useNextRun(agentId)
+  const preview = useStore((s) => (s.preview?.agentId === agentId ? s.preview : null))
+  const state = useStore((s) => (preview ? s.copilot[agentId]?.proposals[preview.proposalId]?.state : undefined))
+  const waiting = useStore((s) => firstDraftOf(s, agentId))
   const { setCallMode, setRecord } = useStore.getState()
-  if (!rec) return null
-  const doc = rec.draft
-  const errors = blockingProblems(rec)
+  const on = callTarget(rec, preview, state)
+  if (!rec || !on) return null
+  const { doc, errors, proposalId } = on
+  // An empty draft can't be called, but the agent the copilot proposed for it can, once it is showing.
+  const first = !rec.draft.nodes.length && !proposalId ? waiting : undefined
   // Only an outgoing agent calls about a record; an incoming one learns everything by asking.
   const need = isOutgoing(doc) ? requiredInputs(doc) : []
   const options = coveringRecords(doc, records)
@@ -116,10 +123,11 @@ function CallSetup({ agentId }: { agentId: string }) {
             </button>
           ))}
         </div>
-        <button className="btn sm" disabled={errors.length > 0 || noRecord || loadingRecords || busy} title={busy ? 'One call at a time' : `Calls the draft as it is now${dirty ? '' : `, which is v${n}`} (⌘↵)`} onClick={() => toggleCall(agentId)}>
+        <button className="btn sm" disabled={errors.length > 0 || noRecord || loadingRecords || busy} title={busy ? 'One call at a time' : proposalId ? 'Calls the proposed change (⌘↵)' : `Calls the draft as it is now${dirty ? '' : `, which is v${n}`} (⌘↵)`} onClick={() => toggleCall(agentId)}>
           Start call
         </button></>}
       </div>
+      {!mine && proposalId && <span className="muted small">{rec.draft.nodes.length ? 'Calls the proposed change. To call your draft, press Hide on the graph.' : 'Calls the proposed first draft.'}</span>}
       {!mine && need.length > 0 && !noRecord && (
         <div className="col" style={{ gap: 4, minWidth: 0 }}>
           <label className="setup-k" htmlFor="call-about">Call about</label>
@@ -147,7 +155,12 @@ function CallSetup({ agentId }: { agentId: string }) {
           )}
         </div>
       )}
-      {errors.length > 0 && (
+      {first && (
+        <span className="muted small">
+          {first.state === 'building' ? 'The copilot is still writing this agent.' : <>The first draft isn't applied yet. <button className="link small" onClick={() => void useStore.getState().showPreview(agentId, first.id, 'graph')}>Show it to call it</button></>}
+        </span>
+      )}
+      {errors.length > 0 && !first && (
         <div className="call-error" role="alert">
           Can't start a call: {errors.map((p) => p.message).join(' ')}
         </div>
@@ -240,6 +253,8 @@ function CallResult({ call }: { call: LiveCall }) {
   const end = call.trace.ended
   const secs = end?.duration_s != null ? end.duration_s * 1000 : (call.endedAt ?? Date.now()) - call.startedAt
   const again = () => runAgain(call)
+  // Somebody written for a change is only there while it shows.
+  const here = useStore((s) => !call.caller || !!s.seeds[targetOf(s, call.agentId)?.proposalId ?? call.agentId]?.some((x) => x.id === call.caller!.id))
   return (
     <div className="page call-panel">
       <CallTop
@@ -247,14 +262,14 @@ function CallResult({ call }: { call: LiveCall }) {
         acts={
           <>
             {call.savedId && <IconBtn label="Show on graph" onClick={() => void showCallOnGraph(call.agentId, call.savedId!)}><GraphIcon /></IconBtn>}
-            <button className="btn2 sm" onClick={(e) => e.detail < 2 && again()}>Run again</button>
+            {here && <button className="btn2 sm" onClick={(e) => e.detail < 2 && again()}>Run again</button>}
           </>
         }
       >
         <span className="tc-meta">
           {call.judged && <Mark tone={call.judged.passed ? 'good' : 'bad'} />}
           {call.judged && <span className={call.judged.passed ? 'tc-good' : 'tc-bad'}>{call.judged.passed ? 'Went well' : 'Went wrong'}</span>}
-          <span>{ranOnLabel(call.version)}</span>
+          <span>{ranOnLabel(call.version, !!call.proposalId)}</span>
           <span>{fmtDuration(secs)}</span>
           {call.savedId && <button className="link small" onClick={() => openCall(call.agentId, call.savedId!)}>Open in Calls</button>}
         </span>
@@ -299,13 +314,17 @@ function CallFailure({ call }: { call: LiveCall }) {
   )
 }
 
-function CallerRow({ agentId, seed, blocked }: { agentId: string; seed: Seed; blocked: boolean }) {
+/** `change`: what they call while it is showing. Null: the draft. */
+function CallerRow({ agentId, seed, blocked, change }: { agentId: string; seed: Seed; blocked: boolean; change: Proposal | null }) {
   const record = useStore((s) => s.records.find((r) => r.id === seed.record_id))
   const [removing, setRemoving] = useState(false)
   const { runSeeds, deleteSeed, watchCaller } = useStore.getState()
-  const run = seed.last_run
-  const open = run?.running ? () => void watchCaller(agentId, seed.id) : run?.call_id ? () => openCall(agentId, run.call_id!, { event: judgedRun(run)?.problems[0]?.at ?? undefined }) : null
-  const said = run?.running ? 'Calling' : !run?.call_id ? 'Not called yet' : `${run.passed ? 'Went well' : 'Went wrong'}${run.on_draft ? '' : ', on an older draft'}`
+  const onCard = change && cardRun(change, seed.id)
+  // Their own call to the change, unless its card has them on the phone again. Without one, what the card's calls said.
+  const mine = !onCard?.running && seed.last_run
+  const run = mine || onCard || seed.last_run
+  const open = run?.running && run === onCard ? (run.live_call_id ? () => openCall(agentId, run.live_call_id!) : null) : run?.running ? () => void watchCaller(agentId, seed.id) : run?.call_id ? () => openCall(agentId, run.call_id!, { event: judgedRun(run)?.problems[0]?.at ?? undefined }) : null
+  const said = run?.running ? 'Calling' : !run?.call_id ? 'Not called yet' : `${run.passed ? 'Went well' : 'Went wrong'}${run.on_draft ? '' : change ? ', before the last edit' : ', on an older draft'}`
   const row = useRef<HTMLLIElement>(null)
   const asked = useStore((s) => s.callerFocus === seed.id)
   useEffect(() => {
@@ -320,7 +339,7 @@ function CallerRow({ agentId, seed, blocked }: { agentId: string; seed: Seed; bl
   const tone: Tone = run?.running ? 'running' : !run?.call_id ? 'none' : run.passed ? 'good' : 'bad'
   const why = run?.running ? [] : (judgedRun(run)?.problems ?? []).map((p) => p.text)
   // Only an older draft is worth a word more than when, and a call that was not made needs none.
-  const when = !run?.call_id ? '' : run.on_draft ? run.at && ago(Date.parse(run.at)) : 'older draft'
+  const when = !run?.call_id ? '' : run.on_draft ? run.at && ago(Date.parse(run.at)) : change ? 'before the edit' : 'older draft'
   return (
     <li
       ref={row}
@@ -348,11 +367,12 @@ function CallerRow({ agentId, seed, blocked }: { agentId: string; seed: Seed; bl
           ) : (
             <>
               {run?.running ? (
-                <button className="btn2 sm" aria-label={`Watch ${seed.name}`} onClick={open!}>Watch</button>
+                <button className="btn2 sm" aria-label={`Watch ${seed.name}`} disabled={!open} onClick={open ?? undefined}>Watch</button>
               ) : (
-                <button className="btn2 sm" aria-label={`Run ${seed.name}`} disabled={blocked} title="Calls your draft once, as text" onClick={() => void runSeeds(agentId, [seed.id])}>Run</button>
+                <button className="btn2 sm" aria-label={`Run ${seed.name}`} disabled={blocked} title={`Calls ${change ? 'the proposed change' : 'your draft'} once, as text`} onClick={() => void runSeeds(agentId, [seed.id])}>Run</button>
               )}
-              <IconBtn label={`Remove ${seed.name}`} onClick={() => setRemoving(true)}><TrashIcon /></IconBtn>
+              {/* One written for the change is saved with it, or goes with it. */}
+              {!change?.new_callers?.some((x) => x.id === seed.id) && <IconBtn label={`Remove ${seed.name}`} onClick={() => setRemoving(true)}><TrashIcon /></IconBtn>}
             </>
           )}
         </span>
@@ -361,25 +381,50 @@ function CallerRow({ agentId, seed, blocked }: { agentId: string; seed: Seed; bl
   )
 }
 
-/** Simulated callers, saved with the agent: every change can be tried on them. They call the draft, in the background. */
+/** How a caller's calls to a change went, by the change's own test calls: as if they were one. */
+function cardRun(change: Proposal, id: string): Seed['last_run'] {
+  const calls = testCallers(change).find((c) => c.id === id)?.sides.find((x) => x.side === 'after')
+  if (!calls) return null
+  const live = calls.calls.find((c) => c.state === 'live')
+  const shown = calls.calls.find((c) => c.state === 'bad') ?? calls.calls.find((c) => c.state === 'good')
+  const running = !!live || calls.connecting + calls.waiting > 0
+  if (!running && !shown) return null
+  const said = change.gate?.seeds.find((x) => x.seed_id === id)?.after?.calls?.find((c) => c.call_id === shown?.id)
+  return { call_id: shown?.id ?? null, passed: shown ? shown.state === 'good' : null, failed_checks: said?.failed_checks ?? [], at: null, on_draft: true, running, live_call_id: live?.id ?? null }
+}
+
+/** Simulated callers, saved with the agent: every change can be tried on them. They call the draft in the background, or
+ * the proposed change that is showing. */
 function Callers({ agentId }: { agentId: string }) {
-  const list = useStore((s) => s.seeds[agentId])
-  const blocked = useStore((s) => blockingProblems(s.agents[agentId]).length > 0)
-  // Whether a last call was on the draft as it is now changes with every edit.
-  const draft = useStore((s) => s.agents[agentId]?.draft)
+  const saved = useStore((s) => s.seeds[agentId])
+  const change = useStore((s) => (s.preview?.agentId === agentId ? s.copilot[agentId]?.proposals[s.preview.proposalId] : undefined)) ?? null
+  const ofChange = useStore((s) => (change ? s.seeds[change.id] : undefined))
+  const blocked = useStore((s) => (targetOf(s, agentId)?.errors.length ?? 0) > 0) || (!!change && (change.state !== 'ready' || change.clashes.length > 0))
+  // Whether a last call was on the agent as it is now changes with every edit.
+  const doc = useStore((s) => targetOf(s, agentId)?.doc)
+  const written = change?.new_callers ?? []
+  // Until its own list is here, who they are is known. Those written for it come first.
+  const all = change ? (ofChange ?? [...written.map((x) => ({ ...x, last_run: null })), ...(saved ?? []).map((x) => ({ ...x, last_run: null }))]) : saved
+  const isNew = (x: Seed) => written.some((w) => w.id === x.id)
+  const list = all && [...all.filter(isNew), ...all.filter((x) => !isNew(x))]
+  const changeId = change?.id
+  const tested = change?.gate?.calls
   useEffect(() => {
-    const t = setTimeout(() => void useStore.getState().loadSeeds(agentId), 900)
+    if (changeId) void useStore.getState().loadSeeds(agentId, changeId)
+  }, [agentId, changeId, tested])
+  useEffect(() => {
+    const t = setTimeout(() => void useStore.getState().loadSeeds(agentId, changeId), 900)
     return () => clearTimeout(t)
-  }, [agentId, draft])
+  }, [agentId, changeId, doc])
   return (
     <section aria-label="Test callers">
       <div className="tc-sec">
         <span className="fd-sec">Test callers</span>
-        {!!list?.length && <button className="link" disabled={blocked || list.every((x) => x.last_run?.running)} title={`${list.length} calls to your draft, one from each`} onClick={() => void useStore.getState().runSeeds(agentId)}>Run all</button>}
+        {!!list?.length && <button className="link" disabled={blocked || list.every((x) => x.last_run?.running)} title={`${list.length} calls to ${change ? 'the proposed change' : 'your draft'}, one from each`} onClick={() => void useStore.getState().runSeeds(agentId)}>Run all</button>}
       </div>
       {!list && <span className="muted small">Loading…</span>}
-      {list?.length === 0 && <span className="muted small">None yet. When the copilot fixes a problem, it can keep the caller who had it.</span>}
-      <ul className="fds">{list?.map((x) => <CallerRow key={x.id} agentId={agentId} seed={x} blocked={blocked} />)}</ul>
+      {list && !list.length && <span className="muted small">None yet. When the copilot fixes a problem, it can keep the caller who had it.</span>}
+      <ul className="fds">{list?.map((x) => <CallerRow key={x.id} agentId={agentId} seed={x} blocked={blocked} change={change} />)}</ul>
     </section>
   )
 }

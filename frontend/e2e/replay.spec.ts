@@ -223,6 +223,8 @@ test('an edit to the same thing is a clash: it is named, the redo replaces the c
   // Its guideline is ready first: wait for the change itself.
   await expect(page.locator('.preview-chip')).toBeVisible({ timeout: 20_000 })
   await expectState(page, 'ready')
+  // In the draft, not in the change.
+  await page.locator('.preview-chip').getByRole('button', { name: 'Hide' }).click()
   await step(page, 'Pick slot').click()
   await page.locator('.dock-side textarea').first().fill('Offer one opening only.')
   await expectState(page, 'clash')
@@ -249,7 +251,7 @@ test('the redo leaves the arrow where we moved it, and applying keeps both', asy
   await expectState(page, 'ready')
   await expect(copilot(page).getByRole('button', { name: 'Send' })).toBeVisible()
   // Off the preview, our own edit: the arrow the change needs goes somewhere else.
-  await showInGraph(page).click()
+  await page.locator('.preview-chip').getByRole('button', { name: 'Hide' }).click()
   await page.locator('.edge-chip', { hasText: /^Appointment found$/ }).click()
   await page.getByRole('combobox', { name: 'Goes to' }).selectOption('pick_slot')
   await expectState(page, 'clash')
@@ -340,7 +342,8 @@ test('a clinic\'s notes become an agent: paste, answer, apply', async ({ page })
   })
   await expect(box).toHaveValue('')
   await page.getByRole('button', { name: 'Remove opening hours' }).click()
-  await page.getByRole('button', { name: /^Try a sample/ }).click()
+  // Files, because the recording is of another clinic than the sample's.
+  await page.locator('input[type=file]').setInputFiles(['1-kickoff-email', '2-front-desk-chat', '3-call-summary'].map((f) => `../data/clinic-notes/cedar-grove/${f}.txt`))
   await expect(page.getByRole('button', { name: /^Remove / })).toHaveCount(3)
   await page.getByRole('button', { name: 'Send' }).click()
 
@@ -408,11 +411,19 @@ test('the first message on the start page makes the agent', async ({ page }) => 
   await box.fill('Never mind.')
   await calls.getByRole('radio', { name: 'Outgoing' }).click()
   await page.getByRole('button', { name: 'Try a sample' }).click()
-  await expect(page.getByRole('button', { name: /^Remove / })).toHaveCount(3)
+  await expect(page.getByRole('button', { name: /^Remove / })).toHaveCount(2)
   await page.reload()
   await expect(box).toHaveValue('Never mind.')
   await expect(calls.getByRole('radio', { name: 'Outgoing' })).toHaveAttribute('aria-checked', 'true')
-  for (const left of [2, 1, 0]) {
+  for (const left of [1, 0]) {
+    await page.getByRole('button', { name: /^Remove / }).first().click()
+    await expect(page.getByRole('button', { name: /^Remove / })).toHaveCount(left)
+  }
+  // In an empty box the sample brings its question along.
+  await box.fill('')
+  await page.getByRole('button', { name: 'Try a sample' }).click()
+  await expect(box).toHaveValue(/about 8 steps/)
+  for (const left of [1, 0]) {
     await page.getByRole('button', { name: /^Remove / }).first().click()
     await expect(page.getByRole('button', { name: /^Remove / })).toHaveCount(left)
   }
@@ -541,17 +552,14 @@ const menu = async (page: Page) => {
 const tabs = (page: Page) => page.locator('.dock-tab-name')
 
 test('the menu opens each demo at its start', async ({ page }) => {
-  await (await menu(page)).getByRole('button', { name: '1. Build by hand' }).click()
-  await expect(page.getByRole('dialog', { name: 'Empty agent' })).toBeVisible()
-  await page.keyboard.press('Escape')
-  await (await menu(page)).getByRole('button', { name: '2. Create with the copilot' }).click()
+  await (await menu(page)).getByRole('button', { name: '1. Create with the copilot' }).click()
   await expect(page).toHaveURL(/#\/$/)
   await expect(page.getByRole('textbox', { name: 'Message the copilot' })).toBeFocused()
   // From another agent: Findings opens on Clinic Scheduler, not on the one being left.
   await page.goto('/#/agents/appointment_reminder')
   await expect(page.locator('.agent-name')).toHaveText('Appointment Reminder')
   await expect(tabs(page)).toHaveText(['Graph', 'Calls'])
-  await (await menu(page)).getByRole('button', { name: '3. Improve with the copilot' }).click()
+  await (await menu(page)).getByRole('button', { name: '5. Improve with the copilot' }).click()
   await expect(page.locator('.agent-name')).toHaveText('Clinic Scheduler')
   await expect(page.getByRole('button', { name: 'Check the calls' })).toBeVisible()
   await page.goto('/#/agents/appointment_reminder')
@@ -561,23 +569,22 @@ test('the menu opens each demo at its start', async ({ page }) => {
 
 test('the menu copies what the clinic sent, and each text pastes as a note of its own', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-  await (await menu(page)).getByRole('button', { name: '2. Create with the copilot' }).click()
+  await (await menu(page)).getByRole('button', { name: '1. Create with the copilot' }).click()
   const box = page.getByRole('textbox', { name: 'Message the copilot' })
-  for (const name of ['Transcript', 'Email', 'Chat']) {
-    const chip = (await menu(page)).getByRole('button', { name })
+  for (const name of ['Notes', 'Email', 'Prompt']) {
+    const chip = (await menu(page)).getByRole('button', { name, exact: true })
     await chip.click()
     await page.keyboard.press('Escape')
     await box.click()
     await box.press('ControlOrMeta+v')
   }
-  await expect(page.locator('.nt-going .nt-chip')).toHaveText(['Lakeside kickoff, transcript', 'Moving appointments, please read this one', 'Front desk chat, excerpt'])
-  await expect(box).toHaveValue('')
-  // Over a note its text comes up, by speaker; it can be scrolled, and goes away with the pointer.
+  await expect(page.locator('.nt-going .nt-chip')).toHaveText(['Lakeside kickoff, notes', 'Two questions after our meeting'])
+  await expect(box).toHaveValue('Please create an agent for this clinic. Keep it simple, about 8 steps.')
+  // Over a note its text comes up; it can be scrolled, and goes away with the pointer.
   await page.locator('.nt-name').first().hover()
   const text = page.locator('.nt-card')
-  await expect(text.locator('.nt-turn').first()).toHaveText('PriitSo what do people call about?')
-  await text.locator('.nt-turn').last().hover()
-  await expect(text.locator('.nt-turn').last()).toHaveText('RuthWould be nice one day. Not for the start.')
+  await expect(text).toContainText('The phone rings all morning')
+  await text.getByText('what happens to the old one, and when?').hover()
   await page.mouse.move(5, 5)
   await expect(text).toHaveCount(0)
 })
@@ -607,8 +614,48 @@ test('Start over takes the changes back and keeps the chats', async ({ page }) =
   await expect(card(page)).toContainText('no longer in the agent')
 })
 
+test('the middle of the menu is about the agent made last', async ({ page }) => {
+  // One of its own to be about: none, and the parts can't be clicked.
+  for (const a of await agents(page)) if (!['clinic_scheduler', 'claim_status_caller', 'appointment_reminder'].includes(a.id)) await page.request.delete(`/api/agents/${a.id}`)
+  await page.goto('/#/')
+  const parts = ['2. Guidelines, checks, findings', '3. Test it with a call', '4. Edit by hand']
+  const panel = await menu(page)
+  for (const name of parts) await expect(panel.getByRole('button', { name })).toBeDisabled()
+  await panel.getByRole('button', { name: 'Open a finished build' }).first().click()
+  await button(page, 'Apply').click()
+  await expectState(page, 'applied')
+  // Also from another agent.
+  await page.goto('/#/agents/clinic_scheduler')
+  await expect(page.locator('.agent-name')).toHaveText('Clinic Scheduler')
+  await (await menu(page)).getByRole('button', { name: parts[0] }).click()
+  await expect(page.locator('.agent-name')).toHaveText('Lakeside Family Clinic')
+  await expect(page.locator('.gl').first()).toBeVisible()
+  await (await menu(page)).getByRole('button', { name: parts[1] }).click()
+  await expect(page.getByRole('button', { name: 'Start call' })).toBeVisible()
+  await (await menu(page)).getByRole('button', { name: parts[2] }).click()
+  await expect(page.locator('.step').first()).toBeVisible()
+})
+
+test('a step of a new agent is edited before the change is applied', async ({ page }) => {
+  await (await menu(page)).getByRole('button', { name: 'Open a finished build' }).first().click()
+  await expectState(page, 'ready')
+  await page.locator('.react-flow__node .step').first().click()
+  const panel = page.locator('.dock-side')
+  await expect(panel).toContainText('Proposed, not applied')
+  const text = panel.getByLabel('Proposed instructions')
+  await text.fill('Greet the caller as the Lakeside front desk.')
+  await expect(page.locator('.react-flow__node .step').first()).toContainText('Greet the caller as the Lakeside front desk.')
+  // A reload finds it as it was left, still open.
+  await page.reload()
+  await expectState(page, 'ready')
+  await expect(page.locator('.react-flow__node .step').first()).toContainText('Greet the caller as the Lakeside front desk.')
+  await button(page, 'Apply').click()
+  await expectState(page, 'applied')
+  await expect(page.locator('.react-flow__node .step').first()).toContainText('Greet the caller as the Lakeside front desk.')
+})
+
 test('the menu opens a finished build, ready to apply', async ({ page }) => {
-  await (await menu(page)).getByRole('button', { name: 'Open a finished build' }).click()
+  await (await menu(page)).getByRole('button', { name: 'Open a finished build' }).first().click()
   // Everything in it is new, so nothing is marked: it looks like any agent, and follows the level of detail.
   await expect(page.locator('.preview-chip')).toContainText('Proposed first draft')
   await expect(page.locator('.step').first()).toBeVisible()
@@ -619,8 +666,106 @@ test('the menu opens a finished build, ready to apply', async ({ page }) => {
   await button(page, 'Apply').click()
   await expect(page.locator('.agent-name')).toHaveText('Lakeside Family Clinic')
   // Used now: the next one is fresh.
-  await (await menu(page)).getByRole('button', { name: 'Open a finished build' }).click()
+  await (await menu(page)).getByRole('button', { name: 'Open a finished build' }).first().click()
   await expect(page).not.toHaveURL(used)
   await expect(page.locator('.agent-name')).toHaveText('Lakeside Family Clinic')
   await expectState(page, 'ready')
+})
+
+test('a new agent can be read, called and followed before it is applied', async ({ page }) => {
+  await (await menu(page)).getByRole('button', { name: 'Open a finished build' }).first().click()
+  await expectState(page, 'ready')
+  const chip = page.locator('.preview-chip')
+  // Who will call it, on the card under its steps.
+  await card(page).getByRole('button', { name: /^4 test callers/ }).click()
+  await card(page).getByRole('button', { name: /^Moves an appointment/ }).click()
+  await expect(card(page).locator('.cc-told').last()).not.toBeEmpty()
+  // The same four in the Test tab. Your own call goes to the proposed agent, and so do theirs.
+  await page.locator('.topbar').getByRole('button', { name: 'Test', exact: true }).click()
+  const callers = page.getByRole('region', { name: 'Test callers' })
+  await expect(callers.getByRole('listitem')).toHaveCount(4)
+  await expect(callers.getByRole('button', { name: 'Run all' })).toBeEnabled()
+  const start = page.getByRole('button', { name: 'Start call' })
+  await expect(start).toBeEnabled()
+  // Hidden, there is only the empty draft: the way back is there.
+  await chip.getByRole('button', { name: 'Hide' }).click()
+  await expect(start).toBeDisabled()
+  await page.getByRole('button', { name: 'Show it to call it' }).click()
+  await expect(chip).toBeVisible()
+  await expect(start).toBeEnabled()
+
+  await runCalls(page)
+  await expect(card(page).getByRole('button', { name: /^Test with calls/ })).toBeHidden()
+  // The given calls know nothing of this agent's steps: how they went doesn't matter here.
+  await expect(callers.getByText('Went wrong')).toHaveCount(4, { timeout: 20_000 })
+  // Any of them can call again, as often as one likes.
+  const ran = page.waitForRequest((r) => r.url().endsWith('/seed-runs'))
+  await callers.getByRole('listitem').filter({ hasText: 'Books a visit' }).hover()
+  await callers.getByRole('button', { name: 'Run Books a visit' }).click()
+  expect((await ran).postDataJSON().proposal_id).toBeTruthy()
+  await expect(chip).toBeVisible()
+  await page.getByRole('button', { name: 'Run again' }).click()
+  await expect(page.getByRole('button', { name: 'Run again' })).toBeVisible({ timeout: 20_000 })
+  await expect(page.locator('.call-panel')).toContainText('Proposed change')
+  await page.getByRole('button', { name: 'Back to Test' }).click()
+  await expect(callers.getByRole('listitem')).toHaveCount(4)
+  await card(page).getByRole('list', { name: 'Checks' }).getByRole('button').first().click()
+  const calls = page.locator('.calls-page')
+  await calls.locator('.cl-back').click()
+  await calls.getByRole('button', { name: 'Moves an appointment' }).click()
+  await calls.getByRole('button', { name: 'Show on graph' }).click()
+  await expect(page.locator('.last-call-open')).toContainText('Moves an appointment')
+  await expect(chip).toContainText('Proposed first draft')
+  await expect(page.locator('.react-flow__node').first()).toBeVisible()
+  // From its calls back to the change, also after it was hidden.
+  await chip.getByRole('button', { name: 'Hide' }).click()
+  await page.goBack()
+  await calls.locator('.cl-back').click()
+  await calls.getByRole('button', { name: 'Show change' }).click()
+  await expect(chip).toBeVisible()
+  await expect(page.locator('.react-flow__node').first()).toBeVisible()
+})
+
+test('a test call of a change is shown on what it ran on: after on the change, before on the draft', async ({ page }) => {
+  await ask(page, 'Look at call 099 and fix what went wrong.')
+  await runCalls(page)
+  await card(page).getByRole('list', { name: 'Checks' }).getByRole('button').first().click()
+  const calls = page.locator('.calls-page')
+  const [chip, lit] = [page.locator('.preview-chip'), page.locator('.last-call-open')]
+  // One that is still on the phone is followed.
+  await calls.getByRole('button', { name: 'Moves an appointment' }).click()
+  await expect(calls.locator('.call-live')).toBeVisible()
+  await calls.getByRole('button', { name: 'Show on graph' }).click()
+  await expect(lit).toContainText('On the phone')
+  await expect(page.locator('.is-live')).toHaveCount(1)
+  await expect(lit).toContainText('Ended in', { timeout: 20_000 })
+  await expect(page.locator('.is-live')).toHaveCount(0)
+  await expect(chip).toBeVisible()
+  // One made before the change ran on the draft, so the change makes way for it.
+  await page.goBack()
+  await expect(calls).toBeVisible()
+  for (let i = 0; i < 6 && !(await calls.getByText(/^Before, /).isVisible()); i++) await calls.getByRole('button', { name: 'Previous call' }).click()
+  await expect(calls.getByText(/^Before, /)).toBeVisible()
+  await calls.getByRole('button', { name: 'Show on graph' }).click()
+  await expect(lit).toBeVisible()
+  await expect(chip).toBeHidden()
+})
+
+test('a test caller calls the change that is showing, from the Test tab, and is followed on it', async ({ page }) => {
+  await ask(page, 'Look at call 099 and fix what went wrong.')
+  await expectState(page, 'ready')
+  await page.locator('.topbar').getByRole('button', { name: 'Test', exact: true }).click()
+  const callers = page.getByRole('region', { name: 'Test callers' })
+  const row = callers.getByRole('listitem').filter({ hasText: 'Moves an appointment' })
+  await row.hover()
+  await row.getByRole('button', { name: /^Run / }).click()
+  await expect(page.locator('.is-live')).toHaveCount(1)
+  await expect(page.locator('.preview-chip')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Run again' })).toBeVisible({ timeout: 30_000 })
+  await page.getByRole('button', { name: 'Back to Test' }).click()
+  await expect(row.locator('.sr-only').first()).toHaveText(/^Went/)
+  await expect(card(page)).toContainText('Not tested with calls')
+  // The draft has its own list, where nobody has called.
+  await page.locator('.preview-chip').getByRole('button', { name: 'Hide' }).click()
+  await expect(row.locator('.sr-only').first()).toHaveText('Not called yet')
 })

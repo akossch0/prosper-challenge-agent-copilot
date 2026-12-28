@@ -557,7 +557,18 @@ export const fakeCopilot: CopilotApi = {
     const p = w.proposals.get(id)!
     const v = view(p)
     const base = p.before ?? (isOpen(p) ? draftOf(w.agentId)! : p.base)
-    return { ...v, base, before: p.before ?? null, config: p.after ?? (p.clashes.length ? null : applyOps(base, p.ops)), problems: [] } satisfies ProposalFull
+    const config = p.after ?? (p.clashes.length ? null : applyOps(base, p.ops))
+    const known = useStore.getState().guidelines[w.agentId] ?? []
+    const lines = config?.guidelines.map((g) => ({ ...(known.find((l) => l.id === g.id) ?? { status: null, summary: '', broken_calls: [], checks: [], covered: false }), id: g.id, text: g.text }))
+    return { ...v, base, before: p.before ?? null, config, lines, problems: [] } satisfies ProposalFull
+  },
+  editProposal: async (id, ops) => {
+    const w = need(proposalWorld(id))
+    const p = w.proposals.get(id)!
+    if (p.state !== 'ready') throw refuse('not_ready', "This change can't be edited now.")
+    setProposal(w, id, { ops: [...p.ops, ...ops], tested: p.tested && applyOps(p.tested, ops) })
+    refresh(w)
+    return view(p)
   },
   apply: async (id, { accept }) => {
     const w = need(proposalWorld(id))

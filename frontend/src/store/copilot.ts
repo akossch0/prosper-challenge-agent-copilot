@@ -4,6 +4,7 @@
 import { api, ApiError } from '../api'
 import { copilotApi } from '../copilot/api'
 import type { Chat, ChatFull, CopilotEvent, Item, Proposal } from '../copilot/types'
+import { stableJson } from '../logic'
 import { message } from './errors'
 import { lockReason } from './selectors'
 import type { ChatLog, CopilotAgent, GetState, SetState, State } from './types'
@@ -59,6 +60,8 @@ const waiting: Record<string, CopilotEvent[]> = {}
 /** Text that arrived since the last frame, per item. */
 const pendingText: Record<string, { chatId: string; text: string }> = {}
 let frame = 0
+/** The user's edits to a change that are on their way, one after the other: what comes next waits for them. */
+let edits: Promise<boolean> = Promise.resolve(true)
 
 export const copilotSlice = (set: SetState, get: GetState) => {
   const patchAgent = (id: string, patch: Partial<CopilotAgent>) => set((s) => ({ copilot: { ...s.copilot, [id]: { ...(s.copilot[id] ?? EMPTY), ...patch } } }))
@@ -100,7 +103,7 @@ export const copilotSlice = (set: SetState, get: GetState) => {
       if (!isOpenProposal(p) || p.clashes?.length) {
         // While it is being applied it stays, until the draft itself is it.
         if (get().applying !== p.id) get().dropPreview()
-      } else if (p.state === 'building' && p.ops.length !== before?.ops.length) get().offerPreview(agentId, p.id)
+      } else if (stableJson(p.ops) !== stableJson(before?.ops)) get().offerPreview(agentId, p.id)
     } else if (c.openChat === p.chat_id && !before && isOpenProposal(p)) get().offerPreview(agentId, p.id)
   }
 
@@ -108,7 +111,7 @@ export const copilotSlice = (set: SetState, get: GetState) => {
     if (e.type === 'reset') return void load(agentId)
     if (e.type === 'draft.changed') return void get().draftMoved(agentId, e.revision)
     if (e.type === 'proposal.updated') return onProposal(agentId, e.proposal)
-    if (e.type === 'seed.updated') return get().putSeed(agentId, e.seed)
+    if (e.type === 'seed.updated') return get().putSeed(e.proposal_id ?? agentId, e.seed)
     if (e.type === 'finding.updated') return get().putFinding(agentId, e.finding)
     if (e.type === 'findings.changed') return void get().loadFindings(agentId)
     const id = e.chat_id
@@ -290,6 +293,7 @@ export const copilotSlice = (set: SetState, get: GetState) => {
     },
     sendChat: async (agentId, text, proposalId, notes = []) => {
       try {
+        if (!(await edits)) return false
         const a = await copilotApi()
         for (const n of notes) {
           n.id ??= (await get().addNote(agentId, n))?.id
@@ -395,6 +399,7 @@ export const copilotSlice = (set: SetState, get: GetState) => {
       if (get().applying) return
       set({ applying: proposalId })
       try {
+        if (!(await edits)) return set({ applying: null })
         const res = await get().applyToDraft(agentId, async () => (await copilotApi()).apply(proposalId, body))
         set({ applying: null })
         get().dropPreview()
@@ -426,6 +431,18 @@ export const copilotSlice = (set: SetState, get: GetState) => {
         void load(agentId)
       }
     },
+    editsSaved: () => edits,
+    editProposal: (agentId, proposalId, ops) => {
+      const mine = edits.then(async () => {
+        await get().flushDraft(agentId)
+        const a = await copilotApi()
+        const ok = await act(agentId, () => a.editProposal(proposalId, ops))
+        // One that failed stops only what was already waiting for it.
+        if (edits === mine) edits = Promise.resolve(true)
+        return ok
+      })
+      return (edits = mine)
+    },
     discardProposal: async (agentId, proposalId) => {
       const c = get().copilot[agentId]
       const dep = c?.proposals[proposalId]?.depends_on
@@ -437,6 +454,7 @@ export const copilotSlice = (set: SetState, get: GetState) => {
     testProposal: async (agentId, proposalId) => {
       // The calls run on the change on the draft as it is on screen.
       await get().flushDraft(agentId)
+      if (!(await edits)) return
       const a = await copilotApi()
       await act(agentId, () => a.test(proposalId))
     },

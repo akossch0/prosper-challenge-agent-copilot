@@ -13,8 +13,8 @@
 # Whether to test before applying is the engineer's choice. Apply asks them to name what failed or
 # was skipped, and the record keeps it.
 #
-# The copilot makes, grows and finishes proposals. Applying, discarding and running test calls are
-# for a person: only the API and the command line do them, and copilot/tools.py has no way to.
+# The copilot makes, grows and finishes proposals. Editing a finished one by hand, applying, discarding and
+# running test calls are for a person: only the API and the command line do them, and copilot/tools.py has no way to.
 #
 # Applying makes a version, and `undo` goes back to the draft from before it (versions.py).
 #
@@ -35,7 +35,7 @@ from agent_builder.diff import diff
 from agent_builder.edit_rows import edit_rows
 from agent_builder.rules import check_graph, missing_refs
 from agent_builder.schema import AgentConfig, Rule
-from app import store
+from app import rule_checks, store
 from app.db import iso, utcnow
 from app.models import AgentVersion, Finding, Proposal, ProposalVersion, Seed
 
@@ -218,6 +218,65 @@ def finish(session: Session, proposal_id: str) -> Proposal:
     return _set(session, row, state="ready", gate=None)
 
 
+BY_HAND = " (the engineer edited this by hand)"  # at the end of an op's line
+HAND_OPS = {
+    *("set_instructions", "set_tools", "set_guard", "retarget_transition"),
+    *("set_name", "set_persona", "set_voice", "set_model", "set_start"),
+}  # those that set one thing, so the last one counts
+
+
+def edit(session: Session, proposal_id: str, ops: list[Any]) -> Proposal:
+    """A person's own edits to a finished proposal: they become ops of it, and their lines say so. Everything
+    checked for free follows; test calls made before count as older."""
+    row = get(session, proposal_id)
+    if row.state != "ready":
+        raise ProposalError("not_ready", f"This change is {_STATE_WORDS[row.state]}.")
+    if row.kind not in ("change", "graph", "build"):
+        raise ProposalError("not_ready", "This change has no steps to edit.")
+    now = Frozen.now(session, row.agent_id)
+    found = fit(session, row, now)
+    if found.clashes:
+        raise _clash(found)
+    by_hand = [op for op, line in zip(row.ops, row.op_lines) if line.endswith(BY_HAND)]
+    before = _ops_beside(row, found.base)
+    try:
+        _edit(row, row.ops, ops, by_hand)
+        fits = not fit(session, row, now).clashes
+    except OpError:
+        fits = False
+    if not fits:  # it is about something the draft got since: go on from the draft as it is now
+        row.draft_config, row.base_config, row.base_revision = now.config, found.base, now.revision
+        for column in ("draft_config", "base_config"):
+            flag_modified(row, column)
+        _edit(row, before, ops, by_hand)
+    if diff(row.base_config, row.config)["empty"]:
+        raise OpError("then nothing is left of this change. Discard it instead.")
+    session.add(row)
+    session.flush()
+    return row
+
+
+def _edit(row: Proposal, before: list[dict], ops: list[Any], by_hand: list[dict]) -> None:
+    _compile(row, before)
+    mine = compile_ops(AgentConfig.from_dict(row.config), row.kind, ops).ops
+    _compile(row, [*_without(before, mine), *mine])
+    row.op_lines = [line + BY_HAND * (op in mine or op in by_hand) for op, line in zip(row.ops, row.op_lines)]
+
+
+def _without(before: list[dict], mine: list[dict]) -> list[dict]:
+    """The ops, less those at the end that `mine` sets again. Further up something may build on one: it stays."""
+
+    def sets(op: dict) -> tuple:
+        return op["op"], op.get("step") or op.get("transition")
+
+    end = len(before)
+    # One that says which guidelines it comes from stays, or those would look forgotten.
+    while end and before[end - 1]["op"] in HAND_OPS and not before[end - 1].get("from_lines"):
+        end -= 1
+    again = {sets(op) for op in mine}
+    return [*before[:end], *(op for op in before[end:] if sets(op) not in again)]
+
+
 # ---- a check and the change it needs ---------------------------------------------------------
 #
 # A check can name a step or transition that only a graph change adds. The copilot may propose the two in either
@@ -287,13 +346,19 @@ def _set(session: Session, row: Proposal, **changes: Any) -> Proposal:
 # ---- its test calls (gate.py) ----------------------------------------------------------------
 
 
-def begin_calls(session: Session, proposal_id: str) -> Proposal:
-    row = get(session, proposal_id)
+def can_call(session: Session, row: Proposal) -> Fit:
+    """The change on the draft as it is now. Raises when nobody can call it."""
     if row.state != "ready":
         raise ProposalError("not_ready", f"This change is {_STATE_WORDS[row.state]}.")
     found = fit(session, row)
     if found.clashes:
         raise _clash(found)
+    return found
+
+
+def begin_calls(session: Session, proposal_id: str) -> Proposal:
+    row = get(session, proposal_id)
+    found = can_call(session, row)
     if store.config_hash(found.base) == store.config_hash(found.config):
         raise ProposalError("nothing_to_run", "A change to the guidelines changes nothing a caller could notice.")
     if any(p["severity"] == "error" for p in store.problem_dicts(found.config)):
@@ -686,6 +751,7 @@ def as_dict(session: Session, row: Proposal, *, full: bool = False, now: Optiona
         out["before"] = row.draft_config if row.state == "applied" else None
         out["config"] = found.config
         out["diff"] = diff(base, found.config) if found.config else None
+        out["lines"] = rule_checks.lines_of(session, row.agent_id, AgentConfig.from_dict(config), calls=False)
         out["problems"] = store.problem_dicts(found.config) if found.config else []
     return out
 

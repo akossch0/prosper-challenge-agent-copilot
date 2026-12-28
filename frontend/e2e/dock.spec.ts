@@ -477,19 +477,33 @@ test('guidelines are added, reworded and deleted by hand @writes', async ({ page
   await expect(reworded.locator('.gl-path')).toBeVisible()
 })
 
+test('a guideline that can be broken shows how on the graph, until that is hidden', async ({ page }) => {
+  await open(page)
+  await openFrom(page, /^Guidelines/)
+  const show = page.locator('.gl').filter({ hasText: 'Look the patient up at most three times' }).getByRole('button', { name: 'Show how it breaks' })
+  await show.click()
+  await expect(tab(page, 'Graph')).toHaveAttribute('aria-selected', 'true')
+  const chip = page.locator('.preview-chip')
+  await expect(chip).toContainText('Look the patient up at most three times')
+  await expect(page.locator('.step.is-wrong')).toContainText('Once too often')
+  await expect(page.locator('.step.is-wrong')).toContainText('Verify identity')
+  await chip.getByRole('button', { name: 'Hide' }).click()
+  await expect(chip).toBeHidden()
+  await expect(page.locator('.step.is-wrong')).toBeHidden()
+})
+
 test('guidelines and findings come from the stored calls @writes', async ({ page }) => {
   await open(page)
   await openFrom(page, /^Guidelines/)
   const line = page.locator('.gl').filter({ hasText: 'Look the patient up at most three times' })
   // Its check, drawn, and whether this agent can break it. What calls did is on Findings.
-  await expect(line.locator('.gl-path')).toHaveText(/^Retry verificationat most 2 times$/)
-  await expect(line).toContainText('Can be broken')
+  await expect(line.locator('.gl-path')).toHaveText(/^Retry verificationcan go over 2 times ?Can be broken ?Show how it breaks$/)
+  await expect(line.locator('.gl-gate')).toHaveClass(/warn/)
   await line.getByRole('button').first().click()
   await expect(line).toContainText('can happen more than 2 times')
   await expect(line).not.toContainText('finding')
-  // Pointing at a line offers what can be done with it in place of the words of its status. Its sign stays.
+  // Pointing at a line offers what can be done with it.
   await line.hover()
-  await expect(line.locator('.gl-word')).toBeHidden()
   await expect(line.locator('.gl-acts')).toHaveCSS('opacity', '1')
   await openFrom(page, /^Findings/)
   await page.getByRole('button', { name: 'Check the calls' }).click()

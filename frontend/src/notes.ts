@@ -69,17 +69,14 @@ export async function readFiles(files: Iterable<File>): Promise<{ notes: NewNote
   return { notes, refused }
 }
 
-/** Made-up material of a clinic, to try building from. */
+/** Made-up material of a clinic, to try building from: notes of a meeting and an email. */
 export async function sampleNotes(): Promise<NewNote[]> {
-  const files = import.meta.glob<string>('../../data/clinic-notes/cedar-grove/*.txt', { query: '?raw', import: 'default' })
+  const files = import.meta.glob<string>('../../data/clinic-notes/lakeside-short/*.txt', { query: '?raw', import: 'default' })
   return Promise.all(Object.keys(files).sort().map(async (path) => ({ title: titleOfFile(path.split('/').pop()!), text: await files[path]() })))
 }
 
-/** Made-up material of the demo's own clinic, to paste: a transcript, an email and a chat. */
-export async function demoNotes(): Promise<NewNote[]> {
-  const files = import.meta.glob<string>('../../data/clinic-notes/lakeside/*.txt', { query: '?raw', import: 'default' })
-  return Promise.all(Object.keys(files).sort().map(async (path) => ({ title: titleOfFile(path.split('/').pop()!), text: await files[path]() })))
-}
+/** What is asked with them. The number of steps keeps the graph small. */
+export const SAMPLE_ASK = 'Please create an agent for this clinic. Keep it simple, about 8 steps.'
 
 /** What is asked when only notes are sent. */
 export const askOf = (empty: boolean) => (empty ? 'Build the agent for this clinic from the attached notes.' : 'Read the attached notes and propose what should change in this agent.')

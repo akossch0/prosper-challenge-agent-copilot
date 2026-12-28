@@ -10,7 +10,7 @@ import type { Proposal } from '../copilot/types'
 import { judgedCall } from '../judged'
 import { plainNames, plural } from '../logic'
 import { openCall, openCallGroup, openCallList, openChange, openFinding, openTest, openVersion } from '../nav'
-import { callRowMode, useStore } from '../store'
+import { callRowMode, useCallers, useStore } from '../store'
 import { testCallers, type CallerCalls, type CallsOn, type CallState } from '../testCalls'
 import { BackIcon, ChevronRightIcon, DashIcon, HistoryIcon, PencilIcon, PersonIcon, RadarIcon, SearchIcon, TickIcon, WarnIcon, XIcon } from '../ui/Icons'
 import { CallPage, NoCall } from './Call'
@@ -28,7 +28,8 @@ function useCalls(agentId: string) {
   const calls = useStore((s) => s.calls[agentId])
   const proposals = useStore((s) => s.copilot[agentId]?.proposals)
   const page = useStore((s) => s.findings[agentId])
-  const seeds = useStore((s) => s.seeds[agentId])
+  const all = useStore((s) => s.seeds)
+  const seeds = useMemo(() => [agentId, ...Object.keys(proposals ?? {})].flatMap((key) => all[key] ?? []), [agentId, all, proposals])
   const rows = useMemo(() => new Map((calls ?? EMPTY).map((c) => [c.id, c])), [calls])
   // A change whose calls were deleted has nothing to list.
   const changes = useMemo(() => testedChanges(proposals).filter((p) => p.gate?.calls === 'running' || callIdsOf(p).some((id) => rows.has(id))), [proposals, rows])
@@ -37,8 +38,7 @@ function useCalls(agentId: string) {
 type Data = ReturnType<typeof useCalls>
 
 /** Brings in what isn't there yet, and what comes in while test callers are on the phone. */
-function useFresh(agentId: string, { calls, rows, changes, page }: Data) {
-  const seeds = useStore((s) => s.seeds[agentId])
+function useFresh(agentId: string, { calls, rows, changes, page, seeds }: Data) {
   const open = useStore((s) => s.route.page === 'editor' && s.route.tab === 'calls')
   useEffect(() => {
     if (open) void useStore.getState().loadChanges(agentId)
@@ -53,7 +53,7 @@ function useFresh(agentId: string, { calls, rows, changes, page }: Data) {
     return () => clearInterval(t)
   }, [agentId, running])
   const live = new Set(changes.flatMap(testCallers).flatMap((c) => c.sides).flatMap((x) => x.calls).filter((c) => c.state === 'live').map((c) => c.id))
-  const wanted = [...changes.flatMap(callIdsOf), ...(seeds ?? []).flatMap((x) => [x.last_run?.live_call_id, x.last_run?.running ? null : x.last_run?.call_id])]
+  const wanted = [...changes.flatMap(callIdsOf), ...seeds.flatMap((x) => [x.last_run?.live_call_id, x.last_run?.running ? null : x.last_run?.call_id])]
   const missing = wanted.filter((id) => id && (!rows.has(id) || (!live.has(id) && !rows.get(id)!.outcome))).join()
   useEffect(() => {
     if (calls && missing) void useStore.getState().loadCalls(agentId)
@@ -151,7 +151,7 @@ function ChangeLine({ agentId, line }: { agentId: string; line: Extract<TestLine
 }
 
 function TestRow({ call: c, live, onOpen }: { call: CallRow; live: boolean; onOpen: () => void }) {
-  const caller = useStore((s) => s.seeds[c.agent_id]?.find((x) => x.id === callerOf(c)))
+  const caller = useCallers(c.agent_id).find((x) => x.id === callerOf(c))
   const judged = judgedCall(c)
   const mine = !isCaller(c)
   const state: CallState = live ? 'live' : judged ? (judged.passed ? 'good' : 'bad') : 'unknown'
@@ -282,7 +282,7 @@ function backToMine() {
 
 /** A test caller is on this call right now, or its result is being checked. */
 const onPhone = (id: string, { changes, seeds }: Data) =>
-  !!seeds?.some((x) => x.last_run?.running && x.last_run.live_call_id === id) || changes.some((p) => testCallers(p).some((c) => c.sides.some((x) => x.calls.some((y) => y.id === id && y.state === 'live'))))
+  seeds.some((x) => x.last_run?.running && x.last_run.live_call_id === id) || changes.some((p) => testCallers(p).some((c) => c.sides.some((x) => x.calls.some((y) => y.id === id && y.state === 'live'))))
 
 /** The test calls a search leaves: a change by its title, its callers or anything in its calls. */
 function linesFound(lines: TestLine[], q: string, { rows, seeds }: Data): TestLine[] {

@@ -1,10 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import { useShallow } from 'zustand/react/shallow'
 import { accepted, appliedRows, canTest, cardState, fixRequest, goesWrong, planOf, priceOf, timeLeft } from '../../copilot/checks'
 import type { CheckRow, Edits, Proposal } from '../../copilot/types'
 import { showTab } from '../../dock'
 import { plainNames } from '../../logic'
 import { openCall, openCallGroup, useTestCallsShown } from '../../nav'
-import { isOpenProposal, useLock, useStore } from '../../store'
+import { isOpenProposal, useLock, useStore, type Place } from '../../store'
 import { previewShown } from '../../store/preview'
 import { testCallers } from '../../testCalls'
 import { Hint } from '../../ui/Hint'
@@ -66,13 +67,15 @@ function Checks({ p, rows }: { p: Proposal; rows: CheckRow[] }) {
   )
 }
 
-/** Where the change can be seen. Open, a press shows it there or hides it. Applied, it goes there. */
+const PLACES: Place[] = ['graph', 'guidelines', 'settings']
+
+/** Where the change can be seen: a press goes there. Hide, above each place, is what takes it off. */
 function useShowIn(agentId: string, p: Proposal | undefined): ShowIn | null {
-  const on = useStore((s) => (p ? previewShown(s, p.id) : null))
+  const on = useStore(useShallow((s) => (p ? PLACES.filter((place) => previewShown(s, p.id, place)) : [])))
   if (!p || p.clashes.length || p.in_draft === false) return null
-  const { showPreview, hidePreview, select } = useStore.getState()
-  if (isOpenProposal(p)) return { on, press: (place) => (on === place ? hidePreview() : void showPreview(agentId, p.id, place)) }
-  return { on: null, press: (place) => (place === 'settings' ? select({ kind: 'agent' }) : showTab(place)) }
+  const { showPreview, select } = useStore.getState()
+  if (isOpenProposal(p)) return { on, press: (place) => void showPreview(agentId, p.id, place) }
+  return { on: [], press: (place) => (place === 'settings' ? select({ kind: 'agent' }) : showTab(place)) }
 }
 
 /** A change can come with a guideline of its own, proposed apart from it. Both are on this card. */
@@ -170,7 +173,7 @@ export function ProposalCard({ agentId, id }: { agentId: string; id: string }) {
       </div>
       {state !== 'clash' && state !== 'building' && (
         <>
-          <ChangeParts edits={edits} show={show} />
+          <ChangeParts edits={edits} show={show} callers={draft && !draft.nodes.length ? p.new_callers : undefined} />
           {p.checks.length > 0 && <div className="cc-sec"><Checks p={p} rows={p.checks} /></div>}
         </>
       )}

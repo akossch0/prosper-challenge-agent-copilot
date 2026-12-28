@@ -155,42 +155,46 @@ function TransitionsSection({ agentId, name }: { agentId: string; name: string }
   )
 }
 
-/** The mock tools this step may call. */
-function Tools({ agentId, name }: { agentId: string; name: string }) {
-  const doc = useDoc(agentId)!
-  const update = useStore((s) => s.update)
+/** Every tool, those of the step turned on. `onPick` gets the whole new list. */
+export function ToolPicks({ doc, name, onPick }: { doc: AgentDoc; name: string; onPick: (tools: string[]) => void }) {
   const tools = useStore((s) => s.tools)
   const st = findStep(doc, name)!
   // The backend's mock tools, plus any this step names that it doesn't know (validation flags those).
   const names = [...tools.map((t) => t.name), ...st.tools.filter((k) => !tools.some((t) => t.name === k))]
   return (
+    <div className="tool-picks">
+      {names.map((key) => {
+        const on = st.tools.includes(key)
+        return (
+          <button
+            key={key}
+            className={`tool-pick ${on ? 'on' : ''}`}
+            aria-pressed={on}
+            title={tools.find((x) => x.name === key)?.description}
+            onClick={() => {
+              // A tool can't share its name with a transition of this step or a global transition.
+              const clash = on ? null : toolClash(doc, name, key)
+              if (clash) return useStore.getState().flashToast(`${humanize(key)} not turned on. ${clash}`)
+              onPick(on ? st.tools.filter((k) => k !== key) : names.filter((k) => k === key || st.tools.includes(k)))
+            }}
+          >
+            <span className="tool-mark" aria-hidden>{on ? <CheckIcon /> : <PlusIcon />}</span>
+            {humanize(key)}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+/** The mock tools this step may call. */
+function Tools({ agentId, name }: { agentId: string; name: string }) {
+  const doc = useDoc(agentId)!
+  const update = useStore((s) => s.update)
+  const st = findStep(doc, name)!
+  return (
     <Section id="step.tools" title="Tools" initial={false} summary={st.tools.map(humanize).join(', ')}>
-      <div className="tool-picks">
-        {names.map((key) => {
-          const t = { key, label: humanize(key), description: tools.find((x) => x.name === key)?.description }
-          const on = st.tools.includes(t.key)
-          return (
-            <button
-              key={t.key}
-              className={`tool-pick ${on ? 'on' : ''}`}
-              aria-pressed={on}
-              title={t.description}
-              onClick={() => {
-                // A tool can't share its name with a transition of this step or a global transition.
-                const clash = on ? null : toolClash(doc, name, t.key)
-                if (clash) return useStore.getState().flashToast(`${t.label} not turned on. ${clash}`)
-                update(agentId, (d) => {
-                  const x = findStep(d, name)!
-                  x.tools = on ? x.tools.filter((k) => k !== t.key) : names.filter((k) => k === t.key || x.tools.includes(k))
-                })
-              }}
-            >
-              <span className="tool-mark" aria-hidden>{on ? <CheckIcon /> : <PlusIcon />}</span>
-              {t.label}
-            </button>
-          )
-        })}
-      </div>
+      <ToolPicks doc={doc} name={name} onPick={(tools) => update(agentId, (d) => void (findStep(d, name)!.tools = tools))} />
       <button className="link small" style={{ marginTop: 8 }} onClick={() => openTools(st.tools[0] ?? null)}>
         See all tools
       </button>

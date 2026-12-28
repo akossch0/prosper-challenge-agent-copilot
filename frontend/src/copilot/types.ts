@@ -66,7 +66,11 @@ export type NoticeItem = ItemBase & { type: 'notice'; code: 'stopped' | 'limit' 
 export type Item = UserItem | TextItem | ToolItem | NoticeItem
 
 export type GraphStatus = 'enforced' | 'not_enforced' | 'not_checkable' | 'broken'
-export type GraphResult = { status: GraphStatus; reason: string | null; path?: unknown[]; never_triggers?: boolean }
+/** One thing after the other on a way through the graph. */
+export type PathPart = { kind: 'step' | 'transition'; id: string; name: string } | { kind: 'tool'; name: string; step_id: string; ok: boolean }
+export type GraphResult = { status: GraphStatus; reason: string | null; path?: PathPart[]; never_triggers?: boolean }
+/** Where the path that breaks a check goes wrong, and the one other step that says why. */
+export type Breaks = { step_id: string; says: string; other: { step_id: string; says: string } | null }
 export type RuleCheck = { rule_id: string; text: string; target: boolean; before: GraphResult | null; after: GraphResult | null; regressed: boolean }
 /** `rehearsal`: one the copilot made on exactly this change while writing it. */
 export type SeedCall = { call_id: string; passed: boolean; failed_checks: string[]; rehearsal?: boolean }
@@ -134,7 +138,7 @@ export type Clash = { kind: 'step' | 'transition' | 'agent' | 'rule' | 'guidelin
 
 export type EditField = { field: string; label: string; before: unknown; after: unknown }
 type StepRef = { id: string | null; name: string }
-type EditBase = { change: 'added' | 'changed' | 'removed'; id: string }
+export type EditBase = { change: 'added' | 'changed' | 'removed'; id: string }
 type Named = EditBase & { name: string; renamed_from: string | null; fields: EditField[] }
 /** `from` is null when it can be taken from any step. `was_to`: only when it led elsewhere. */
 export type TransitionEdit = Named & { kind: 'transition'; from: StepRef | null; to: StepRef; was_to?: StepRef & { removed: boolean } }
@@ -216,7 +220,7 @@ export type Proposal = {
 }
 /** With the agent before it and the one it results in. `config` is null when it no longer fits the draft.
  *  `before`: of an applied one, the draft it went into. `base` may have its guideline check in it already. */
-export type ProposalFull = Proposal & { base: AgentDoc; before?: AgentDoc | null; config: AgentDoc | null; problems: ServerProblem[] }
+export type ProposalFull = Proposal & { base: AgentDoc; before?: AgentDoc | null; config: AgentDoc | null; problems: ServerProblem[]; /** The guidelines of `config`, as they are shown once it is applied. */ lines?: GuidelineLine[] }
 
 export type StreamAt = { id: string; seq: number }
 export type Snapshot = { stream: StreamAt; chats: Chat[]; proposals: Proposal[]; draft_revision: number }
@@ -236,15 +240,17 @@ export type CopilotEvent = { seq: number; at: string; agent_id: string; chat_id:
   | { type: 'draft.changed'; revision: number; by: string; proposal_id: string | null }
   | { type: 'reset' }
   | { type: 'finding.updated'; finding: Finding }
-  /** Of a saved test caller, also a new one. */
-  | { type: 'seed.updated'; seed: Seed }
+  /** Of a saved test caller, also a new one. `proposal_id`: as they look beside that change. */
+  | { type: 'seed.updated'; seed: Seed; proposal_id?: string | null }
   | { type: 'findings.changed' }
 )
 
 // ---- guidelines and findings ----
 
 /** `answers`: can it go wrong on the draft, and did it in the stored calls (null: nothing to say). */
-export type GuidelineCheck = { answers: { graph: string; calls: string | null }; rule: { id: string; text: string; type: 'before' | 'never_after' | 'max_retries' | 'leads_to' | 'always_reachable'; max: number | null }; path: { a: string[]; b: string[]; when: string[] }; graph: GraphResult; calls: { violations: { call_id: string }[]; outside?: { violations: { call_id: string }[] } | null } | null; summary: string }
+/** A thing a check is about. `does`: "succeeds" or "fails", of a tool where that matters. */
+export type PathThing = { kind: 'step' | 'transition' | 'tool' | 'other'; name: string; does: string }
+export type GuidelineCheck = { answers: { graph: string; calls: string | null }; rule: { id: string; text: string; type: 'before' | 'never_after' | 'max_retries' | 'leads_to' | 'always_reachable'; max: number | null }; path: { a: PathThing[]; b: PathThing[]; when: PathThing[] }; /** Null: nothing breaks it. */ breaks: Breaks | null; graph: GraphResult; calls: { violations: { call_id: string }[]; outside?: { violations: { call_id: string }[] } | null } | null; summary: string }
 /** A line of what the clinic wants, and what its checks say. `status` null: nothing checks it. `chat_id`: where the copilot checked it by reading calls. */
 export type GuidelineLine = { id: string; text: string; status: GraphStatus | null; summary: string; broken_calls: string[]; checks: GuidelineCheck[]; produced?: { step_ids: string[]; transition_ids: string[]; persona: boolean }; covered?: boolean; chat_id?: string | null }
 

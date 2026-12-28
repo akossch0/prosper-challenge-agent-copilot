@@ -10,7 +10,7 @@
 
 import { fromQuery, isGroup, listOf, scopeOf, toQuery, type CallsAt, type Group, type Kind } from './callScope'
 import { frontTab, leftAt, showTab, type TabId } from './dock'
-import { useStore, type Route } from './store'
+import { isOpenProposal, placesOf, useStore, type Route } from './store'
 import { carryTyped } from './typed'
 import type { Selection } from './types'
 
@@ -123,6 +123,8 @@ export async function openChange(agentId: string, chatId: string, changeId: stri
   const s = useStore.getState()
   if (s.copilot[agentId]?.openChat !== chatId) s.openChat(agentId, chatId)
   s.setCopilotOpen(true)
+  const p = useStore.getState().copilot[agentId]?.proposals[changeId]
+  if (p && isOpenProposal(p) && !p.clashes.length && placesOf(p.edits).includes('graph')) void s.showPreview(agentId, changeId, 'graph')
   await showCard(changeId)
 }
 /** The chat from a change's title. The chat first goes to its end, and the card fills: it is held there until both are done. */

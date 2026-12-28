@@ -130,16 +130,22 @@ def when_broken(rule: Rule, config: AgentConfig) -> str:
     return text if "_" in text.split()[0] else text[0].upper() + text[1:]  # a name stays as it is
 
 
-def drawn(rule: Rule, config: AgentConfig) -> dict[str, list[str]]:
-    """The things a rule is about, each in a word or two, for a picture of the path it asks for."""
+DOES = {"tool_ok": "succeeds", "tool_failed": "fails"}
 
-    def words(atoms: list[Atom]) -> list[str]:
-        # A step by its name alone: "reached" says nothing in a picture of a path.
-        return [
-            _words(a, config).removeprefix("entering ") if a.kind == "step" else _forms(a, config)[0] for a in atoms
-        ]
 
-    return {side: words(getattr(rule, side)) for side in ("a", "b", "when")}
+def drawn(rule: Rule, config: AgentConfig) -> dict[str, list[dict[str, str]]]:
+    """The things a rule is about, for a picture of the path it asks for: what kind of thing each is, its name, and
+    what it does where that matters."""
+
+    def one(a: Atom) -> dict[str, str]:
+        if a.kind.startswith("tool"):
+            return {"kind": "tool", "name": a.ref, "does": DOES.get(a.kind, "")}
+        if a.kind == "step":
+            node = config.node_by_id(a.ref)
+            return {"kind": "step", "name": node.name if node else a.ref, "does": ""}
+        return {"kind": a.kind if a.kind == "transition" else "other", "name": _forms(a, config)[0], "does": ""}
+
+    return {side: [one(a) for a in getattr(rule, side)] for side in ("a", "b", "when")}
 
 
 def _forms(atom: Atom, config: AgentConfig) -> tuple[str, str, str]:
