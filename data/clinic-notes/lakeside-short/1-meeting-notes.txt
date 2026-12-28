@@ -1,0 +1,24 @@
+Meeting: Lakeside kickoff, notes
+Tuesday, 10:00 to 10:30
+Ruth Hanley (practice manager), Omar Said (front desk), Priit (deployment)
+
+Why now
+- The phone rings all morning, and Omar is alone at the front desk. Patients in the waiting room wait while he is on a call.
+- Most callers want one of two things: book an appointment, or move the one they have.
+
+What the phone agent does first
+- Book an appointment.
+- Move an appointment.
+- Everything else goes to Omar. So does anybody who asks for a person.
+
+How a call goes, from the whiteboard
+1. Greeting: "Lakeside Family Clinic", then the full name and date of birth. Nothing about appointments before we know who it is. Patient not found: over to Omar.
+2. Ask what they need: book or move.
+3. Book: what the visit is for, which day suits them, offer two times, book one.
+4. Move: look up the appointment they have, then find a new time the same way.
+5. Goodbye, the same one for every call. Also when no time suits them.
+
+Ruth would like to keep it this short for the start.
+
+Open
+- Moving an appointment: what happens to the old one, and when? Priit asks by email.

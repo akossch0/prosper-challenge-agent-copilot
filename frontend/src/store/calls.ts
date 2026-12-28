@@ -7,9 +7,11 @@ import { judgedRun } from '../judged'
 import { isOutgoing, same } from '../logic'
 import { applyMessage, emptyTrace, fromStored, takenEdges, traceFromStored } from '../trace'
 import type { AgentDoc } from '../types'
+import type { CallRow } from '../api'
+import type { Proposal } from '../copilot/types'
 import type { VoiceHandle } from '../voice'
 import { callErrorText, failure, message } from './errors'
-import { blockingProblems, callRunning, coveringRecords, requiredInputs, sourceLabel } from './selectors'
+import { callerOnPhone, callersOf, callRunning, coveringRecords, requiredInputs, sourceLabel, targetOf } from './selectors'
 import type { CallFailure, GetState, LitPath, LiveCall, SetState, State } from './types'
 
 let flashTimer: ReturnType<typeof setTimeout> | null = null
@@ -35,6 +37,7 @@ function litPath(c: LiveCall, endedAt: number, callId: string | undefined, end: 
   return {
     agentId: c.agentId,
     callId,
+    proposalId: c.proposalId,
     renameAt: c.renameAt,
     steps: t.path,
     edges: takenEdges(t),
@@ -42,6 +45,12 @@ function litPath(c: LiveCall, endedAt: number, callId: string | undefined, end: 
     outcome: t.ended?.outcome ?? end.outcome,
     endStep: t.ended?.end_step ?? end.step,
   }
+}
+
+/** The proposed change a call ran on, while that is still to be decided. A "before" call ran without it. */
+function changeOf(row: CallRow | undefined, proposals: Record<string, Proposal> | undefined): Proposal | null {
+  const p = proposals?.[String(row?.meta?.proposal_id ?? '')]
+  return p && row?.meta?.side !== 'before' && (p.state === 'checking' || p.state === 'ready') && !p.clashes.length ? p : null
 }
 
 /** A call that starts is in the Test tab, and lights its way on the graph beside it. */
@@ -102,8 +111,8 @@ export const callsSlice = (set: SetState, get: GetState) => {
     const t = c.trace
     const savedId = t.callId ?? undefined
     // The path stays lit only on the graph the call ran (the draft can change under a test caller's call).
-    const a = get().agents[c.agentId]
-    const fits = !!a && !!c.ran && same(c.ran, a.draft)
+    const now = c.proposalId ? get().preview?.config : get().agents[c.agentId]?.draft
+    const fits = !!now && !!c.ran && same(c.ran, now)
     const path = fits && litPath(c, endedAt, savedId, { outcome: 'hung_up', step: t.path[t.path.length - 1] })
     // Somebody who went back to the list stays there. A failure is shown.
     const away = get().callAway && !error
@@ -192,57 +201,83 @@ export const callsSlice = (set: SetState, get: GetState) => {
     lightCall: async (agentId, callId) => {
       const s = get()
       if (!s.traces[callId]) await s.loadTrace(callId)
-      const saved = get().traces[callId]
+      if (!get().calls[agentId]?.some((c) => c.id === callId)) await get().loadCalls(agentId)
+      const rowOf = () => get().calls[agentId]?.find((c) => c.id === callId) ?? get().traces[callId]?.row
       const a = get().agents[agentId]
-      const find = () => get().calls[agentId]?.find((c) => c.id === callId)
-      if (!find()) await get().loadCalls(agentId)
-      const row = find()
-      if (!saved || !a) return false
-      const t = saved.trace
-      // The graph it ran on, to match its steps to today's by id (names can change since).
-      const n = row?.version_number ?? t.version
-      let ran: AgentDoc | null = saved.config ?? (a.latest && a.latest.n === n ? a.latest.doc : null)
-      if (!ran && n) {
-        try {
-          ran = (await api.version(agentId, n)).config as AgentDoc
-        } catch {
-          ran = null
+      if (!get().traces[callId] || !a) return false
+      // It is drawn on what it ran on: a proposed change nobody decided on yet, else the draft.
+      const change = changeOf(rowOf(), get().copilot[agentId]?.proposals)
+      if (change) {
+        await get().showPreview(agentId, change.id, 'graph')
+        if (get().preview?.proposalId !== change.id) return false
+      } else {
+        if (!a.draft.nodes.length) {
+          get().flashToast('The agent this call ran on is gone, so there is no graph to show it on.')
+          return false
+        }
+        if (get().preview?.agentId === agentId) get().hidePreview()
+      }
+      // The graph it ran on, to match its steps to those on screen by id (names can change since).
+      const { trace, config } = get().traces[callId]
+      const n = rowOf()?.version_number ?? trace.version
+      let ran: AgentDoc | null = config ?? (a.latest && a.latest.n === n ? a.latest.doc : null)
+      if (!ran && n) ran = await api.version(agentId, n).then((v) => v.config as AgentDoc, () => null)
+      // Hidden meanwhile, the change stays what the call is on.
+      let on = get().preview?.config ?? a.draft
+      const draw = () => {
+        const { trace: t } = get().traces[callId]
+        const row = rowOf()
+        const { preview, agents } = get()
+        if (!change) on = agents[agentId]?.draft ?? on
+        else if (preview?.proposalId === change.id) on = preview.config
+        const doc = on
+        const byId = new Map(doc.nodes.map((x) => [x.id, x.name]))
+        const nowName = (name: string) => {
+          const id = ran?.nodes.find((x) => x.name === name)?.id
+          if (id) return byId.get(id) ?? null
+          return doc.nodes.some((x) => x.name === name) ? name : null
+        }
+        const leadsTo = new Map(doc.nodes.flatMap((x) => x.edges.map((e) => [e.id, e.target])))
+        // Steps and arrows that no longer exist are skipped, and arrows that lead somewhere else now.
+        const steps = t.path.map(nowName).filter((x): x is string => !!x)
+        const edges = t.events.flatMap((e) => {
+          if (e.type !== 'transition' || e.global || !e.id || leadsTo.get(e.id) !== nowName(e.to)) return []
+          const source = nowName(e.from)
+          return source ? [{ source, id: e.id }] : []
+        })
+        const end = t.ended?.end_step ?? row?.end_step ?? t.path[t.path.length - 1]
+        const live = !t.ended && callerOnPhone(get(), agentId, callId)
+        const caller = change?.gate?.seeds.find((x) => [...(x.after?.live ?? []), ...(x.after?.call_ids ?? [])].includes(callId))?.name
+        set({
+          lit: {
+            agentId,
+            callId,
+            proposalId: change?.id,
+            at: Date.now(),
+            // Names are already today's.
+            renameAt: get().renames[agentId]?.length ?? 0,
+            steps,
+            edges,
+            live: live ? ((end && nowName(end)) || doc.initial_node) : undefined,
+            title: caller ?? (row ? sourceLabel(row, callersOf(get(), agentId)) : 'Call'),
+            ranOn: ran && !same(ran, doc) ? (config ? 'draft' : n ?? undefined) : undefined,
+            durationMs: (t.ended?.duration_s ?? row?.duration_s ?? 0) * 1000,
+            outcome: t.ended?.outcome ?? row?.outcome ?? null,
+            endStep: end ? nowName(end) : null,
+          },
+        })
+        return live
+      }
+      const follow = async () => {
+        const mine = () => get().lit?.callId === callId && !!get().lit?.live
+        while (mine()) {
+          await wait(700)
+          if (!mine()) return
+          await get().loadTrace(callId)
+          if (mine()) draw()
         }
       }
-      const draft = get().agents[agentId]?.draft ?? a.draft
-      const byId = new Map(draft.nodes.map((x) => [x.id, x.name]))
-      const nowName = (name: string) => {
-        const id = ran?.nodes.find((x) => x.name === name)?.id
-        if (id) return byId.get(id) ?? null
-        return draft.nodes.some((x) => x.name === name) ? name : null
-      }
-      const leadsTo = new Map(draft.nodes.flatMap((x) => x.edges.map((e) => [e.id, e.target])))
-      // Steps and arrows that no longer exist are skipped, and arrows that lead somewhere else now.
-      const steps = t.path.map(nowName).filter((x): x is string => !!x)
-      const edges = t.events.flatMap((e) => {
-        if (e.type !== 'transition' || e.global || !e.id || leadsTo.get(e.id) !== nowName(e.to)) return []
-        const source = nowName(e.from)
-        return source ? [{ source, id: e.id }] : []
-      })
-      const end = t.ended?.end_step ?? row?.end_step ?? t.path[t.path.length - 1]
-      // The path is drawn on the draft, so a proposed change makes way for it.
-      if (get().preview?.agentId === agentId) get().hidePreview()
-      set({
-        lit: {
-          agentId,
-          callId,
-          at: Date.now(),
-          // Names are already today's.
-          renameAt: get().renames[agentId]?.length ?? 0,
-          steps,
-          edges,
-          title: row ? sourceLabel(row, get().seeds[agentId]) : 'Call',
-          ranOn: ran && !same(ran, draft) ? (saved.config ? 'draft' : n ?? undefined) : undefined,
-          durationMs: (t.ended?.duration_s ?? row?.duration_s ?? 0) * 1000,
-          outcome: t.ended?.outcome ?? row?.outcome ?? null,
-          endStep: end ? nowName(end) : null,
-        },
-      })
+      if (draw()) void follow()
       return true
     },
     loadTrace: async (callId) => {
@@ -255,48 +290,54 @@ export const callsSlice = (set: SetState, get: GetState) => {
         get().flashToast(`Couldn't load the call. ${message(e)}`)
       }
     },
-    loadSeeds: async (id) => {
-      clearTimeout(seedTimers[id])
+    loadSeeds: async (id, proposalId) => {
+      const key = proposalId ?? id
+      clearTimeout(seedTimers[key])
       try {
-        const list = await api.seeds(id)
-        set({ seeds: { ...get().seeds, [id]: list } })
+        const list = await api.seeds(id, proposalId)
+        set({ seeds: { ...get().seeds, [key]: list } })
         // Their calls are made in the background: look again until they are over.
-        if (list.some((x) => x.last_run?.running)) seedTimers[id] = setTimeout(() => void get().loadSeeds(id), 1500)
+        if (list.some((x) => x.last_run?.running)) seedTimers[key] = setTimeout(() => void get().loadSeeds(id, proposalId), 1500)
       } catch {
         /* keeps the last list */
       }
     },
     runSeeds: async (id, seedIds) => {
+      const proposalId = targetOf(get(), id)?.proposalId
+      const key = proposalId ?? id
       try {
-        // They call the draft as it is on screen.
+        // They call what is on screen: the draft, or the proposed change on it.
         await get().flushDraft(id)
-        const now = new Map((await api.runSeeds(id, seedIds)).map((x) => [x.id, x]))
-        set({ seeds: { ...get().seeds, [id]: (get().seeds[id] ?? []).map((x) => now.get(x.id) ?? x) } })
+        if (proposalId && !(await get().editsSaved())) return
+        const now = new Map((await api.runSeeds(id, seedIds, proposalId)).map((x) => [x.id, x]))
+        set({ seeds: { ...get().seeds, [key]: (get().seeds[key] ?? []).map((x) => now.get(x.id) ?? x) } })
         if (seedIds?.length === 1) void get().watchCaller(id, seedIds[0])
       } catch (e) {
         get().flashToast(`Couldn't start the call. ${message(e)}`)
       }
-      void get().loadSeeds(id)
+      void get().loadSeeds(id, proposalId)
     },
     watchCaller: async (id, seedId) => {
-      const ran = get().agents[id]?.draft
-      const seed = get().seeds[id]?.find((x) => x.id === seedId)
+      const on = targetOf(get(), id)
+      const ran = on?.doc
+      const key = on?.proposalId ?? id
+      const seed = get().seeds[key]?.find((x) => x.id === seedId)
       // Your own call keeps the panel and the graph; the caller goes on in the background.
       if (!ran || !seed || callRunning(get())) return
       playOut()
       const token = ++callSeq
       const before = seed.last_run?.call_id
-      if (get().preview?.agentId === id) get().hidePreview()
+      if (!on.proposalId && get().preview?.agentId === id) get().hidePreview()
       set({
         lit: null,
         callAway: false,
-        call: { agentId: id, version: null, ran, trace: emptyTrace(), active: ran.initial_node, flash: null, startedAt: Date.now(), ended: false, renameAt: get().renames[id]?.length ?? 0, mode: 'text', caller: { id: seed.id, name: seed.name }, watched: true },
+        call: { agentId: id, version: null, ran, proposalId: on.proposalId, trace: emptyTrace(), active: ran.initial_node, flash: null, startedAt: Date.now(), ended: false, renameAt: get().renames[id]?.length ?? 0, mode: 'text', caller: { id: seed.id, name: seed.name }, watched: true },
       })
       showCall()
       // One that has been going for a while is joined where it is, not played again from its start.
       let joined = false
       const watching = () => token === callSeq && !!get().call && !get().call!.ended
-      const lastRun = () => get().seeds[id]?.find((x) => x.id === seedId)?.last_run
+      const lastRun = () => get().seeds[key]?.find((x) => x.id === seedId)?.last_run
       let callId: string | null = null
       try {
         while (watching()) {
@@ -320,7 +361,7 @@ export const callsSlice = (set: SetState, get: GetState) => {
           if (!watching()) return
           if (run && !run.running) return finish(token, undefined, judgedRun(run))
           await wait(500)
-          await get().loadSeeds(id)
+          await get().loadSeeds(id, on.proposalId)
         }
       } catch (e) {
         callRequestFailed(e, token)
@@ -333,17 +374,18 @@ export const callsSlice = (set: SetState, get: GetState) => {
     deleteSeed: async (id, seedId) => {
       try {
         await api.deleteSeed(seedId)
-        set({ seeds: { ...get().seeds, [id]: (get().seeds[id] ?? []).filter((x) => x.id !== seedId) } })
+        set({ seeds: Object.fromEntries(Object.entries(get().seeds).map(([key, list]) => [key, list.filter((x) => x.id !== seedId)])) })
       } catch (e) {
         get().flashToast(`Not removed. ${message(e)}`)
       }
     },
     startCall: async (id, record) => {
-      const r = get().agents[id]
-      if (!r) return
+      const on = targetOf(get(), id)
+      if (!on) return
+      const { doc, proposalId } = on
       // An outgoing agent calls about a record whose fields cover its details: the one picked, else the last one used.
-      if (isOutgoing(r.draft) && requiredInputs(r.draft).length) {
-        const ok = coveringRecords(r.draft, get().records)
+      if (isOutgoing(doc) && requiredInputs(doc).length) {
+        const ok = coveringRecords(doc, get().records)
         if (!ok.some((x) => x.id === record)) record = ok.find((x) => x.id === get().lastRecord[id])?.id ?? ok[0]?.id
         if (!record) {
           // Records still loading (or none fits): the backend would refuse the call for missing inputs.
@@ -352,6 +394,7 @@ export const callsSlice = (set: SetState, get: GetState) => {
         }
         set({ lastRecord: { ...get().lastRecord, [id]: record } })
       } else record = undefined
+      if (proposalId) void get().showPreview(id, proposalId, 'graph')
       showCall()
       // A call that's still running (on this or another agent) ends first.
       if (callRunning(get())) await get().hangUp()
@@ -359,20 +402,22 @@ export const callsSlice = (set: SetState, get: GetState) => {
       const token = ++callSeq
       const mode = get().callMode
       const renameAt = get().renames[id]?.length ?? 0
-      // It runs on the draft, so a proposed change makes way for it.
-      if (get().preview?.agentId === id) get().hidePreview()
-      set({ lit: null, callAway: false, call: { agentId: id, version: null, trace: emptyTrace(), active: r.draft.initial_node, flash: null, startedAt: Date.now(), ended: false, renameAt, record, mode } })
-      // It runs on the draft as it is on screen.
+      // It is drawn on what it runs on: a change that is still being written makes way for a call to the draft.
+      if (!proposalId && get().preview?.agentId === id) get().hidePreview()
+      set({ lit: null, callAway: false, call: { agentId: id, version: null, proposalId, trace: emptyTrace(), active: doc.initial_node, flash: null, startedAt: Date.now(), ended: false, renameAt, record, mode } })
+      // It runs on the agent as it is on screen.
       await get().flushDraft(id)
+      const saved = !proposalId || (await get().editsSaved())
       if (token !== callSeq || get().call?.ended) return
-      const now = get().agents[id]
-      if (!now || now.saving === 'error') return finish(token, failure('unreachable'))
-      const errors = blockingProblems(now)
-      if (errors.length) return finish(token, failure('refused', `${errors[0].message} Your edits are kept in the draft.`, errors))
-      setCall({ ran: now.draft, startedAt: Date.now() }, token)
+      const now = targetOf(get(), id)
+      if (!now || !saved || get().agents[id].saving === 'error') return finish(token, failure('unreachable'))
+      if (now.proposalId !== proposalId) return finish(token, failure('failed', 'The proposed change is no longer showing.'))
+      if (now.errors.length) return finish(token, failure('refused', `${now.errors[0].message}${proposalId ? '' : ' Your edits are kept in the draft.'}`, now.errors))
+      setCall({ ran: now.doc, startedAt: Date.now() }, token)
+      const what = proposalId ? { proposal_id: proposalId } : { draft: true as const }
       if (mode === 'text') {
         try {
-          const res = await api.startTextCall(id, { draft: true, ...(record ? { record_id: record } : {}) })
+          const res = await api.startTextCall(id, { ...what, ...(record ? { record_id: record } : {}) })
           // Hung up (or superseded) before the backend answered: end the call there too, or it stays live.
           if (token !== callSeq || get().call?.ended) {
             if (!res.ended) await api.endTextCall(res.call_id).catch(() => undefined)
@@ -391,7 +436,7 @@ export const callsSlice = (set: SetState, get: GetState) => {
       try {
         voiceMod = await import('../voice')
         const h = await voiceMod.startVoice(
-          { agent_id: id, draft: true, ...(record ? { record_id: record } : {}) },
+          { agent_id: id, ...what, ...(record ? { record_id: record } : {}) },
           {
             onMessage: (m) => void ingest([m], token),
             onDisconnected: () => {

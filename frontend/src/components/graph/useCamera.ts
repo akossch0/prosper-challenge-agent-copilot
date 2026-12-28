@@ -5,7 +5,7 @@ import { endsCall, findStep, humanize, type Problem } from '../../logic'
 import { ease, prefersReducedMotion } from '../../motion'
 import { useStore, type LitPath } from '../../store'
 import type { AgentDoc, Selection } from '../../types'
-import type { Level } from './level'
+import { useLevel, type Level } from './level'
 
 /** The lowest zoom you can reach by hand. */
 export const MIN_ZOOM = 0.2
@@ -82,7 +82,7 @@ const FRAME_MIN_ZOOM = 0.6
 export function useCamera(
   agentId: string,
   wrap: RefObject<HTMLDivElement | null>,
-  { draft, probs, sel, focus, live, lit, now, frame, level }: { /** How much is shown: a fit takes in the arrows that lead back up only where they are drawn. */ level: Level; /** The step a running call is in. */ live: string | null; /** The steps a previewed change is about, and those with their direct neighbours: framed when the preview turns on. `arrows`: its transitions, by id. */ frame: { key: string; changed: string[]; around: string[]; arrows: Map<string, unknown> } | null; draft: AgentDoc | undefined; probs: Problem[]; sel: Selection; focus: string | null | undefined; lit: LitPath | null; now: (step: string) => string },
+  { draft, probs, sel, focus, live, lit, now, frame, level, whole, walk }: { /** Steps are coming in one by one: all of the drawing shows from the start. */ whole: boolean; /** The path that breaks a guideline, on its way. */ walk: { at: number; all: string[]; end: string[]; steps: string[]; ended: boolean } | null; /** How much is shown: a fit takes in the arrows that lead back up only where they are drawn. */ level: Level; /** The step a running call is in. */ live: string | null; /** The steps a previewed change is about, and those with their direct neighbours: framed when the preview turns on. `arrows`: its transitions, by id. */ frame: { key: string; changed: string[]; around: string[]; arrows: Map<string, unknown> } | null; draft: AgentDoc | undefined; probs: Problem[]; sel: Selection; focus: string | null | undefined; lit: LitPath | null; now: (step: string) => string },
 ) {
   const rf = useReactFlow()
   /** The step a delete is waiting on: its picker takes the bottom of the canvas. */
@@ -141,7 +141,7 @@ export function useCamera(
   else if (view.doc !== draft && !view.panTo) {
     let panTo: Viewport | null = null
     // A previewed change is framed by itself (below).
-    if (view.doc && draft?.nodes.length && framedRef.current && !frame) {
+    if (view.doc && draft?.nodes.length && framedRef.current && !frame && !whole) {
       // The cards to keep in view: the steps this edit added, else the selected step, else a selected arrow's ends.
       const had = new Set(view.doc.nodes.map((n) => n.id))
       const st = useStore.getState().sel
@@ -325,6 +325,45 @@ export function useCamera(
     moveTo({ x: (W - (x0 + x1) * zoom) / 2, y: (TOOLBAR + H - 24 - (y0 + y1) * zoom) / 2, zoom }, { duration: 260 })
   }
 
+  // A first draft coming in: all of it, also after more was written. Where its cards get too small to read, only names show.
+  useEffect(() => {
+    if (!whole || !framed) return
+    // The canvas takes no move until it has mounted. The first step comes in after this.
+    const t = setTimeout(() => {
+      const all = latest.current.bounds
+      if (!all || !wrap.current) return
+      const { availW, availH, bw, bh } = room(wrap.current, all, false)
+      if (Math.min(availW / bw, availH / bh) < FIT_MIN_ZOOM_W) useLevel.setState({ level: 'outline' })
+      setOffscreen(false)
+      fitBounds(all)
+    }, 60)
+    return () => clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [whole, framed, doc?.nodes.length])
+
+  // The path that breaks a guideline: all of it from the start, so nothing moves while it is walked. Too long for that,
+  // the view goes along and ends where it goes wrong.
+  const goesAlong = useRef(false)
+  useEffect(() => {
+    if (!walk || !framed) return
+    const t = setTimeout(() => {
+      const L = latest.current.lay
+      if (!L || !wrap.current) return
+      const boxes = (names: string[]) => names.map((n) => L.boxes[n]).filter((b): b is Box => !!b)
+      const here = boxes(walk.steps.slice(-1))
+      if (!walk.steps.length) {
+        goesAlong.current = zoomOn(boxes(walk.all)) < FRAME_MIN_ZOOM
+        return frameBoxes(boxes(goesAlong.current ? walk.all.slice(0, 3) : walk.all))
+      }
+      if (!goesAlong.current) return
+      if (walk.ended) return frameBoxes(zoomOn(boxes(walk.end)) >= FRAME_MIN_ZOOM ? boxes(walk.end) : here)
+      const v = panToShow(here)
+      if (v) moveTo(v, { duration: PAN, ease })
+    }, 40)
+    return () => clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [walk?.at, walk?.steps.length, walk?.ended, framed])
+
   // The step panel's Show on graph: bring the step into view (pan only if needed) and pulse its accent.
   const reveal = useStore((s) => (s.reveal?.agentId === agentId ? s.reveal : null))
   useEffect(() => {
@@ -366,7 +405,8 @@ export function useCamera(
 
   // A call's path shown on the graph: pan only if part of it is off screen. Asked for on a stored
   // call and too long for the canvas as it is, the graph gets small enough to show all of it.
-  const litKey = lit ? `${lit.callId ?? ''}|${lit.at ?? ''}|${lit.steps.join('>')}` : ''
+  // One that goes on is followed from step to step instead, as above.
+  const litKey = lit && !lit.live ? `${lit.callId ?? ''}|${lit.at ?? ''}|${lit.steps.join('>')}` : ''
   useEffect(() => {
     if (!litKey || !framed) return
     const t = setTimeout(() => {

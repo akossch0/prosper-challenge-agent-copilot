@@ -31,7 +31,7 @@ export function CallerCard({ agentId, caller, result, side = 'left', className, 
 
 function Who({ agentId, caller, result }: { agentId: string; caller: Caller; result: CallerResult | null }) {
   const record = useStore((s) => s.records.find((r) => r.id === caller.record_id))
-  const steps = useStore((s) => s.agents[agentId]?.draft.nodes)
+  const steps = useStore((s) => (s.preview?.agentId === agentId ? s.preview.config : s.agents[agentId]?.draft)?.nodes)
   const good = goodWhen(caller, steps ?? [])
   const facts = Object.entries(caller.facts ?? {})
   const row = (name: string, lines: string[]) => lines.length > 0 && (

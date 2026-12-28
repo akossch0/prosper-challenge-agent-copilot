@@ -158,3 +158,27 @@
   .graph-wrap .edge-path.peek, .graph-wrap .edge-path.flash, .graph-wrap .step-wrap:has(.is-live)::before { animation: none; }
   .edge-run { display: none; }
 }
+
+/* A first draft being written: each step comes in at its place, then its arrows draw. */
+.graph-wrap .step-wrap.comes { animation: step-comes .38s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes step-comes { 0% { opacity: 0; transform: translateY(8px); } }
+.graph-wrap .step-wrap.comes .step { animation: step-new 1.5s ease-out; }
+@keyframes step-new { 0%, 45% { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue), 0 0 0 5px var(--blue-12); } }
+.graph-wrap.comes-in .edge-path { animation: arrow-comes .4s .12s ease-in-out backwards; }
+@keyframes arrow-comes { 0% { stroke-dasharray: 1 1; stroke-dashoffset: 1; marker-end: none; stroke: var(--blue); } 99% { stroke-dasharray: 1 1; stroke-dashoffset: 0; marker-end: none; } 100% { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+.graph-wrap.comes-in .edge-labels { animation: fade-in .25s .45s both; }
+@keyframes fade-in { 0% { opacity: 0; } }
+.adding { overflow: hidden; text-overflow: ellipsis; color: var(--body); animation: fade-in .2s both; }
+.adding strong { color: var(--ink); }
+
+/* The path that breaks a guideline: it is walked as a call is, and says where it goes wrong and why. */
+.graph-wrap .step-wrap .step.is-wrong { border-color: var(--danger-quiet); background: linear-gradient(var(--danger-bg), var(--danger-bg)), var(--surface); box-shadow: 0 0 0 1px var(--danger-quiet); }
+.graph-wrap .step-wrap .step.is-why { border: 1.5px dashed var(--blue); }
+.graph-wrap .step-note { color: var(--blue); font-weight: 600; animation: fade-in .25s both; }
+.graph-wrap .is-wrong .step-note { color: var(--danger-ink); }
+/* The mouse rests where it clicked: nothing opens under it on the way. */
+.graph-wrap.walking :is(.react-flow__node, .step-wrap, .step-wrap *, .edge-labels, .edge-labels *, .edge-hit) { pointer-events: none !important; }
+.breaking-chip > span { overflow: hidden; text-overflow: ellipsis; }
+@media (prefers-reduced-motion: reduce) {
+  .graph-wrap .step-note, .adding { animation: none; }
+}

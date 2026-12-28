@@ -42,7 +42,7 @@ function playTrack(track: MediaStreamTrack) {
  * Start the call: POST /start {transport, body: {agent_id, draft: true, record_id}}, then the WebRTC offer through
  * /sessions/{id}/api/offer. Resolves once connected; rejects when the mic or the backend fails.
  */
-export async function startVoice(body: { agent_id: string; draft: true; record_id?: string }, cb: VoiceCallbacks): Promise<VoiceHandle> {
+export async function startVoice(body: { agent_id: string; draft?: true; proposal_id?: string; record_id?: string }, cb: VoiceCallbacks): Promise<VoiceHandle> {
   const origin = window.location.origin
   const client = new PipecatClient({
     transport: new SmallWebRTCTransport({ offerUrlTemplate: `${origin}/sessions/:sessionId/api/offer` }),

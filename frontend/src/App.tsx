@@ -23,7 +23,7 @@ export default function App() {
       <DemoSwitcher />
 
       {dialog?.kind === 'newAgent' && <NewAgentDialog how={dialog.how} from={dialog.from} />}
-      {dialog?.kind === 'startOver' && <StartOverDialog />}
+      {dialog?.kind === 'startOver' && <StartOverDialog withFix={dialog.withFix} />}
       {dialog?.kind === 'confirmDeleteAgent' && <DeleteAgentDialog id={dialog.id} />}
       {toast && (
         <div className={`toast ${toastLink ? 'wide' : ''}`} role="status">

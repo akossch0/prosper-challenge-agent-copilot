@@ -33,6 +33,10 @@ export type StepData = {
   looseTag: string
   /** Just added: grows in. */
   grow: boolean
+  /** One of a first draft's steps, which come in one by one. */
+  comes: boolean
+  /** Said in place of its instructions while the path that breaks a guideline is shown: where it goes wrong, or what explains it. */
+  note: { says: string; wrong: boolean } | null
   /** Changed by the last edit: holds the accent ('on'), then fades ('off'). */
   accent: 'on' | 'off' | null
   /** In a previewed change: what it does to this step. */
@@ -133,8 +137,8 @@ export const StepNode = memo(({ data: d }: NodeProps<Node<StepData>>) => {
   const counted = d.loose ? d.problems.filter((p) => p.code !== 'unreachable_step') : d.problems
   const warn = counted.length > 0
   return (
-    <div className={`step-wrap ${d.selected ? 'is-sel' : ''} ${d.grow ? 'grow' : ''} ${d.accent ? `accent-${d.accent}` : ''}`}>
-      <div className={`step ${d.selected ? 'is-sel' : ''} ${d.globalTarget || d.dropTarget ? 'is-target' : ''} ${d.live ? 'is-live' : ''} ${d.visited ? 'is-visited' : ''} ${d.loose ? 'loose' : ''} ${d.mark ?? ''} ${d.aside ?? ''} ${humanize(d.name).length > 26 ? 'long' : ''}`} title={d.problems.length ? d.problems.map((p) => p.text).join('\n') : undefined}>
+    <div className={`step-wrap ${d.selected ? 'is-sel' : ''} ${d.grow ? 'grow' : ''} ${d.comes ? 'comes' : ''} ${d.accent ? `accent-${d.accent}` : ''}`}>
+      <div className={`step ${d.selected ? 'is-sel' : ''} ${d.globalTarget || d.dropTarget ? 'is-target' : ''} ${d.live ? 'is-live' : ''} ${d.visited ? 'is-visited' : ''} ${d.loose ? 'loose' : ''} ${d.note ? (d.note.wrong ? 'is-wrong' : 'is-why') : ''} ${d.mark ?? ''} ${d.aside ?? ''} ${humanize(d.name).length > 26 ? 'long' : ''}`} title={d.problems.length ? d.problems.map((p) => p.text).join('\n') : undefined}>
         <div className="step-head">
           <span className="strong step-name">{humanize(d.name)}</span>
           <span className="step-tags">
@@ -151,7 +155,7 @@ export const StepNode = memo(({ data: d }: NodeProps<Node<StepData>>) => {
             {warn && <span className="tag warn" aria-label={plural(counted.length, 'problem')}>⚠ {counted.length}</span>}
           </span>
         </div>
-        <div className={`step-sub ${d.sub ? '' : 'dim'}`}>{d.sub || 'No instructions yet'}</div>
+        <div key={d.note?.says} className={`step-sub ${d.note ? 'step-note' : d.sub ? '' : 'dim'}`}>{d.note?.says || d.sub || 'No instructions yet'}</div>
       </div>
       {d.back.length > 0 && (
         <div className="back-tags">

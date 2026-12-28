@@ -2,7 +2,7 @@
 
 import type { AgentSummary, CallRow, DataRecord, DraftEdits, DraftResult, NoteRow, Saved, Seed, Tool, VersionSummary } from '../api'
 import type { CallsAt } from '../callScope'
-import type { Accepted, Chat, CopilotModel, Finding, FindingsPage, GuidelineLine, Item, Proposal } from '../copilot/types'
+import type { Accepted, Chat, CopilotModel, Finding, FindingsPage, GuidelineLine, Item, Op, Proposal } from '../copilot/types'
 import type { Judged } from '../judged'
 import type { NewNote } from '../notes'
 import type { Trace } from '../trace'
@@ -16,7 +16,7 @@ export type Route = { page: 'agents' } | ({ page: 'editor'; id: string; tab?: 'e
 export type Dialog =
   | { kind: 'confirmDeleteAgent'; id: string }
   | { kind: 'newAgent'; how: 'blank' | 'dup' | 'json'; from?: string }
-  | { kind: 'startOver' }
+  | { kind: 'startOver'; /** Then opens the finished fix. */ withFix?: boolean }
   | null
 
 /** An open agent: the draft being edited (autosaved), its undo history, the latest version and the server's problems. */
@@ -43,6 +43,8 @@ export type LiveCall = {
   version: number | null
   /** The agent it runs on. */
   ran?: AgentDoc
+  /** The proposed change it runs on, before anybody applied it. */
+  proposalId?: string
   /** Built from the call's `prosper.*` messages as they arrive. */
   trace: Trace
   /** The step the call is in (the start step until the first `step_entered`). */
@@ -81,6 +83,10 @@ export type LitPath = {
   /** When it was asked for, for a stored call: asked for again, it comes into view again. */
   at?: number
   renameAt: number
+  /** The proposed change it is drawn on. Without: the draft. */
+  proposalId?: string
+  /** The call goes on: the step it is in. */
+  live?: string
   steps: string[]
   edges: { source: string; id: string }[]
   /** For the chip: which call (absent for the call just made: "last call"), how long it ran and how it ended. */
@@ -112,8 +118,8 @@ export type CopilotAgent = {
 export type ChatLog = { status: 'loading' | 'ready' | 'error'; order: string[]; byId: Record<string, Item> }
 /** Where a proposed change can be shown: each is a tab. */
 export type Place = 'graph' | 'guidelines' | 'settings'
-/** A proposed change shown in one place instead of the draft. */
-export type Preview = { agentId: string; proposalId: string; on: Place; /** The draft it was put on: what counts as changed is against this. */ base: AgentDoc; config: AgentDoc; edits: Proposal['edits']; problems: ServerProblem[] }
+/** A proposed change shown instead of the draft, in every place it has something to show. */
+export type Preview = { agentId: string; proposalId: string; /** The draft it was put on: what counts as changed is against this. */ base: AgentDoc; config: AgentDoc; edits: Proposal['edits']; /** The guidelines it results in, with their checks. */ lines: GuidelineLine[]; problems: ServerProblem[] }
 
 export type State = {
   /** The agents list (GET /api/agents). Null until loaded. */
@@ -139,6 +145,7 @@ export type State = {
   /** Per agent, where its Calls tab is: a list, a group or a call. */
   callsAt: Record<string, CallsAt>
   /** Per agent, its test callers. */
+  /** The test callers of an agent, by its id. By a proposed change's id: with those written for it, and their calls to it. */
   seeds: Record<string, Seed[]>
   /** Per agent, its versions (loaded when the version list opens). */
   versions: Record<string, VersionSummary[]>
@@ -240,10 +247,11 @@ export type State = {
   /** Light a saved call's path on the graph, like the last call's. False when the call or agent isn't there. */
   lightCall: (agentId: string, callId: string) => Promise<boolean>
   /** Their list, and again until none of them is on the phone. */
-  loadSeeds: (id: string) => Promise<void>
+  loadSeeds: (id: string, proposalId?: string) => Promise<void>
   /** Have test callers call the draft, once each. All of them when none is named. */
   runSeeds: (agentId: string, seedIds?: string[]) => Promise<void>
-  putSeed: (agentId: string, seed: Seed) => void
+  /** `key`: the agent or the proposed change whose list it is in. */
+  putSeed: (key: string, seed: Seed) => void
   deleteSeed: (agentId: string, seedId: string) => Promise<void>
 
   /** `record`: the record to call about. Agents with inputs default to the last record used. */
@@ -320,6 +328,10 @@ export type State = {
   refreshPreview: (agentId: string) => Promise<void>
   /** `keep`: its guideline check and caller too. `accept`: what was skipped or failed, as the user saw it. */
   applyProposal: (agentId: string, proposalId: string, body: { keep: boolean; accept: Accepted[] }) => Promise<void>
+  /** Resolves once the user's edits to a proposed change are saved. False: they weren't. */
+  editsSaved: () => Promise<boolean>
+  /** The user's own edits to a proposed change. False: not saved, and the toast says why. */
+  editProposal: (agentId: string, proposalId: string, ops: Op[]) => Promise<boolean>
   /** Put back the draft from before a change that was applied. It makes a version too. */
   undoProposal: (agentId: string, proposalId: string) => Promise<void>
   discardProposal: (agentId: string, proposalId: string) => Promise<void>

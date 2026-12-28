@@ -2,7 +2,7 @@
 // the server and the scripted fake: open the app with ?copilot=fake (or ?copilot=real), remembered in this browser.
 
 import { req, type Saved } from '../api'
-import type { Accepted, Chat, ChatFull, CopilotEvent, CopilotModel, Proposal, ProposalFull, Snapshot, StreamAt } from './types'
+import type { Accepted, Chat, ChatFull, CopilotEvent, CopilotModel, Op, Proposal, ProposalFull, Snapshot, StreamAt } from './types'
 
 const enc = encodeURIComponent
 
@@ -25,6 +25,8 @@ export type CopilotApi = {
   /** Have it read calls and say whether they keep a guideline. Null: with an ordinary message. */
   checkGuideline: ((agentId: string, guidelineId: string, body: { model?: string }) => Promise<{ chat: Chat }>) | null
   proposal: (id: string) => Promise<ProposalFull>
+  /** The user's own edits to what it proposes, as ops of it. */
+  editProposal: (id: string, ops: Op[]) => Promise<Proposal>
   /** `keep`: with its guideline check and its caller. `accept`: what the user saw was skipped or failed. */
   apply: (id: string, body: { keep: boolean; accept: Accepted[] }) => Promise<Applied>
   /** Puts back the draft from before it. */
@@ -53,6 +55,7 @@ const server: CopilotApi = {
   checkGuideline: (agentId, id, body) => req('POST', `/api/agents/${enc(agentId)}/guidelines/${enc(id)}/check`, body),
   stop: (id) => req('POST', `/api/chats/${enc(id)}/stop`),
   proposal: (id) => req('GET', `/api/proposals/${enc(id)}`),
+  editProposal: (id, ops) => req('POST', `/api/proposals/${enc(id)}/edit`, { ops }),
   apply: (id, body) => req('POST', `/api/proposals/${enc(id)}/apply`, body),
   undo: (id) => req('POST', `/api/proposals/${enc(id)}/undo`),
   discard: (id) => req('POST', `/api/proposals/${enc(id)}/discard`),

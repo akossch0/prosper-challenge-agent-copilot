@@ -930,6 +930,24 @@
        "calls": "null|str",
        "graph": "str"
       },
+      "breaks": {
+       "[oneof]": [
+        "null",
+        {
+         "other": "null",
+         "says": "str",
+         "step_id": "str"
+        },
+        {
+         "other": {
+          "says": "str",
+          "step_id": "str"
+         },
+         "says": "str",
+         "step_id": "str"
+        }
+       ]
+      },
       "calls": {
        "[oneof]": [
         "null",
@@ -966,10 +984,18 @@
       },
       "path": {
        "a": [
-        "str"
+        {
+         "does": "str",
+         "kind": "str",
+         "name": "str"
+        }
        ],
        "b": [
-        "str"
+        {
+         "does": "str",
+         "kind": "str",
+         "name": "str"
+        }
        ],
        "when": []
       },
@@ -3060,6 +3086,108 @@
   "in_draft": "null",
   "keeps": "null",
   "kind": "str",
+  "lines": [
+   {
+    "broken_calls": [],
+    "checks": [
+     {
+      "answers": {
+       "calls": "null",
+       "graph": "str"
+      },
+      "breaks": {
+       "[oneof]": [
+        "null",
+        {
+         "other": "null",
+         "says": "str",
+         "step_id": "str"
+        },
+        {
+         "other": {
+          "says": "str",
+          "step_id": "str"
+         },
+         "says": "str",
+         "step_id": "str"
+        }
+       ]
+      },
+      "calls": "null",
+      "graph": {
+       "never_triggers": "bool",
+       "path": [
+        {
+         "global": "bool",
+         "id": "str",
+         "kind": "str",
+         "name": "str",
+         "ok": "bool",
+         "step_id": "str"
+        }
+       ],
+       "reason": "str",
+       "status": "str"
+      },
+      "path": {
+       "a": [
+        {
+         "does": "str",
+         "kind": "str",
+         "name": "str"
+        }
+       ],
+       "b": [
+        {
+         "does": "str",
+         "kind": "str",
+         "name": "str"
+        }
+       ],
+       "when": []
+      },
+      "rule": {
+       "a": [
+        {
+         "kind": "str",
+         "ref": "str"
+        }
+       ],
+       "b": [
+        {
+         "kind": "str",
+         "ref": "str"
+        }
+       ],
+       "endings": "str",
+       "good_endings": [],
+       "guideline_id": "str",
+       "id": "str",
+       "max": "int|null",
+       "meta": {},
+       "text": "str",
+       "type": "str",
+       "when": []
+      },
+      "summary": "str"
+     }
+    ],
+    "covered": "bool",
+    "id": "str",
+    "produced": {
+     "persona": "bool",
+     "step_ids": [
+      "str"
+     ],
+     "transition_ids": [
+      "str"
+     ]
+    },
+    "status": "null|str",
+    "summary": "str",
+    "text": "str"
+   }
+  ],
   "needs_proposal": "null",
   "new_callers": [],
   "op_lines": [

@@ -11,6 +11,7 @@
 
 from .graph import GraphResult, check_graph
 from .refs import applies_when, describe, drawn, incomplete, missing_refs, when_broken
+from .shown import how_it_breaks
 from .trace import TraceResult, check_trace
 
 __all__ = [
@@ -21,6 +22,7 @@ __all__ = [
     "check_trace",
     "describe",
     "drawn",
+    "how_it_breaks",
     "incomplete",
     "missing_refs",
     "when_broken",

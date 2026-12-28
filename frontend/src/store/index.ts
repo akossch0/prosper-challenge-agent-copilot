@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { create } from 'zustand'
+import type { Seed } from '../api'
 import { agentsSlice } from './agents'
 import { callsSlice } from './calls'
 import { copilotSlice } from './copilot'
@@ -45,4 +46,11 @@ export const useLock = (agentId: string) => useStore((s) => lockReason(s, agentI
 export function useNextRun(agentId: string) {
   const rec = useStore((s) => s.agents[agentId])
   return useMemo(() => nextRun(rec), [rec])
+}
+
+/** Every test caller of an agent, with those written for a change whose list was never asked for. */
+export function useCallers(agentId: string): Omit<Seed, 'last_run'>[] {
+  const seeds = useStore((s) => s.seeds)
+  const proposals = useStore((s) => s.copilot[agentId]?.proposals)
+  return useMemo(() => [...[agentId, ...Object.keys(proposals ?? {})].flatMap((key) => seeds[key] ?? []), ...Object.values(proposals ?? {}).flatMap((p) => p.new_callers ?? [])], [agentId, seeds, proposals])
 }

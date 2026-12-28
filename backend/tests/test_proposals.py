@@ -10,7 +10,7 @@ from app import store
 from app.db import session_scope
 from app.launch import LaunchError, prepare_call
 from app.settings import CALL_SETS_DIR
-from copilot import gate, judging, proposals, stream
+from copilot import chats, context, gate, judging, proposals, stream
 from copilot.ops import OpError
 from tests.helpers import fake_seed_calls
 
@@ -777,6 +777,138 @@ def test_a_proposal_grows_until_it_is_finished(client, calls):
             proposals.extend(s, pid, MOVE_FIX[:1])
 
 
+# ---- a person edits what it proposes -------------------------------------------------------
+
+
+def by_hand(client, pid, *ops, status=200) -> dict:
+    r = client.post(f"/api/proposals/{pid}/edit", json={"ops": list(ops)})
+    assert r.status_code == status, r.text
+    return r.json() if status == 200 else r.json()["detail"]
+
+
+def new_step(client, pid) -> dict:
+    return step(look(client, pid)["config"], "move_slot")
+
+
+def test_a_proposed_step_can_be_edited_and_apply_takes_it_in(client, calls):
+    pid = make()
+    before, slot = draft(client), new_step(client, pid)
+    moved, target = slot["edges"][0]["id"], step(before["config"], "transfer")["id"]
+    p = by_hand(
+        client,
+        pid,
+        {"op": "set_instructions", "step": slot["id"], "text": "Say the new day twice."},
+        {"op": "set_guard", "transition": moved, "text": "Both are done."},
+        {"op": "retarget_transition", "transition": moved, "target": target},
+    )
+    assert p["state"] == "ready" and draft(client)["revision"] == before["revision"]  # the draft is as it was
+    slot = new_step(client, pid)
+    assert slot["task_messages"][0]["content"] == "Say the new day twice."
+    assert (slot["edges"][0]["description"], slot["edges"][0]["target"]) == ("Both are done.", "transfer")
+    assert slot["edges"][0]["requires"] == ["book_appointment", "cancel_appointment"]
+    assert (
+        client.post(f"/api/proposals/{pid}/apply", json={"accept": ["calls_not_run", "graph_failed"]}).status_code
+        == 200
+    )
+    assert step(draft(client)["config"], "move_slot") == slot
+
+
+def test_the_checks_follow_an_edit_and_earlier_calls_count_as_older(client, calls):
+    pid = make()
+    assert check(pid)["gate"]["calls_on_older_draft"] is False
+    slot = new_step(client, pid)
+    p = by_hand(client, pid, {"op": "set_tools", "step": slot["id"], "tools": ["find_open_slots"]})
+    assert p["gate"]["graph"] == "failed" and p["gate"]["calls_on_older_draft"] is True
+    p = by_hand(client, pid, {"op": "set_tools", "step": slot["id"], "tools": slot["tools"]})
+    assert p["gate"]["graph"] == "passed" and p["gate"]["calls_on_older_draft"] is False
+
+
+def test_typing_on_keeps_one_op_and_the_copilot_is_told_whose_it_is(client, calls):
+    pid = make()
+    slot = new_step(client, pid)
+    for text in ("Say", "Say it", "Say it once."):
+        by_hand(client, pid, {"op": "set_instructions", "step": slot["id"], "text": text})
+    by_hand(client, pid, {"op": "set_tools", "step": slot["id"], "tools": slot["tools"]})
+    with session_scope() as s:
+        row = proposals.get(s, pid)
+        assert [o["op"] for o in row.ops[len(MOVE_FIX) :]] == ["set_instructions", "set_tools"]
+        assert [line.endswith(proposals.BY_HAND) for line in row.op_lines] == [False] * len(MOVE_FIX) + [True, True]
+        told = context.about_proposal(s, row, proposals.Frozen.now(s, CLINIC))
+    assert "Say it once." in told and "Keep what the engineer edited by hand" in told
+
+
+def test_an_edit_to_what_the_draft_changed_since_is_no_clash(client, calls):
+    pid = make()
+    edit(client, lambda c: step(c, "confirm")["task_messages"][0].update(content="Edited in the draft."))
+    confirm = step(look(client, pid)["config"], "confirm")
+    p = by_hand(client, pid, {"op": "set_instructions", "step": confirm["id"], "text": "Edited in the change."})
+    assert p["clashes"] == []
+    config = look(client, pid)["config"]
+    assert step(config, "confirm")["task_messages"][0]["content"] == "Edited in the change." and step(
+        config, "move_slot"
+    )
+
+
+def test_its_settings_can_be_edited_and_typing_on_keeps_one_op(client, calls):
+    pid = make()
+    before, confirm = draft(client), step(draft(client)["config"], "confirm")
+    for text in ("You are", "You are brief."):
+        by_hand(client, pid, {"op": "set_persona", "text": text})
+    ops = [{"op": "set_name", "text": "Front desk"}, {"op": "set_voice", "voice": "Sarah"}]
+    by_hand(client, pid, *ops, {"op": "set_model", "model": "gpt-6-luna"}, {"op": "set_start", "step": confirm["id"]})
+    config = look(client, pid)["config"]
+    assert (config["name"], config["persona"], config["initial_node"]) == ("Front desk", "You are brief.", "confirm")
+    assert config["model"] == "gpt-6-luna" and config["voice_id"] != before["config"]["voice_id"]
+    assert draft(client)["config"] == before["config"]
+    with session_scope() as s:
+        assert [o["op"] for o in proposals.get(s, pid).ops].count("set_persona") == 1
+
+
+def test_its_guidelines_can_be_edited_and_come_with_their_checks(client, calls):
+    pid = make("change", MOVE_FIX)
+    lines = look(client, pid)["lines"]
+    line = next(x for x in lines if x["checks"])
+    assert {"kind", "name", "does"} == set(line["checks"][0]["path"]["a"][0])
+    by_hand(client, pid, {"op": "reword_guideline", "guideline": line["id"], "text": "In other words."})
+    full = look(client, pid)
+    now = next(x for x in full["lines"] if x["id"] == line["id"])
+    meta = next(g["meta"] for g in full["config"]["guidelines"] if g["id"] == line["id"])
+    assert now["text"] == "In other words." and len(now["checks"]) == len(line["checks"])
+    assert meta["reworded_from"] == line["text"]  # the app asks whether its check still fits
+    fits = {"op": "reword_guideline", "guideline": line["id"], "text": "In other words.", "fits": True}
+    by_hand(client, pid, fits, {"op": "add_guideline", "id": "gl_mine", "text": "One more."})
+    full = look(client, pid)
+    assert "reworded_from" not in next(g["meta"] for g in full["config"]["guidelines"] if g["id"] == line["id"])
+    assert full["lines"][-1]["text"] == "One more."
+    by_hand(client, pid, *({"op": "remove_guideline", "guideline": i} for i in (line["id"], "gl_mine")))
+    assert [x["id"] for x in look(client, pid)["lines"]] == [x["id"] for x in lines if x["id"] != line["id"]]
+    assert line["id"] in {g["id"] for g in draft(client)["config"]["guidelines"]}
+
+
+def test_a_guideline_the_change_itself_adds_can_be_taken_out_with_its_check(client, calls):
+    rule = {"id": "r_mine", "guideline_id": "gl_mine", "text": "Confirm before the end", "type": "leads_to"}
+    rule |= {"a": [{"kind": "step", "ref": "greeting"}], "b": [{"kind": "step", "ref": "confirm"}]}
+    own = [{"op": "add_guideline", "id": "gl_mine", "text": "Confirm it."}, {"op": "add_rule", "rule": rule}]
+    pid = make("change", [*MOVE_FIX, *own])
+    assert "gl_mine" in {x["id"] for x in look(client, pid)["lines"]}
+    p = by_hand(client, pid, {"op": "remove_guideline", "guideline": "gl_mine"})
+    assert "gl_mine" not in {x["id"] for x in look(client, pid)["lines"]} and p["edits"]["guidelines"] == []
+
+
+def test_what_cannot_be_edited_by_hand(client, calls, monkeypatch):
+    pid = make()
+    slot = new_step(client, pid)
+    text = {"op": "set_instructions", "step": slot["id"], "text": "Other words."}
+    assert by_hand(client, pid, {**text, "step": "nope"}, status=422)["code"] == "bad_op"
+    by_hand(client, pid, {"op": "remove_step", "step": slot["id"], "callers_go_to": None}, status=422)
+    assert new_step(client, pid) == slot
+    monkeypatch.setitem(chats._live, None, object())  # its chat is at work
+    assert by_hand(client, pid, text, status=409)["code"] == "run_active"
+    monkeypatch.delitem(chats._live, None)
+    client.post(f"/api/proposals/{pid}/discard")
+    assert by_hand(client, pid, text, status=409)["code"] == "not_ready"
+
+
 def test_a_change_that_changes_nothing_is_refused(client):
     with pytest.raises(OpError, match="change nothing"):
         make(ops=[{"op": "set_requires", "transition": "slot_selected", "tools": []}])
@@ -832,6 +964,42 @@ def test_the_saved_callers_can_call_the_draft(client, calls):
     assert len(client.post(f"{AGENT}/seed-runs").json()) == 6
 
 
+def test_the_callers_can_call_a_proposed_change_as_often_as_one_likes(client, calls):
+    p = make()
+    url = f"{AGENT}/seeds?proposal_id={p}"
+
+    def runs():
+        return {x["id"]: x["last_run"] for x in client.get(url).json() if x["last_run"]}
+
+    def call(*ids):
+        r = client.post(f"{AGENT}/seed-runs", json={"seed_ids": list(ids), "proposal_id": p})
+        assert r.status_code == 202, r.text
+        until(lambda: runs() and not any(x["running"] for x in runs().values()))
+
+    call("sd_book")
+    first = runs()["sd_book"]
+    assert first["passed"] is True and first["on_draft"] is True and calls.made == [("sd_book", "after")]
+    call("sd_book")
+    assert runs()["sd_book"]["call_id"] != first["call_id"] and len(calls.made) == 2
+    # The list on the draft and the card know nothing of it.
+    assert not any(x["last_run"] for x in client.get(f"{AGENT}/seeds").json())
+    assert client.get(f"/api/proposals/{p}").json()["gate"]["calls"] == "not_run"
+    assert client.get(f"/api/calls/{first['call_id']}").json()["call"]["meta"]["proposal_id"] == p
+
+    # Its own test calls are newer, so they are what counts, until somebody calls again.
+    call("sd_move")
+    check(p)
+    assert "sd_move" not in runs()
+    call("sd_move")
+    assert runs()["sd_move"]["passed"] is True
+
+    edit(client, lambda c: c.update(persona="Changed."))
+    assert runs()["sd_move"]["on_draft"] is False
+    client.post(f"/api/proposals/{p}/discard")
+    r = client.post(f"{AGENT}/seed-runs", json={"proposal_id": p})
+    assert r.status_code == 409 and r.json()["detail"]["code"] == "not_ready"
+
+
 def test_a_saved_caller_can_be_followed_while_it_calls(client, calls):
     from app.models import Event
 
@@ -873,3 +1041,13 @@ def test_notes_and_seeds_over_http(client):
         {"name": ""},
     ):
         assert client.post(f"{AGENT}/seeds", json={**body, **wrong}).status_code == 422, wrong
+
+
+def test_a_test_call_on_a_proposal_runs_on_the_draft_as_it_is_now(client):
+    pid = make()
+    edit(
+        client, lambda c: step(c, "emergency")["task_messages"][0].update(content="Tell them to hang up and dial 911.")
+    )
+    prepared = prepare_call({"agent_id": CLINIC, "proposal_id": pid})
+    assert prepared.config.to_dict() == client.get(f"/api/proposals/{pid}").json()["config"]
+    assert prepared.config.node("emergency").task_messages[0].content == "Tell them to hang up and dial 911."

@@ -354,6 +354,8 @@ html { overflow-x: auto; }
 .step-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .step-tags { display: flex; gap: 6px; flex: none; }
 .tag { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .04em; color: var(--body); }
+.tag:is(.added, .changed) { color: var(--green); }
+:is(.gl-text, .lbl-row, .prop-tr) > .tag, .strong > .tag { margin-left: 8px; letter-spacing: 0; }
 .tag.live { color: var(--blue); }
 .tag.off { text-decoration: line-through; color: var(--body); opacity: .6; }
 .tag.warn { color: var(--warn); background: var(--warn-bg); border-radius: var(--r-pill); padding: 1px 7px; }
@@ -864,7 +866,8 @@ textarea.in.mono { field-sizing: fixed; max-height: none; }
 .demo-panel { width: 330px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-btn); box-shadow: var(--shadow-pop); padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
 .demo-go { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -8px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .demo-go svg { flex: none; color: var(--body); }
-.demo-go:hover { background: var(--bg); }
+.demo-go:hover:enabled { background: var(--bg); }
+.demo-go:disabled { opacity: .5; cursor: default; }
 .demo-more { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding-top: 4px; }
 
 /* A quiet secondary button with a small line icon before its words. */
@@ -1201,9 +1204,11 @@ span.ring.still { border-color: var(--loose-line); animation: none; }
 .edge-chip-row.removed .edge-chip { opacity: .6; text-decoration: line-through; border-style: dashed; }
 /* the same words over a page or a panel, in a row of their own */
 .proposed-strip { flex: none; display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 24px; border-bottom: 1px solid var(--line-2); background: var(--surface); font-size: var(--fs-sm); }
-/* a field with its proposed value, and one of a list */
-.in.proposed, .in.proposed:disabled { opacity: 1; border-color: var(--blue); background-color: var(--on-bg); color: var(--blue); -webkit-text-fill-color: currentcolor; font-weight: 600; }
-.in.proposed.text { height: auto; color: var(--ink); font-weight: 400; line-height: 1.5; white-space: pre-wrap; }
+/* a field a change is about: marked like a changed guideline, and edited like any other */
+.ag-prop { margin: -8px -12px; padding: 8px 12px; background: var(--green-6); box-shadow: inset 3px 0 var(--green); }
+.known > .ag-prop + .ag-prop { margin-top: 14px; }
+.known > .ag-prop:first-child { margin-top: 0; }
+.ag-prop .lbl-row > .tag { margin-left: 2px; }
 .proposed-was { margin-top: 6px; font-size: var(--fs-sm); color: var(--body); }
 .proposed-item { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid var(--blue); border-radius: var(--r-btn); background: var(--on-bg); }
 .proposed-item .proposed-was, .proposed-item p { margin: 0; }
@@ -1214,7 +1219,9 @@ span.ring.still { border-color: var(--loose-line); animation: none; }
 :is(.gls, .ag-set) del { color: var(--body); }
 :is(.gls, .ag-set) ins { color: var(--green); text-decoration: none; font-weight: 600; }
 .proposed-pill { align-self: flex-start; border: 1px dashed var(--green); color: var(--green); }
-.proposed-text { margin: 0 0 6px; font-size: var(--fs-base); line-height: 1.5; }
+.prop-tr { display: flex; flex-direction: column; gap: 6px; }
+.prop-goes { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.prop-goes .in { flex: 1; min-width: 0; }
 
 /* the dock: dockview (MIT) in the app's own look. Only its variables are set here, plus the parts we draw. */
 .dockview-theme-prosper {
@@ -1336,14 +1343,18 @@ span.ring.still { border-color: var(--loose-line); animation: none; }
 .fds, .gls { margin: 0; padding: 0; list-style: none; }
 /* The clinic's page: numbered lines, each with what its check asks of a path. */
 .gls { counter-reset: gl; }
+.gl.more .gl-text > .tag { margin-left: 22px; }
 /* A line: its number under the title's edge, its text, its mark. What belongs to it goes below, over the full width. */
 .gl { counter-increment: gl; display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 8px 6px; padding: 15px 0; border-top: 1px solid var(--line-2); }
 .gl:first-child { padding-top: 0; border-top: none; }
 .gl::before { content: counter(gl); color: var(--body); font-size: var(--fs-sm); line-height: 23px; }
-.gl[data-proposed='added']::before { content: '+' / 'Added'; color: var(--green); font-weight: 600; }
+/* What a proposed change does to a line is on its frame alone: the line itself looks as it will once it is applied. */
+.gls.proposed .gl { margin: 0 -14px; padding-inline: 14px; }
+.gl[data-proposed] { background: var(--green-6); box-shadow: inset 3px 0 var(--green); }
+.gl.gone { background: none; box-shadow: inset 3px 0 var(--loose-line); }
+.gls.proposed .gl:first-child { padding-top: 15px; }
 .gl-main { display: contents; }
 .gl-text { justify-self: start; padding: 0; border: 0; background: none; color: var(--ink); font-size: var(--fs-md); line-height: 1.5; text-align: left; }
-.gls.proposed .gl:not([data-proposed]) .gl-text { color: var(--body); }
 .gl-text:disabled { opacity: 1; cursor: default; }
 .gl-text:hover:not(:disabled) { color: var(--blue); }
 /* The whole line opens it, and the arrow says so before the pointer is there. It takes no room of its own, so it never wraps alone. */
@@ -1353,11 +1364,47 @@ span.ring.still { border-color: var(--loose-line); animation: none; }
 .gl-text svg { display: inline-block; width: 14px; height: 14px; margin: 0 -16px 0 2px; vertical-align: -2px; color: var(--body); transition: rotate var(--t-fast); }
 .gl-text[aria-expanded='true'] svg { rotate: 90deg; }
 .gl :is(.gl-path, .gl-links, .gl-more) { grid-column: 2 / -1; }
-.gl-path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--body); }
-.gl-hop { display: inline-flex; align-items: center; gap: 6px; }
-.gl-hop svg { width: 14px; height: 14px; }
-/* The steps of a path are no buttons: a fill, and the border stays for what can be pressed. */
-.gl-box { padding: 2px 8px; border: 1px solid transparent; border-radius: 6px; background: var(--fill-soft); color: var(--ink); }
+/* A check: what comes first, the rule on the line between, what it is about. */
+.gl-path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; font-size: var(--fs-sm); color: var(--body); }
+.gl-path.none { font-size: var(--fs-sm); }
+.gl-path .gl-show { margin-left: 12px; font-size: var(--fs-sm); }
+.gl-things { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 100%; }
+.gl-thing { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid transparent; color: var(--ink); font-size: var(--fs-sm); line-height: 18px; }
+.gl-thing svg { width: 14px; height: 14px; flex: none; color: var(--body); }
+.gl-thing small { color: var(--body); font-size: var(--fs-xs); }
+.gl-thing.is-step { border-color: var(--loose-line); border-radius: var(--r-sm); background: var(--bg-lite); font-weight: 600; }
+.gl-thing.is-transition { border-color: var(--blue-40); border-radius: var(--r-pill); color: var(--blue); }
+.gl-thing.is-transition svg { color: inherit; }
+.gl-thing.is-tool { border-radius: 4px; background: var(--line-soft); }
+.gl-path > span:not([class]) { padding-right: 6px; }
+.gl-thing.is-other { border-radius: 4px; border: 1px dashed var(--loose-line); }
+.gl-gate { --gate: var(--loose-line); position: relative; display: inline-flex; align-items: center; gap: 6px; margin: 0 14px; padding: 3px 11px 3px 8px; border: 1px solid var(--gate); border-radius: var(--r-pill); line-height: 18px; white-space: nowrap; }
+.gl-gate::before, .gl-gate::after { content: ''; position: absolute; top: 50%; width: 14px; border-top: 1px solid var(--gate); }
+.gl-gate::before { right: 100%; }
+.gl-gate::after { left: 100%; }
+.gl-gate.last { margin-right: 0; }
+.gl-gate.last::after { content: none; }
+.gl-gate svg { width: 14px; height: 14px; flex: none; }
+.gl-gate.good { --gate: var(--green); color: var(--green); }
+.gl-gate.warn { --gate: var(--notice-icon); color: var(--notice-icon); }
+.gl-gate.warn::before, .gl-gate.warn::after { border-top-style: dashed; }
+/* No room side by side: from top to bottom. */
+.gl-path.tall { flex-direction: column; align-items: flex-start; gap: 0; }
+.gl-path.tall .gl-gate { margin: 9px 0; }
+.gl-path.tall .gl-gate.last { margin-bottom: 0; }
+.gl-path.tall .gl-gate::before, .gl-path.tall .gl-gate::after { top: auto; right: auto; left: 16px; width: 0; height: 9px; border-top: 0; border-left: 1px solid var(--gate); }
+.gl-path.tall .gl-gate::before { bottom: 100%; }
+.gl-path.tall .gl-gate::after { top: 100%; }
+.gl-path.tall .gl-gate.warn::before, .gl-path.tall .gl-gate.warn::after { border-left-style: dashed; }
+.gl-path.tall .gl-show { margin: 8px 0 0; }
+.gl-path.tall:not(:nth-child(2)) { margin-top: 8px; }
+.gl-and { margin: 0 8px; }
+.gl-path.tall .gl-and { margin: 2px 0 2px 10px; }
+.gl-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.gl-shapes { display: inline-flex; gap: 8px; opacity: .8; }
+.gl-shapes .gl-thing { padding: 1px 8px; font-size: var(--fs-xs); font-weight: 400; color: var(--body); }
+.gl.comes { animation: gl-comes .38s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes gl-comes { 0% { opacity: 0; transform: translateY(8px); } }
 .gl-links { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: var(--fs-sm); color: var(--body); }
 .gl-more { margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: var(--fs-sm); cursor: auto; }
 .gl-more dt { color: var(--body); font-size: var(--fs-xs); }
@@ -1379,7 +1426,6 @@ span.ring.still { border-color: var(--loose-line); animation: none; }
 .gl-end > * { grid-area: 1 / 1; }
 .gl-state { position: relative; display: inline-flex; align-items: center; gap: 6px; min-width: 15px; height: 23px; font-size: var(--fs-sm); color: var(--body); white-space: nowrap; }
 .gl-state svg { width: 15px; height: 15px; }
-.gl-state.good svg { color: var(--green); }
 .gl-state.warn { color: var(--notice-icon); }
 .gl-acts { position: relative; z-index: 1; display: flex; gap: 2px; margin: -2px 21px -3px 0; opacity: 0; }
 .gl-acts .pib { width: 28px; height: 28px; border-radius: var(--r-sm); }
@@ -1623,22 +1669,18 @@ button.nt-chip:hover { border-color: var(--blue); }
 .cp-dir button { height: 22px; padding: 0 8px; font-size: var(--fs-xs); }
 .copilot.start .cp-sample { align-self: center; margin: 0 16px auto; max-width: calc(100% - 32px); }
 
-/* From page to page (glide.ts): what is left goes first, then the next page comes in, while the box and the copilot's
-   sign move to where they are now. */
-[data-glide] .cp-compose { view-transition-name: box; border-color: transparent; box-shadow: none; }
-[data-glide] :is(.st-sign, .cp-empty > svg) { view-transition-name: sign; }
+/* From page to page (glide.ts): what was there is gone before the next page comes, so two pages are never read through
+   each other. A chat that has the whole width comes with its page. */
+[data-glide] .cp-left:not(.wide) { view-transition-name: chat; }
+[data-glide] .dock-wrap:not(.covered) { view-transition-name: tabs; }
 @keyframes glide-out { to { opacity: 0; } }
 @keyframes glide-in { from { opacity: 0; } }
+@keyframes glide-aside { to { opacity: 0; transform: translateX(-28px); } }
+@keyframes glide-from-side { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes glide-settle { from { opacity: 0; transform: scale(.975); } }
 ::view-transition { background: var(--bg); pointer-events: none; }
-::view-transition-group(*) { animation-duration: .44s; animation-timing-function: cubic-bezier(.3, .7, .1, 1); }
-::view-transition-old(*) { animation: glide-out .11s linear both; mix-blend-mode: normal; }
+::view-transition-old(*) { animation: glide-out .09s linear both; mix-blend-mode: normal; }
 ::view-transition-new(*) { animation: glide-in .2s .07s ease-out both; mix-blend-mode: normal; }
-/* The box is one box all the way: it changes its size, and what is in it is not stretched along. */
-::view-transition-group(box) { z-index: 2; background: var(--surface); border-radius: 18px; overflow: clip; box-shadow: 0 0 0 1px var(--line), 0 8px 24px #1c140a1f; }
-::view-transition-old(box) { display: none; }
-::view-transition-new(box) { animation: none; width: 100%; height: 100%; object-fit: none; object-position: left bottom; overflow: clip; }
-:root[data-glide='alone']::view-transition-group(box) { background: none; box-shadow: none; }
-:root[data-glide='alone']::view-transition-old(box) { display: block; }
-::view-transition-group(sign) { z-index: 1; }
-::view-transition-old(sign) { animation: glide-out .3s linear both; }
-::view-transition-new(sign) { animation: glide-in .3s linear both; }
+::view-transition-old(chat) { animation: glide-aside .1s ease-in both; }
+::view-transition-new(chat) { animation: glide-from-side .3s .07s cubic-bezier(.2, 0, 0, 1) both; }
+::view-transition-new(tabs) { animation: glide-settle .32s .07s cubic-bezier(.2, 0, 0, 1) both; }

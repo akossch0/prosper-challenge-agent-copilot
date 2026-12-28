@@ -175,6 +175,7 @@ export const CheckIcon = () => <P size={16} d={['M20 6 9 17l-5-5']} />
 export const TickIcon = () => <P size={16} d={['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'm8.5 12 2.5 2.5 4.5-5']} />
 export const DashIcon = () => <P size={16} d={['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M8.5 12h7']} />
 export const FileIcon = () => <P size={16} d={['M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z', 'M14 3v5h5M9 13h6M9 17h4']} />
+export const NeverIcon = () => <P size={16} d={['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 'M5.6 5.6l12.8 12.8']} />
 export const ShieldIcon = () => <P size={16} d={['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', 'm9 12 2 2 4-4']} />
 /** The dock: its layouts, its groups. */
 export const PanelLeftIcon = () => <P size={16} d={['M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z', 'M9 3v18']} />

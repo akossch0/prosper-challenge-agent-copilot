@@ -5,7 +5,7 @@ import type { Finding } from '../copilot/types'
 import { judgedCall, lineAt, lineSaying } from '../judged'
 import { fmtDuration, humanize, plainNames } from '../logic'
 import { openFinding, openTestCaller, openVersion, showCallOnGraph } from '../nav'
-import { callRowMode, useStore } from '../store'
+import { callRowMode, ranOnLabel, useCallers, useStore } from '../store'
 import { ChevronDownIcon, ChevronUpIcon, FlaskIcon, GraphIcon } from '../ui/Icons'
 import { useClock } from '../ui/useClock'
 import { CallMark, PageTop } from './Calls'
@@ -64,7 +64,7 @@ export function CallPage({ call: cur, live, back, before, after, caller, place, 
   const agentId = cur.agent_id
   const saved = useStore((s) => s.traces[cur.id])
   // Only one that was kept can be shown.
-  const seed = useStore((s) => (caller?.id ? s.seeds[agentId]?.find((x) => x.id === caller.id) : undefined))
+  const seed = useCallers(agentId).find((x) => x.id === caller?.id)
   const trace = saved?.trace
   const renameAt = saved?.renameAt ?? 0
   const judged = judgedCall(cur)
@@ -116,7 +116,7 @@ export function CallPage({ call: cur, live, back, before, after, caller, place, 
           acts={
             <>
               {seed && <button className="btn2 sm with-icon" onClick={() => openTestCaller(seed.id)}><FlaskIcon />Show test caller</button>}
-              {!live && <button className="btn2 sm with-icon" title="Light this call's path on the graph" onClick={() => void showCallOnGraph(agentId, cur.id)}><GraphIcon />Show on graph</button>}
+              <button className="btn2 sm with-icon" title={live ? 'Follow this call on the graph' : "Light this call's path on the graph"} onClick={() => void showCallOnGraph(agentId, cur.id)}><GraphIcon />Show on graph</button>
             </>
           }
         />
@@ -129,7 +129,7 @@ export function CallPage({ call: cur, live, back, before, after, caller, place, 
           <CallFacts trace={live ? undefined : trace} who={real ? callWho(cur) : null}>
             {findings.length > 0 && <div><dt>{findings.length > 1 ? 'Findings' : 'Finding'}</dt>{findings.map((f) => <dd key={f.id}><button className="link" onClick={() => openFinding(f.id)}>{plainNames(f.title)}</button></dd>)}</div>}
             {cur.version_number !== null && !inVersion && <div><dt>Version</dt><dd><button className="link" onClick={() => openVersion(cur.version_number!)}>v{cur.version_number}</button></dd></div>}
-            {cur.version_number === null && !place && <div><dt>Version</dt><dd>Draft</dd></div>}
+            {cur.version_number === null && !place && <div><dt>Version</dt><dd>{ranOnLabel(null, !!cur.meta?.proposal_id)}</dd></div>}
           </CallFacts>
         </div>
       </div>

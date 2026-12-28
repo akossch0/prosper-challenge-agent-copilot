@@ -1,14 +1,15 @@
-# Proposals: read, apply, undo, discard, test. The only place a proposal is ever applied.
+# Proposals: read, edit, apply, undo, discard, test. The only place a proposal is ever applied.
 
 from __future__ import annotations
 
 from typing import Optional
 
 from fastapi import APIRouter, Depends
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlmodel import Session
 
-from copilot import findings, gate, proposals, versions
+from copilot import chats, findings, gate, proposals, versions
+from copilot.ops import HandOp
 
 from ..db import get_session
 
@@ -20,6 +21,10 @@ class ApplyBody(BaseModel):
     accept: list[str] = []  # what the engineer saw had failed or was skipped (proposals.ACCEPT_WORDS)
 
 
+class EditBody(BaseModel):
+    ops: list[HandOp] = Field(min_length=1)
+
+
 @router.get("/agents/{agent_id}/proposals")
 def list_proposals(agent_id: str, session: Session = Depends(get_session)) -> list[dict]:
     return [proposals.as_dict(session, p) for p in proposals.list_for(session, agent_id)]
@@ -29,6 +34,15 @@ def list_proposals(agent_id: str, session: Session = Depends(get_session)) -> li
 def get_proposal(proposal_id: str, session: Session = Depends(get_session)) -> dict:
     """With the whole changed agent, its diff against the base and its problems."""
     return proposals.as_dict(session, proposals.get(session, proposal_id), full=True)
+
+
+@router.post("/proposals/{proposal_id}/edit")
+async def edit(proposal_id: str, body: EditBody, session: Session = Depends(get_session)) -> dict:
+    """The engineer's own edits to what it proposes. 409 while the copilot works in its chat, or once it is decided."""
+    chats.refuse_while_running(proposals.get(session, proposal_id).chat_id)
+    proposals.edit(session, proposal_id, body.ops)
+    session.commit()
+    return gate.announce(proposal_id)
 
 
 @router.post("/proposals/{proposal_id}/apply")

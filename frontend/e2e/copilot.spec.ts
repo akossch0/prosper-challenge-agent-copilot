@@ -234,6 +234,8 @@ test.describe('copilot @writes', () => {
   test('an edit that touches the same step is a clash: named, never merged, redone on the current draft', async ({ page, agent }) => {
     await ask(page, 'Callers end up with two')
     await expectState(page, 'ready')
+    // While the change shows, its steps are edited in the change. The draft's own are behind Hide.
+    await page.locator('.preview-chip').getByRole('button', { name: 'Hide' }).click()
     await instructions(page, 'Pick slot', 'Offer one opening only.')
     await expectState(page, 'clash')
     await expect(card(page)).toContainText('This no longer fits your draft. You also changed the instructions of Pick slot.')
@@ -245,6 +247,40 @@ test.describe('copilot @writes', () => {
     await expectState(page, 'ready')
     await expect(card(page).getByRole('heading')).toBeInViewport()
     await expect.poll(async () => JSON.stringify(await draft(page, agent))).toContain('Offer one opening only.')
+  })
+
+  test('a proposed step is edited in the change, and Apply takes it in', async ({ page, agent }) => {
+    await chat(page, 'test calls passed')
+    const before = await draft(page, agent)
+    await step(page, 'Pick slot').click()
+    const panel = page.locator('.dock-side')
+    await expect(panel).toContainText('Proposed, not applied')
+    await panel.getByLabel('Proposed instructions').fill('Offer one opening only.')
+    await expect(step(page, 'Pick slot')).toContainText('Offer one opening only.')
+    await expect(result(page, 'The agent was edited after these calls')).toBeVisible()
+    // A step that is only in the change.
+    await step(page, 'Move appointment').click()
+    await panel.getByLabel('When to take Appointment moved').fill('Both are done.')
+    await panel.getByLabel('Appointment moved goes to').selectOption({ label: 'Transfer' })
+    await expect(panel.getByLabel('Appointment moved goes to')).toHaveValue(before.nodes.find((n: { name: string }) => n.name === 'transfer').id)
+    await panel.getByRole('button', { name: 'Find open slots' }).click()
+    await expect(panel.getByRole('button', { name: 'Find open slots' })).toHaveAttribute('aria-pressed', 'false')
+    expect(await draft(page, agent)).toEqual(before)
+    // The last words are in, however fast Apply comes after them.
+    await panel.getByLabel('Proposed instructions').fill('Move it, then say so.')
+    await button(page, 'Apply').click()
+    await expectState(page, 'applied')
+    const now = await draft(page, agent)
+    const at = (name: string) => now.nodes.find((n: { name: string }) => n.name === name)
+    expect(at('pick_slot').task_messages[0].content).toBe('Offer one opening only.')
+    expect(at('move_appointment')).toMatchObject({ task_messages: [{ content: 'Move it, then say so.' }], tools: ['book_appointment', 'cancel_appointment'], edges: [{ description: 'Both are done.', target: 'transfer' }] })
+  })
+
+  test('a proposed step waits while its test calls run', async ({ page, agent: _ }) => {
+    await chat(page, 'test calls running')
+    await step(page, 'Move appointment').click()
+    await expect(page.locator('.dock-side')).toContainText('You can edit this once the test calls are done.')
+    await expect(page.getByLabel('Proposed instructions')).toBeDisabled()
   })
 
   test('an edit somewhere else: the test calls are marked as older, Apply stays open and both are in', async ({ page, agent }) => {
@@ -269,7 +305,7 @@ test.describe('copilot @writes', () => {
     const graph = showIn(page, 'the graph')
     await expect(step(page, 'Move appointment')).toBeVisible()
     await expect(graph).toHaveAttribute('aria-pressed', 'true')
-    await graph.click()
+    await page.locator('.preview-chip').getByRole('button', { name: 'Hide' }).click()
     await expect(step(page, 'Move appointment')).toBeHidden()
     await expect(graph).toHaveAttribute('aria-pressed', 'false')
     await graph.click()
@@ -446,7 +482,7 @@ base('a suggestion is one Enter away, the whole graph is in view beside the pane
   await expectState(page, 'ready')
   await expect(step(page, 'Move appointment')).toBeInViewport({ ratio: 1 })
   // Without the change it is the whole graph again.
-  await showIn(page, 'the graph').click()
+  await page.locator('.preview-chip').getByRole('button', { name: 'Hide' }).click()
   await expect(inView).toPass()
   // The card says how the checks went; the chat doesn't repeat it.
   await expect(copilot(page).getByText(/checks are running/)).toHaveCount(0)

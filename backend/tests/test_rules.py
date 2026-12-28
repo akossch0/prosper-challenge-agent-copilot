@@ -6,7 +6,7 @@ import pytest
 
 from agent_builder import AgentConfig
 from agent_builder.diff import diff
-from agent_builder.rules import check_graph, check_trace
+from agent_builder.rules import check_graph, check_trace, how_it_breaks
 from agent_builder.schema import Rule
 from agent_builder.validation import validate
 from mocks.tools import TOOLS
@@ -463,3 +463,36 @@ def test_calls_are_counted_on_the_versions_that_broke_a_rule(production_calls):
     assert (calls["versions"], calls["other_versions"]) == ([2], [1])
     kept = next(c["calls"] for c in lines.values() if c["rule"]["id"] == "rule_verify")
     assert (kept["checked"], kept["versions"], kept["other_versions"]) == (79, [1, 2], [])
+
+
+@pytest.mark.parametrize(
+    "r, at, other",
+    [
+        # What has to come first is done nowhere else than on the path itself: nothing more to point at.
+        (rule("before", [BOOKED], [CANCELLED]), "pick", None),
+        (rule("before", [("step", "s_done")], [CANCELLED]), "pick", ("done", "This has to come first")),
+        (
+            rule("before", [("transition", "tr_chosen")], [("step", "s_person")]),
+            "person",
+            ("pick", "This has to come first"),
+        ),
+        (rule("never_after", [MOVE], [CANCELLED]), "pick", ("ask", "After this")),
+        (rule("never_after", [("field", "day")], [("step", "s_person")]), "person", ("ask", "After this")),
+        (rule("max_retries", [("transition", "tr_back")], max=1), "ask", None),
+        (rule("leads_to", [NEW], [BOOKED]), "done", ("pick", "This was left out")),
+        (rule("leads_to", [("step", "s_ask")], [BOOKED]), "person", ("pick", "This was left out")),
+        (rule("always_reachable", [("step", "s_person")]), "ask", ("person", "This can't be reached")),
+    ],
+)
+def test_how_a_rule_breaks_is_shown_for_every_type(r, at, other):
+    config = shop()
+    found = how_it_breaks(r, config, check_graph(r, config))
+    assert found["says"] and config.node_by_id(found["step_id"]).name == at
+    got = found["other"] and (config.node_by_id(found["other"]["step_id"]).name, found["other"]["says"])
+    assert got == other
+
+
+def test_a_rule_that_holds_has_nothing_to_show():
+    r = rule("before", [BOOKED], [CHOSEN])
+    config = shop(requires=["book_appointment"])
+    assert how_it_breaks(r, config, check_graph(r, config)) is None

@@ -52,7 +52,7 @@ function StartBox() {
           <button key={d} role="radio" aria-checked={direction === d} title={DIRECTIONS[d][1]} className={direction === d ? 'on' : ''} onClick={() => setDirection(d)}>{DIRECTIONS[d][0]}</button>
         ))}
       </div>
-      {typed.notes.length === 0 && <SampleNotes quiet onPick={(n) => (typed.setNotes(() => n), box.current?.focus())} />}
+      {typed.notes.length === 0 && <SampleNotes quiet onPick={(n, ask) => (typed.setNotes(() => n), !typed.text.trim() && typed.setText(ask), box.current?.focus())} />}
     </>
   )
   return <Composer agentId={null} box={box} started={false} running={false} {...typed} empty onSend={send} choice={choice} />
